@@ -1,46 +1,4 @@
 {
- "Dein Gehirn verwechselt Aufregung mit Angst – und du merkst es kaum": {
-  "title": "Dein Gehirn verwechselt Aufregung mit Angst – und du merkst es kaum",
-  "hook": "Zitternde Hände vor einer Prüfung und vor einem Date fühlen sich fast gleich an.",
-  "tags": [
-   "psychologie",
-   "angst",
-   "aufregung",
-   "emotionen",
-   "gehirn fakten",
-   "stress",
-   "wissenschaft",
-   "nervosität"
-  ]
- },
- "Mini-Experiment: Halte die Luft an und beobachte, wie laut dein Kopf wird": {
-  "title": "Mini-Experiment: Halte die Luft an und beobachte, wie laut dein Kopf wird",
-  "hook": "Halt kurz die Luft an – und hör, wie laut dein eigener Kopf plötzlich ist.",
-  "tags": [
-   "psychologie",
-   "gehirn fakten",
-   "wahrnehmung",
-   "stille",
-   "experiment",
-   "wissenschaft",
-   "sinne",
-   "kognition"
-  ]
- },
- "Dein Gehirn traut einer Gruppe mehr als einer einzelnen Person – auch wenn beide lügen": {
-  "title": "Dein Gehirn traut einer Gruppe mehr als einer einzelnen Person – auch wenn beide lügen",
-  "hook": "Sagen drei Leute dasselbe, glaubst du es eher – egal ob es stimmt.",
-  "tags": [
-   "psychologie",
-   "sozialer beweis",
-   "gruppenverhalten",
-   "gehirn fakten",
-   "manipulation",
-   "wissenschaft",
-   "mehrheit",
-   "soziale psychologie"
-  ]
- },
  "Warum dir ein fremder Hund sympathischer vorkommt als ein fremder Mensch": {
   "title": "Warum dir ein fremder Hund sympathischer vorkommt als ein fremder Mensch",
   "hook": "Ein fremder Hund wirkt auf dich sofort vertrauenswürdiger als ein fremder Mensch.",
@@ -6131,5 +6089,56 @@
    "gesten"
   ],
   "abo_aufruf": false
+ },
+ "Warum deine Augenlider beim genauen Zuhören kürzer blinzeln": {
+  "title": "Warum deine Augenlider beim genauen Zuhören kürzer blinzeln",
+  "hook": "Dein Blinzeln halbiert sich, wenn du gefesselt zuhörst.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "blinzeln",
+   "zuhören",
+   "nonverbale kommunikation",
+   "gehirn fakten",
+   "augen",
+   "erster eindruck",
+   "mimik",
+   "aufmerksamkeit"
+  ],
+  "abo_aufruf": true
+ },
+ "Warum deine Hand beim Zustimmen öfter die Brust berührt": {
+  "title": "Warum deine Hand beim Zustimmen öfter die Brust berührt",
+  "hook": "Eine Hand auf der Brust zeigt echte Zustimmung an.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nonverbale kommunikation",
+   "gestik",
+   "zustimmung",
+   "ehrlichkeit",
+   "mikrogesten",
+   "alltagspsychologie",
+   "body language",
+   "verhalten"
+  ],
+  "abo_aufruf": false
+ },
+ "Dein Gehirn braucht nur einen Satz, um eine Stimme sympathisch zu finden": {
+  "title": "Dein Gehirn braucht nur einen Satz, um eine Stimme sympathisch zu finden",
+  "hook": "Ein einziger Satz entscheidet, ob eine Stimme dir gefällt.",
+  "tags": [
+   "psychologie",
+   "stimme",
+   "erster eindruck",
+   "sympathie",
+   "prosodie",
+   "nonverbale kommunikation",
+   "telefon",
+   "gehirn fakten",
+   "körpersprache",
+   "kommunikation"
+  ],
+  "abo_aufruf": true
  }
 }
