@@ -11,7 +11,9 @@
   "aufgaben-assistenz": 1,
   "pflege-und-beruf": 1,
   "pflegegrad-beantragen": 1,
-  "grundpflege-bett": 1
+  "grundpflege-bett": 1,
+  "hoeherstufung": 1,
+  "berichte-schreiben": 1
  },
  "themen": [
   {
@@ -118,6 +120,27 @@
    "slug": "grundpflege-bett",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-11-28"
+  },
+  {
+   "thema": "Zuschlag weg: Was bedeutet das für Klinik-Stellen?",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.kma-online.de/aktuelles/politik/detail/krankenhausfinanzierung-wegfall-des-rechnungszuschlags-56425",
+   "datum": "2026-11-29"
+  },
+  {
+   "thema": "Höherstufung: wann sie sich lohnt",
+   "reihe": "angehoerige",
+   "slug": "hoeherstufung",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegegrad-erhoehen",
+   "datum": "2026-11-29"
+  },
+  {
+   "thema": "Pflegebericht schreiben: Formulierungen für Azubis",
+   "reihe": "azubi",
+   "slug": "berichte-schreiben",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-11-29"
   }
  ]
 }
