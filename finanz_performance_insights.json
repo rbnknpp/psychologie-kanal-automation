@@ -1,27 +1,41 @@
 {
-  "generated_at": "2026-11-22T23:28:10.071963",
+  "generated_at": "2026-11-29T23:52:50.953682",
   "lookback_days": 14,
   "top": [
     {
+      "video_id": "qqO5rT82Ka0",
+      "title": "Pflegeassistenz: Was darfst du und was nicht? #Shorts",
+      "views": 206,
+      "retention": 36.2,
+      "engaged_pct": 59.7
+    },
+    {
       "video_id": "EJtS4-AvJlE",
       "title": "Die 6 Module der Pflegegrad-Begutachtung einfach erklärt #Shorts",
-      "views": 124,
-      "retention": 44.2,
-      "engaged_pct": 27.4
+      "views": 136,
+      "retention": 43.1,
+      "engaged_pct": 30.1
+    },
+    {
+      "video_id": "7IqihqX6_gw",
+      "title": "Betrugsverdacht bei einem Kinderhospizdienst #Shorts",
+      "views": 90,
+      "retention": 47.0,
+      "engaged_pct": 53.3
     },
     {
       "video_id": "xEzTACCHXlA",
       "title": "Hausnotruf-Zuschuss: Zahlt die Pflegekasse wirklich alles? #Shorts",
-      "views": 84,
-      "retention": 46.1,
-      "engaged_pct": 28.6
+      "views": 88,
+      "retention": 48.7,
+      "engaged_pct": 28.4
     },
     {
       "video_id": "yIe3x2WmoBo",
       "title": "Validation nach Naomi Feil: Warum Widersprechen nicht hilft #Shorts",
-      "views": 71,
-      "retention": 25.2,
-      "engaged_pct": 12.7
+      "views": 77,
+      "retention": 42.0,
+      "engaged_pct": 13.0
     },
     {
       "video_id": "gFDHeVbxGeg",
@@ -31,70 +45,56 @@
       "engaged_pct": 18.2
     },
     {
-      "video_id": "aQEMvq3q93Q",
-      "title": "Schweigepflicht in der Pflege: Der Fehler, den fast jeder macht #Shorts",
-      "views": 62,
-      "retention": 47.4,
-      "engaged_pct": 33.9
+      "video_id": "SvnTLBeUE7I",
+      "title": "Schutzkleidung richtig anziehen: Diese Reihenfolge solltest du können #Shorts",
+      "views": 50,
+      "retention": 25.4,
+      "engaged_pct": 26.0
     },
     {
-      "video_id": "3Z3g48MtcYo",
-      "title": "Pflegeplanung schreiben: 5 Fehler, die dich die Note kosten #Shorts",
-      "views": 51,
-      "retention": 84.5,
-      "engaged_pct": 33.3
-    },
-    {
-      "video_id": "rFd7DR7Ek5Y",
-      "title": "Pflegegeld, Pflegedienst oder beides? So finden Sie die richtige Lösung #Shorts",
-      "views": 48,
-      "retention": 31.0,
-      "engaged_pct": 8.3
-    },
-    {
-      "video_id": "7OrKyBA6JTg",
-      "title": "Ambulanten Pflegedienst finden: So vergleichen Sie richtig #Shorts",
-      "views": 37,
-      "retention": 9.7,
-      "engaged_pct": 2.7
+      "video_id": "OmPOKk8Wtxo",
+      "title": "Flüssigkeitsbilanz führen: So machst du es richtig #Shorts",
+      "views": 49,
+      "retention": 22.5,
+      "engaged_pct": 32.7
     }
   ],
   "flop": [
     {
-      "video_id": "cwHhCjXH_rU",
-      "title": "Zwischenprüfung Pflegeausbildung – so bereitest du dich vor #Shorts",
-      "views": 15,
-      "retention": 60.7,
-      "engaged_pct": 33.3
+      "video_id": "NZy8JkyHzEI",
+      "title": "Tagespflege – was sie bringt #Shorts",
+      "views": 17,
+      "retention": 21.6,
+      "engaged_pct": 41.2
     },
     {
-      "video_id": "7T4HKSfTSaw",
-      "title": "Pflegegrad beantragen in 4 Schritten – so gehen Sie vor #Shorts",
-      "views": 15,
-      "retention": 72.5,
-      "engaged_pct": 26.7
+      "video_id": "HBtuNZywvoc",
+      "title": "Pflegegrad erhöhen: Wann sich eine Höherstufung wirklich lohnt #Shorts",
+      "views": 19,
+      "retention": 24.5,
+      "engaged_pct": 31.6
     },
     {
-      "video_id": "ElvGQgb-wmg",
-      "title": "Tagespflege: Was sie bringt – und was sie kostet #Shorts",
+      "video_id": "LwXBBa8mYkA",
+      "title": "Aspirationsprophylaxe: So verhinderst du das Verschlucken beim Essen #Shorts",
+      "views": 21,
+      "retention": 62.1,
+      "engaged_pct": 38.1
+    },
+    {
+      "video_id": "vQDcEkeQKpo",
+      "title": "Pflegekammer Rheinland-Pfalz: Führung wechselt #Shorts",
       "views": 22,
-      "retention": 41.6,
-      "engaged_pct": 27.3
+      "retention": 56.9,
+      "engaged_pct": 36.4
     },
     {
-      "video_id": "G9Fi16OTkGw",
-      "title": "Lagerung & Mobilisation: Die Grundprinzipien, die du wirklich können musst #Shorts",
-      "views": 25,
-      "retention": 21.7,
-      "engaged_pct": 20.0
-    },
-    {
-      "video_id": "YwIqaWmbu5o",
-      "title": "Demenz zu Hause – erste Schritte #Shorts",
-      "views": 26,
-      "retention": 12.3,
-      "engaged_pct": 26.9
+      "video_id": "IJZNYugOXvc",
+      "title": "SIS und Strukturmodell einfach erklärt #Shorts",
+      "views": 22,
+      "retention": 33.6,
+      "engaged_pct": 59.1
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 14 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Die 6 Module der Pflegegrad-Begutachtung einfach erklärt #Shorts\" (124 Views, 44.2% Bindung, 27.4% nicht weitergewischt)\n- \"Hausnotruf-Zuschuss: Zahlt die Pflegekasse wirklich alles? #Shorts\" (84 Views, 46.1% Bindung, 28.6% nicht weitergewischt)\n- \"Validation nach Naomi Feil: Warum Widersprechen nicht hilft #Shorts\" (71 Views, 25.2% Bindung, 12.7% nicht weitergewischt)\n- \"Verhinderungspflege und Kurzzeitpflege #Shorts\" (66 Views, 31.5% Bindung, 18.2% nicht weitergewischt)\n- \"Schweigepflicht in der Pflege: Der Fehler, den fast jeder macht #Shorts\" (62 Views, 47.4% Bindung, 33.9% nicht weitergewischt)\n- \"Pflegeplanung schreiben: 5 Fehler, die dich die Note kosten #Shorts\" (51 Views, 84.5% Bindung, 33.3% nicht weitergewischt)\n- \"Pflegegeld, Pflegedienst oder beides? So finden Sie die richtige Lösung #Shorts\" (48 Views, 31.0% Bindung, 8.3% nicht weitergewischt)\n- \"Ambulanten Pflegedienst finden: So vergleichen Sie richtig #Shorts\" (37 Views, 9.7% Bindung, 2.7% nicht weitergewischt)\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Zwischenprüfung Pflegeausbildung – so bereitest du dich vor #Shorts\" (15 Views, 60.7% Bindung, 33.3% nicht weitergewischt)\n- \"Pflegegrad beantragen in 4 Schritten – so gehen Sie vor #Shorts\" (15 Views, 72.5% Bindung, 26.7% nicht weitergewischt)\n- \"Tagespflege: Was sie bringt – und was sie kostet #Shorts\" (22 Views, 41.6% Bindung, 27.3% nicht weitergewischt)\n- \"Lagerung & Mobilisation: Die Grundprinzipien, die du wirklich können musst #Shorts\" (25 Views, 21.7% Bindung, 20.0% nicht weitergewischt)\n- \"Demenz zu Hause – erste Schritte #Shorts\" (26 Views, 12.3% Bindung, 26.9% nicht weitergewischt)"
+  "digest_text": "Diese Videos kamen in den letzten 14 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Pflegeassistenz: Was darfst du und was nicht? #Shorts\" (206 Views, 36.2% Bindung, 59.7% nicht weitergewischt)\n- \"Die 6 Module der Pflegegrad-Begutachtung einfach erklärt #Shorts\" (136 Views, 43.1% Bindung, 30.1% nicht weitergewischt)\n- \"Betrugsverdacht bei einem Kinderhospizdienst #Shorts\" (90 Views, 47.0% Bindung, 53.3% nicht weitergewischt)\n- \"Hausnotruf-Zuschuss: Zahlt die Pflegekasse wirklich alles? #Shorts\" (88 Views, 48.7% Bindung, 28.4% nicht weitergewischt)\n- \"Validation nach Naomi Feil: Warum Widersprechen nicht hilft #Shorts\" (77 Views, 42.0% Bindung, 13.0% nicht weitergewischt)\n- \"Verhinderungspflege und Kurzzeitpflege #Shorts\" (66 Views, 31.5% Bindung, 18.2% nicht weitergewischt)\n- \"Schutzkleidung richtig anziehen: Diese Reihenfolge solltest du können #Shorts\" (50 Views, 25.4% Bindung, 26.0% nicht weitergewischt)\n- \"Flüssigkeitsbilanz führen: So machst du es richtig #Shorts\" (49 Views, 22.5% Bindung, 32.7% nicht weitergewischt)\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Tagespflege – was sie bringt #Shorts\" (17 Views, 21.6% Bindung, 41.2% nicht weitergewischt)\n- \"Pflegegrad erhöhen: Wann sich eine Höherstufung wirklich lohnt #Shorts\" (19 Views, 24.5% Bindung, 31.6% nicht weitergewischt)\n- \"Aspirationsprophylaxe: So verhinderst du das Verschlucken beim Essen #Shorts\" (21 Views, 62.1% Bindung, 38.1% nicht weitergewischt)\n- \"Pflegekammer Rheinland-Pfalz: Führung wechselt #Shorts\" (22 Views, 56.9% Bindung, 36.4% nicht weitergewischt)\n- \"SIS und Strukturmodell einfach erklärt #Shorts\" (22 Views, 33.6% Bindung, 59.1% nicht weitergewischt)"
 }
