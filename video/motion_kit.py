@@ -128,6 +128,18 @@ def symbol(name):
     elif name == "handy":
         t(karte(104, 180, NACHT, 18)), t(karte(88, 142, (150, 206, 208), 8, .2), c, c - 6), t(kreis(7, CREME, .1), c, c + 78)
         t(P.herz(26, KORALLE), c, c - 10)
+    elif name == "tasse":
+        t(blatt(90, 90, KORALLE, lambda d, s: d.ellipse(s(8, 8, 82, 82), outline=255, width=16 * P.S)), c + 58, c - 4)
+        t(blatt(128, 120, KORALLE, lambda d, s: d.rounded_rectangle(s(0, 0, 128, 120), 30 * P.S, fill=255)), c - 8, c + 4)
+        t(blatt(128, 34, (250, 226, 206), lambda d, s: d.ellipse(s(0, 0, 128, 34), fill=255), .2), c - 8, c - 52)
+        t(blatt(104, 22, (110, 70, 52), lambda d, s: d.ellipse(s(0, 0, 104, 22), fill=255), .1), c - 8, c - 51)
+    elif name == "glas":
+        t(blatt(104, 160, (198, 230, 234), lambda d, s: poly(d, s, [(0, 0), (104, 0), (88, 160), (16, 160)])))
+        t(blatt(90, 104, (96, 168, 190), lambda d, s: poly(d, s, [(0, 0), (90, 0), (78, 104), (12, 104)]), .1), c, c + 22)
+        t(karte(10, 90, (232, 248, 250), 5, .1), c - 28, c + 6)
+    elif name == "teller":
+        t(blatt(184, 104, CREME, lambda d, s: d.ellipse(s(0, 0, 184, 104), fill=255)))
+        t(blatt(124, 64, (226, 236, 238), lambda d, s: d.ellipse(s(0, 0, 124, 64), fill=255), .3))
     elif name == "schloss":
         t(blatt(100, 100, (226, 216, 196), lambda d, s: d.arc(s(8, 8, 92, 120), 180, 360, fill=255, width=20 * P.S)), c, c - 42)
         t(karte(140, 108, GOLD, 18), c, c + 34), t(kreis(16, NACHT, .1), c, c + 26), t(karte(12, 34, NACHT, 5, .1), c, c + 44)
@@ -174,7 +186,8 @@ def symbol(name):
 
 
 SYMBOLE = ["herz", "stern", "uhr", "auge", "hand", "sprechblase", "geld", "handy", "schloss", "idee", "blitz", "haken", "kreuz",
-           "frage", "ausruf", "lupe", "sonne", "wolke", "tuer", "ohr", "gehirn"]
+           "frage", "ausruf", "lupe", "sonne", "wolke", "tuer", "ohr", "gehirn", "tasse", "glas", "teller"]
+GEGENSTAENDE = ["tasse", "glas", "teller", "handy"]
 
 
 # ---------------------------------------------------------------- Figuren
@@ -312,7 +325,7 @@ def _mix(a, b, k):
     return tuple(x + (y - x) * k for x, y in zip(a, b))
 
 
-def figur(fr, x, y, u, person, mimik, pose, t, pose_zu=None, k=0.0, blick=(0.0, 0.0), neigung=0.0, hand_l=None, hand_r=None):
+def figur(fr, x, y, u, person, mimik, pose, t, pose_zu=None, k=0.0, blick=(0.0, 0.0), neigung=0.0, hand_l=None, hand_r=None, rechts=True):
     """Halbkörper, (x, y) = Halsansatz, u = Körpereinheit. Von pose nach pose_zu mit k (0..1). hand_l/hand_r = festes Ziel im Bild."""
     haut, _, _, kl = PERSONEN[person % len(PERSONEN)]
     haut, farbe = P.HAUT[haut], KLEIDUNG[kl]
@@ -334,6 +347,8 @@ def figur(fr, x, y, u, person, mimik, pose, t, pose_zu=None, k=0.0, blick=(0.0, 
             hand = _mix(hand, ziel, fest[2])
             ell = _mix(ell, ((schulter[0] + ziel[0]) / 2, (schulter[1] + ziel[1]) / 2 + unten), fest[2])
         arme.append((schulter, ell, hand, (-1, 1)[i]))
+    if not rechts:
+        arme = arme[:1]
     hinten = b[2] if k > .5 else a[2]
     if hinten:
         for sch, ell, hand, seite in arme:
@@ -648,6 +663,33 @@ def sz_herz(fr, t, T, p):
     schild(fr, p["text"], 540, 1400, plopp(t, T * .5))
 
 
+def sz_tisch(fr, t, T, p):
+    """Person am Tisch zieht einen Gegenstand zu sich (abstand -> nah) oder schiebt ihn weg (-> weit)."""
+    u, x, ein = 100, 540, weich((t + .15) / .5)
+    y = 780 + 400 * (1 - ein)
+    k = weich((t - T * .34) / max(.8, T * .2))
+    orte = {"nah": 0.0, "normal": .5, "weit": 1.0}
+    o = orte[p["abstand"][0]] + (orte[p["abstand"][1]] - orte[p["abstand"][0]]) * k
+    ox, oy, og = x + 10, 1110 + 150 * o + (y - 780), .72 + .2 * o
+    figur(fr, x, y, u, p["person"], p["mimik"][1 if k > .5 else 0], "ruhig", t, None, 0, (.1, .9 if t > T * .2 else 0), 0, rechts=False)
+    setze(fr, _tischplatte(), x, 1230 + (y - 780))
+    setze(fr, symbol(p["gegenstand"]), ox, oy - 40, og)
+    greift = weich((t - T * .12) / .5) * (1 - weich((t - T * .82) / .4))
+    atem = .05 * u * math.sin(t * 1.9 + p["person"])
+    schulter = (x + 1.2 * u, y + .62 * u + atem)
+    hand = _mix((x + 2.0 * u, y + 3.55 * u), (ox + 105 * og, oy - 25), greift)
+    ellbogen = ((schulter[0] + hand[0]) / 2 + .95 * u, (schulter[1] + hand[1]) / 2 + .1 * u)
+    haut, _, _, kl = PERSONEN[p["person"] % len(PERSONEN)]
+    _arm(fr, schulter, ellbogen, hand, u, _dunkler(KLEIDUNG[kl], .93), P.HAUT[haut], 1)
+    vordergrund(fr, t, p["nr"], 1285)
+    schild(fr, p["text"], 540, 1415, plopp(t, T * .5), groesse=66)
+
+
+@lru_cache(None)
+def _tischplatte():
+    return blatt(1000, 330, (164, 104, 74), lambda d, s: poly(d, s, [(150, 0), (850, 0), (1000, 330), (0, 330)]))
+
+
 def sz_kernaussage(fr, t, T, p):
     """Symbol groß, darunter die Aussage in Papierstreifen, Wort für Wort."""
     y = 830 if p["text"] else MITTE
@@ -661,7 +703,8 @@ def sz_kernaussage(fr, t, T, p):
 
 
 SZENEN = {"haltung": sz_haltung, "gesicht": sz_gesicht, "begegnung": sz_begegnung, "gruppe": sz_gruppe, "vergleich": sz_vergleich, "zahl": sz_zahl,
-          "uhr": sz_uhr, "skala": sz_skala, "liste": sz_liste, "kopf": sz_kopf, "herz": sz_herz, "kernaussage": sz_kernaussage}
+          "uhr": sz_uhr, "skala": sz_skala, "liste": sz_liste, "kopf": sz_kopf, "herz": sz_herz, "tisch": sz_tisch,
+          "kernaussage": sz_kernaussage}
 
 
 # ---------------------------------------------------------------- Film
