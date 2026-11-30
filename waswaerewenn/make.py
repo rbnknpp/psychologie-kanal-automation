@@ -33,7 +33,12 @@ OUT = ROOT / "output" / "waswaerewenn"
 W, H, FPS = 1920, 1080, 30
 BILDER = "https://kfiiaqjzzwwacthzrcut.supabase.co/functions/v1/site-bilder"
 MODEL = "@cf/leonardo/lucid-origin"
-STYLE = "3D pixar style animation still, vibrant colors, cinematic lighting, highly detailed, planets without rings unless saturn, no text, no letters, no watermark"
+STYLE = "3D pixar style animation still, vibrant colors, cinematic lighting, highly detailed, no text, no letters, no watermark"
+# Nur für Szenen mit Planeten oder Weltraum (Robin 30.11.2026): In jeder Vorgabe brachte der Satz Planeten sogar in Gartenszenen.
+STYLE_WELTRAUM = STYLE.replace("no text,", "planets without rings unless saturn, no text,")
+WELTRAUM = re.compile(r"\b(planets?|earth|mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto|solar system|milky way|"
+                      r"(outer|deep|in|into|through|from) space|orbit(s|ing)?|asteroids?|black holes?|space ?ships?|space ?stations?|"
+                      r"supernova|nebula)\b", re.I)
 YELLOW, WHITE, BLACK = (255, 214, 70), (255, 255, 255), (0, 0, 0)
 XFADE = 0.45
 
@@ -48,7 +53,7 @@ def prompt_for(scene_bild, figur):
         szene = re.sub(r"\bLeo\b", wort, p)
         wer = re.sub(r"^Leo,\s*", "", figur)
         p = f"{wer}, human character, not an animal. Scene: {szene}"
-    return f"{p}, {STYLE}"
+    return f"{p}, {STYLE_WELTRAUM if WELTRAUM.search(scene_bild) else STYLE}"
 
 
 def fetch(prompt, cache, w=1536, h=864):
