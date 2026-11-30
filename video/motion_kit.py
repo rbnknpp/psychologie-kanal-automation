@@ -39,7 +39,7 @@ MIMIK = {
     "echtes_laecheln": ("lach", "lachen", 0.1, 0.8),
     "falsches_laecheln": ("auf", "zaehne", 0.0, 0.0),
     "ueberrascht": ("weit", "oh", 0.2, 0.2),
-    "gespielt_ueberrascht": ("auf", "oh", -0.25, 0.0),
+    "gespielt_ueberrascht": ("auf", "oh", 0.1, 0.0),
     "nachdenklich": ("schmal", "schief", 0.3, 0.0),
     "verlegen": ("auf", "schief", 0.7, 1.0),
     "traurig": ("schmal", "traurig", 1.0, 0.0),
