@@ -9,6 +9,7 @@ import config
 from video import motion_kit as K
 
 MIN_SEK, MAX_SEK = 2.6, 11.0
+NOT_MIN, NOT_MAX, NOT_FEHLER = 1.5, 16.0, 4     # äußerste Grenzen, wenn nur noch Länge oder Abwechslung nicht passt
 MAX_SCHILD, MAX_PUNKT, MAX_KERN = 26, 18, 40
 ZAHLWORT = {w: i for i, w in enumerate("null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split())}
 ZAHLWORT.update({"eins": 1, "eine": 1, "einen": 1, "einem": 1, "einer": 1, "zwanzig": 20, "dreißig": 30, "vierzig": 40, "fünfzig": 50, "sechzig": 60,
@@ -231,31 +232,45 @@ def mensch(p):
 
 
 def glaette(roh, satz, dauer):
-    """Behebt reine Zeitfehler ohne neue Anfrage: zu kurze Szenen und doppelte Arten hintereinander gehen in der vorigen Szene auf."""
-    roh = list(roh)
+    """Behebt reine Zeitfehler ohne neue Anfrage: Zu kurze Szenen gehen in der vorigen oder nächsten auf (die kürzere Lösung gewinnt),
+    zwei gleiche Arten hintereinander werden eine Szene. Nie länger als MAX_SEK, nie weniger als 4 Szenen."""
+    roh = [dict(x) for x in roh]
 
     def start(i):
         return dauer if i >= len(roh) else 0.0 if i == 0 else satz[roh[i]["satz"] - 1][0]
     i = 0
     while i < len(roh) and len(roh) > 4:
-        kurz = start(i + 1) - start(i) < MIN_SEK + .15
-        doppelt = i > 0 and roh[i].get("typ") == roh[i - 1].get("typ")
-        weg = 1 if i == 0 else i                                 # die erste Szene bleibt, sie schluckt dann die zweite
-        if (kurz or doppelt) and start(weg + 1) - start(weg - 1) <= MAX_SEK:
-            roh.pop(weg)
-            i = max(0, i - 1)
-        else:
+        wege = []
+        if start(i + 1) - start(i) < MIN_SEK + .15:
+            if i > 0:
+                wege.append((start(i + 1) - start(i - 1), "zurück"))
+            if i + 1 < len(roh):                                 # die erste Szene (Einstieg) bleibt, sie schluckt die zweite
+                wege.append((start(i + 2) - start(i), "vor" if i else "erste"))
+        elif i > 0 and roh[i].get("typ") == roh[i - 1].get("typ"):
+            wege.append((start(i + 1) - start(i - 1), "zurück"))
+        wege = sorted(w for w in wege if w[0] <= MAX_SEK)
+        if not wege:
             i += 1
+            continue
+        if wege[0][1] == "zurück":
+            roh.pop(i)
+        elif wege[0][1] == "erste":
+            roh.pop(1)
+        else:
+            roh[i + 1]["satz"] = roh[i]["satz"]
+            roh.pop(i)
+        i = max(0, i - 1)
     return roh
 
 
 def pruefe(roh, satz, dauer):
-    """Gibt (Szenen mit Startzeit, Fehlerliste) zurück. Nur ein Plan ohne Fehler wird gerendert."""
+    """Gibt (Szenen mit Startzeit, harte Fehler, weiche Fehler) zurück. Harte Fehler (Inhalt, Aufbau) sind nie erlaubt,
+    weiche betreffen nur Länge und Abwechslung."""
     fehler = []
     roh = [s for s in roh if isinstance(s, dict) and isinstance(s.get("satz"), int)] if isinstance(roh, list) else []
     nummern = [s["satz"] for s in roh]
     if not roh or nummern[0] != 1 or nummern != sorted(set(nummern)) or nummern[-1] > len(satz):
-        return [], ["Die Szenen müssen bei Satz 1 beginnen, aufsteigend sein und dürfen keinen Satz doppelt nennen"]
+        return [], ["Die Szenen müssen bei Satz 1 beginnen, aufsteigend sein und dürfen keinen Satz doppelt nennen"], []
     roh = glaette(roh, satz, dauer)
     nummern = [s["satz"] for s in roh]
     szenen = []
@@ -266,24 +281,30 @@ def pruefe(roh, satz, dauer):
             p["start"] = 0.0 if i == 0 else max(0.0, satz[s["satz"] - 1][0] - .12)
             szenen.append(p)
     if fehler:
-        return szenen, fehler
+        return szenen, fehler, []
+    weich = []
     for i, (p, q) in enumerate(zip(szenen, szenen[1:] + [{"start": dauer}])):
         laenge = q["start"] - p["start"]
+        teilbar = p["start"] + .2 < max(x[0] for x in satz if x[0] < q["start"] + .05)       # ein einzelner langer Satz ist erlaubt
+        if laenge < NOT_MIN or (laenge > NOT_MAX and teilbar):
+            fehler.append(f"Szene {i + 1} dauert {laenge:.1f} s, erlaubt sind höchstens {MAX_SEK:.0f} s und mindestens {MIN_SEK} s")
         if laenge < MIN_SEK:
-            fehler.append(f"Szene {i + 1} dauert nur {laenge:.1f} s")
-        elif laenge > MAX_SEK and p["start"] + .2 < max(x[0] for x in satz if x[0] < q["start"] + .05):
-            fehler.append(f"Szene {i + 1} dauert {laenge:.1f} s, bitte teilen")
+            weich.append(f"Szene {i + 1} dauert nur {laenge:.1f} s")
+        elif laenge > MAX_SEK and teilbar:
+            weich.append(f"Szene {i + 1} dauert {laenge:.1f} s, bitte teilen")
         if i + 1 < len(szenen) and p["typ"] == q["typ"]:
-            fehler.append(f"Szene {i + 1} und {i + 2} haben dieselbe Art ({p['typ']})")
+            weich.append(f"Szene {i + 1} und {i + 2} haben dieselbe Art ({p['typ']})")
     arten = [p["typ"] for p in szenen]
     for a in sorted(set(arten)):
         if arten.count(a) > (2 if a in ("kernaussage", "uhr") else 3):
-            fehler.append(f"Die Art {a} kommt zu oft vor ({arten.count(a)}-mal)")
+            weich.append(f"Die Art {a} kommt zu oft vor ({arten.count(a)}-mal)")
+    if len(set(arten)) < min(4, len(arten)):
+        fehler.append("Viel zu wenig verschiedene Szenenarten")
     if len(set(arten)) < min(5, len(arten)):
-        fehler.append("Zu wenig verschiedene Szenenarten")
+        weich.append("Zu wenig verschiedene Szenenarten")
     if sum(map(mensch, szenen)) * 2 < len(szenen):
-        fehler.append("Weniger als die Hälfte der Szenen zeigt Menschen")
-    return szenen, fehler
+        weich.append("Weniger als die Hälfte der Szenen zeigt Menschen")
+    return szenen, fehler, weich
 
 
 def _frage(client, satz, dauer, hinweis):
@@ -310,17 +331,23 @@ def plane(worte, dauer, client=None, versuche=4):
     if client is None:
         import anthropic
         client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
-    hinweis = ""
+    hinweis, beste = "", None
     for n in range(1, versuche + 1):
         try:
             roh = _frage(client, satz, dauer, hinweis)
         except Exception as e:  # noqa: BLE001
             print(f"  Regie Versuch {n}: {type(e).__name__}")
             continue
-        szenen, fehler = pruefe(roh, satz, dauer)
-        if not fehler:
-            print("  Regie:", ", ".join(f"{p['start']:.0f}s {p['typ']}" for p in szenen))
-            return szenen
-        print(f"  Regie Versuch {n}:", "; ".join(fehler)[:500])
-        hinweis = f"\n\nDein voriger Plan:\n{roh}\n\nDaran war falsch. Ändere nur diese Stellen, lass alle anderen Szenen unverändert und reiche den ganzen Plan neu ein (bitte beheben):\n- " + "\n- ".join(fehler)
-    return None
+        szenen, fehler, weich = pruefe(roh, satz, dauer)
+        if fehler or weich:
+            print(f"  Regie Versuch {n}:", "; ".join(fehler + weich)[:500])
+        if not fehler and len(weich) <= NOT_FEHLER and (beste is None or len(weich) < len(beste[1])):
+            beste = (szenen, weich)
+        if beste and (not beste[1] or n >= 2):                   # nach zwei Versuchen reicht ein inhaltlich richtiger Plan
+            break
+        hinweis = (f"\n\nDein voriger Plan:\n{roh}\n\nDaran war falsch. Ändere nur diese Stellen, lass alle anderen Szenen unverändert und reiche "
+                   "den ganzen Plan neu ein (bitte beheben):\n- " + "\n- ".join(fehler + weich))
+    if not beste:
+        return None
+    print("  Regie:", ", ".join(f"{p['start']:.0f}s {p['typ']}" for p in beste[0]), f"({len(beste[1])} kleine Abweichungen)")
+    return beste[0]
