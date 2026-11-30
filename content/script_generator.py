@@ -81,6 +81,7 @@ Pro Fakt:
     offenen Koerper, Organe oder Wunden (wirkt in Papier gruselig; Test 30.11.2026). Geht es um Brust, Schultern oder
     Haltung, zeige die ganze Person bekleidet von Kopf bis Huefte mit sichtbarem Gesicht. Nur Haende duerfen allein im Bild sein,
     dann mit Aermeln. Stimmung freundlich, neugierig oder nachdenklich, nie gruselig.
+    Gesichter bleiben frei, keine Mund- oder Gesichtsmasken.
   - Keine Schrift, keine Marken, keine echten Prominenten. Je 15-35 Woerter.
 
 Abwechslung ist Pflicht - die Videos duerfen NICHT wie aus einer Schablone wirken:

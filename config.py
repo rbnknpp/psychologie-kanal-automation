@@ -138,7 +138,7 @@ SHORTS_AI_SCENES = True
 SHORTS_LOOK = "papierwelt"
 SHORTS_OPTIK_TEST = False
 # Lange Themen-Videos: "papierwelt" (video/looks_quer.py, Bilder mit Flux Schnell) oder None = bisheriger Stil mit Stockvideos
-LONGFORM_LOOK = None
+LONGFORM_LOOK = "papierwelt"      # Robin 30.11.2026 „Ja, für lange Videos einbauen“, Kapiteltest bestanden
 OPTIK_TAGS = {"papierwelt": "papierkunst psychologie", "figurenkino": "figurenkino psychologie", "kopfkino": "kopfkino psychologie",
               "animiert": "animierte fakten", "stock": "fakten im video"}
 LONGFORM_SKIP_ON_HYPNOSIS_DAYS = True
