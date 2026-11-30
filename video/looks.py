@@ -30,7 +30,8 @@ LOOKS = {
         "name": "Papierwelt",
         "stil": ("handcrafted layered paper cut-out diorama, intricate cut paper people with clear gestures, visible paper texture and fibers, "
                  "deep soft shadows between the layers, limited palette of midnight blue, coral red, cream and muted teal, studio light, "
-                 "elegant editorial illustration, vertical composition, " + KEIN_TEXT),
+                 "elegant warm editorial illustration, friendly and tasteful mood, every person fully clothed with a complete head and face, "
+                 "no headless bodies, no anatomy, no organs, not creepy, vertical composition, " + KEIN_TEXT),
         "schrift": "YoungSerif-Regular.ttf", "groesse": 76, "titel": 108, "versal": False,
         "text": (27, 34, 64), "aktiv": (222, 72, 60), "kontur": None, "kasten": (250, 242, 226), "abdunkeln": 0.18, "akzent": (236, 92, 76),
     },

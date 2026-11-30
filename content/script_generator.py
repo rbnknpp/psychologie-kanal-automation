@@ -77,6 +77,10 @@ Pro Fakt:
     crossed arms") oder genau ein starkes Sinnbild (z.B. "a paper head in profile, inside it a small door opens").
   - Wichtiges in die Bildmitte, hoechstens 3 Figuren, klare Gesten, saubere Haende. Abwechslung bei Alter, Geschlecht,
     Frisur, Kleidung, Ort und Blickwinkel; keine zwei aehnlichen Bilder, keine Reihen gleicher Figuren.
+  - NIE einen Oberkoerper, Brustkorb, Ruecken oder andere Koerperteile ohne Kopf als Motiv, nichts Anatomisches, keine
+    offenen Koerper, Organe oder Wunden (wirkt in Papier gruselig; Test 30.11.2026). Geht es um Brust, Schultern oder
+    Haltung, zeige die ganze Person bekleidet von Kopf bis Huefte mit sichtbarem Gesicht. Nur Haende duerfen allein im Bild sein,
+    dann mit Aermeln. Stimmung freundlich, neugierig oder nachdenklich, nie gruselig.
   - Keine Schrift, keine Marken, keine echten Prominenten. Je 15-35 Woerter.
 
 Abwechslung ist Pflicht - die Videos duerfen NICHT wie aus einer Schablone wirken:

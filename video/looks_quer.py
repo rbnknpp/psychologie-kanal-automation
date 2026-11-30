@@ -29,7 +29,7 @@ BILDER_URL = "https://kfiiaqjzzwwacthzrcut.supabase.co/functions/v1/site-bilder"
 MODELL = "@cf/black-forest-labs/flux-1-schnell"
 STIL = ("handcrafted layered paper cut-out diorama, intricate cut paper figures, visible paper texture, deep soft shadows between "
         "the layers, limited palette of midnight blue, coral red, cream and muted teal, studio light, elegant editorial "
-        "illustration, " + L.KEIN_TEXT)
+        "illustration, friendly and tasteful mood, every person fully clothed with a complete head and face, no anatomy, not creepy, " + L.KEIN_TEXT)
 
 
 def hole_bild(prompt):
