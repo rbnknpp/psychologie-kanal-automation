@@ -7,7 +7,7 @@ on:
       art:
         description: "looks = drei Beispiele, short = ein neuer Short wie im Tageslauf (ohne Veröffentlichung)"
         type: choice
-        options: [looks, short, quer, kapitel, flux, flux-www-4b, motion, baukasten, www-bilder]
+        options: [looks, short, quer, kapitel, flux, flux-www-4b, motion, baukasten, baukasten-1, www-bilder]
         default: looks
 
 permissions:
@@ -20,14 +20,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        look: ${{ fromJSON(inputs.art == 'short' && '["short"]' || inputs.art == 'quer' && '["quer"]' || inputs.art == 'kapitel' && '["kapitel"]' || inputs.art == 'baukasten' && '["baukasten-1","baukasten-2"]' || inputs.art == 'www-bilder' && '["www-bilder"]' || inputs.art == 'motion' && '["motion"]' || inputs.art == 'flux-www-4b' && '["www-4b"]' || inputs.art == 'flux' && '["www-4b","www-9b","short-4b","short-9b"]' || '["figurenkino","papierwelt","kopfkino"]') }}
+        look: ${{ fromJSON(inputs.art == 'short' && '["short"]' || inputs.art == 'quer' && '["quer"]' || inputs.art == 'kapitel' && '["kapitel"]' || inputs.art == 'baukasten' && '["baukasten-1","baukasten-2"]' || inputs.art == 'baukasten-1' && '["baukasten-1"]' || inputs.art == 'www-bilder' && '["www-bilder"]' || inputs.art == 'motion' && '["motion"]' || inputs.art == 'flux-www-4b' && '["www-4b"]' || inputs.art == 'flux' && '["www-4b","www-9b","short-4b","short-9b"]' || '["figurenkino","papierwelt","kopfkino"]') }}
     env:
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
       PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
       # nur für art = short (neues Skript, neue Stimme)
-      ANTHROPIC_API_KEY: ${{ (inputs.art == 'short' || inputs.art == 'kapitel' || inputs.art == 'baukasten') && secrets.ANTHROPIC_API_KEY || '' }}
-      STIMME_AN: ${{ (inputs.art == 'short' || inputs.art == 'kapitel' || inputs.art == 'baukasten') && 'psychologie' || '' }}
+      ANTHROPIC_API_KEY: ${{ (inputs.art == 'short' || inputs.art == 'kapitel' || startsWith(inputs.art, 'baukasten')) && secrets.ANTHROPIC_API_KEY || '' }}
+      STIMME_AN: ${{ (inputs.art == 'short' || inputs.art == 'kapitel' || startsWith(inputs.art, 'baukasten')) && 'psychologie' || '' }}
       TTS_ENGINE: piper
       NR: ${{ matrix.look }}
     steps:
@@ -58,7 +58,7 @@ jobs:
         run: |
           if [ "${{ matrix.look }}" = "short" ]; then python -m video.test_short
           elif [ "${{ matrix.look }}" = "kapitel" ]; then python -m video.test_kapitel
-          elif [ "${{ inputs.art }}" = "baukasten" ]; then python -m video.test_motion
+          elif [[ "${{ inputs.art }}" == baukasten* ]]; then python -m video.test_motion
           elif [ "${{ matrix.look }}" = "www-bilder" ]; then python -m waswaerewenn.test_bilder
           elif [ "${{ matrix.look }}" = "motion" ]; then python -m video.papier_motion
           elif [[ "${{ inputs.art }}" == flux* ]]; then python -m video.test_flux ${{ matrix.look }}

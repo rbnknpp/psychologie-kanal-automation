@@ -3,7 +3,9 @@ ohne Warteschlange und ohne Eintrag in fact_history.json. Aufruf: python -m vide
 import json
 import os
 import subprocess
+import sys
 import time
+import traceback
 from pathlib import Path
 
 from content.script_generator import generate_facts
@@ -47,5 +49,26 @@ def main():
     hochladen(mini, f"motiontest-quer-{lauf}.mp4", "video/mp4")
 
 
+class Mitschrift:
+    """Schreibt wie gewohnt und merkt sich die letzten Zeilen für die Fehlermeldung am Lauf."""
+    def __init__(self, ziel):
+        self.ziel, self.text = ziel, ""
+
+    def write(self, t):
+        self.text = (self.text + t)[-6000:]
+        return self.ziel.write(t)
+
+    def __getattr__(self, name):
+        return getattr(self.ziel, name)
+
+
 if __name__ == "__main__":
-    main()
+    sys.stdout = Mitschrift(sys.stdout)
+    try:
+        main()
+    except BaseException as e:
+        ort = " < ".join(f"{Path(f.filename).name}:{f.lineno}" for f in reversed(traceback.extract_tb(e.__traceback__)[-3:]))
+        zeilen = [z for z in sys.stdout.text.splitlines() if "Regie" in z or "ehl" in z][-6:]
+        meldung = f"{type(e).__name__}: {str(e)[:300]} ({ort})\n" + "\n".join(z.strip()[:420] for z in zeilen)
+        print("::error::" + meldung.replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
+        raise
