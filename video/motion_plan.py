@@ -1,0 +1,254 @@
+"""Regie für den Motion-Baukasten: Claude ordnet jedem Textabschnitt eine Szene zu, danach prüft pruefe() streng.
+
+Feste Regeln (nicht von Claude abhängig): Zahlen nur, wenn sie genau in diesem Abschnitt gesprochen werden, kurze Schilder,
+keine zweimal gleiche Szenenart hintereinander, genug Abwechslung. Geht der Plan auch im zweiten Versuch nicht, gibt es None.
+"""
+import re
+
+import config
+from video import motion_kit as K
+
+MIN_SEK, MAX_SEK = 2.6, 11.0
+MAX_SCHILD, MAX_PUNKT = 26, 18
+ZAHLWORT = {w: i for i, w in enumerate("null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split())}
+ZAHLWORT.update({"eins": 1, "eine": 1, "einen": 1, "einem": 1, "einer": 1, "zwanzig": 20, "dreißig": 30, "vierzig": 40, "fünfzig": 50, "sechzig": 60,
+                 "siebzig": 70, "achtzig": 80, "neunzig": 90, "hundert": 100, "einhundert": 100, "zweihundert": 200, "dreihundert": 300,
+                 "fünfhundert": 500, "tausend": 1000, "eintausend": 1000})
+
+_PROMPT = """Du bist Regie für kurze deutsche Psychologie-Videos (Thema meist Körpersprache) aus animiertem Papier.
+Du bekommst den gesprochenen Text in nummerierten Sätzen mit Dauer. Rufe das Tool "submit_plan" GENAU EINMAL auf.
+
+Teile den Text in {von} bis {bis} Szenen. Jede Szene beginnt bei einem Satz ("satz") und läuft bis zur nächsten Szene, die erste bei Satz 1.
+Jede Szene dauert etwa 4 bis 9 Sekunden (nie unter 3) und zeigt GENAU das, was in ihren Sätzen gesagt wird. Wer ohne Ton zuschaut, soll die Aussage erkennen.
+
+Szenenarten ("typ") und ihre Felder:
+- haltung: eine Person wechselt von pose[0] zu pose[1] und von mimik[0] zu mimik[1]. Beste Wahl für Hände, Arme, Haltung.
+- gesicht: Gesicht ganz nah, wechselt von mimik[0] zu mimik[1]. Beste Wahl für Lächeln, Blick, Gefühle. symbole[0] optional.
+- begegnung: zwei Personen. mimik[0] = links (bleibt gleich), mimik[1] = wie die rechte Person am Ende schaut (vorher neutral).
+  aktion "keine": der Abstand ändert sich von abstand[0] zu abstand[1], ein Maßpfeil wird gezeigt. "handschlag", "hand_auf_schulter" (links berührt rechts), "winken" (links winkt).
+- gruppe: fünf Personen wechseln von mimik[0] zu mimik[1]. wer = "alle" (steckt an) oder "eine" (nur die vordere, die anderen schauen hin).
+- vergleich: zwei Karten. art "mimik" (mimik[0] gegen mimik[1], gleich = true: dieselbe Person) oder "symbol" (symbole[0] gegen symbole[1]).
+  punkte = genau 2 Beschriftungen. richtig = "links"/"rechts" nur bei einem echten Richtig/Falsch oder Mythos/Fakt, sonst "keins".
+- zahl: große Zahl zählt hoch. NUR wenn genau diese Zahl in dieser Szene gesprochen wird. zahl + einheit (z. B. "Sekunden", "Prozent", "Zentimeter").
+- uhr: Stoppuhr läuft. Für kurze Zeiträume und Tempo.
+- skala: Anzeige mit Zeiger. wert = [Start, Ende] von 0 (links) bis 100 (rechts), punkte = [Wort links, Wort rechts]. Für mehr/weniger, nie für genaue Werte.
+- liste: 2 oder 3 punkte mit passenden symbole, erscheinen nacheinander. Nur wenn der Text wirklich mehrere Dinge aufzählt.
+- kopf: Kopf im Profil, Symbole fliegen hinein, das LETZTE Symbol bleibt hängen. Für Gehirn, Denken, Erinnern, unbewusstes Bewerten.
+- herz: schlagendes Herz mit Pulslinie, tempo "schneller", "langsamer" oder "ruhig". Für Aufregung, Stress, Nähe, Beruhigung.
+- kernaussage: großes Symbol und text mit 2 bis 5 Wörtern. Höchstens zweimal, gut für den Schluss.
+
+"text" ist ein kurzes Schild (2 bis 4 Wörter, höchstens {schild} Zeichen, Einträge in punkte höchstens {punkt}). Es ergänzt die Aussage und wiederholt nicht
+den Untertitel, der ohnehin jedes Wort zeigt. Bei etwa der Hälfte der Szenen leer lassen, bei kernaussage immer füllen. Echte Umlaute, Du-Form, kein Punkt am Ende.
+Keine Ziffern und Zahlwörter auf Schildern, außer sie werden in dieser Szene gesprochen. Keine Aussage, die nicht im Text steht.
+
+Wichtig:
+- Mindestens die Hälfte der Szenen zeigt Menschen (haltung, gesicht, begegnung, gruppe oder vergleich mit mimik). Szene 1 ist das stärkste Motiv,
+  passt genau zum ersten Satz und zeigt möglichst einen Menschen.
+- Nie zweimal dieselbe Szenenart hintereinander, keine Art öfter als dreimal, mindestens 5 verschiedene Arten.
+- Körpersprache muss fachlich zum Satz passen: Wird von versteckten Händen gesprochen, sind sie versteckt. Gibt es keine genau passende Pose,
+  nimm lieber gesicht, kopf oder kernaussage als eine falsche Geste. Mimik passt zum Gefühl im Satz.
+- person und person2 sind Nummern von 0 bis 7 und in einer Szene verschieden. Geht es weiter um dieselbe Person, bleibt die Nummer gleich, sonst wechseln:
+  0 Frau rote lange Haare, 1 Mann schwarze Haare, 2 Frau mit Dutt und dunkler Haut, 3 blonder Mann, 4 Frau braune lange Haare,
+  5 Person mit Locken und dunkler Haut, 6 Frau mit braunem Dutt, 7 Mann braune Haare."""
+
+
+def _enum(werte, n=None):
+    e = {"type": "string", "enum": list(werte)}
+    return e if n is None else {"type": "array", "items": e, "minItems": n[0], "maxItems": n[1]}
+
+
+_TOOL = {
+    "name": "submit_plan",
+    "description": "Reicht den Szenenplan ein.",
+    "input_schema": {"type": "object", "required": ["szenen"], "properties": {"szenen": {"type": "array", "items": {
+        "type": "object", "required": ["satz", "typ", "text"], "properties": {
+            "satz": {"type": "integer"}, "typ": _enum(K.SZENEN), "text": {"type": "string"},
+            "person": {"type": "integer"}, "person2": {"type": "integer"},
+            "mimik": _enum(K.MIMIK, (2, 2)), "pose": _enum(K.POSEN, (2, 2)), "abstand": _enum(K.ABSTAND, (2, 2)),
+            "aktion": _enum(("keine", "handschlag", "hand_auf_schulter", "winken")), "wer": _enum(("alle", "eine")),
+            "symbole": _enum(K.SYMBOLE, (0, 4)), "punkte": {"type": "array", "items": {"type": "string"}},
+            "richtig": _enum(("links", "rechts", "keins")), "art": _enum(("mimik", "symbol")), "gleich": {"type": "boolean"},
+            "zahl": {"type": "number"}, "einheit": {"type": "string"},
+            "wert": {"type": "array", "items": {"type": "number"}}, "tempo": _enum(("schneller", "langsamer", "ruhig")),
+        }}}}},
+}
+
+
+def saetze(worte):
+    """[(start, text)] aus [(start, ende, wort)]. Sehr kurze Sätze hängen am nächsten."""
+    out, cur = [], []
+    for w in worte:
+        cur.append(w)
+        if w[2].rstrip("\"“”»«)")[-1:] in (".", "!", "?", "…") and not re.fullmatch(r"\d+\.", w[2]) and len(cur) >= 3:
+            out.append((cur[0][0], " ".join(x[2] for x in cur)))
+            cur = []
+    if cur:
+        out.append((cur[0][0], " ".join(x[2] for x in cur)))
+    return out
+
+
+def zahlen(text):
+    """Alle Zahlen im Text, als Ziffern oder einfache Zahlwörter."""
+    werte = {float(z.replace(".", "").replace(",", ".")) for z in re.findall(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?", text)}
+    return werte | {float(ZAHLWORT[w]) for w in re.findall(r"[a-zäöüß]+", text.lower()) if w in ZAHLWORT}
+
+
+_ARTIKEL = {"ein", "eine", "einen", "einem", "einer"}
+
+
+def _erlaubt(schild, gesprochen):
+    """Steht auf dem Schild eine Zahl, muss sie gesprochen werden. „ein/eine“ gilt auf Schildern als Artikel."""
+    ohne = " ".join(w for w in schild.split() if w.lower() not in _ARTIKEL)
+    return zahlen(ohne) <= zahlen(gesprochen)
+
+
+def _kurz(text, n):
+    text = re.sub(r"\s+", " ", str(text or "")).strip().rstrip(".")
+    return text if len(text) <= n and re.fullmatch(r"[\wäöüÄÖÜß ,!?%€&:'’„“\-–]*", text) else ""
+
+
+def _paar(wert, erlaubt, ersatz):
+    w = [x for x in (wert if isinstance(wert, list) else []) if x in erlaubt]
+    return (w * 2)[:2] if w else list(ersatz)
+
+
+def _szene(roh, gesprochen, nr, fehler):
+    """Eine Szene mit sicheren Werten. Unbelegte Zahlen und fehlende Pflichtangaben landen in fehler."""
+    typ = roh.get("typ")
+    if typ not in K.SZENEN:
+        fehler.append(f"Szene {nr + 1}: unbekannte Art {typ}")
+        return None
+
+    def ganz(name, ersatz):
+        v = roh.get(name)
+        return int(v) % len(K.PERSONEN) if isinstance(v, (int, float)) and not isinstance(v, bool) else ersatz
+
+    def aus(name, erlaubt):
+        return roh[name] if roh.get(name) in erlaubt else erlaubt[0]
+
+    p = {"typ": typ, "nr": nr, "person": ganz("person", nr % 8)}
+    p["person2"] = ganz("person2", (p["person"] + 3) % 8)
+    if p["person2"] == p["person"]:
+        p["person2"] = (p["person"] + 3) % 8
+    p["mimik"] = _paar(roh.get("mimik"), K.MIMIK, ("neutral", "freundlich"))
+    p["pose"] = _paar(roh.get("pose"), K.POSEN, ("ruhig", "ruhig"))
+    p["abstand"] = _paar(roh.get("abstand"), K.ABSTAND, ("normal", "normal"))
+    p["aktion"] = aus("aktion", ("keine", "handschlag", "hand_auf_schulter", "winken"))
+    p["wer"], p["art"] = aus("wer", ("alle", "eine")), aus("art", ("symbol", "mimik"))
+    p["richtig"], p["tempo"] = aus("richtig", ("keins", "links", "rechts")), aus("tempo", ("ruhig", "schneller", "langsamer"))
+    p["gleich"] = roh.get("gleich") is not False
+    p["symbole"] = [x for x in (roh.get("symbole") or []) if x in K.SYMBOLE][:4] if isinstance(roh.get("symbole"), list) else []
+    w = [min(100.0, max(0.0, float(x))) for x in (roh.get("wert") or []) if isinstance(x, (int, float))] if isinstance(roh.get("wert"), list) else []
+    p["wert"] = w[:2] if len(w) >= 2 else [20.0, 80.0]
+    p["punkte"] = [x for x in (_kurz(x, MAX_PUNKT) for x in (roh.get("punkte") if isinstance(roh.get("punkte"), list) else [])) if x][:3]
+    p["text"] = _kurz(roh.get("text"), MAX_SCHILD)
+    p["einheit"], p["zahl"] = _kurz(roh.get("einheit"), 12), 0.0
+    ort = f"Szene {nr + 1} ({typ})"
+    for feld in ("text", "einheit"):                             # ein unbelegtes Schild fällt weg, die Szene bleibt
+        if not _erlaubt(p[feld], gesprochen):
+            p[feld] = ""
+    if typ == "zahl":
+        z = roh.get("zahl")
+        if not isinstance(z, (int, float)) or isinstance(z, bool) or float(z) not in zahlen(gesprochen) or not 0 < z < 1e7:
+            fehler.append(f"{ort}: die Zahl {z} wird in dieser Szene nicht gesprochen")
+        else:
+            p["zahl"] = float(z)
+    if any(not _erlaubt(x, gesprochen) for x in p["punkte"]):
+        fehler.append(f"{ort}: in punkte steht eine Zahl, die nicht gesprochen wird")
+    if typ in ("vergleich", "skala", "liste") and len(p["punkte"]) < 2:
+        fehler.append(f"{ort}: braucht 2 Einträge in punkte, je höchstens {MAX_PUNKT} Zeichen")
+    if typ in ("vergleich", "skala"):
+        p["punkte"] = p["punkte"][:2]
+    if typ == "vergleich" and p["art"] == "symbol" and len(set(p["symbole"][:2])) < 2:
+        fehler.append(f"{ort}: braucht zwei verschiedene symbole")
+    if typ == "vergleich" and p["art"] == "mimik" and p["mimik"][0] == p["mimik"][1]:
+        fehler.append(f"{ort}: braucht zwei verschiedene mimik")
+    if typ == "liste" and len(p["symbole"]) < len(p["punkte"]):
+        fehler.append(f"{ort}: braucht zu jedem Punkt ein Symbol")
+    if typ == "kopf" and not p["symbole"]:
+        fehler.append(f"{ort}: braucht mindestens ein Symbol")
+    if typ == "kernaussage" and not (p["text"] and p["symbole"]):
+        fehler.append(f"{ort}: braucht ein Symbol und text mit höchstens {MAX_SCHILD} Zeichen, ohne unbelegte Zahl")
+    return p
+
+
+MENSCHEN = {"haltung", "gesicht", "begegnung", "gruppe"}
+
+
+def mensch(p):
+    return p["typ"] in MENSCHEN or (p["typ"] == "vergleich" and p["art"] == "mimik")
+
+
+def pruefe(roh, satz, dauer):
+    """Gibt (Szenen mit Startzeit, Fehlerliste) zurück. Nur ein Plan ohne Fehler wird gerendert."""
+    fehler = []
+    roh = [s for s in roh if isinstance(s, dict) and isinstance(s.get("satz"), int)] if isinstance(roh, list) else []
+    nummern = [s["satz"] for s in roh]
+    if not roh or nummern[0] != 1 or nummern != sorted(set(nummern)) or nummern[-1] > len(satz):
+        return [], ["Die Szenen müssen bei Satz 1 beginnen, aufsteigend sein und dürfen keinen Satz doppelt nennen"]
+    szenen = []
+    for i, s in enumerate(roh):
+        bis = nummern[i + 1] - 1 if i + 1 < len(roh) else len(satz)
+        p = _szene(s, " ".join(x[1] for x in satz[s["satz"] - 1:bis]), i, fehler)
+        if p:
+            p["start"] = 0.0 if i == 0 else max(0.0, satz[s["satz"] - 1][0] - .12)
+            szenen.append(p)
+    if fehler:
+        return szenen, fehler
+    for i, (p, q) in enumerate(zip(szenen, szenen[1:] + [{"start": dauer}])):
+        laenge = q["start"] - p["start"]
+        if laenge < MIN_SEK:
+            fehler.append(f"Szene {i + 1} dauert nur {laenge:.1f} s")
+        elif laenge > MAX_SEK and p["start"] + .2 < max(x[0] for x in satz if x[0] < q["start"] + .05):
+            fehler.append(f"Szene {i + 1} dauert {laenge:.1f} s, bitte teilen")
+        if i + 1 < len(szenen) and p["typ"] == q["typ"]:
+            fehler.append(f"Szene {i + 1} und {i + 2} haben dieselbe Art ({p['typ']})")
+    arten = [p["typ"] for p in szenen]
+    for a in sorted(set(arten)):
+        if arten.count(a) > (2 if a == "kernaussage" else 3):
+            fehler.append(f"Die Art {a} kommt zu oft vor ({arten.count(a)}-mal)")
+    if len(set(arten)) < min(5, len(arten)):
+        fehler.append("Zu wenig verschiedene Szenenarten")
+    if sum(map(mensch, szenen)) * 2 < len(szenen):
+        fehler.append("Weniger als die Hälfte der Szenen zeigt Menschen")
+    return szenen, fehler
+
+
+def _frage(client, satz, dauer, hinweis):
+    ende = [s[0] for s in satz[1:]] + [dauer]
+    text = "\n".join(f"{i}. ({e - s:.1f} s) {t}" for i, ((s, t), e) in enumerate(zip(satz, ende), 1))
+    von = max(4, round(dauer / 8.5))
+    r = client.messages.create(
+        model=config.ANTHROPIC_MODEL, max_tokens=6000,
+        system=_PROMPT.format(von=von, bis=max(von + 1, round(dauer / 5.5)), schild=MAX_SCHILD, punkt=MAX_PUNKT),
+        tools=[_TOOL], tool_choice={"type": "tool", "name": "submit_plan"},
+        messages=[{"role": "user", "content": f"Der Text ({dauer:.0f} Sekunden):\n{text}{hinweis}"}])
+    print(f"  Regie: {r.usage.input_tokens} Token hinein, {r.usage.output_tokens} heraus")
+    if r.stop_reason == "max_tokens":
+        return None
+    return next((b.input.get("szenen") for b in r.content if b.type == "tool_use"), None)
+
+
+def plane(worte, dauer, client=None, versuche=3):
+    """Fertig geprüfter Szenenplan oder None."""
+    satz = saetze(worte)
+    if len(satz) < 4:
+        print(f"  Regie: nur {len(satz)} Sätze erkannt")
+        return None
+    if client is None:
+        import anthropic
+        client = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+    hinweis = ""
+    for n in range(1, versuche + 1):
+        try:
+            roh = _frage(client, satz, dauer, hinweis)
+        except Exception as e:  # noqa: BLE001
+            print(f"  Regie Versuch {n}: {type(e).__name__}")
+            continue
+        szenen, fehler = pruefe(roh, satz, dauer)
+        if not fehler:
+            print("  Regie:", ", ".join(f"{p['start']:.0f}s {p['typ']}" for p in szenen))
+            return szenen
+        print(f"  Regie Versuch {n}:", "; ".join(fehler)[:500])
+        hinweis = f"\n\nDein voriger Plan:\n{roh}\n\nDaran war falsch, bitte beheben und den ganzen Plan neu einreichen:\n- " + "\n- ".join(fehler)
+    return None
