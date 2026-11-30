@@ -85,7 +85,7 @@ def _schatten(lay, look):
     return sch
 
 
-def untertitel(look, worte, aktiv):
+def untertitel(look, worte, aktiv, W=W):
     """Ebene mit einer Wortgruppe; das gerade gesprochene Wort hat die Akzentfarbe. Passt sich der Breite an."""
     groesse = look["groesse"]
     while True:

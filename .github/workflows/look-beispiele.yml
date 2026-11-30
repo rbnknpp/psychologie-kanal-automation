@@ -7,7 +7,7 @@ on:
       art:
         description: "looks = drei Beispiele, short = ein neuer Short wie im Tageslauf (ohne Veröffentlichung)"
         type: choice
-        options: [looks, short]
+        options: [looks, short, quer]
         default: looks
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        look: ${{ fromJSON(inputs.art == 'short' && '["short"]' || '["figurenkino","papierwelt","kopfkino"]') }}
+        look: ${{ fromJSON(inputs.art == 'short' && '["short"]' || inputs.art == 'quer' && '["quer"]' || '["figurenkino","papierwelt","kopfkino"]') }}
     env:
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
@@ -56,4 +56,5 @@ jobs:
       - name: Beispiel bauen
         run: |
           if [ "${{ matrix.look }}" = "short" ]; then python -m video.test_short
+          elif [ "${{ matrix.look }}" = "quer" ]; then python -m video.looks_quer
           else python -m video.look_beispiele ${{ matrix.look }}; fi
