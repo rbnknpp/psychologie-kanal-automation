@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -39,6 +40,14 @@ XFADE = 0.45
 
 def prompt_for(scene_bild, figur):
     p = scene_bild.replace("Leo,", f"{figur},").replace("Leo ", f"{figur} ", 1) if "Leo" in scene_bild else scene_bild
+    if figur not in p and re.search(r"\bLeo\b", p):
+        # „Leo's face“, „Leo.“ usw.: ohne Beschreibung zeichnet das Modell einen Löwen oder Affen (30.11.2026).
+        # Beschreibung voranstellen und den Namen durch „the boy“ ersetzen, weil Leo auch „Löwe“ heißt.
+        m = re.search(r"\b(boy|girl|man|woman|child)\b", figur)
+        wort = f"the {m.group(1) if m else 'character'}"
+        szene = re.sub(r"\bLeo\b", wort, p)
+        wer = re.sub(r"^Leo,\s*", "", figur)
+        p = f"{wer}, human character, not an animal. Scene: {szene}"
     return f"{p}, {STYLE}"
 
 
