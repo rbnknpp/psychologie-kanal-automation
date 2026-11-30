@@ -1,0 +1,47 @@
+name: Look-Beispiele (Psychologie)
+
+# Nur von Hand: drei Look-Vorschläge mit derselben fertigen Tonspur. Nichts wird veröffentlicht oder eingereiht.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        look: [figurenkino, papierwelt, kopfkino]
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: utf-8
+      PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: ffmpeg und Schriften
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-liberation && break
+            sleep 30
+          done
+      - name: Pakete
+        run: pip install -q -r requirements.txt
+      - name: Spracherkennung (Cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Tiefenmodell (Cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/waswaerewenn
+          key: depth-anything-v2-small-onnx
+      - name: Beispiel bauen
+        run: python -m video.look_beispiele ${{ matrix.look }}
