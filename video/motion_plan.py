@@ -25,12 +25,12 @@ Szenenarten ("typ") und ihre Felder:
 - haltung: eine Person wechselt von pose[0] zu pose[1] und von mimik[0] zu mimik[1]. Beste Wahl für Hände, Arme, Haltung.
 - gesicht: Gesicht ganz nah, wechselt von mimik[0] zu mimik[1]. Beste Wahl für Lächeln, Blick, Gefühle. symbole[0] optional.
 - begegnung: zwei Personen. mimik[0] = links (bleibt gleich), mimik[1] = wie die rechte Person am Ende schaut (vorher neutral).
-  aktion "keine": der Abstand ändert sich von abstand[0] zu abstand[1], ein Maßpfeil wird gezeigt. "handschlag", "hand_auf_schulter" (links berührt rechts), "winken" (links winkt).
+  aktion "keine": abstand[0] und abstand[1] NUR dann verschieden, wenn es im Satz um Abstand oder Nähe geht (dann erscheint ein Maßpfeil), sonst zweimal "normal". "handschlag", "hand_auf_schulter" (links berührt rechts), "winken" (links winkt).
 - gruppe: fünf Personen wechseln von mimik[0] zu mimik[1]. wer = "alle" (steckt an) oder "eine" (nur die vordere, die anderen schauen hin).
 - vergleich: zwei Karten. art "mimik" (mimik[0] gegen mimik[1], gleich = true: dieselbe Person) oder "symbol" (symbole[0] gegen symbole[1]).
   punkte = genau 2 Beschriftungen. richtig = "links"/"rechts" nur bei einem echten Richtig/Falsch oder Mythos/Fakt, sonst "keins".
 - zahl: große Zahl zählt hoch. NUR wenn genau diese Zahl in dieser Szene gesprochen wird. zahl + einheit (z. B. "Sekunden", "Prozent", "Zentimeter").
-- uhr: Stoppuhr läuft. Für kurze Zeiträume und Tempo.
+- uhr: Stoppuhr läuft. Für kurze Zeiträume und Tempo. Höchstens zweimal.
 - skala: Anzeige mit Zeiger. wert = [Start, Ende] von 0 (links) bis 100 (rechts), punkte = [Wort links, Wort rechts]. Für mehr/weniger, nie für genaue Werte.
 - liste: 2 oder 3 punkte mit passenden symbole, erscheinen nacheinander. Nur wenn der Text wirklich mehrere Dinge aufzählt.
 - kopf: Kopf im Profil, Symbole fliegen hinein, das LETZTE Symbol bleibt hängen. Für Gehirn, Denken, Erinnern, unbewusstes Bewerten.
@@ -47,6 +47,8 @@ Wichtig:
 - Nie zweimal dieselbe Szenenart hintereinander, keine Art öfter als dreimal, mindestens 5 verschiedene Arten.
 - Körpersprache muss fachlich zum Satz passen: Wird von versteckten Händen gesprochen, sind sie versteckt. Gibt es keine genau passende Pose,
   nimm lieber gesicht, kopf oder kernaussage als eine falsche Geste. Mimik passt zum Gefühl im Satz.
+  falsches_laecheln NUR, wenn in dieser Szene von Lächeln, Lachen oder Grinsen die Rede ist. Geht es um ein anderes gespieltes Gefühl, zeige genau
+  dieses Gefühl (z. B. vergleich mit ueberrascht gegen gespielt_ueberrascht) oder nimm eine Szene ohne Mimik.
 - person und person2 sind Nummern von 0 bis 7 und in einer Szene verschieden. Geht es weiter um dieselbe Person, bleibt die Nummer gleich, sonst wechseln:
   0 Frau rote lange Haare, 1 Mann schwarze Haare, 2 Frau mit Dutt und dunkler Haut, 3 blonder Mann, 4 Frau braune lange Haare,
   5 Person mit Locken und dunkler Haut, 6 Frau mit braunem Dutt, 7 Mann braune Haare."""
@@ -155,6 +157,12 @@ def _szene(roh, gesprochen, nr, fehler):
             p["zahl"] = float(z)
     if any(not _erlaubt(x, gesprochen) for x in p["punkte"]):
         fehler.append(f"{ort}: in punkte steht eine Zahl, die nicht gesprochen wird")
+    zeigt = p["mimik"][1:] if typ == "begegnung" and p["mimik"][0] != "falsches_laecheln" else p["mimik"]
+    if mensch(p) and "falsches_laecheln" in zeigt and not re.search(r"l[äa]ch|grins|strahl", gesprochen, re.I):
+        fehler.append(f"{ort}: falsches_laecheln passt nicht, hier ist nicht von Lächeln die Rede")
+    if typ == "begegnung" and p["abstand"][0] != p["abstand"][1] and not re.search(
+            r"abstand|\bn[äa]h|näher|distanz|entfern|zurück|meter|rück|weich|platz|raum|\bweit\b|dicht|herantr|heran", gesprochen, re.I):
+        p["abstand"] = ["normal", "normal"]                      # kein Maßpfeil, wenn es nicht um Abstand geht
     if typ in ("vergleich", "skala", "liste") and len(p["punkte"]) < 2:
         fehler.append(f"{ort}: braucht 2 Einträge in punkte, je höchstens {MAX_PUNKT} Zeichen")
     if typ in ("vergleich", "skala"):
@@ -205,7 +213,7 @@ def pruefe(roh, satz, dauer):
             fehler.append(f"Szene {i + 1} und {i + 2} haben dieselbe Art ({p['typ']})")
     arten = [p["typ"] for p in szenen]
     for a in sorted(set(arten)):
-        if arten.count(a) > (2 if a == "kernaussage" else 3):
+        if arten.count(a) > (2 if a in ("kernaussage", "uhr") else 3):
             fehler.append(f"Die Art {a} kommt zu oft vor ({arten.count(a)}-mal)")
     if len(set(arten)) < min(5, len(arten)):
         fehler.append("Zu wenig verschiedene Szenenarten")

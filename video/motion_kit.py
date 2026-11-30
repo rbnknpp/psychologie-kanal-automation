@@ -39,6 +39,7 @@ MIMIK = {
     "echtes_laecheln": ("lach", "lachen", 0.1, 0.8),
     "falsches_laecheln": ("auf", "zaehne", 0.0, 0.0),
     "ueberrascht": ("weit", "oh", 0.2, 0.2),
+    "gespielt_ueberrascht": ("auf", "oh", -0.25, 0.0),
     "nachdenklich": ("schmal", "schief", 0.3, 0.0),
     "verlegen": ("auf", "schief", 0.7, 1.0),
     "traurig": ("schmal", "traurig", 1.0, 0.0),
@@ -427,11 +428,12 @@ def sz_begegnung(fr, t, T, p):
     figur(fr, xr, y, u, p["person2"], m[1] if nach else "neutral", pose[1], t, None, 0, (-.9, 0), .5 if nach and p["abstand"][1] != "nah" else -.2, hand_l=hl)
     figur(fr, xl, y, u, p["person"], m[0], pose[0], t + 1, None, 0, (.9, 0), .4, hand_r=hr)
     vordergrund(fr, t, p["nr"], 1330)
-    if aktion == "keine":                                       # Maßpfeil zwischen den beiden
+    pfeil = aktion == "keine" and p["abstand"][0] != p["abstand"][1]
+    if pfeil:                                                   # Maßpfeil nur, wenn sich der Abstand wirklich ändert
         g = plopp(t, T * .3)
         br = int(2 * halb / 20) * 20
         setze(fr, _pfeil(max(120, br)), 540, 1345, g)
-    schild(fr, p["text"], 540, 1345 if aktion != "keine" else 1425, plopp(t, T * .48), groesse=66)
+    schild(fr, p["text"], 540, 1425 if pfeil else 1345, plopp(t, T * .48), groesse=66)
 
 
 @lru_cache(None)
