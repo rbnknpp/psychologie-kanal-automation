@@ -498,13 +498,16 @@ def cover(data):
     return fr
 
 
-def end_card(fr, k):
+def end_card(fr, k, folgen=False):
     d = ImageDraw.Draw(fr)
     a = int(200 * k)
     ov = Image.new("RGBA", (W, H), (14, 34, 27, a))
     fr.alpha_composite(ov)
     if k > 0.3:
         f1, f2 = font(70, "ExtraBold"), font(44, "Bold")
+        if folgen:
+            d.text((W / 2, 600), "Jeden Tag ein Pflegetipp", font=font(66, "ExtraBold"), fill=WHITE, anchor="mm")
+            d.text((W / 2, 690), FOLGEN_KARTE[data_anrede(folgen)], font=f2, fill=(255, 190, 130), anchor="mm")
         d.text((W / 2, 820), "Mehr Hilfe für Angehörige:", font=f2, fill=WHITE, anchor="mm")
         d.text((W / 2, 920), "pflege-mit-plan.com", font=f1, fill=(215, 240, 228), anchor="mm")
 
@@ -603,7 +606,7 @@ def render(data, wd):
                     fr.alpha_composite(sub, (0, SUB_Y))
                 break
         if t > total - 2.2:
-            end_card(fr, ease_out(min(1.0, (t - (total - 2.2)) / 0.5)))
+            end_card(fr, ease_out(min(1.0, (t - (total - 2.2)) / 0.5)), data.get("folgen"))
         ff.stdin.write(fr.convert("RGB").tobytes())
     ff.stdin.close()
     ff.wait()
@@ -686,7 +689,9 @@ Regeln für "zeilen" (18-26 Zeilen, zusammen 120-160 Wörter – nicht mehr! –
   {"typ":"balken","zeilen":[{"label":"Pflegesachleistung","wert":1497},{"label":"Pflegegeld","wert":599}]}
   {"typ":"weg"} (Karten ausblenden)
   Insgesamt 5-10 Karten-Wechsel, mindestens 2 verschiedene Typen. Ein Bon nur bei echten Beispielrechnungen.
-- Die ersten 2 Zeilen: der Konflikt bzw. die Frage. Keine Begrüßung."""
+- Die ersten 2 Zeilen: der Konflikt bzw. die Frage. Keine Begrüßung. Zeile 1 ist eine konkrete Praxisfrage oder ein typischer
+  Fehler aus dem Pflegealltag (z. B. „Darf ich das als Assistenz überhaupt?“), kein allgemeines Thema und kein Paragraf.
+- Gib KEINEN Aufruf zum Folgen, Liken oder Abonnieren aus; der wird bei Bedarf automatisch ergänzt."""
 
 
 def _ask(client, user):
@@ -765,6 +770,42 @@ def script(reihe, topic, avoid):
     data = _ask(client, user)
     data["quelle"], data["quelle_url"] = quelle or "pflege-mit-plan.com", url or SITE
     return data
+
+
+# Folgen-Test (Robin 30.11.2026): An Testtagen endet jedes Video mit einem Grund zum Folgen. TikTok liefert uns keine
+# Follower je Video, darum wird TAGEWEISE gewechselt (Muster mit, ohne, ohne, mit) und der Follower-Zuwachs von Morgen zu
+# Morgen verglichen. 28 Tage = jeder Wochentag gleich oft mit und ohne. FOLGEN_TEST = False schaltet den Aufruf ab.
+FOLGEN_TEST = True
+FOLGEN_START, FOLGEN_TAGE = dt.date(2026, 12, 1), 28
+FOLGEN_SATZ = {"du": "Jeden Tag ein Pflegetipp. Folg uns gern!", "sie": "Jeden Tag ein Pflegetipp. Folgen Sie uns gern!"}
+FOLGEN_KARTE = {"du": "Folg uns gern!", "sie": "Folgen Sie uns gern!"}
+
+
+def data_anrede(reihe):
+    return "du" if reihe == "azubi" else "sie"
+
+
+def folgen_tag(day):
+    n = (day - FOLGEN_START).days
+    return FOLGEN_TEST and 0 <= n < FOLGEN_TAGE and n % 4 in (0, 3)
+
+
+def add_folgen(data, reihe, day):
+    """Hängt an Testtagen den gesprochenen Aufruf an und merkt die Reihe für die Schlusskarte (Anrede du/Sie)."""
+    if not folgen_tag(day):
+        return data
+    wer = "jana" if reihe in ("azubi", "angehoerige") else next(
+        (z["wer"] for z in reversed(data["zeilen"]) if z.get("wer") in ("jana", "becker")), "jana")
+    satz = FOLGEN_SATZ[data_anrede(reihe)]
+    data["zeilen"].append({"wer": wer, "say": satz, "text": satz, "shot": CAST[wer]["shot"], "karte": None})
+    data["folgen"] = reihe
+    return data
+
+
+def ersatz_reihe(day):
+    """Ersatz, wenn es keine belegte News gibt: im Wechsel Azubi und Angehörige (vorher immer Angehörige).
+    Grund: YouTube-Aufrufe nach 2 Tagen, Median 95 (4 Azubi-Videos) gegen 10 (6 Angehörigen-Videos) – kleine Stichprobe."""
+    return "azubi" if day.toordinal() % 2 == 0 else "angehoerige"
 
 
 def pick_topic(reihe, st):
@@ -847,7 +888,7 @@ def main():
                     avoid = [x["thema"] for x in st["themen"][-60:] if x.get("slug") == topic[0]]
                 else:
                     avoid = [x["thema"] for x in st["themen"][-60:] if x.get("reihe") == "news"]
-                data = script(reihe, topic, avoid)
+                data = add_folgen(script(reihe, topic, avoid), reihe, dt.date.fromisoformat(day))
             print(f"[{i}] {reihe}: {data['thema']} ({data.get('quelle')})")
             wd = OUT / day / f"{i}-{reihe}"
             wd.mkdir(parents=True, exist_ok=True)
@@ -869,7 +910,7 @@ def main():
                 if topic:
                     st["used"][topic[0]] = st["used"].get(topic[0], 0) + 1
                 st["themen"].append({"thema": data["thema"], "reihe": reihe, "slug": topic[0] if topic else None,
-                                     "url": data.get("quelle_url"), "datum": day})
+                                     "url": data.get("quelle_url"), "datum": day, "folgen": bool(data.get("folgen"))})
                 st["themen"] = st["themen"][-300:]
                 STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
             ok += 1
@@ -877,9 +918,10 @@ def main():
             import traceback
             traceback.print_exc()
             print("  FEHLER:", str(e)[:400])
-            if reihe == "news" and not a.script and "angehoerige" in REIHEN:
-                print("  -> statt News ein weiteres Info-Video für Angehörige")
-                plan.insert(i + 1, "angehoerige")
+            if reihe == "news" and not a.script:
+                ersatz = ersatz_reihe(dt.date.fromisoformat(day))
+                print(f"  -> statt News ein weiteres Video: {ersatz}")
+                plan.insert(i + 1, ersatz)
     if ok == 0:
         sys.exit(1)
 
