@@ -310,7 +310,7 @@ Rufe das Tool "submit_theme" GENAU EINMAL auf mit:
   und Geld-Psychologie - diese Themen laufen auf dem Kanal am besten bzw. haben die hoechsten Werbepreise.
 - "title": YouTube-Titel, max. 80 Zeichen, eigenstaendig und suchbar, KEINE Zahl der Fakten, keine
   Schablonen wie "faszinierende Fakten".
-- "thumbnail_text": 2-5 Woerter, anders formuliert als der Titel.
+- "thumbnail_text": 2-5 Woerter, anders formuliert als der Titel, normale Gross-/Kleinschreibung, echte Umlaute.
 - "description": 2-3 Saetze, worum es geht und was man danach kann, + 4-6 Hashtags.
 - "comment_prompt": eine konkrete Frage zum Thema fuers erste Kommentar (max. 15 Woerter).
 Nichts erfinden, keine medizinischen Ratschlaege. Sprache: {config.CHANNEL_LANGUAGE}.

@@ -7,7 +7,7 @@ on:
       art:
         description: "looks = drei Beispiele, short = ein neuer Short wie im Tageslauf (ohne Veröffentlichung)"
         type: choice
-        options: [looks, short, quer]
+        options: [looks, short, quer, kapitel]
         default: looks
 
 permissions:
@@ -20,14 +20,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        look: ${{ fromJSON(inputs.art == 'short' && '["short"]' || inputs.art == 'quer' && '["quer"]' || '["figurenkino","papierwelt","kopfkino"]') }}
+        look: ${{ fromJSON(inputs.art == 'short' && '["short"]' || inputs.art == 'quer' && '["quer"]' || inputs.art == 'kapitel' && '["kapitel"]' || '["figurenkino","papierwelt","kopfkino"]') }}
     env:
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
       PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
       # nur für art = short (neues Skript, neue Stimme)
-      ANTHROPIC_API_KEY: ${{ inputs.art == 'short' && secrets.ANTHROPIC_API_KEY || '' }}
-      STIMME_AN: ${{ inputs.art == 'short' && 'psychologie' || '' }}
+      ANTHROPIC_API_KEY: ${{ (inputs.art == 'short' || inputs.art == 'kapitel') && secrets.ANTHROPIC_API_KEY || '' }}
+      STIMME_AN: ${{ (inputs.art == 'short' || inputs.art == 'kapitel') && 'psychologie' || '' }}
       TTS_ENGINE: piper
     steps:
       - uses: actions/checkout@v4
@@ -56,5 +56,6 @@ jobs:
       - name: Beispiel bauen
         run: |
           if [ "${{ matrix.look }}" = "short" ]; then python -m video.test_short
+          elif [ "${{ matrix.look }}" = "kapitel" ]; then python -m video.test_kapitel
           elif [ "${{ matrix.look }}" = "quer" ]; then python -m video.looks_quer
           else python -m video.look_beispiele ${{ matrix.look }}; fi

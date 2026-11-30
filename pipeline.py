@@ -19,7 +19,7 @@ from tts.edge_tts_engine import synthesize
 from video.captions import build_ass
 from video.stock_footage import fetch_clips
 from video.ai_scenes import build_scene_video
-from video import looks
+from video import looks, looks_quer
 from video.render import render_segment, concat_segments
 from video.thumbnail import build_thumbnail, build_cover
 from video.intro import get_or_build_intro
@@ -121,10 +121,46 @@ def _render_short(fact, item_dir):
     return out_path, thumb_path, srt_path, duration
 
 
-def _render_longform_segment(fact, item_dir):
-    audio_path = item_dir / "audio.mp3"
-    alignment = synthesize(fact["script"], str(audio_path))
+_long_look_aus = False      # True = Papierwelt im langen Video ausgefallen -> ganzes Video im bisherigen Stil
+_long_bilder = []           # (Prompt, Bild) früherer Kapitel als Reserve
+
+
+def _long_stand():
+    """Womit gerade gerendert wird. Ändert sich das mitten im Video, werden alle Kapitel neu erstellt."""
+    look = None if _long_look_aus else getattr(config, "LONGFORM_LOOK", None)
+    return stimme.an("psychologie"), look
+
+
+def _long_ton(fact, item_dir):
+    """Sprachaufnahme eines Kapitels; beim Neubau mit derselben Stimme wird sie wiederverwendet (keine doppelten Kosten)."""
+    for art in (["neu"] if stimme.an("psychologie") else ["alt"]):
+        audio, info = item_dir / f"audio-{art}.mp3", item_dir / f"audio-{art}.json"
+        if audio.exists() and info.exists():
+            return audio, json.loads(info.read_text(encoding="utf-8"))
+        alignment = synthesize(fact["script"], str(audio))
+        if art == "neu" and not stimme.an("psychologie"):      # beim Sprechen ausgefallen: das ist schon die bisherige Stimme
+            alt = item_dir / "audio-alt.mp3"
+            audio.replace(alt)
+            audio, info = alt, item_dir / "audio-alt.json"
+        info.write_text(json.dumps(alignment, ensure_ascii=False), encoding="utf-8")
+        return audio, alignment
+
+
+def _render_longform_segment(fact, item_dir, nr=1):
+    global _long_look_aus
+    audio_path, alignment = _long_ton(fact, item_dir)
     duration = alignment["duration"]
+
+    if _long_stand()[1] == "papierwelt":
+        try:
+            video, gesamt, words, bilder = looks_quer.baue_kapitel(
+                fact.get("image_prompts"), alignment["words"], duration, audio_path, fact["title"], nr,
+                config.LONGFORM_FACTS_START, item_dir, _long_bilder)
+            _long_bilder.extend(bilder)
+            return video, gesamt, words
+        except Exception as e:  # noqa: BLE001
+            _long_look_aus = True
+            print(f"  ACHTUNG: Papierwelt im langen Video ausgefallen ({str(e)[:160]}), ganzes Video im bisherigen Stil")
 
     ass_path = item_dir / "captions_long.ass"
     build_ass(alignment, str(ass_path), config.LONGFORM_RESOLUTION, config.CAPTION_FONT_SIZE_LONG)
@@ -152,7 +188,11 @@ def run_longform(run_dir, extra_avoid: list[str] = None, out_name: str = "compil
     chapters = [(0.0, "Intro")]
     all_words = []
     total_duration = 0.0
-    intro_duration = 3.0  # muss zu video/intro.py:build_intro()'s Default passen
+    global _long_look_aus
+    _long_look_aus = False
+    _long_bilder.clear()
+    # 3.0 muss zu video/intro.py:build_intro()'s Default passen
+    intro_duration = looks_quer.INTRO_SEK if _long_stand()[1] else 3.0
     cursor = intro_duration
     batch_size = config.LONGFORM_FACTS_START
     all_used_titles = list(extra_avoid or [])
@@ -171,14 +211,19 @@ def run_longform(run_dir, extra_avoid: list[str] = None, out_name: str = "compil
             item_dir.mkdir(parents=True, exist_ok=True)
             (item_dir / "fact.json").write_text(json.dumps(fact, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"  Longform-Segment ({idx}): {fact['title']} (bisher {total_duration/60:.1f} Min)")
-            neue_stimme = stimme.an("psychologie")
-            fertig = [(fact, item_dir, _render_longform_segment(fact, item_dir))]
-            if neue_stimme and not stimme.an("psychologie") and longform_facts:
-                # Neue Stimme mitten im Video ausgefallen: alle Teile mit der bisherigen Stimme neu, damit sie nicht wechselt
-                print("  Frühere Teile werden mit der bisherigen Stimme neu erstellt ...")
-                alt = [(f, d, _render_longform_segment(f, d)) for f, d in zip(longform_facts, longform_dirs)]
-                fertig = alt + fertig
+            stand = _long_stand()
+            fertig = [(fact, item_dir, _render_longform_segment(fact, item_dir, idx))]
+            if _long_stand() != stand:
+                # Neue Stimme oder Papierwelt mitten im Video ausgefallen: alle Teile neu, damit Stimme und Look nicht wechseln
+                print("  Alle bisherigen Teile werden einheitlich neu erstellt ...")
+                alle = [*zip(longform_facts, longform_dirs), (fact, item_dir)]
+                while True:
+                    stand = _long_stand()
+                    fertig = [(f, d, _render_longform_segment(f, d, k)) for k, (f, d) in enumerate(alle, 1)]
+                    if _long_stand() == stand:
+                        break
                 longform_facts, longform_segments, longform_dirs, all_words = [], [], [], []
+                intro_duration = looks_quer.INTRO_SEK if stand[1] else 3.0
                 chapters, cursor, total_duration = [(0.0, "Intro")], intro_duration, 0.0
             for f, d, (seg_out, duration, words) in fertig:
                 longform_facts.append(f)
@@ -198,12 +243,17 @@ def run_longform(run_dir, extra_avoid: list[str] = None, out_name: str = "compil
 
     print("Baue Longform-Video (mit Intro)...")
     compilation_out = run_dir / f"{out_name}.mp4"
-    concat_segments([get_or_build_intro()] + longform_segments, str(compilation_out))
+    papier = _long_stand()[1] == "papierwelt" and bool(_long_bilder)
+    intro_video = str(looks_quer.intro(theme["title"], _long_bilder[0][1], longform_dir / "intro.mp4")) if papier else get_or_build_intro()
+    concat_segments([intro_video] + longform_segments, str(compilation_out))
 
     titles = ", ".join(f["title"] for f in longform_facts)
     hashtag = config.NICHE_LABEL.lower().replace(" ", "")
     thumb_path = run_dir / f"{out_name}_thumbnail.jpg"
-    build_thumbnail(theme["thumbnail_text"], str(thumb_path))
+    if papier:
+        looks.vorschau_quer("papierwelt", _long_bilder[0][1], theme["thumbnail_text"], str(thumb_path))
+    else:
+        build_thumbnail(theme["thumbnail_text"], str(thumb_path))
 
     srt_path = run_dir / f"{out_name}.srt"
     build_srt(all_words, str(srt_path))
@@ -219,7 +269,7 @@ def run_longform(run_dir, extra_avoid: list[str] = None, out_name: str = "compil
             f"{_cross_link_line()}\n\n"
             f"#{hashtag} #fakten #wusstestdu"
         ),
-        "tags": sorted({t for f in longform_facts for t in f["tags"]})[:500],
+        "tags": (["papierkunst langvideo"] if papier else []) + sorted({t for f in longform_facts for t in f["tags"]})[:500],
         "is_short": False,
         "video_path": str(compilation_out),
         "thumbnail_path": str(thumb_path),

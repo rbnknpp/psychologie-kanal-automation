@@ -262,9 +262,11 @@ def vorschau_quer(look_id, bild, titel, out, w=1280, h=720):
     hg = gross.crop((0, y, w, y + h)).filter(ImageFilter.GaussianBlur(26))
     fr = Image.fromarray((np.asarray(hg, np.float32) * 0.5).astype(np.uint8)).convert("RGBA")
     pb = 560
-    p = bild.resize((pb, int(bild.height * pb / bild.width)), Image.LANCZOS)
-    py = int((p.height - h) * 0.4)
-    fr.paste(p.crop((0, py, pb, py + h)), (w - pb, 0))
+    f = max(pb / bild.width, h / bild.height)
+    p = bild.resize((max(pb, round(bild.width * f)), max(h, round(bild.height * f))), Image.LANCZOS)
+    # quadratische Bilder etwas rechts der Mitte schneiden, hochformatige etwas oberhalb der Mitte
+    px, py = int((p.width - pb) * 0.6), int((p.height - h) * 0.4)
+    fr.paste(p.crop((px, py, px + pb, py + h)), (w - pb, 0))
     platz, groesse = w - pb - 110, 104
     while True:
         f = _font(look, groesse)

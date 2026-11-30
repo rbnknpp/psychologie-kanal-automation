@@ -137,6 +137,8 @@ SHORTS_AI_SCENES = True
 # None = zurück zu SHORTS_OPTIK_TEST / SHORTS_AI_SCENES. Fehlen die Bilder, kommt der Short als "stock" (Ersatz).
 SHORTS_LOOK = "papierwelt"
 SHORTS_OPTIK_TEST = False
+# Lange Themen-Videos: "papierwelt" (video/looks_quer.py, Bilder mit Flux Schnell) oder None = bisheriger Stil mit Stockvideos
+LONGFORM_LOOK = None
 OPTIK_TAGS = {"papierwelt": "papierkunst psychologie", "figurenkino": "figurenkino psychologie", "kopfkino": "kopfkino psychologie",
               "animiert": "animierte fakten", "stock": "fakten im video"}
 LONGFORM_SKIP_ON_HYPNOSIS_DAYS = True
