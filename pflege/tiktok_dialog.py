@@ -342,15 +342,17 @@ def card_baustein(k, tags):
 
 
 def card_hinweis(k):
-    lay = Image.new("RGBA", (W, 120), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
     f = font(40, "ExtraBold")
-    t = k.get("text", "")
-    w = min(CARD_W, tw(d, t, f) + 50)
+    zeilen = wrap(ImageDraw.Draw(Image.new("RGBA", (1, 1))), k.get("text", ""), f, CARD_W - 50) or [""]   # lange Texte umbrechen
+    h = 22 + 48 * len(zeilen)
+    lay = Image.new("RGBA", (W, h + 50), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    w = min(CARD_W, max(tw(d, z, f) for z in zeilen) + 50)
     x0 = (W - w) / 2
-    shadow_box(lay, (x0, 10, x0 + w, 80), 14)
-    rr(d, (x0, 10, x0 + w, 80), 14, (255, 190, 70))
-    d.text((W / 2, 45), t, font=f, fill=INK, anchor="mm")
+    shadow_box(lay, (x0, 10, x0 + w, 10 + h), 14)
+    rr(d, (x0, 10, x0 + w, 10 + h), 14, (255, 190, 70))
+    for i, z in enumerate(zeilen):
+        d.text((W / 2, 45 + 48 * i), z, font=f, fill=INK, anchor="mm")
     return lay
 
 
@@ -901,7 +903,10 @@ def main():
                 except Exception as e:  # noqa: BLE001
                     print("  Website FEHLER:", str(e)[:300])
                 if tt_on and not WEB_ONLY:
-                    queue(path, data, secs)
+                    try:
+                        queue(path, data, secs)
+                    except Exception as e:  # noqa: BLE001
+                        print("  TikTok FEHLER:", str(e)[:300])
                 if yt_on and not WEB_ONLY:
                     try:
                         print("  YouTube-Short:", youtube_short(path, data, YT_SLOTS[ok % len(YT_SLOTS)]))

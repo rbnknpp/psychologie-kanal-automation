@@ -450,6 +450,8 @@ def queue(path, title, caption, seconds, camp=None):
     if not tok:
         print("  kein GGCUTS_UPLOAD_TOKEN – nicht eingereiht")
         return None
+    from upload.tiktok_klein import klein
+    path = klein(path)
     h = {"x-gaming-token": tok, "Content-Type": "application/json"}
     r = requests.post(UPLOAD, json={"action": "upload_url", "name": path.name}, headers=h, timeout=60).json()
     if "signed_url" not in r:

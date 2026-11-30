@@ -480,6 +480,8 @@ def tiktok_queue(path, data, topic, reihe):
     if not tok:
         print("  TikTok: kein PFLEGE_UPLOAD_TOKEN, übersprungen")
         return None
+    from upload.tiktok_klein import klein
+    path = klein(path)
     h = {"x-gaming-token": tok, "Content-Type": "application/json"}
     name = re.sub(r"[^\w\-]", "_", f"pflege-{topic['slug']}-{dt.datetime.now(TZ):%H%M%S}")[:70] + ".mp4"
     r = requests.post(GAMING_UPLOAD, json={"action": "upload_url", "name": name}, headers=h, timeout=60).json()

@@ -946,6 +946,8 @@ def queue(path, data, secs):
     if not tok:
         print("  kein PFLEGE_UPLOAD_TOKEN, nicht eingereiht")
         return None
+    from upload.tiktok_klein import klein
+    path = klein(path)
     h = {"x-gaming-token": tok, "Content-Type": "application/json"}
     name = re.sub(r"[^\w\-]", "_", f"pflege-news-{dt.datetime.now(TZ):%H%M%S}-{data['thema']}")[:70] + ".mp4"
     r = requests.post(GAMING_UPLOAD, json={"action": "upload_url", "name": name}, headers=h, timeout=60).json()
@@ -1022,7 +1024,10 @@ def main():
             print(f"  gerendert: {path} ({secs:.0f} s)")
             if not a.test and not a.script:
                 if tt_on:
-                    queue(path, data, secs)
+                    try:
+                        queue(path, data, secs)
+                    except Exception as e:  # noqa: BLE001
+                        print("  TikTok FEHLER:", str(e)[:300])
                 else:
                     print("  Kanal-Schalter: tt-pflege ruht – nicht eingereiht.")
                 try:
