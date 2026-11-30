@@ -45,7 +45,7 @@ LONG_DAYS = {0, 2, 4}  # Mo, Mi, Fr
 SHORT_TIMES = ["12:30", "18:30"]
 LONG_TIME = "17:00"
 LONG_MIN_SECONDS = 600  # Regel Robin 09.11.2026: Longform immer mindestens 10 Minuten
-LONG_MIN_WORDS = 1500  # ca. 10,5 Min. mit Piper (thorsten, length_scale 1.05)
+LONG_MIN_WORDS = 1750  # gut 11 Min. mit der neuen Stimme (Sulafat, ca. 155 Wörter/Min.; mit Piper etwas länger)
 
 GREEN = (31, 95, 74); SAND = (247, 242, 234); ORANGE = (224, 123, 57); DARK = (24, 38, 32); MINT = (226, 238, 231)
 FONT_B = next((p for p in ["/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", r"C:\Windows\Fonts\segoeuib.ttf"] if Path(p).exists()), None)
@@ -396,7 +396,9 @@ def tiktok_version(path, data, reihe):
     cover, outro, owav = wd / "tt_cover.jpg", wd / "tt_outro.jpg", wd / "tt_outro.wav"
     tiktok_cover(data, reihe, cover)
     tiktok_outro(reihe, outro)
-    piper_engine.speak_to_wav(OUTRO_TEXT, str(owav), length_scale=1.05)
+    from tts import stimme
+    if not stimme.versuche_alle([(OUTRO_TEXT, "pflege-erklaerung", owav)]):
+        piper_engine.speak_to_wav(OUTRO_TEXT, str(owav), length_scale=1.05)
     od = wav_seconds(owav) + 0.8
     out = wd / "video_tiktok.mp4"
     run(["ffmpeg", "-y",

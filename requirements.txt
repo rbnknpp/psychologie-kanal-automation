@@ -11,3 +11,5 @@ Pillow>=11
 numpy>=1.26
 onnxruntime>=1.18
 opencv-python-headless>=4.9
+faster-whisper==1.2.1
+av==18.0.0

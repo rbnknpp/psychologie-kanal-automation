@@ -52,11 +52,30 @@ def _tts_retry(text: str, out: Path, attempts: int = 3) -> None:
     raise RuntimeError("edge-tts fuer Hypnose-Abschnitt fehlgeschlagen")
 
 
+def passe_pausen(sprechzeit: float, pausen: list[float], mini: float, maxi: float) -> list[float]:
+    """Streckt oder kürzt alle Pausen gleichmäßig (2 bis 25 s), damit Stimme + Pausen zwischen mini und maxi Sekunden liegen.
+    Gesprochener Text wird nie abgeschnitten."""
+    def gesamt(f):
+        return sprechzeit + sum(max(2.0, min(25.0, p * f)) for p in pausen)
+    if mini <= gesamt(1.0) <= maxi:
+        f = 1.0
+    else:
+        ziel = mini + 30 if gesamt(1.0) < mini else maxi - 30
+        lo, hi = 0.1, 10.0
+        for _ in range(40):
+            f = (lo + hi) / 2
+            if gesamt(f) < ziel:
+                lo = f
+            else:
+                hi = f
+    return [max(2.0, min(25.0, p * f)) for p in pausen]
+
+
 def build_voice_track(sections: list[dict], work: Path) -> tuple[Path, list[tuple[float, str]]]:
     """Spricht jeden Abschnitt einzeln ein und haengt danach die gewuenschte Stille an.
     Gibt die Sprachspur (WAV) und Kapitelmarken [(sekunde, phase)] zurueck."""
     work.mkdir(parents=True, exist_ok=True)
-    parts, chapters, t, last_phase = [], [], 0.0, None
+    parts, chapters, t, last_phase, stuecke = [], [], 0.0, None, []
     from tts import stimme
     neu = stimme.versuche_alle([(sec["text"], "hypnose", work / f"n{i:03d}.wav") for i, sec in enumerate(sections, start=1)])
     for i, sec in enumerate(sections, start=1):
@@ -66,12 +85,20 @@ def build_voice_track(sections: list[dict], work: Path) -> tuple[Path, list[tupl
             _tts_retry(sec["text"], mp3)
         # Einheitliches Format, leicht abgerundet und waermer (Hoehen etwas absenken)
         _run(["ffmpeg", "-y", "-i", str(mp3), "-af", "lowpass=f=7000,volume=1.0", "-ar", str(SAMPLE_RATE), "-ac", "2", str(wav)])
+        stuecke.append((i, wav, _duration(wav), sec))
+    pausen = [max(2.0, min(25.0, float(sec.get("pause_after_seconds", 6)))) for _, _, _, sec in stuecke]
+    if len(sections) >= 5:      # kurze Tests nicht strecken
+        pausen = passe_pausen(sum(d for _, _, d, _ in stuecke), pausen,
+                              config.HYPNOSIS_VOICE_MIN_SECONDS, config.HYPNOSIS_VOICE_MAX_SECONDS)
+        laenge = sum(d for _, _, d, _ in stuecke) + sum(pausen)
+        ok = config.HYPNOSIS_VOICE_MIN_SECONDS <= laenge <= config.HYPNOSIS_VOICE_MAX_SECONDS
+        print(f"  Stimme mit Pausen: {laenge / 60:.1f} Min" + ("" if ok else " - ACHTUNG: außerhalb von 15-20 Min"))
+    for (i, wav, dauer, sec), pause in zip(stuecke, pausen):
         if sec.get("phase") and sec["phase"] != last_phase:
             chapters.append((t, sec["phase"]))
             last_phase = sec["phase"]
         parts.append(wav)
-        t += _duration(wav)
-        pause = max(2.0, min(25.0, float(sec.get("pause_after_seconds", 6))))
+        t += dauer
         sil = work / f"p{i:03d}.wav"
         _run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SAMPLE_RATE}:cl=stereo", "-t", f"{pause:.2f}", str(sil)])
         parts.append(sil)

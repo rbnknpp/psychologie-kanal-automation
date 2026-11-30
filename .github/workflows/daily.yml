@@ -32,6 +32,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     env:
+      # Robin 30.11.2026: neue Stimmen (tts/stimme.py). Leer = bisherige Stimmen.
+      STIMME_AN: "psychologie,hypnose"
       TTS_ENGINE: piper
       # Stimmen-Test ab 26.10.2026: hochwertigere Stimme, etwas langsamer und lebendiger (Vorher: thorsten-medium, 1.0/0.667/0.8)
       PIPER_MODEL: de_DE-thorsten-high
@@ -93,6 +95,13 @@ jobs:
       - name: Piper-Stimme herunterladen
         if: steps.guard.outputs.skip != 'true' && steps.voice-cache.outputs.cache-hit != 'true'
         run: python -m piper.download_voices --download-dir assets/voices "$PIPER_MODEL"
+
+      - name: Spracherkennung für Wortzeiten (Cache, gleiches Modell wie gg.cuts)
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
 
       - name: Tiefenmodell für animierte Szenen (Cache)
         if: steps.guard.outputs.skip != 'true'

@@ -113,7 +113,9 @@ UPLOAD_CAPTIONS_FOR_SHORTS = False
 # Robin 03.11.2026: nur noch sonntags (4-Wochen-Test bis 30.11.) - taeglich brachten sie 0-9 Aufrufe
 HYPNOSIS_WEEKDAYS = [6]
 HYPNOSIS_TOTAL_SECONDS = 2 * 60 * 60   # Videolaenge; nach der Stimme laeuft die Musik weiter
-HYPNOSIS_SCRIPT_WORDS = 3600       # ca. 35-45 Min gesprochener Text inkl. Pausen
+# Robin 30.11.2026: nur am Anfang 15-20 Min. sprechen (inkl. Pausen), danach nur noch Musik (vorher 3600 Wörter = 35-45 Min.)
+HYPNOSIS_SCRIPT_WORDS = 1250
+HYPNOSIS_VOICE_MIN_SECONDS, HYPNOSIS_VOICE_MAX_SECONDS = 15 * 60, 20 * 60
 HYPNOSIS_PUBLISH_TIME = "20:30"    # abends, wenn die Leute schlafen gehen
 
 # Langes Video (Robin 23.10.2026): "regen" = 3 Std Regengeraeusche + Musik statt Themen-Langvideo

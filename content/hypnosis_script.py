@@ -14,7 +14,7 @@ Regeln:
 - Aufbau: Ankommen und Atmung → Körperreise von Kopf bis Fuß → innerer sicherer Ort (Natur-Bild, z. B. Strand, Wald, Bergsee) → immer tiefer sinken (z. B. Treppe mit 10 Stufen) → Ausklang in den Schlaf, Stimme wird leiser. KEIN Aufwecken am Ende.
 - Keine Heilversprechen, keine Diagnosen, keine Aussagen zu Krankheiten oder Medikamenten. Keine Markennamen.
 - Die Sprachausgabe liest jeden Abschnitt vor, danach folgt eine Stille. Schreibe nur gesprochenen Text: keine Regieanweisungen, keine Klammern, keine Sonderzeichen außer Satzzeichen.
-- Gesamtlänge des gesprochenen Textes: etwa {words} Wörter, verteilt auf {sections} bis {sections_max} Abschnitte.
+- Gesamtlänge des gesprochenen Textes: etwa {words} Wörter (nicht mehr), verteilt auf {sections} bis {sections_max} Abschnitte.
 - Pausen: am Anfang 3–5 Sekunden, später länger (6–12 Sekunden), in der letzten Phase 12–20 Sekunden.
 - Wähle jede Woche ein anderes Bild für den sicheren Ort und einen anderen Schwerpunkt (z. B. Gedankenkarussell stoppen, Schwere, Wärme, Geborgenheit). Bereits verwendete Themen: {avoid}."""
 
@@ -124,7 +124,10 @@ def generate_hypnosis_script(avoid_themes: list[str] | None = None, words: int =
             script = call.input
             if len(script.get("sections", [])) < 5:
                 raise ValueError(f"Zu wenige Abschnitte: {len(script.get('sections', []))}")
-            return _extend(client, script, words)
+            script = _extend(client, script, words)
+            if _word_count(script) > words * 1.1 and attempt < max_attempts:
+                raise ValueError(f"Zu lang: {_word_count(script)} statt {words} Woerter")
+            return script
         except Exception as e:
             last_error = e
             print(f"  Hypnose-Skript Versuch {attempt}/{max_attempts} fehlgeschlagen: {e}")

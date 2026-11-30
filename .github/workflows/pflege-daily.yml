@@ -69,6 +69,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
+      # Robin 30.11.2026: neue Stimmen (tts/stimme.py). Leer = bisherige Stimmen.
+      STIMME_AN: "pflege,pflege-erklaerung"
       PIPER_MODEL: de_DE-thorsten-high
       PIPER_LENGTH_SCALE: "1.05"
       PIPER_NOISE_SCALE: "0.8"
@@ -95,6 +97,11 @@ jobs:
           command -v ffmpeg
       - name: Python-Pakete
         run: pip install -r requirements.txt
+      - name: Spracherkennung für Wortzeiten (Cache, gleiches Modell wie gg.cuts)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
       - name: Piper-Stimme (Cache)
         id: voice-cache
         uses: actions/cache@v4
