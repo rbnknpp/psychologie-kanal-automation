@@ -1,14 +1,21 @@
-name: Stimmen-Test (Wortzeiten)
+name: Stimmen-Test
 
-# Nur von Hand. Prüft die Spracherkennung an fertigen Hörproben: keine Google-Anfrage, kein Upload, keine Zugänge.
+# Nur von Hand. "wortzeiten": prüft fertige Hörproben (keine Google-Anfrage).
+# "videos": ein Testvideo je Bereich mit neuer Stimme (wenige Cent Google-Guthaben). Nichts wird veröffentlicht oder eingereiht.
 on:
   workflow_dispatch:
+    inputs:
+      art:
+        type: choice
+        options: [wortzeiten, videos]
+        default: wortzeiten
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  wortzeiten:
+    if: inputs.art != 'videos'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -27,3 +34,46 @@ jobs:
           key: whisper-small-v1
       - name: Wortzeiten prüfen
         run: python -m tts.test_wortzeiten
+
+  videos:
+    if: inputs.art == 'videos'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        bereich: [psychologie, waswaerewenn, hypnose, pflege]
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: utf-8
+      CI: "1"
+      TTS_ENGINE: piper
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: ffmpeg und Schriften
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-liberation fonts-noto-color-emoji && break
+            sleep 30
+          done
+      - name: Pakete
+        run: pip install -q -r requirements.txt "faster-whisper==1.2.1" "av==18.0.0"
+      - name: Spracherkennung (Cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Tiefenmodell (Cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/waswaerewenn
+          key: depth-anything-v2-small-onnx
+      - name: Testvideo bauen
+        run: python -m tts.test_videos ${{ matrix.bereich }}
