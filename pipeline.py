@@ -19,6 +19,7 @@ from tts.edge_tts_engine import synthesize
 from video.captions import build_ass
 from video.stock_footage import fetch_clips
 from video.ai_scenes import build_scene_video
+from video import looks
 from video.render import render_segment, concat_segments
 from video.thumbnail import build_thumbnail, build_cover
 from video.intro import get_or_build_intro
@@ -52,6 +53,8 @@ def _cross_link_line() -> str:
 def _plan_optik(i: int, day: datetime.date) -> str:
     """Optik-Test: Wechsel im Zwei-Tage-Takt. Der Abo-Test wechselt taeglich ((i + Tag) % 2) - so kommt in je
     4 Tagen pro Uhrzeit jede Kombination aus Optik und Abo-Aufruf genau einmal vor (keine Vermischung)."""
+    if getattr(config, "SHORTS_LOOK", None):
+        return config.SHORTS_LOOK
     if not getattr(config, "SHORTS_AI_SCENES", True):
         return "stock"
     if not getattr(config, "SHORTS_OPTIK_TEST", False):
@@ -63,6 +66,23 @@ def _render_short(fact, item_dir):
     audio_path = item_dir / "audio.mp3"
     alignment = synthesize(fact["script"], str(audio_path))
     duration = alignment["duration"]
+
+    # Robin 30.11.2026: alle neuen Shorts im Look "Papierwelt" (Bilder, Titel, Untertitel, Vorschaubild aus video/looks.py)
+    if fact.get("optik_plan") in looks.LOOKS:
+        try:
+            fertig = looks.baue_short(fact["optik_plan"], fact.get("image_prompts"), alignment["words"], duration,
+                                      audio_path, fact["thumbnail_text"], item_dir)
+        except Exception as e:  # noqa: BLE001
+            print(f"  Look fehlgeschlagen: {str(e)[:200]}")
+            fertig = None
+        if fertig:
+            fact["optik"] = fact["optik_plan"]
+            print(f"  Optik: {fact['optik']}")
+            srt_path = item_dir / "captions.srt"
+            build_srt(alignment["words"], str(srt_path))
+            return fertig[0], fertig[1], srt_path, duration
+        print("  ACHTUNG: Look nicht möglich, dieser Short kommt im bisherigen Stil (Ersatz)")
+        fact["optik_plan"] = "stock"
 
     ass_path = item_dir / "captions_short.ass"
     build_ass(alignment, str(ass_path), config.SHORT_RESOLUTION, config.CAPTION_FONT_SIZE_SHORT)

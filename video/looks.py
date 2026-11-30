@@ -1,7 +1,7 @@
-"""Neue Optik für den Psychologie-Kanal: drei Vorschläge (Robin 30.11.2026: „sieht so billig aus“).
+"""Neue Optik für den Psychologie-Kanal (Robin 30.11.2026: „sieht so billig aus“ -> Wahl: Look 2, Papierwelt, für alle neuen Shorts).
 
 Jeder Look bringt Bildstil, Schrift, Untertitel (gesprochenes Wort hervorgehoben), Einstiegstitel und Titelbild mit.
-Noch NICHT in der Pipeline: Robin wählt zuerst einen Look aus. Beispiele baut video/look_beispiele.py.
+Die Pipeline nutzt config.SHORTS_LOOK über baue_short(). Die anderen Looks bleiben als Reserve, Beispiele baut video/look_beispiele.py.
 """
 import subprocess
 from pathlib import Path
@@ -12,8 +12,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 FONTS = Path(__file__).resolve().parent / "fonts"
 W, H, FPS = 1080, 1920, 30
 XFADE = 0.4
-SUB_Y = 1235          # Mitte der Untertitel: über den YouTube-Bedienelementen
+SUB_Y = 1330          # Mitte der Untertitel: über den YouTube-Bedienelementen
 TITEL_SEK = 2.4
+MAX_EINSTELLUNG = 6.0  # steht ein Bild länger, folgt ein näherer Ausschnitt (Schnitt etwa alle 5 s)
+MIN_BILDER = 3
 KEIN_TEXT = "no text, no letters, no words, no watermark, no logo, no signature"
 
 LOOKS = {
@@ -176,10 +178,19 @@ def _weich(k):
     return 1 - (1 - k) ** 3
 
 
+def _naeher(im, anteil=0.76):
+    """Näherer Ausschnitt, etwas oberhalb der Mitte (dort sind meist Gesicht und Hände)."""
+    b, h = int(im.width * anteil), int(im.height * anteil)
+    x, y = (im.width - b) // 2, int((im.height - h) * 0.4)
+    return im.crop((x, y, x + b, y + h))
+
+
 def rendere(look_id, bilder, worte, dauer, audio, titel, out):
     """bilder: [(prompt, PIL-Bild)], worte: [(start, ende, wort)]. Schreibt das fertige Hochkant-Video nach out."""
     from waswaerewenn.bewegung import Shot
     look = LOOKS[look_id]
+    if dauer / len(bilder) > MAX_EINSTELLUNG:
+        bilder = [x for pr, im in bilder for x in ((pr, im), (pr, _naeher(im)))]
     shots = [Shot(im, i, W, H, pr) for i, (pr, im) in enumerate(bilder)]
     dunkel = abdunklung(look["abdunkeln"])
     tit = titel_ebene(look, titel)
@@ -198,7 +209,8 @@ def rendere(look_id, bilder, worte, dauer, audio, titel, out):
             si = min(n - 1, int(t / per))
             fr = shots[si].frame((t - si * per) / per, t)
             rest = (si + 1) * per - t
-            if si + 1 < n and rest < XFADE:
+            # zwischen zwei Bildern weich überblenden, vom Bild zu seinem näheren Ausschnitt hart schneiden
+            if si + 1 < n and rest < XFADE and bilder[si][0] is not bilder[si + 1][0]:
                 fr = Image.blend(fr, shots[si + 1].frame(0.0, t), 1 - rest / XFADE)
             a = np.asarray(fr.convert("RGB"), np.float32) * dunkel
             fr = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
@@ -237,3 +249,59 @@ def titelbild(look_id, bild, titel, out, kanal="Psychologie & Alltags Fakten"):
     fr.alpha_composite(titel_ebene(look, titel, kanal))
     fr.convert("RGB").save(out, quality=93)
     return out
+
+
+def vorschau_quer(look_id, bild, titel, out, w=1280, h=720):
+    """Breites Vorschaubild (16:9): links der Titel, rechts das Bild, dahinter dasselbe Bild unscharf."""
+    look = LOOKS[look_id]
+    bild = bild.convert("RGB")
+    s = w / bild.width
+    gross = bild.resize((w, int(bild.height * s)), Image.LANCZOS)
+    y = (gross.height - h) // 2
+    hg = gross.crop((0, y, w, y + h)).filter(ImageFilter.GaussianBlur(26))
+    fr = Image.fromarray((np.asarray(hg, np.float32) * 0.5).astype(np.uint8)).convert("RGBA")
+    pb = 560
+    p = bild.resize((pb, int(bild.height * pb / bild.width)), Image.LANCZOS)
+    py = int((p.height - h) * 0.4)
+    fr.paste(p.crop((0, py, pb, py + h)), (w - pb, 0))
+    platz, groesse = w - pb - 110, 104
+    while True:
+        f = _font(look, groesse)
+        zeilen = _umbruch(titel, f, platz)
+        if (len(zeilen) <= 4 and max(f.getlength(z) for z in zeilen) <= platz) or groesse <= 34:
+            break
+        groesse -= 4
+    zh = int(groesse * 1.1)
+    schritt = zh + (34 if look["kasten"] else 0)
+    y0 = (h - schritt * len(zeilen)) / 2 + 8
+    for i, z in enumerate(zeilen):
+        b, y, farbe = f.getlength(z), y0 + i * schritt, look["aktiv"] if i == len(zeilen) - 1 else look["text"]
+        if look["kasten"]:
+            sch = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+            ImageDraw.Draw(sch).rectangle((44, y + 2, 76 + b, y + zh + 24), fill=(10, 14, 34, 150))
+            fr.alpha_composite(sch.filter(ImageFilter.GaussianBlur(8)))
+            ImageDraw.Draw(fr).rectangle((40, y - 8, 72 + b, y + zh + 14), fill=(*look["kasten"], 255))
+            ImageDraw.Draw(fr).text((56, y + zh / 2), z, font=f, fill=farbe, anchor="lm")
+        else:
+            ImageDraw.Draw(fr).text((56, y + zh / 2), z, font=f, fill=farbe, anchor="lm", stroke_width=6, stroke_fill=look["kontur"])
+    fr.convert("RGB").save(out, quality=92)
+    return out
+
+
+def baue_short(look_id, prompts, worte, dauer, audio, titel, ordner):
+    """Kompletter Short im Look. worte = [{"text","start","end"}]. None = zu wenige Bilder (Aufrufer nimmt den Ersatz)."""
+    from video import ai_scenes
+    bilder = []
+    for pr in [p for p in (prompts or []) if p][:7]:
+        im = ai_scenes._fetch(pr, LOOKS[look_id]["stil"])
+        if im is not None:
+            bilder.append((pr, im))
+    if len(bilder) < MIN_BILDER:
+        print(f"  Look {look_id}: nur {len(bilder)} Bild(er)")
+        return None
+    ordner = Path(ordner)
+    video = rendere(look_id, bilder, [(w["start"], w["end"], w["text"]) for w in worte], dauer, audio, titel, ordner / "short.mp4")
+    titelbild(look_id, bilder[0][1], titel, ordner / "cover.jpg")
+    vorschau = vorschau_quer(look_id, bilder[0][1], titel, ordner / "thumbnail.jpg")
+    print(f"  Look {look_id}: {len(bilder)} Bilder, {dauer:.0f} s")
+    return video, vorschau

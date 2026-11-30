@@ -46,8 +46,8 @@ Pro Fakt:
   "Dein Gehirn erkennt falsches Laecheln sofort"). Keine abstrakten Fakten ohne Alltagsbezug,
   kein Clickbait der nicht eingeloest wird
 - "thumbnail_text": SEHR kurze knackige Kernaussage fuers Titelbild, 2-5 Woerter,
-  komplett anders formuliert als der Titel (keine Wiederholung), wirkt wie ein Schlagwort
-  (z.B. "DEIN GEHIRN LUEGT", "DER 5-EURO-FEHLER")
+  komplett anders formuliert als der Titel (keine Wiederholung), wirkt wie ein Schlagwort.
+  Normale Gross-/Kleinschreibung und echte Umlaute (z.B. "Dein Gehirn lügt", "Der 5-Euro-Fehler")
 - "hook": der allererste gesprochene Satz (max 9 Woerter), muss in der ersten Sekunde fesseln: direkt mit der ueberraschenden Aussage oder einer Du-Situation starten, keine Einleitung wie "Wusstest du" oder "Heute".
   Wenn es der Fakt hergibt, steckt im Hook eine konkrete Zahl (Sekunden, Zentimeter, Prozent, Anzahl),
   z.B. "3 Zentimeter entscheiden, ob du dich wohlfuehlst" (Robin 02.11.2026: Zahlen-Hooks laufen am besten)
@@ -66,13 +66,18 @@ Pro Fakt:
 - "search_keywords": 5 kurze ENGLISCHE Stichworte fuer die Suche nach passendem
   Stock-Hintergrundvideo, jedes eine ANDERE konkrete Szene passend zum Skript
   (z.B. "human brain", "person thinking", "city night walk", "hands typing phone")
-- "image_prompts": 6 ENGLISCHE Bildbeschreibungen fuer animierte Szenenbilder (Robin 25.11.2026: Shorts
-  bekommen KI-Bilder mit Kamerafahrt statt Stockvideos). Sie laufen in dieser Reihenfolge gleichmaessig
-  verteilt ueber das Video, also Bild 1 = Hook, Bild 6 = Schlusssatz; jedes Bild zeigt genau das, was in
-  diesem Sechstel gesagt wird. Konkrete, bildstarke Alltagsszene mit Personen, deren Koerpersprache den
-  Fakt sichtbar macht (z.B. "close-up of a nervous man hiding his hands behind his back while talking to his
-  boss in a bright office", "two friends on a park bench, one leaning away with crossed arms"). Hochformat,
-  eine klare Hauptfigur, keine Schrift, keine Marken, keine echten Prominenten. Je 15-35 Woerter.
+- "image_prompts": GENAU 7 ENGLISCHE Bildbeschreibungen fuer Szenen aus geschnittenem, geschichtetem Papier
+  (Look "Papierwelt", Robin 30.11.2026). Der Stil (Papier, Farben, Licht) wird automatisch ergaenzt, beschreibe nur
+  Motiv, Figuren und Koerpersprache und sprich von "paper man/woman/people". Die Bilder laufen in dieser Reihenfolge
+  gleichmaessig verteilt ueber das Video: Bild 1 = Hook (staerkstes, sofort verstaendliches Motiv, wird auch
+  Vorschaubild), Bild 7 = Schlusssatz; jedes Bild zeigt genau das, was in diesem Siebtel gesagt wird.
+  - Mindestens 3 Bilder sind Nahaufnahmen von Gesicht oder Haenden mit klar erkennbarer Mimik oder Geste
+    (z.B. "extreme close-up of a paper man's face with a forced smile, his eyes stay cold").
+  - Die uebrigen zeigen eine konkrete Alltagsszene (z.B. "two paper friends on a park bench, one leans away with
+    crossed arms") oder genau ein starkes Sinnbild (z.B. "a paper head in profile, inside it a small door opens").
+  - Wichtiges in die Bildmitte, hoechstens 3 Figuren, klare Gesten, saubere Haende. Abwechslung bei Alter, Geschlecht,
+    Frisur, Kleidung, Ort und Blickwinkel; keine zwei aehnlichen Bilder, keine Reihen gleicher Figuren.
+  - Keine Schrift, keine Marken, keine echten Prominenten. Je 15-35 Woerter.
 
 Abwechslung ist Pflicht - die Videos duerfen NICHT wie aus einer Schablone wirken:
 - Themen (Robin 03.11.2026, aus den Kanal-Zahlen): AUSSCHLIESSLICH Koerpersprache und Nonverbales:

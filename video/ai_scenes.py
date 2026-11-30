@@ -33,9 +33,9 @@ XFADE = 0.35                      # Sekunden Überblendung zwischen zwei Szenen
 CACHE = config.ASSETS_DIR / "scene_cache"
 
 
-def _fetch(prompt: str) -> Image.Image | None:
+def _fetch(prompt: str, stil: str | None = None) -> Image.Image | None:
     CACHE.mkdir(parents=True, exist_ok=True)
-    full = f"{prompt.strip().rstrip('.')}, {STYLE}"
+    full = f"{prompt.strip().rstrip('.')}, {stil or STYLE}"
     p = CACHE / (hashlib.sha1(f"{full}|{IMG_W}x{IMG_H}".encode()).hexdigest()[:16] + ".jpg")
     if p.exists():
         return Image.open(p).convert("RGB")

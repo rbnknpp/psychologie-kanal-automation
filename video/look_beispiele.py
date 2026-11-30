@@ -51,8 +51,7 @@ SZENEN = {
 
 
 def bild(prompt, look_id):
-    ai_scenes.STYLE = looks.LOOKS[look_id]["stil"]
-    im = ai_scenes._fetch(prompt)
+    im = ai_scenes._fetch(prompt, looks.LOOKS[look_id]["stil"])
     if im is None:
         raise SystemExit(f"Bild fehlt: {prompt[:60]}")
     return im

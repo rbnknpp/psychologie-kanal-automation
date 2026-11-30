@@ -133,8 +133,12 @@ SHORTS_AI_SCENES = True
 # Vorher/nachher bei gleichem Alter (Median Tag 2): 77 (09.-25.11., Stock) gegen 34 (ab 26.11., animiert + kuerzer) -
 # beides war gleichzeitig geaendert, darum jetzt sauber getrennt. False = alle Shorts nach SHORTS_AI_SCENES.
 # Die tatsaechlich benutzte Optik steht als erster YouTube-Tag im Video (OPTIK_TAGS) und in fact_history.json.
-SHORTS_OPTIK_TEST = True
-OPTIK_TAGS = {"animiert": "animierte fakten", "stock": "fakten im video"}
+# Robin 30.11.2026: ab 01.12. alle neuen Shorts im Look "Papierwelt" (video/looks.py); der Optik-Test entfällt dadurch.
+# None = zurück zu SHORTS_OPTIK_TEST / SHORTS_AI_SCENES. Fehlen die Bilder, kommt der Short als "stock" (Ersatz).
+SHORTS_LOOK = "papierwelt"
+SHORTS_OPTIK_TEST = False
+OPTIK_TAGS = {"papierwelt": "papierkunst psychologie", "figurenkino": "figurenkino psychologie", "kopfkino": "kopfkino psychologie",
+              "animiert": "animierte fakten", "stock": "fakten im video"}
 LONGFORM_SKIP_ON_HYPNOSIS_DAYS = True
 RAIN_TOTAL_SECONDS = 3 * 60 * 60
 # Einmal pro Woche eine 8-Std-Version (Robin 23.10.2026): laeuft die ganze Nacht durch und bringt

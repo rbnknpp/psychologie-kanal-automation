@@ -3,6 +3,12 @@ name: Look-Beispiele (Psychologie)
 # Nur von Hand: drei Look-Vorschläge mit derselben fertigen Tonspur. Nichts wird veröffentlicht oder eingereiht.
 on:
   workflow_dispatch:
+    inputs:
+      art:
+        description: "looks = drei Beispiele, short = ein neuer Short wie im Tageslauf (ohne Veröffentlichung)"
+        type: choice
+        options: [looks, short]
+        default: looks
 
 permissions:
   contents: read
@@ -14,11 +20,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        look: [figurenkino, papierwelt, kopfkino]
+        look: ${{ fromJSON(inputs.art == 'short' && '["short"]' || '["figurenkino","papierwelt","kopfkino"]') }}
     env:
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
       PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
+      # nur für art = short (neues Skript, neue Stimme)
+      ANTHROPIC_API_KEY: ${{ inputs.art == 'short' && secrets.ANTHROPIC_API_KEY || '' }}
+      STIMME_AN: ${{ inputs.art == 'short' && 'psychologie' || '' }}
+      TTS_ENGINE: piper
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,4 +54,6 @@ jobs:
           path: ~/.cache/waswaerewenn
           key: depth-anything-v2-small-onnx
       - name: Beispiel bauen
-        run: python -m video.look_beispiele ${{ matrix.look }}
+        run: |
+          if [ "${{ matrix.look }}" = "short" ]; then python -m video.test_short
+          else python -m video.look_beispiele ${{ matrix.look }}; fi
