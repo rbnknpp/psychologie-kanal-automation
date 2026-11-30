@@ -302,9 +302,12 @@ def render(data, topic, kind, workdir):
     size = (1080, 1920) if kind == "short" else (1920, 1080)
     scenes = data["szenen"]
     clips, audios = [], []
+    from tts import stimme
+    neu = stimme.versuche_alle([(speakable(sz["sprecher"]), "pflege-erklaerung", workdir / f"s{i:02d}.wav") for i, sz in enumerate(scenes)])
     for i, sz in enumerate(scenes):
         wav = workdir / f"s{i:02d}.wav"
-        piper_engine.speak_to_wav(speakable(sz["sprecher"]), str(wav), length_scale=1.05)
+        if not neu:
+            piper_engine.speak_to_wav(speakable(sz["sprecher"]), str(wav), length_scale=1.05)
         dur = wav_seconds(wav) + 0.6
         png = workdir / f"s{i:02d}.jpg"
         scene_image(sz, i, len(scenes), topic["reihe"], size, png)

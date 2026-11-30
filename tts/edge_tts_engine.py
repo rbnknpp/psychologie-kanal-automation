@@ -93,6 +93,14 @@ def synthesize(text: str, out_path: str, max_attempts: int = 5) -> dict:
     kurz aus (z.B. "NoAudioReceived") - daher mit Retry gegen transiente Fehler.
     """
     global _edge_broken
+    from tts import stimme
+    if stimme.an("psychologie"):
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = str(Path(tmp) / "t.wav")
+            neu = stimme.versuche_mit_worten(text, "psychologie", wav)
+            if neu:
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ar", "24000", "-ac", "1", "-b:a", "128k", out_path], check=True)
+                return {"words": [{"text": w, "start": s, "end": e} for s, e, w in neu[0]], "duration": _get_duration(out_path)}
     if config.TTS_ENGINE == "piper":
         try:
             return _synthesize_piper(text, out_path)

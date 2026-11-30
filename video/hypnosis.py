@@ -57,10 +57,13 @@ def build_voice_track(sections: list[dict], work: Path) -> tuple[Path, list[tupl
     Gibt die Sprachspur (WAV) und Kapitelmarken [(sekunde, phase)] zurueck."""
     work.mkdir(parents=True, exist_ok=True)
     parts, chapters, t, last_phase = [], [], 0.0, None
+    from tts import stimme
+    neu = stimme.versuche_alle([(sec["text"], "hypnose", work / f"n{i:03d}.wav") for i, sec in enumerate(sections, start=1)])
     for i, sec in enumerate(sections, start=1):
-        mp3 = work / f"s{i:03d}.mp3"
+        mp3 = work / (f"n{i:03d}.wav" if neu else f"s{i:03d}.mp3")
         wav = work / f"s{i:03d}.wav"
-        _tts_retry(sec["text"], mp3)
+        if not neu:
+            _tts_retry(sec["text"], mp3)
         # Einheitliches Format, leicht abgerundet und waermer (Hoehen etwas absenken)
         _run(["ffmpeg", "-y", "-i", str(mp3), "-af", "lowpass=f=7000,volume=1.0", "-ar", str(SAMPLE_RATE), "-ac", "2", str(wav)])
         if sec.get("phase") and sec["phase"] != last_phase:

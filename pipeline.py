@@ -14,6 +14,7 @@ import re
 import config
 import state
 from content.script_generator import generate_facts, generate_longform_theme
+from tts import stimme
 from tts.edge_tts_engine import synthesize
 from video.captions import build_ass
 from video.stock_footage import fetch_clips
@@ -127,6 +128,7 @@ def run_longform(run_dir, extra_avoid: list[str] = None, out_name: str = "compil
     print(f"Generiere Fakten fuer Longform-Video (Ziel: >= {config.LONGFORM_MIN_DURATION_SECONDS // 60} Min)...")
     longform_facts = []
     longform_segments = []
+    longform_dirs = []
     chapters = [(0.0, "Intro")]
     all_words = []
     total_duration = 0.0
@@ -149,13 +151,23 @@ def run_longform(run_dir, extra_avoid: list[str] = None, out_name: str = "compil
             item_dir.mkdir(parents=True, exist_ok=True)
             (item_dir / "fact.json").write_text(json.dumps(fact, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"  Longform-Segment ({idx}): {fact['title']} (bisher {total_duration/60:.1f} Min)")
-            seg_out, duration, words = _render_longform_segment(fact, item_dir)
-            longform_facts.append(fact)
-            longform_segments.append(str(seg_out))
-            chapters.append((cursor, fact["thumbnail_text"]))
-            all_words += [{"text": w["text"], "start": w["start"] + cursor, "end": w["end"] + cursor} for w in words]
-            cursor += duration
-            total_duration += duration
+            neue_stimme = stimme.an("psychologie")
+            fertig = [(fact, item_dir, _render_longform_segment(fact, item_dir))]
+            if neue_stimme and not stimme.an("psychologie") and longform_facts:
+                # Neue Stimme mitten im Video ausgefallen: alle Teile mit der bisherigen Stimme neu, damit sie nicht wechselt
+                print("  Frühere Teile werden mit der bisherigen Stimme neu erstellt ...")
+                alt = [(f, d, _render_longform_segment(f, d)) for f, d in zip(longform_facts, longform_dirs)]
+                fertig = alt + fertig
+                longform_facts, longform_segments, longform_dirs, all_words = [], [], [], []
+                chapters, cursor, total_duration = [(0.0, "Intro")], intro_duration, 0.0
+            for f, d, (seg_out, duration, words) in fertig:
+                longform_facts.append(f)
+                longform_dirs.append(d)
+                longform_segments.append(str(seg_out))
+                chapters.append((cursor, f["thumbnail_text"]))
+                all_words += [{"text": w["text"], "start": w["start"] + cursor, "end": w["end"] + cursor} for w in words]
+                cursor += duration
+                total_duration += duration
 
         batch_size = 3  # bei Nachgenerieren kleinere Haeppchen
 

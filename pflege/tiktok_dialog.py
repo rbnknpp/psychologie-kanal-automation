@@ -109,10 +109,12 @@ def build_audio(lines, wd, sr=24000):
     """Jede Zeile einzeln sprechen, mit kurzer Pause aneinanderhängen. Liefert Zeiten je Zeile und Wort."""
     parts, t = [], 0.35
     parts.append(np.zeros(int(sr * t), np.int16))
+    from tts import stimme
+    neu = stimme.versuche_alle([(ln["say"], ln["wer"], wd / f"n{i:02d}.wav") for i, ln in enumerate(lines)])
     for i, ln in enumerate(lines):
         c = CAST[ln["wer"]]
-        mp3 = wd / f"l{i:02d}.mp3"
-        words = tts_line(ln["say"], c["voice"], c["rate"], c["pitch"], mp3)
+        mp3 = wd / (f"n{i:02d}.wav" if neu else f"l{i:02d}.mp3")
+        words = [] if neu else tts_line(ln["say"], c["voice"], c["rate"], c["pitch"], mp3)
         a = pcm(mp3, sr)
         ln["t0"], ln["t1"] = t, t + len(a) / sr
         ln["words"] = [(t + s, t + e, w) for s, e, w in words]

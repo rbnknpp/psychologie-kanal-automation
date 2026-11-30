@@ -564,7 +564,13 @@ def halo():
 
 
 # ---------------------------------------------------------------- Stimme
-def tts(text, mp3):
+def tts(text, mp3, profil="becker"):
+    from tts import stimme
+    wav = Path(mp3).with_suffix(".neu.wav")
+    neu = stimme.versuche_mit_worten(text, profil, wav)
+    if neu:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ar", "24000", "-ac", "1", "-b:a", "128k", str(mp3)], check=True)
+        return neu[0]
     import edge_tts
 
     async def go():

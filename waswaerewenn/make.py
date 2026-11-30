@@ -111,7 +111,7 @@ def frame_from(big, z, cx, cy):
 def render(ep, wd):
     wd.mkdir(parents=True, exist_ok=True)
     scenes = ep["szenen"]
-    words = tts(" ".join(s["say"].strip() for s in scenes), wd / "voice.mp3")
+    words = tts(" ".join(s["say"].strip() for s in scenes), wd / "voice.mp3", "waswaerewenn")
     align(scenes, words)
     total = scenes[-1]["t1"] + 1.2
     # Bilder laden (gleich = vorheriges Bild weiterführen)
