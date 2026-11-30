@@ -9,6 +9,11 @@ on:
         type: choice
         options: [wortzeiten, videos]
         default: wortzeiten
+      bereich:
+        description: "Nur bei videos"
+        type: choice
+        options: [alle, psychologie, waswaerewenn, hypnose, pflege]
+        default: alle
 
 permissions:
   contents: read
@@ -43,7 +48,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        bereich: [psychologie, waswaerewenn, hypnose, pflege]
+        bereich: ${{ fromJSON(inputs.bereich == 'alle' && '["psychologie","waswaerewenn","hypnose","pflege"]' || format('["{0}"]', inputs.bereich)) }}
     env:
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8

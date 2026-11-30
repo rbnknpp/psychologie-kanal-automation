@@ -10,7 +10,7 @@ import requests
 from tts import stimme as S
 
 UPLOAD = "https://kfiiaqjzzwwacthzrcut.supabase.co/functions/v1/gaming-upload"
-OUT = Path("output/stimmen_test")
+OUT = Path("output/stimmen_test").resolve()   # wie im echten Lauf: vollständiger Pfad
 
 PSY = ("Kennst du das? Du liegst nachts im Bett, und plötzlich fällt dir diese eine peinliche Situation wieder ein. Sie ist zehn Jahre her. "
        "Trotzdem schlägt dein Herz schneller, als wäre sie gerade erst passiert. Dein Gehirn merkt sich unangenehme Momente besonders gut. "
