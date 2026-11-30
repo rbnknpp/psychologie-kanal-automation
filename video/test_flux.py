@@ -4,6 +4,7 @@ import base64
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -20,20 +21,24 @@ from video.look_beispiele import AUDIO, SZENEN, TITEL, hochladen
 
 BILDER_URL = "https://kfiiaqjzzwwacthzrcut.supabase.co/functions/v1/site-bilder"
 MODELLE = {"4b": "@cf/black-forest-labs/flux-2-klein-4b", "9b": "@cf/black-forest-labs/flux-2-klein-9b"}
-zeiten = []
+zeiten, versuche = [], []      # versuche: je Abruf „Status Sekunden“, steht am Ende als Hinweis am Lauf
 
 
 def hole(prompt, modell, w, h):
-    for n in range(3):
+    for n in range(6):
+        t = time.time()
         try:
-            t = time.time()
-            r = requests.post(BILDER_URL, json={"prompt": prompt[:1900], "model": MODELLE[modell], "width": w, "height": h},
-                              headers={"x-pflege-token": os.environ["PFLEGE_UPLOAD_TOKEN"].strip()}, timeout=180).json()
+            antwort = requests.post(BILDER_URL, json={"prompt": prompt[:1900], "model": MODELLE[modell], "width": w, "height": h},
+                              headers={"x-pflege-token": os.environ["PFLEGE_UPLOAD_TOKEN"].strip()}, timeout=180)
+            r = antwort.json()
+            code = re.search(r'"code":\s*(\d+)', str(r.get("error", "")))
+            versuche.append(f"{antwort.status_code}{'/' + code.group(1) if code else ''} {time.time() - t:.0f}s")
             if "b64" in r:
                 zeiten.append(time.time() - t)
                 return Image.open(io.BytesIO(base64.b64decode(r["b64"]))).convert("RGB")
             print("  Bild-Fehler:", str(r)[:250])
         except Exception as e:  # noqa: BLE001
+            versuche.append(f"{type(e).__name__} {time.time() - t:.0f}s")
             print("  Bild-Fehler:", type(e).__name__)
         time.sleep(5 * (n + 1))
     raise SystemExit("Bild konnte nicht erstellt werden")
@@ -109,4 +114,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        print("::notice::Bildabrufe: " + ", ".join(versuche))
