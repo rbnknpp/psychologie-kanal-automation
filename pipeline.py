@@ -48,6 +48,16 @@ def _cross_link_line() -> str:
     return f"{config.BOOK_LINE}\n\n{config.SLEEP_LINK_TEXT}: {config.SLEEP_LINK_URL}"
 
 
+def _plan_optik(i: int, day: datetime.date) -> str:
+    """Optik-Test: Wechsel im Zwei-Tage-Takt. Der Abo-Test wechselt taeglich ((i + Tag) % 2) - so kommt in je
+    4 Tagen pro Uhrzeit jede Kombination aus Optik und Abo-Aufruf genau einmal vor (keine Vermischung)."""
+    if not getattr(config, "SHORTS_AI_SCENES", True):
+        return "stock"
+    if not getattr(config, "SHORTS_OPTIK_TEST", False):
+        return "animiert"
+    return "animiert" if (i + day.toordinal() // 2) % 2 == 0 else "stock"
+
+
 def _render_short(fact, item_dir):
     audio_path = item_dir / "audio.mp3"
     alignment = synthesize(fact["script"], str(audio_path))
@@ -58,12 +68,15 @@ def _render_short(fact, item_dir):
 
     # Robin 25.11.2026: animierte KI-Szenenbilder (wie „Was wäre wenn“) statt Pexels; Pexels nur als Ersatz
     bg = None
-    if getattr(config, "SHORTS_AI_SCENES", True) and fact.get("image_prompts"):
+    if fact.get("optik_plan", "animiert") == "animiert" and fact.get("image_prompts"):
         try:
             scene = build_scene_video(fact["image_prompts"][:7], duration, item_dir / "scenes.mp4")
             bg = [scene] if scene else None
         except Exception as e:  # noqa: BLE001
             print(f"  Animierte Szenen fehlgeschlagen ({str(e)[:160]}) - nehme Stockvideos")
+    # Tatsaechlich benutzte Optik merken (bei Bild-Ausfall wird aus "animiert" ein Stock-Short)
+    fact["optik"] = "animiert" if bg else "stock"
+    print(f"  Optik: {fact['optik']} (geplant: {fact.get('optik_plan', 'animiert')})")
     if not bg:
         bg = fetch_clips(
             fact["search_keywords"], orientation="portrait",
@@ -212,6 +225,7 @@ def run(shorts_n: int = None, skip_longform: bool = False):
         fact["abo_aufruf"] = bool(getattr(config, "SUBSCRIBE_TEST", False)) and (i + datetime.date.today().toordinal()) % 2 == 0
         if fact["abo_aufruf"]:
             fact["script"] = f"{fact['script'].rstrip()} {config.SUBSCRIBE_LINES[i % len(config.SUBSCRIBE_LINES)]}"
+        fact["optik_plan"] = _plan_optik(i, datetime.date.today())
         item_dir = shorts_dir / f"{i:02d}-{_slugify(fact['title'])}"
         item_dir.mkdir(parents=True, exist_ok=True)
         (item_dir / "fact.json").write_text(json.dumps(fact, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -220,7 +234,7 @@ def run(shorts_n: int = None, skip_longform: bool = False):
         manifest.append({
             "title": fact["title"],
             "description": f"{fact['description']}\n\n{_cross_link_line()}\n\n#Shorts",
-            "tags": fact["tags"],
+            "tags": [config.OPTIK_TAGS[fact["optik"]]] + fact["tags"],  # zuerst, damit der Tag nie gekuerzt wird
             "is_short": True,
             "video_path": str(short_out),
             "thumbnail_path": str(thumb_out),

@@ -1,5 +1,30 @@
 """Baut ein .ass Untertitel-File aus Wort-Timestamps der TTS-Engine."""
+import os
+
+from PIL import ImageFont
+
 import config
+
+SIDE_MARGIN = 60  # Pixel links/rechts (Stil-Rand 40 + Kontur)
+# Arial bzw. auf Linux die gleich breite Liberation Sans
+_MEASURE_FONTS = ("C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
+
+
+def _measure_font():
+    for p in _MEASURE_FONTS:
+        if os.path.exists(p):
+            return ImageFont.truetype(p, 100)
+    return None
+
+
+def _fit_size(text: str, font_size: int, width: int, font) -> int:
+    """Umbrochen wird nur an Leerzeichen: passt das laengste Wort nicht in die Breite, Schrift verkleinern
+    (30.11.2026: "SELBSTBERUHIGUNGSGESTE" war an beiden Raendern abgeschnitten)."""
+    if font is None or not text.strip():
+        return font_size
+    longest = max(font.getlength(w) for w in text.split()) * font_size / 100
+    room = width - 2 * SIDE_MARGIN
+    return font_size if longest <= room else max(30, int(font_size * room / longest))
 
 
 def _chunk_words(words: list[dict], size: int) -> list[dict]:
@@ -62,8 +87,12 @@ def build_ass(
     )
 
     lines = [header]
+    font = _measure_font()
     for c in chunks:
         text = c["text"].upper().replace("\n", " ")
+        size = _fit_size(text, font_size, width, font)
+        if size != font_size:
+            text = "{\\fs" + str(size) + "}" + text
         lines.append(
             f"Dialogue: 0,{_fmt_time(c['start'])},{_fmt_time(c['end'])},Default,,0,0,0,,{text}\n"
         )

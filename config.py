@@ -127,6 +127,12 @@ LONGFORM_MODE = "themen"
 LONGFORM_WEEKDAYS = [2, 5]
 # Shorts-Hintergrund: animierte KI-Szenenbilder (video/ai_scenes.py) statt Pexels-Stockvideos. False = wieder Pexels.
 SHORTS_AI_SCENES = True
+# Optik-Test ab 01.12.2026 (Robin 30.11.: "setz alles um"): animiert und Stockvideo im Wechsel, gleiche Skriptlaenge.
+# Vorher/nachher bei gleichem Alter (Median Tag 2): 77 (09.-25.11., Stock) gegen 34 (ab 26.11., animiert + kuerzer) -
+# beides war gleichzeitig geaendert, darum jetzt sauber getrennt. False = alle Shorts nach SHORTS_AI_SCENES.
+# Die tatsaechlich benutzte Optik steht als erster YouTube-Tag im Video (OPTIK_TAGS) und in fact_history.json.
+SHORTS_OPTIK_TEST = True
+OPTIK_TAGS = {"animiert": "animierte fakten", "stock": "fakten im video"}
 LONGFORM_SKIP_ON_HYPNOSIS_DAYS = True
 RAIN_TOTAL_SECONDS = 3 * 60 * 60
 # Einmal pro Woche eine 8-Std-Version (Robin 23.10.2026): laeuft die ganze Nacht durch und bringt

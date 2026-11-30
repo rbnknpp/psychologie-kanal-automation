@@ -51,9 +51,9 @@ Pro Fakt:
 - "hook": der allererste gesprochene Satz (max 9 Woerter), muss in der ersten Sekunde fesseln: direkt mit der ueberraschenden Aussage oder einer Du-Situation starten, keine Einleitung wie "Wusstest du" oder "Heute".
   Wenn es der Fakt hergibt, steckt im Hook eine konkrete Zahl (Sekunden, Zentimeter, Prozent, Anzahl),
   z.B. "3 Zentimeter entscheiden, ob du dich wohlfuehlst" (Robin 02.11.2026: Zahlen-Hooks laufen am besten)
-- "script": der komplette gesprochene Text (inkl. hook am Anfang), 130-160 Woerter (Ziel: 45-58 Sekunden, nie ueber 60).
-  Robin 25.11.2026 aus den Kanal-Zahlen: die Top-Shorts (900-1.000 Aufrufe) waren 53-64 s lang, die Flops 66-76 s -
-  also knapp und dicht, jeder Satz bringt etwas Neues, kein Fuelltext,
+- "script": der komplette gesprochene Text (inkl. hook am Anfang), 170-205 Woerter (Ziel: 60-75 Sekunden).
+  30.11.2026: zurueck auf die alte Laenge. Die Kuerzung vom 25.11. beruhte auf zu wenigen Videos; bei gleichem Alter
+  hingen Laenge und Aufrufe vom 09.-25.11. nicht zusammen (51 Shorts, Korrelation 0,01). Jeder Satz bringt etwas Neues,
   natuerliche gesprochene Sprache, kurze Saetze, endet mit einem einpraegsamen Schlusssatz,
   der inhaltlich wieder zum Hook passt, sodass das Video beim Wiederholen nahtlos weiterlaeuft
   (kein "abonniere" o.ae. - ein Abo-Aufruf wird bei einem Teil der Shorts automatisch angehaengt). Ein einziger Absatz, keine
