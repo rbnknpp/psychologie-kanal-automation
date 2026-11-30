@@ -13,7 +13,10 @@
   "pflegegrad-beantragen": 1,
   "grundpflege-bett": 1,
   "hoeherstufung": 1,
-  "berichte-schreiben": 1
+  "berichte-schreiben": 1,
+  "md-begutachtung": 1,
+  "entlastung": 1,
+  "transfer": 1
  },
  "themen": [
   {
@@ -141,6 +144,27 @@
    "slug": "berichte-schreiben",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-11-29"
+  },
+  {
+   "thema": "MD-Begutachtung vorbereiten: So zeigen Sie den Alltag",
+   "reihe": "angehoerige",
+   "slug": "md-begutachtung",
+   "url": "https://pflege-mit-plan.com/ratgeber/md-begutachtung-vorbereiten",
+   "datum": "2026-11-30"
+  },
+  {
+   "thema": "Überlastet? So entlasten Sie sich als pflegende Angehörige",
+   "reihe": "angehoerige",
+   "slug": "entlastung",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegende-angehoerige-entlasten",
+   "datum": "2026-11-30"
+  },
+  {
+   "thema": "Transfer Bett–Rollstuhl: So klappt's sicher",
+   "reihe": "azubi",
+   "slug": "transfer",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-11-30"
   }
  ]
 }
