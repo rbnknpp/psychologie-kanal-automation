@@ -1,46 +1,4 @@
 {
- "Warum dir ein fremder Hund sympathischer vorkommt als ein fremder Mensch": {
-  "title": "Warum dir ein fremder Hund sympathischer vorkommt als ein fremder Mensch",
-  "hook": "Ein fremder Hund wirkt auf dich sofort vertrauenswürdiger als ein fremder Mensch.",
-  "tags": [
-   "psychologie",
-   "hunde",
-   "vertrauen",
-   "körpersprache",
-   "sozialpsychologie",
-   "gehirn fakten",
-   "alltagspsychologie",
-   "emotionen"
-  ]
- },
- "Dein Gehirn braucht nur eine Farbe, um deine Stimmung zu drehen": {
-  "title": "Dein Gehirn braucht nur eine Farbe, um deine Stimmung zu drehen",
-  "hook": "Eine einzige Farbe im Raum kann deine Stimmung messbar verändern.",
-  "tags": [
-   "psychologie",
-   "farbpsychologie",
-   "emotionen",
-   "gehirn fakten",
-   "stimmung",
-   "wahrnehmung",
-   "alltagspsychologie",
-   "farben"
-  ]
- },
- "Kennst du das? Du gehst schneller, wenn dich jemand beobachtet": {
-  "title": "Kennst du das? Du gehst schneller, wenn dich jemand beobachtet",
-  "hook": "Allein das Gefühl beobachtet zu werden lässt dich automatisch schneller gehen.",
-  "tags": [
-   "psychologie",
-   "verhalten",
-   "sozialpsychologie",
-   "gehirn fakten",
-   "beobachtung",
-   "alltagspsychologie",
-   "wahrnehmung",
-   "evolution"
-  ]
- },
  "Dein Gehirn hält laute Stimmen automatisch für kompetenter": {
   "title": "Dein Gehirn hält laute Stimmen automatisch für kompetenter",
   "hook": "Eine lautere Stimme wirkt auf dich automatisch kompetenter, ganz ohne Grund.",
@@ -6140,5 +6098,59 @@
    "kommunikation"
   ],
   "abo_aufruf": true
+ },
+ "Warum du beim Zweifeln an einem Plan mit dem Fuß wippst": {
+  "title": "Warum du beim Zweifeln an einem Plan mit dem Fuß wippst",
+  "hook": "Dein Fuß wippt, bevor dein Mund 'Ja klar' sagt.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nonverbale kommunikation",
+   "fuß",
+   "unsicherheit",
+   "gestik",
+   "alltagspsychologie",
+   "body language",
+   "erster eindruck",
+   "zweifel"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum deine Fingerspitzen sich beim Nachdenken berühren": {
+  "title": "Warum deine Fingerspitzen sich beim Nachdenken berühren",
+  "hook": "Deine Fingerspitzen berühren sich, wenn du dir sicher bist.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "gestik",
+   "steepling",
+   "nonverbale kommunikation",
+   "hände",
+   "selbstbewusstsein",
+   "überzeugung",
+   "verhandlung",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Gehirn merkt, wenn ein Nicken nicht zum Gesagten passt": {
+  "title": "Dein Gehirn merkt, wenn ein Nicken nicht zum Gesagten passt",
+  "hook": "Ein Nicken zur falschen Zeit wirkt sofort unglaubwürdig.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nicken",
+   "kopfbewegung",
+   "kommunikation",
+   "widerspruch",
+   "nonverbale kommunikation",
+   "erster eindruck",
+   "gesprächspsychologie",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
  }
 }
