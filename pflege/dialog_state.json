@@ -16,7 +16,10 @@
   "berichte-schreiben": 1,
   "md-begutachtung": 1,
   "entlastung": 1,
-  "transfer": 1
+  "transfer": 1,
+  "badumbau": 1,
+  "module": 1,
+  "inkontinenz": 1
  },
  "themen": [
   {
@@ -165,6 +168,30 @@
    "slug": "transfer",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-11-30"
+  },
+  {
+   "thema": "Badumbau: Zuschuss der Pflegekasse richtig beantragen",
+   "reihe": "angehoerige",
+   "slug": "badumbau",
+   "url": "https://pflege-mit-plan.com/badumbau-pflegekasse",
+   "datum": "2026-12-01",
+   "folgen": true
+  },
+  {
+   "thema": "Die 6 Module der Begutachtung einfach erklärt",
+   "reihe": "angehoerige",
+   "slug": "module",
+   "url": "https://pflege-mit-plan.com/pflegegrad-rechner",
+   "datum": "2026-12-01",
+   "folgen": true
+  },
+  {
+   "thema": "Inkontinenz: Formen und Versorgung für Pflege-Azubis",
+   "reihe": "azubi",
+   "slug": "inkontinenz",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-01",
+   "folgen": true
   }
  ]
 }
