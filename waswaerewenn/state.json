@@ -44,6 +44,11 @@
    "thema": "Was wäre, wenn du so klein wärst wie eine Ameise?",
    "datei": "009_was_waere_wenn_du_so_klein_waerst_wie_ei.json",
    "datum": "2026-11-29"
+  },
+  {
+   "thema": "Was wäre, wenn die Sonne für eine Woche ausgeht?",
+   "datei": "010_was_waere_wenn_die_sonne_fuer_eine_woche.json",
+   "datum": "2026-12-01"
   }
  ]
 }
