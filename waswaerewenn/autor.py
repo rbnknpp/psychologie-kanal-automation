@@ -69,11 +69,12 @@ def next_episode():
     facts = "".join(parts)
     # 2) Skript
     last = ""
-    for attempt in range(3):
+    auftrag = [{"role": "user", "content": f"{hint}\n\nFaktenblatt:\n{facts}\n\n{FORMAT}"}]
+    dialog = auftrag
+    for attempt in range(4):
         # Skript ist reines Schreiben: ohne Denkphase, damit das Token-Budget fürs JSON reicht
         with client.messages.stream(model=config.ANTHROPIC_MODEL, max_tokens=48000, system=SYSTEM,
-                                    thinking={"type": "disabled"}, messages=[{
-                "role": "user", "content": f"{hint}\n\nFaktenblatt:\n{facts}\n\n{FORMAT}"}]) as s:
+                                    thinking={"type": "disabled"}, messages=dialog) as s:
             msg = s.get_final_message()
         last = "".join(b.text for b in msg.content if b.type == "text")
         print(f"  Antwort: stop={msg.stop_reason}, {len(last)} Zeichen, Ausgabe-Tokens {msg.usage.output_tokens}")
@@ -82,7 +83,14 @@ def next_episode():
             words = sum(len(x["say"].split()) for x in ep["szenen"])
             print(f"Skript: {ep['titel']} – {len(ep['szenen'])} Szenen, {words} Wörter")
             if words < 1150:
-                print("  zu kurz, neuer Versuch")
+                # 01.12.2026: Dreimal neu schreiben blieb dreimal zu kurz (929-1033 Wörter). Darum das Skript gezielt ausbauen.
+                print("  zu kurz, wird ausgebaut")
+                dialog = auftrag + [{"role": "assistant", "content": last}, {"role": "user", "content": (
+                    f"Dein Skript hat erst {words} gesprochene Wörter in {len(ep['szenen'])} Szenen. Pflicht sind 1250-1450 Wörter "
+                    f"in 85-110 Szenen. Es fehlen also mindestens {1300 - words} Wörter. Behalte den roten Faden und baue die Kapitel "
+                    "mit weiteren belegten Fakten aus dem Faktenblatt und deren Folgen im Alltag aus. Keine Füllsätze, keine "
+                    "Wiederholungen, keine neuen Zahlen ohne Beleg. Passe die Szenen-Nummern in shorts an. "
+                    "Gib wieder NUR das vollständige JSON-Objekt zurück.")}]
                 continue
             ep["figur"] = FIGUR
             slug = re.sub(r"[^a-z0-9]+", "_", (thema or ep["titel"]).lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss"))[:40].strip("_")
@@ -93,4 +101,5 @@ def next_episode():
             return path
         except Exception as e:  # noqa: BLE001
             print("  JSON-Fehler:", e)
+            dialog = auftrag
     raise RuntimeError(f"keine gültige Folge: {last[-300:]}")

@@ -27,10 +27,10 @@ def klein(path):
              "-preset", "slow", "-profile:v", "high", "-b:v", f"{kbit}k", "-g", "30", "-keyint_min", "30",
              "-sc_threshold", "0", "-flags", "+cgop", "-pix_fmt", "yuv420p"]
     with tempfile.TemporaryDirectory() as tmp:
-        log = ["-passlogfile", str(Path(tmp) / "p")]
+        log = ["-passlogfile:v", str(Path(tmp) / "p")]
         kopf = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(path)]
-        subprocess.run([*kopf, *video, "-pass", "1", *log, "-an", "-f", "null", "-"], check=True)
-        subprocess.run([*kopf, *video, "-pass", "2", *log, "-map", "0:a:0", "-af", "apad", "-c:a", "aac",
+        subprocess.run([*kopf, *video, "-pass:v", "1", *log, "-an", "-f", "null", "-"], check=True)
+        subprocess.run([*kopf, *video, "-pass:v", "2", *log, "-map", "0:a:0", "-af", "apad", "-c:a", "aac",
                         "-b:a", f"{TON_KBIT}k", "-ar", "48000", "-ac", "2", "-t", f"{dauer:.3f}",
                         "-movflags", "+faststart", str(out)], check=True)
     mb, vd, ad = out.stat().st_size / 1e6, _dauer(out, "v:0"), _dauer(out, "a:0")
