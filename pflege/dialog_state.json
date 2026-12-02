@@ -19,7 +19,9 @@
   "transfer": 1,
   "badumbau": 1,
   "module": 1,
-  "inkontinenz": 1
+  "inkontinenz": 1,
+  "rente": 1,
+  "fachbegriffe": 1
  },
  "themen": [
   {
@@ -192,6 +194,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-01",
    "folgen": true
+  },
+  {
+   "thema": "BARMER: Pflegereform-Entwurf braucht Nachbesserung",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.barmer.de/presse/infothek/studien-und-reporte/pflegereport/barmer-pflegereport-2026-1539120",
+   "datum": "2026-12-02",
+   "folgen": false
+  },
+  {
+   "thema": "Rentenpunkte für pflegende Angehörige: Voraussetzungen",
+   "reihe": "angehoerige",
+   "slug": "rente",
+   "url": "https://pflege-mit-plan.com/ratgeber/rente-fuer-pflegende-angehoerige",
+   "datum": "2026-12-02",
+   "folgen": false
+  },
+  {
+   "thema": "Pflege-Prüfung: Fachbegriffe, die immer drankommen",
+   "reihe": "azubi",
+   "slug": "fachbegriffe",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-02",
+   "folgen": false
   }
  ]
 }

@@ -47,7 +47,8 @@
   "biografiearbeit": 1,
   "entlastungsbetrag": 1,
   "kontraktur": 1,
-  "an-auskleiden": 1
+  "an-auskleiden": 1,
+  "ausscheidung": 1
  },
  "titles": [
   "pflegegrad-beantragen|Pflegegrad beantragen in 4 Schritten – so gehen Sie vor",
@@ -100,6 +101,7 @@
   "krankenhaus-entlassung|Krankenhausentlassung: Warum „Es wird schon klappen“ gefährlich ist",
   "pflegegeld-sachleistung|Pflegegeld oder Pflegedienst: Die Entscheidung, die viele falsch angehen",
   "pflegekurs|Pflegekurs für Angehörige: Was steckt wirklich dahinter? (Teil 1/3)",
-  "an-auskleiden|An- und Auskleiden bei Halbseitenlähmung – Teil 1: Das solltest du wissen"
+  "an-auskleiden|An- und Auskleiden bei Halbseitenlähmung – Teil 1: Das solltest du wissen",
+  "ausscheidung|Ausscheidungen beobachten: Urin und Stuhl richtig einschätzen (Teil 1/3)"
  ]
 }
