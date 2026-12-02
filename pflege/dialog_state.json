@@ -21,7 +21,9 @@
   "module": 1,
   "inkontinenz": 1,
   "rente": 1,
-  "fachbegriffe": 1
+  "fachbegriffe": 1,
+  "pflegegeld-sachleistung": 1,
+  "aspiration": 1
  },
  "themen": [
   {
@@ -215,6 +217,30 @@
    "thema": "Pflege-Prüfung: Fachbegriffe, die immer drankommen",
    "reihe": "azubi",
    "slug": "fachbegriffe",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-02",
+   "folgen": false
+  },
+  {
+   "thema": "Personalmangel in Kliniken: Was das DKG-Monitoring zeigt",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.dkgev.de/fileadmin/Mediapool/1_DKG/1.7_Presse/1.7.1_Pressemitteilungen/2026/Fachkra__ftemonitoring_2026.pdf",
+   "datum": "2026-12-02",
+   "folgen": false
+  },
+  {
+   "thema": "Pflegegeld, Pflegedienst oder Kombination?",
+   "reihe": "angehoerige",
+   "slug": "pflegegeld-sachleistung",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegegeld-oder-pflegedienst",
+   "datum": "2026-12-02",
+   "folgen": false
+  },
+  {
+   "thema": "Aspirationsprophylaxe: So füttert und lagerst du richtig",
+   "reihe": "azubi",
+   "slug": "aspiration",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-02",
    "folgen": false
