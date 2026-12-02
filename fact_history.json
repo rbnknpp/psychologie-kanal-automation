@@ -1,46 +1,4 @@
 {
- "Warum dir ein Fremder im Fahrstuhl unangenehmer ist als auf der Straße": {
-  "title": "Warum dir ein Fremder im Fahrstuhl unangenehmer ist als auf der Straße",
-  "hook": "Im Fahrstuhl wird dir Nähe zu Fremden plötzlich unangenehm.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "persönlicher raum",
-   "sozialpsychologie",
-   "fahrstuhl",
-   "nähe",
-   "alltagspsychologie",
-   "verhaltensforschung"
-  ]
- },
- "Dein Gehirn braucht ein Vorbild, um neue Gewohnheiten zu lernen": {
-  "title": "Dein Gehirn braucht ein Vorbild, um neue Gewohnheiten zu lernen",
-  "hook": "Du übernimmst Gewohnheiten schneller, wenn du jemanden dabei siehst.",
-  "tags": [
-   "psychologie",
-   "gewohnheiten",
-   "spiegelneuronen",
-   "gehirn fakten",
-   "verhaltenspsychologie",
-   "motivation",
-   "soziales lernen",
-   "alltagspsychologie"
-  ]
- },
- "Warum du nach einem Streit zuerst schweigst, bevor du antwortest": {
-  "title": "Warum du nach einem Streit zuerst schweigst, bevor du antwortest",
-  "hook": "Nach einem Streit braucht dein Gehirn erst eine kurze Zwangspause.",
-  "tags": [
-   "psychologie",
-   "streit",
-   "emotionen",
-   "stress",
-   "beziehungen",
-   "gehirn fakten",
-   "konflikt",
-   "verhaltenspsychologie"
-  ]
- },
  "Dein Gehirn bewertet dieselbe Nachricht anders, je nachdem woher sie kommt": {
   "title": "Dein Gehirn bewertet dieselbe Nachricht anders, je nachdem woher sie kommt",
   "hook": "Dieselbe Nachricht wirkt völlig anders, je nachdem wer sie sendet.",
@@ -6184,5 +6142,59 @@
   ],
   "abo_aufruf": false,
   "optik": null
+ },
+ "Warum deine Augen beim Flirten öfter zur Seite blinzeln als sonst": {
+  "title": "Warum deine Augen beim Flirten öfter zur Seite blinzeln als sonst",
+  "hook": "Dein Blick flackert zur Seite, bevor du es merkst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "flirten",
+   "blickkontakt",
+   "nonverbale kommunikation",
+   "interesse",
+   "augenkontakt",
+   "anziehung",
+   "body language",
+   "soziale signale"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum deine Hände beim Zuhören ruhiger werden, je spannender das Gespräch ist": {
+  "title": "Warum deine Hände beim Zuhören ruhiger werden, je spannender das Gespräch ist",
+  "hook": "Deine Hände frieren förmlich ein, wenn dich etwas wirklich fesselt.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nonverbale kommunikation",
+   "zuhören",
+   "aufmerksamkeit",
+   "gehirn fakten",
+   "gesprächspsychologie",
+   "alltagspsychologie",
+   "mimik gestik",
+   "soziale signale"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum dein Oberkörper sich beim Zuhören leicht nach vorne lehnt": {
+  "title": "Warum dein Oberkörper sich beim Zuhören leicht nach vorne lehnt",
+  "hook": "Dein Oberkörper lehnt sich vor, wenn dich etwas wirklich fesselt.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "haltung",
+   "zuhören",
+   "interesse",
+   "nonverbale kommunikation",
+   "gespräch",
+   "gruppendynamik",
+   "mimik",
+   "körperhaltung"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
  }
 }
