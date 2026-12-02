@@ -1,18 +1,5 @@
 {
   "used_titles": [
-    "3 Sekunden Verzögerung verraten, wer sich noch nicht traut mitzureden",
-    "Dein Gehirn spiegelt automatisch die Lachlautstärke der Gruppe",
-    "Warum du in einer Gruppe öfter zur Mitte des Kreises stehst, wenn du dich sicher fühlst",
-    "Dein Gehirn erkennt ein erzwungenes Lächeln in der Gruppe sofort an den Augen",
-    "Warum dein Oberkörper sich in der Gruppe zur stärksten Verbindung dreht",
-    "Dein Gehirn merkt an der Pausenlänge, wer in der Gruppe das letzte Wort hat",
-    "Am Ende verrät nicht das Gespräch selbst, sondern der Raum danach, wer dazugehört hat",
-    "Warum du beim Zuhören öfter die Augenbrauen zusammenziehst, wenn du nicht verstehst",
-    "5 Zentimeter mehr Abstand verändern, wie ehrlich du wirkst",
-    "Warum ein kurzer Griff ans Handgelenk mehr Vertrauen schafft als ein Händedruck",
-    "Warum ein Schulterklopfen zwischen Fremden kürzer ausfällt als zwischen Freunden",
-    "Warum eine Hand auf dem Arm mehr Vertrauen zeigt als eine auf der Schulter",
-    "Dein Gehirn unterscheidet eine tröstende Berührung von einer höflichen in Millisekunden",
     "Warum ein Handauflegen am Rücken Nähe zeigt, die Worte nicht ausdrücken können",
     "Dein Gehirn speichert, wer dich zuletzt berührt hat, länger als wer zuletzt mit dir sprach",
     "Warum ein kurzer Griff ans Knie beim Sitzen fast nie zufällig passiert",
@@ -199,7 +186,20 @@
     "Dein Gehirn braucht nur einen Satz, um eine Stimme sympathisch zu finden",
     "Warum du beim Zweifeln an einem Plan mit dem Fuß wippst",
     "Warum deine Fingerspitzen sich beim Nachdenken berühren",
-    "Dein Gehirn merkt, wenn ein Nicken nicht zum Gesagten passt"
+    "Dein Gehirn merkt, wenn ein Nicken nicht zum Gesagten passt",
+    "Warum deine Augenbrauen beim Erkennen eines Fehlers kurz nach oben schnellen",
+    "Warum deine Pupillen bei echter Begeisterung größer werden",
+    "Dein Gehirn braucht nur einen Schritt, um Dominanz zu erkennen",
+    "Warum du beim ersten Bissen unbewusst die anderen am Tisch beobachtest",
+    "Warum entspannte Esser ihr Besteck öfter ablegen",
+    "3 Sekunden Blick zum Teller verraten, wie wohl du dich fühlst",
+    "Warum dein Esstempo sich unbewusst an die Gruppe anpasst",
+    "Dein Gehirn verrät Nervosität an kleinen Schlucken vom Glas",
+    "Warum angespannte Esser öfter kleinere Bissen nehmen",
+    "Warum dein Oberkörper sich beim Wohlfühlen leicht zum Tisch neigt",
+    "3 Sekunden Pause nach einer Frage zeigen echte Entspannung beim Essen",
+    "Warum entspannte Esser ihre Serviette seltener berühren",
+    "Am Ende verrät nicht ein Signal, sondern das Zusammenspiel beim Essen die wahre Stimmung"
   ],
   "used_topics": [],
   "used_longform_themes": [
@@ -221,6 +221,7 @@
     "Wie unbewusste Körpersignale beim Warten auf eine wichtige Nachricht oder Rückmeldung (Handy-Checks, Unruhe in den Füßen, Räuspern) zeigen, wie sehr uns das Ergebnis wirklich kümmert",
     "Wie unbewusste Körpersignale beim Stehen in Aufzügen, Warteschlangen und engen Räumen zeigen, wie Menschen instinktiv ihre persönliche Distanzzone verteidigen",
     "Wie unbewusste Körpersignale beim Präsentieren und Reden vor Gruppen (Standposition, Handgesten, Stimme) zeigen, ob jemand wirklich Autorität ausstrahlt oder innerlich unsicher ist",
-    "Wie unbewusste Körpersignale beim Begrüßen und Verabschieden (Umarmungsdauer, Klopfen auf den Rücken, Abstand beim Lösen) zeigen, wie eng eine Beziehung wirklich ist"
+    "Wie unbewusste Körpersignale beim Begrüßen und Verabschieden (Umarmungsdauer, Klopfen auf den Rücken, Abstand beim Lösen) zeigen, wie eng eine Beziehung wirklich ist",
+    "Wie unbewusste Körpersignale beim Essen in Gesellschaft (Besteck ablegen, Tempo anpassen, Blick zum Teller) zeigen, ob jemand sich entspannt fühlt oder innerlich angespannt ist"
   ]
 }

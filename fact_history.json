@@ -1,186 +1,4 @@
 {
- "Dein Gehirn hält laute Stimmen automatisch für kompetenter": {
-  "title": "Dein Gehirn hält laute Stimmen automatisch für kompetenter",
-  "hook": "Eine lautere Stimme wirkt auf dich automatisch kompetenter, ganz ohne Grund.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "kommunikation",
-   "gehirn fakten",
-   "wahrnehmung",
-   "sozialpsychologie",
-   "meeting",
-   "führung"
-  ]
- },
- "3 Sekunden – länger schaust du niemandem direkt ins Gesicht": {
-  "title": "3 Sekunden – länger schaust du niemandem direkt ins Gesicht",
-  "hook": "Länger als drei Sekunden hältst du selten direkten Blickkontakt aus.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "blickkontakt",
-   "gehirn fakten",
-   "sozialpsychologie",
-   "kommunikation",
-   "erster eindruck",
-   "emotionen"
-  ]
- },
- "Warum du beim Gähnen eines anderen fast automatisch mitgähnst": {
-  "title": "Warum du beim Gähnen eines anderen fast automatisch mitgähnst",
-  "hook": "Ein fremdes Gähnen reicht aus, damit du selbst gähnen musst.",
-  "tags": [
-   "psychologie",
-   "gähnen",
-   "empathie",
-   "gehirn fakten",
-   "verhalten",
-   "sozialpsychologie",
-   "alltagspsychologie",
-   "emotionen"
-  ]
- },
- "Dein Gehirn erinnert sich besser an Dinge, die unfertig bleiben": {
-  "title": "Dein Gehirn erinnert sich besser an Dinge, die unfertig bleiben",
-  "hook": "Eine unterbrochene Aufgabe bleibt dir länger im Kopf als eine erledigte.",
-  "tags": [
-   "psychologie",
-   "gedächtnis",
-   "zeigarnik effekt",
-   "gehirn fakten",
-   "produktivität",
-   "alltagspsychologie",
-   "erinnerung",
-   "aufgaben"
-  ]
- },
- "Die Zahl der Berührungen, die ein Baby braucht, um ruhig zu bleiben": {
-  "title": "Die Zahl der Berührungen, die ein Baby braucht, um ruhig zu bleiben",
-  "hook": "Schon wenige Sekunden Hautkontakt verändern messbar, wie ruhig ein Baby wird.",
-  "tags": [
-   "psychologie",
-   "berührung",
-   "babys",
-   "stressabbau",
-   "gehirn fakten",
-   "entwicklungspsychologie",
-   "nervensystem",
-   "vertrauen"
-  ]
- },
- "Warum dir ein Raum ohne Fenster schneller die Zeit stiehlt": {
-  "title": "Warum dir ein Raum ohne Fenster schneller die Zeit stiehlt",
-  "hook": "Ohne Tageslicht verliert dein Gehirn messbar das Gefühl für Zeit.",
-  "tags": [
-   "psychologie",
-   "zeitwahrnehmung",
-   "tageslicht",
-   "gehirn fakten",
-   "casino psychologie",
-   "alltagspsychologie",
-   "innere uhr",
-   "wahrnehmung"
-  ]
- },
- "Dein Gehirn hält Gesichter für schöner, wenn sie dir ähnlich sehen": {
-  "title": "Dein Gehirn hält Gesichter für schöner, wenn sie dir ähnlich sehen",
-  "hook": "Ein Gesicht, das deinem eigenen leicht ähnelt, findest du automatisch attraktiver.",
-  "tags": [
-   "psychologie",
-   "attraktivität",
-   "beziehungen",
-   "gehirn fakten",
-   "sozialpsychologie",
-   "anziehung",
-   "gesichtserkennung",
-   "vertrautheit"
-  ]
- },
- "Warum du beim Autofahren leiser wirst, wenn du dich auf die Straße konzentrierst": {
-  "title": "Warum du beim Autofahren leiser wirst, wenn du dich auf die Straße konzentrierst",
-  "hook": "Warum drehst du beim Einparken automatisch die Musik leiser?",
-  "tags": [
-   "psychologie",
-   "gehirn fakten",
-   "autofahren",
-   "kognitive lastverteilung",
-   "aufmerksamkeit",
-   "wahrnehmung",
-   "alltagspsychologie",
-   "fokus"
-  ]
- },
- "Dein Gehirn erfindet Erinnerungen, die nie passiert sind": {
-  "title": "Dein Gehirn erfindet Erinnerungen, die nie passiert sind",
-  "hook": "Du kannst dich an etwas erinnern, das nie passiert ist.",
-  "tags": [
-   "psychologie",
-   "gedächtnis",
-   "erinnerung",
-   "false memory",
-   "gehirn fakten",
-   "wahrnehmung",
-   "kognition",
-   "gedächtnisforschung"
-  ]
- },
- "3 Minuten Bewegung reichen, um deine Stimmung messbar zu heben": {
-  "title": "3 Minuten Bewegung reichen, um deine Stimmung messbar zu heben",
-  "hook": "Schon drei Minuten Bewegung verändern nachweislich deine Stimmung.",
-  "tags": [
-   "psychologie",
-   "bewegung",
-   "stimmung",
-   "dopamin",
-   "gehirn fakten",
-   "alltagspsychologie",
-   "wohlbefinden",
-   "spaziergang"
-  ]
- },
- "Warum du bei wichtigen Entscheidungen oft zu lange wartest": {
-  "title": "Warum du bei wichtigen Entscheidungen oft zu lange wartest",
-  "hook": "Je wichtiger eine Entscheidung, desto länger zögerst du - unnötig.",
-  "tags": [
-   "psychologie",
-   "entscheidungen",
-   "entscheidungsparalyse",
-   "gehirn fakten",
-   "stress",
-   "alltagspsychologie",
-   "zögern",
-   "verhaltenspsychologie"
-  ]
- },
- "Dein Gehirn reagiert auf Kritik wie auf echten Schmerz": {
-  "title": "Dein Gehirn reagiert auf Kritik wie auf echten Schmerz",
-  "hook": "Kritik aktiviert im Gehirn dieselben Areale wie körperlicher Schmerz.",
-  "tags": [
-   "psychologie",
-   "gehirn fakten",
-   "kritik",
-   "schmerz",
-   "emotionen",
-   "neuropsychologie",
-   "soziale zurückweisung",
-   "verhaltenspsychologie"
-  ]
- },
- "Die Zahl der Minuten, nach denen ein Gespräch wirklich beginnt": {
-  "title": "Die Zahl der Minuten, nach denen ein Gespräch wirklich beginnt",
-  "hook": "Die ersten Minuten eines Gesprächs sind fast nie das echte Gespräch.",
-  "tags": [
-   "psychologie",
-   "kommunikation",
-   "smalltalk",
-   "gespräch",
-   "sozialpsychologie",
-   "alltagspsychologie",
-   "beziehungen",
-   "gehirn fakten"
-  ]
- },
  "Warum dir ein Fremder im Fahrstuhl unangenehmer ist als auf der Straße": {
   "title": "Warum dir ein Fremder im Fahrstuhl unangenehmer ist als auf der Straße",
   "hook": "Im Fahrstuhl wird dir Nähe zu Fremden plötzlich unangenehm.",
@@ -6152,5 +5970,219 @@
   ],
   "abo_aufruf": true,
   "optik": "papierwelt"
+ },
+ "Warum deine Augenbrauen beim Erkennen eines Fehlers kurz nach oben schnellen": {
+  "title": "Warum deine Augenbrauen beim Erkennen eines Fehlers kurz nach oben schnellen",
+  "hook": "Für 0,2 Sekunden hebt sich deine Braue, bevor du reagierst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "mimik",
+   "augenbrauen",
+   "gesichtsausdruck",
+   "nonverbale kommunikation",
+   "gehirn",
+   "fehler erkennen",
+   "mikroexpression",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum deine Pupillen bei echter Begeisterung größer werden": {
+  "title": "Warum deine Pupillen bei echter Begeisterung größer werden",
+  "hook": "Deine Pupillen weiten sich, bevor du 'wow' sagst.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "pupillen",
+   "augen",
+   "nonverbale kommunikation",
+   "erster eindruck",
+   "interesse",
+   "anziehung",
+   "mimik",
+   "gehirn"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Dein Gehirn braucht nur einen Schritt, um Dominanz zu erkennen": {
+  "title": "Dein Gehirn braucht nur einen Schritt, um Dominanz zu erkennen",
+  "hook": "Ein einziger Schritt verrät, wer den Raum führt.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "dominanz",
+   "status",
+   "erster eindruck",
+   "gruppendynamik",
+   "nonverbale kommunikation",
+   "bewegung",
+   "führung",
+   "meeting"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum du beim ersten Bissen unbewusst die anderen am Tisch beobachtest": {
+  "title": "Warum du beim ersten Bissen unbewusst die anderen am Tisch beobachtest",
+  "hook": "Bevor du isst, prüft dein Blick den ganzen Tisch.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "essverhalten",
+   "nonverbale kommunikation",
+   "soziales verhalten",
+   "tischmanieren",
+   "gruppendynamik",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "Warum entspannte Esser ihr Besteck öfter ablegen": {
+  "title": "Warum entspannte Esser ihr Besteck öfter ablegen",
+  "hook": "Wie oft du das Besteck ablegst, verrät deine innere Ruhe.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "besteck",
+   "essverhalten",
+   "nonverbale kommunikation",
+   "anspannung",
+   "tischmanieren",
+   "gruppendynamik"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "3 Sekunden Blick zum Teller verraten, wie wohl du dich fühlst": {
+  "title": "3 Sekunden Blick zum Teller verraten, wie wohl du dich fühlst",
+  "hook": "3 Sekunden Blick nach unten zeigen, wie sicher du dich fühlst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "blickkontakt",
+   "essverhalten",
+   "nonverbale kommunikation",
+   "unsicherheit",
+   "soziales verhalten",
+   "tischgespräch"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "Warum dein Esstempo sich unbewusst an die Gruppe anpasst": {
+  "title": "Warum dein Esstempo sich unbewusst an die Gruppe anpasst",
+  "hook": "Dein Esstempo kopiert fast automatisch die ganze Gruppe.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "esstempo",
+   "gruppendynamik",
+   "nonverbale kommunikation",
+   "soziales verhalten",
+   "verhaltensspiegelung",
+   "tischmanieren"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "Dein Gehirn verrät Nervosität an kleinen Schlucken vom Glas": {
+  "title": "Dein Gehirn verrät Nervosität an kleinen Schlucken vom Glas",
+  "hook": "Kleine, schnelle Schlucke verraten innere Anspannung sofort.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nervosität",
+   "essverhalten",
+   "nonverbale kommunikation",
+   "trinkverhalten",
+   "soziales verhalten",
+   "tischgespräch"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "Warum angespannte Esser öfter kleinere Bissen nehmen": {
+  "title": "Warum angespannte Esser öfter kleinere Bissen nehmen",
+  "hook": "Kleinere Bissen sind oft ein Zeichen innerer Kontrolle.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "essverhalten",
+   "bissgröße",
+   "nonverbale kommunikation",
+   "anspannung",
+   "soziales verhalten",
+   "tischmanieren"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "Warum dein Oberkörper sich beim Wohlfühlen leicht zum Tisch neigt": {
+  "title": "Warum dein Oberkörper sich beim Wohlfühlen leicht zum Tisch neigt",
+  "hook": "Dein Oberkörper neigt sich vor, sobald du dich wohlfühlst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "haltung",
+   "essverhalten",
+   "nonverbale kommunikation",
+   "gruppendynamik",
+   "soziales verhalten",
+   "tischgespräch"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "3 Sekunden Pause nach einer Frage zeigen echte Entspannung beim Essen": {
+  "title": "3 Sekunden Pause nach einer Frage zeigen echte Entspannung beim Essen",
+  "hook": "3 Sekunden Kaupause zeigen, wie entspannt du antwortest.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "essverhalten",
+   "gesprächsverhalten",
+   "nonverbale kommunikation",
+   "anspannung",
+   "soziales verhalten",
+   "tischgespräch"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "Warum entspannte Esser ihre Serviette seltener berühren": {
+  "title": "Warum entspannte Esser ihre Serviette seltener berühren",
+  "hook": "Wie oft du zur Serviette greifst, verrät deine Nervosität.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "serviette",
+   "essverhalten",
+   "nonverbale kommunikation",
+   "nervosität",
+   "soziales verhalten",
+   "tischmanieren"
+  ],
+  "abo_aufruf": false,
+  "optik": null
+ },
+ "Am Ende verrät nicht ein Signal, sondern das Zusammenspiel beim Essen die wahre Stimmung": {
+  "title": "Am Ende verrät nicht ein Signal, sondern das Zusammenspiel beim Essen die wahre Stimmung",
+  "hook": "Am Ende zählt nie ein Zeichen allein beim Essen.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "essverhalten",
+   "nonverbale kommunikation",
+   "zusammenfassung",
+   "soziales verhalten",
+   "tischgespräch",
+   "gruppendynamik"
+  ],
+  "abo_aufruf": false,
+  "optik": null
  }
 }
