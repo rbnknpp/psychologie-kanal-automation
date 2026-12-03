@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "key": "rewinside",
+  "name": "Rewinside",
+  "platform": "twitch",
+  "channel": "rewinside",
+  "lang": "de",
+  "active": true,
+  "erlaubnis": {
+   "quelle": "TikTok-Video von Rewinside vom 23.11.2026 (OK zum Clippen, von Robin gespeichert)",
+   "youtube": true,
+   "bedingungen": "Streamer im Titel nennen, twitch.tv/rewinside in der Beschreibung"
+  },
+  "formats": "lustige Momente & Fails, echte Reaktionen, Chat-Interaktionen, Hype-Momente in GTA VI, starke Sprüche"
+ }
+]
