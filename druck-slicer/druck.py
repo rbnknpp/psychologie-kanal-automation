@@ -467,7 +467,7 @@ def dropbox_upload(token, path, local):
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as ex:
             text = ex.read().decode(errors="replace")[:200]
-            if ex.code not in (409, 429, 500, 503) or versuch == 5:
+            if ex.code not in (409, 429, 500, 503) or versuch == 5 or "insufficient_space" in text:
                 raise RuntimeError(f"HTTP {ex.code}: {text}") from None
             time.sleep(3 * 2 ** versuch)
 
@@ -499,8 +499,9 @@ def litho_job(a, auth, photos, opts, out, job=None):
         print(f"::add-mask::{dbx['token']}", flush=True)
         folder = dbx["folder"].rstrip("/")
         files = [(res["vorschau"], vname)]
-        for i, t in enumerate(res["teile"]):
-            files.append((t["stl"], f"{i + 1}_{os.path.basename(t['stl'])}"))
+        if opts.get("stl"):   # STL nur auf Wunsch (options.stl) – groß, zum Drucken reicht der G-Code
+            for i, t in enumerate(res["teile"]):
+                files.append((t["stl"], f"{i + 1}_{os.path.basename(t['stl'])}"))
         for g in sorted(glob.glob(os.path.join(out, "l*", "*.gcode"))):
             idx = int(os.path.basename(os.path.dirname(g))[1:])
             files.append((g, results[idx + 1]["gcode_name"]))
@@ -511,7 +512,11 @@ def litho_job(a, auth, photos, opts, out, job=None):
                 hochgeladen.append(name)
             except Exception as ex:  # noqa: BLE001
                 logs.append(f"Dropbox {name}: {ex}")
-        info_dbx = {"ordner": folder, "dateien": hochgeladen}
+                if "insufficient_space" in str(ex):
+                    logs.append("Dropbox ist voll – restliche Dateien übersprungen.")
+                    info_voll = True
+                    break
+        info_dbx = {"ordner": folder, "dateien": hochgeladen, "voll": bool(locals().get("info_voll"))}
     else:
         info_dbx = None
     info = {**opts, "produkt": res["name"], "hinweis": res["hinweis"], "dropbox": info_dbx}
