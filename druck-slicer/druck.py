@@ -169,6 +169,35 @@ def slice_model(orca, model, files, outdir):
     return p.returncode, gcodes, log
 
 
+RANGE_RE = re.compile(r"^\s*(\w+):\s*(.+?)\s+not in range \[([-\d.]+),\s*([-\d.]+)\]", re.M)
+
+
+def clamp_profiles(files, log):
+    """Orca-Release prüft Wertebereiche strenger als die Profile im main-Branch:
+    gemeldete Werte in unseren Profil-Dateien auf den erlaubten Bereich setzen."""
+    fixed = []
+    for key, _, lo, hi in RANGE_RE.findall(log):
+        lo, hi = float(lo), float(hi)
+        for p in files.values():
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+            if key not in d:
+                continue
+
+            def cl(v):
+                try:
+                    x = float(v)
+                except (TypeError, ValueError):
+                    return v
+                y = min(max(x, lo), hi)
+                return v if y == x else (str(int(y)) if y == int(y) else str(y))
+            d[key] = [cl(v) for v in d[key]] if isinstance(d[key], list) else cl(d[key])
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+            fixed.append(key)
+    return fixed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", required=True)
@@ -197,7 +226,11 @@ def main():
 
         opts = options(job.get("options"))
         files, pname = build_profiles(a.profiles, opts, a.work)
-        code, gcodes, log = slice_model(a.orca, model, files, out)
+        for _ in range(6):
+            code, gcodes, log = slice_model(a.orca, model, files, out)
+            if gcodes or not clamp_profiles(files, log):
+                break
+            print("Profilwerte angepasst, neuer Versuch", flush=True)
         if not gcodes:
             raise SystemExit(f"OrcaSlicer hat keinen G-Code erzeugt (Code {code}).\n{log[-1500:]}")
 
