@@ -1,0 +1,68 @@
+# 3D-Druck slicen (Agent-HQ, Variante A) – gehört nach .github/workflows/druck-slicen.yml im Repo aus hq_settings.druck_repo.
+# Gestartet vom HQ (SQL gh_dispatch_druck) mit job_id + einmaligem job_token. Keine Repo-Secrets nötig.
+name: druck-slicen
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id: { description: "print_jobs.id", required: true }
+      job_token: { description: "einmaliger Schlüssel des Auftrags", required: true }
+      api: { description: "URL der Edge-Funktion druck", required: true }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: druck-${{ inputs.job_id }}
+
+env:
+  ORCA_VERSION: v2.5.3
+  # OrcaSlicer-Stand mit Kobra-X-Profilen (03.12.2026)
+  PROFILE_REF: 191df926a69c2147cc6c789fb45e01eaad39aee4
+
+jobs:
+  slice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Schlüssel verbergen
+        env: { T: "${{ inputs.job_token }}" }
+        run: echo "::add-mask::$T"
+
+      - name: OrcaSlicer aus dem Cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/orca
+          key: orca-${{ env.ORCA_VERSION }}-${{ env.PROFILE_REF }}
+
+      - name: OrcaSlicer + Kobra-X-Profile laden
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/orca && cd ~/orca
+          V="${ORCA_VERSION#v}"
+          curl -fsSL -o orca.AppImage "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/${ORCA_VERSION}/OrcaSlicer_Linux_AppImage_Ubuntu2404_V${V}.AppImage"
+          chmod +x orca.AppImage && ./orca.AppImage --appimage-extract > /dev/null && rm orca.AppImage
+          git init -q profiles && cd profiles
+          git remote add origin https://github.com/OrcaSlicer/OrcaSlicer
+          git sparse-checkout set resources/profiles/Anycubic
+          git fetch -q --depth 1 --filter=blob:none origin "$PROFILE_REF" && git checkout -q FETCH_HEAD
+
+      - name: Laufzeit-Bibliotheken
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1 libegl1 libgtk-3-0t64 libwebkit2gtk-4.1-0 \
+            libgstreamer1.0-0 libgstreamer-plugins-base1.0-0 > /dev/null
+
+      - name: Slicen und ans HQ melden
+        env:
+          DRUCK_JOB_TOKEN: ${{ inputs.job_token }}
+          JOB_ID: ${{ inputs.job_id }}
+          API: ${{ inputs.api }}
+        run: |
+          case "$API" in https://*.supabase.co/functions/v1/druck) ;; *) echo "api ungültig"; exit 1 ;; esac
+          case "$JOB_ID" in ''|*[!0-9]*) echo "job_id ungültig"; exit 1 ;; esac
+          xvfb-run -a python3 druck-slicer/druck.py --api "$API" --job "$JOB_ID" \
+            --orca ~/orca/squashfs-root/AppRun --profiles ~/orca/profiles/resources/profiles/Anycubic --work "$RUNNER_TEMP/druck"
