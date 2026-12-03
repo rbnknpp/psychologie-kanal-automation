@@ -53,7 +53,7 @@ jobs:
       - name: Laufzeit-Bibliotheken
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libgl1 libegl1 libgtk-3-0t64 libwebkit2gtk-4.1-0 \
+          sudo apt-get install -y -q xvfb libgl1 libegl1 libopengl0 libglu1-mesa libgtk-3-0t64 libwebkit2gtk-4.1-0 \
             libgstreamer1.0-0 libgstreamer-plugins-base1.0-0 > /dev/null
 
       - name: Slicen und ans HQ melden
