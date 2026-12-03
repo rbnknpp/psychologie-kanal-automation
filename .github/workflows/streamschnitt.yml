@@ -15,6 +15,10 @@ on:
         description: "Anzahl Shorts (leer = SHORTS_PRO_TAG)"
         type: string
         default: ""
+      sofort:
+        description: "Ersten Short sofort öffentlich (statt geplant)"
+        type: boolean
+        default: false
       test:
         description: "Testlauf: rendern, nicht hochladen"
         type: boolean
@@ -77,7 +81,7 @@ jobs:
           printf '%s' "$YT_TOKEN" > token.json
       - name: Shorts
         if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || inputs.art != 'lang')
-        run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }}
+        run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }} ${{ inputs.sofort && '--sofort' || '' }}
       - name: Langvideo
         if: steps.chk.outputs.n != '0' && (((github.event_name == 'schedule' || inputs.art == 'auto') && env.LANGVIDEO == 'true') || inputs.art == 'lang' || inputs.art == 'beides')
         run: python -m streamschnitt.make lang ${{ inputs.test && '--test' || '' }}

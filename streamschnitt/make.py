@@ -173,6 +173,8 @@ def publish_slots(n, st=None):
 
 def yt_upload(path, title, desc, tags, publish_at=None):
     from upload.upload_video import upload
+    if publish_at is None:  # sofort öffentlich (Robin 04.12.2026: "1 Short jetzt direkt hoch")
+        return upload(str(path), title, desc, tags, privacy_status="public")
     return upload(str(path), title, desc, tags, publish_at=publish_at)
 
 
@@ -183,7 +185,7 @@ def desc_for(s, caption):
             f"#{s['key']} #streamer #twitchclips #deutsch #shorts")
 
 
-def shorts(count, test):
+def shorts(count, test, sofort=False):
     st = load_state()
     gg.WORK.mkdir(exist_ok=True)
     gg.LANG = "de"
@@ -236,8 +238,11 @@ def shorts(count, test):
                             "score": c.get("score")}
                     if not test:
                         when = slots[done].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                        if sofort and done == 0:
+                            when = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                         clip["youtube"] = yt_upload(out, ytitle, desc_for(s, c.get("caption", "")),
-                                                    [s["name"], "streamer", "twitch clips", "deutsch", "shorts"], when)
+                                                    [s["name"], "streamer", "twitch clips", "deutsch", "shorts"],
+                                                    None if (sofort and done == 0) else when)
                         clip["publish_at"] = when
                         st["uploads"].append({"id": clip["youtube"], "art": "short", "streamer": s["key"], "at": when})
                     info["clips"].append(clip)
@@ -316,13 +321,14 @@ def main():
     ap.add_argument("art", choices=["shorts", "lang"])
     ap.add_argument("--count", type=int, default=int(os.environ.get("SHORTS_PRO_TAG", "3")))
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--sofort", action="store_true", help="ersten Short sofort öffentlich statt geplant")
     a = ap.parse_args()
     import projekt
     if not a.test and not projekt.aktiv("yt-streamschnitt"):
         print("Kanal-Schalter: yt-streamschnitt ruht.")
         return
     if a.art == "shorts":
-        shorts(a.count, a.test)
+        shorts(a.count, a.test, a.sofort)
     else:
         if not a.test and dt.datetime.now(BERLIN).weekday() not in LONG_WEEKDAYS:
             print("heute kein Langvideo-Tag")
