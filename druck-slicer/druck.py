@@ -29,6 +29,14 @@ PHOTO_EXT = (".jpg", ".jpeg", ".png", ".webp")
 # Lithophan: fein, voll gefüllt, ohne Stützen/Brim (Fächer-Lamellen liegen flach)
 LITHO = {"layer": "0.12", "supports": "aus", "infill": 100, "brim": "aus"}
 STAENDER = {"layer": "0.20", "supports": "aus", "infill": 15, "brim": "auto"}
+# Weitere Lichtprodukte (lithophane.py): Druckprofil je Teil
+LITHO_TYPEN = ("rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel")
+LITHO_PROFILE = {
+    "litho_flach": (LITHO, None),
+    "litho_stehend": ({"layer": "0.12", "supports": "aus", "infill": 100, "brim": "an"}, None),
+    "litho_kugel": ({"layer": "0.16", "supports": "auto", "infill": 100, "brim": "auto"}, None),
+    "teil": (STAENDER, None),
+}
 
 
 # ---------- HQ ----------
@@ -427,6 +435,62 @@ def faecher_job(a, auth, photo, opts, out):
                             "optionen": info, "log": "\n".join(logs)[-3000:]})
 
 
+def dropbox_upload(token, path, local):
+    """Datei direkt in Robins Dropbox (Ordner kommt vom HQ, nur unter /Agent-HQ/)."""
+    arg = json.dumps({"path": path, "mode": "overwrite", "mute": True}, ensure_ascii=True)
+    with open(local, "rb") as f:
+        req = urllib.request.Request("https://content.dropboxapi.com/2/files/upload", data=f.read(), method="POST",
+                                     headers={"Authorization": f"Bearer {token}", "Content-Type": "application/octet-stream",
+                                              "Dropbox-API-Arg": arg})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.loads(r.read().decode())
+
+
+def litho_job(a, auth, photos, opts, out, job=None):
+    """Foto(s) → Lichtprodukt (lithophane.py): je Druckteil ein G-Code + Vorschau „Licht aus / Licht an“."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lithophane
+    typ = opts["typ"]
+    res = lithophane.build(typ, photos, os.path.join(a.work, "litho"), text=str(opts.get("text") or "")[:24])
+    results, logs = [], []
+    for i, t in enumerate(res["teile"]):
+        prof, _ = LITHO_PROFILE.get(t["profil"], (LITHO, None))
+        new, _p, log = slice_once(a, t["stl"], options(prof), os.path.join(a.work, f"l{i}"), os.path.join(out, f"l{i}"), orient=False)
+        logs.append(log[-600:])
+        minutes, grams = gcode_stats(new[0])
+        layer = prof["layer"]
+        fname = re.sub(r"[^\w.\-]", "_", f"{res['name']}_{i + 1}_{t['name'].split(' – ')[-1]}_PLA_{layer}mm.gcode"
+                       .replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss"))
+        results.append({"name": fname, "path": send_file(a, auth, new[0], fname), "platte": t["name"],
+                        "minutes": minutes, "grams": grams, "bytes": os.path.getsize(new[0])})
+    vname = f"{typ}_Vorschau.png"
+    results.insert(0, {"name": vname, "path": send_file(a, auth, res["vorschau"], vname),
+                       "bytes": os.path.getsize(res["vorschau"]), "vorschau": True})
+    dbx = (job or {}).get("dropbox") or {}
+    if dbx.get("token") and str(dbx.get("folder", "")).startswith("/Agent-HQ/"):
+        print(f"::add-mask::{dbx['token']}", flush=True)
+        folder = dbx["folder"].rstrip("/")
+        files = [(res["vorschau"], vname)]
+        for i, t in enumerate(res["teile"]):
+            files.append((t["stl"], f"{i + 1}_{os.path.basename(t['stl'])}"))
+        for g in sorted(glob.glob(os.path.join(out, "l*", "*.gcode"))):
+            idx = int(os.path.basename(os.path.dirname(g))[1:])
+            files.append((g, results[idx + 1]["name"]))
+        hochgeladen = []
+        for local, name in files:
+            try:
+                dropbox_upload(dbx["token"], f"{folder}/{name}", local)
+                hochgeladen.append(name)
+            except Exception as ex:  # noqa: BLE001
+                logs.append(f"Dropbox {name}: {ex}")
+        info_dbx = {"ordner": folder, "dateien": hochgeladen}
+    else:
+        info_dbx = None
+    info = {**opts, "produkt": res["name"], "hinweis": res["hinweis"], "dropbox": info_dbx}
+    call(a.api, "fertig", {**auth, "ok": True, "outputs": results, "profil": f"Lichtprodukt: {res['name']}",
+                            "optionen": info, "log": "\n".join(logs)[-3000:]})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", required=True)
@@ -455,6 +519,20 @@ def main():
             photo = os.path.join(a.work, re.sub(r"[^\w.\-]", "_", name))
             download(job["input_url"], photo)
             faecher_job(a, auth, photo, opts, out)
+            return
+        if opts.get("typ") in LITHO_TYPEN:
+            photos = []
+            if name.lower().endswith(PHOTO_EXT):
+                photo = os.path.join(a.work, re.sub(r"[^\w.\-]", "_", name))
+                download(job["input_url"], photo)
+                photos.append(photo)
+            for i, u in enumerate(job.get("extra_urls") or []):
+                p = os.path.join(a.work, f"extra_{i}.jpg")
+                download(u, p)
+                photos.append(p)
+            if not photos and opts["typ"] != "mond":
+                raise SystemExit("Für dieses Lichtprodukt wird ein Foto gebraucht (jpg/png).")
+            litho_job(a, auth, photos, opts, out, job)
             return
         if not name.lower().endswith(MODEL_EXT):
             raise SystemExit(f"Dateityp nicht unterstützt: {name}")
