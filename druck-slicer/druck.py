@@ -18,6 +18,8 @@ import os
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 
 PRINTER = "Anycubic Kobra X 0.4 nozzle"
@@ -454,11 +456,20 @@ def dropbox_upload(token, path, local):
     """Datei direkt in Robins Dropbox (Ordner kommt vom HQ, nur unter /Agent-HQ/)."""
     arg = json.dumps({"path": path, "mode": "overwrite", "mute": True}, ensure_ascii=True)
     with open(local, "rb") as f:
-        req = urllib.request.Request("https://content.dropboxapi.com/2/files/upload", data=f.read(), method="POST",
+        data = f.read()
+    # 409/429 = Schreibkonflikt (mehrere Läufe schreiben gleichzeitig in dieselbe Dropbox) → mit Pause wiederholen
+    for versuch in range(6):
+        req = urllib.request.Request("https://content.dropboxapi.com/2/files/upload", data=data, method="POST",
                                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/octet-stream",
                                               "Dropbox-API-Arg": arg})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return json.loads(r.read().decode())
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as ex:
+            text = ex.read().decode(errors="replace")[:200]
+            if ex.code not in (409, 429, 500, 503) or versuch == 5:
+                raise RuntimeError(f"HTTP {ex.code}: {text}") from None
+            time.sleep(3 * 2 ** versuch)
 
 
 def litho_job(a, auth, photos, opts, out, job=None):
