@@ -154,14 +154,16 @@ def render_short(s, vod, start, end, name, hook):
     return out, text
 
 
-def publish_slots(n):
-    """Naechste freie Uhrzeiten ab jetzt + 45 min (RFC3339 UTC)."""
+def publish_slots(n, st=None):
+    """Naechste freie Uhrzeiten ab jetzt + 45 min, schon belegte (state uploads) ausgelassen."""
     now = dt.datetime.now(BERLIN)
+    belegt = {u.get("at") for u in (st or {}).get("uploads", [])}
     res, day = [], now.date()
     while len(res) < n:
         for h in SLOTS:
             t = dt.datetime.combine(day, dt.time(h, 0), BERLIN)
-            if t > now + dt.timedelta(minutes=45) and t not in res:
+            utc = t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            if t > now + dt.timedelta(minutes=45) and t not in res and utc not in belegt:
                 res.append(t)
                 if len(res) >= n:
                     break
@@ -189,7 +191,7 @@ def shorts(count, test):
     if not sl:
         print("Keine Streamer mit belegter Erlaubnis in streamers.json – nichts zu tun.")
         return 0
-    slots = publish_slots(count)
+    slots = publish_slots(count, st)
     done = 0
     for i, s in enumerate(sl):
         need = count // len(sl) + (1 if i < count % len(sl) else 0)
