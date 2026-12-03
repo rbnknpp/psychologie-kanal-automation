@@ -1,14 +1,7 @@
 {
-  "generated_at": "2026-12-02T05:18:25.512673",
+  "generated_at": "2026-12-03T04:55:07.864396",
   "lookback_days": 10,
   "top": [
-    {
-      "video_id": "nEZoqSQ_H7Y",
-      "title": "Dein Gehirn erkennt einen unsicheren Händedruck in unter einer Sekunde",
-      "views": 198,
-      "retention": 43.8,
-      "engaged_pct": 36.4
-    },
     {
       "video_id": "FWzQCFsveVE",
       "title": "2 Zentimeter mehr Abstand verraten, ob du jemandem wirklich vertraust",
@@ -17,25 +10,11 @@
       "engaged_pct": 39.5
     },
     {
-      "video_id": "Sn2plJ9l0W4",
-      "title": "3 Sekunden Lachverzögerung verraten, ob ein Witz wirklich lustig war",
-      "views": 161,
-      "retention": 28.7,
-      "engaged_pct": 39.1
-    },
-    {
-      "video_id": "8tI5RZ6EXag",
-      "title": "Warum deine Füße beim Smalltalk zur Tür zeigen, obwohl du höflich lächelst",
-      "views": 159,
-      "retention": 32.4,
-      "engaged_pct": 35.2
-    },
-    {
       "video_id": "jCxKZ_McJFM",
       "title": "Warum dein Fuß beim Flirten in eine bestimmte Richtung zeigt",
-      "views": 137,
+      "views": 138,
       "retention": 40.5,
-      "engaged_pct": 36.5
+      "engaged_pct": 36.2
     },
     {
       "video_id": "NCKIsjajTaY",
@@ -52,34 +31,48 @@
       "engaged_pct": 31.0
     },
     {
+      "video_id": "nEZoqSQ_H7Y",
+      "title": "Dein Gehirn erkennt einen unsicheren Händedruck in unter einer Sekunde",
+      "views": 96,
+      "retention": 47.0,
+      "engaged_pct": 40.6
+    },
+    {
       "video_id": "VAohL2dRSzI",
       "title": "Warum deine Füße beim Zuhören verraten, wie sehr du gelangweilt bist",
       "views": 94,
       "retention": 34.5,
       "engaged_pct": 36.2
+    },
+    {
+      "video_id": "OPu2NIUkU5A",
+      "title": "Warum deine Augen beim Gehen durch eine Menge automatisch Gesichter suchen",
+      "views": 93,
+      "retention": 42.7,
+      "engaged_pct": 35.5
+    },
+    {
+      "video_id": "4R54gEWwl20",
+      "title": "Warum deine Stimme beim Lügen über WhatsApp-Sprachnachrichten langsamer klingt",
+      "views": 79,
+      "retention": 41.7,
+      "engaged_pct": 32.9
     }
   ],
   "flop": [
     {
+      "video_id": "8mrar0lxUi0",
+      "title": "Warum du bei einer Umarmung zuerst klopfst statt zu halten",
+      "views": 15,
+      "retention": 25.9,
+      "engaged_pct": 53.3
+    },
+    {
       "video_id": "1qOHba3QfaA",
       "title": "Warum deine Hand beim Zweifeln öfter zum Nacken wandert",
-      "views": 15,
-      "retention": 49.5,
-      "engaged_pct": 33.3
-    },
-    {
-      "video_id": "FxGrsSF9mdo",
-      "title": "Dein Gehirn hält eine aufrechte Haltung für kompetenter als ein Lächeln",
       "views": 16,
-      "retention": 19.2,
+      "retention": 41.2,
       "engaged_pct": 37.5
-    },
-    {
-      "video_id": "tRLIRfFtjQU",
-      "title": "Warum derselbe Spruch mal lustig und mal verletzend wirkt",
-      "views": 17,
-      "retention": 7.2,
-      "engaged_pct": 23.5
     },
     {
       "video_id": "IVbtUB0foJA",
@@ -89,12 +82,19 @@
       "engaged_pct": 94.4
     },
     {
-      "video_id": "VlRi93exL5s",
-      "title": "3 Sekunden Verzögerung beim Händeschütteln verraten echtes Interesse",
-      "views": 21,
-      "retention": 50.9,
-      "engaged_pct": 42.9
+      "video_id": "slZYvyP8w88",
+      "title": "Dein Gehirn braucht nur einen Satz, um eine Stimme sympathisch zu finden",
+      "views": 22,
+      "retention": 44.5,
+      "engaged_pct": 45.5
+    },
+    {
+      "video_id": "xivVllZf5tM",
+      "title": "Dein Gehirn braucht nur einen Wimpernschlag, um Sympathie zu erkennen",
+      "views": 35,
+      "retention": 27.0,
+      "engaged_pct": 54.3
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Dein Gehirn erkennt einen unsicheren Händedruck in unter einer Sekunde\" (198 Views, 43.8% Bindung, 36.4% nicht weitergewischt) | Hook: \"Ein Händedruck verrät Unsicherheit, bevor ein Wort fällt.\" | Themen: körpersprache, psychologie, händedruck, erster eindruck\n- \"2 Zentimeter mehr Abstand verraten, ob du jemandem wirklich vertraust\" (172 Views, 27.0% Bindung, 39.5% nicht weitergewischt) | Hook: \"2 Zentimeter Abstand verraten, wie sehr du vertraust.\" | Themen: körpersprache, psychologie, proxemik, vertrauen\n- \"3 Sekunden Lachverzögerung verraten, ob ein Witz wirklich lustig war\" (161 Views, 28.7% Bindung, 39.1% nicht weitergewischt) | Hook: \"3 Sekunden Verzögerung verraten ein gespieltes Lachen.\" | Themen: psychologie, körpersprache, lachen, mimik\n- \"Warum deine Füße beim Smalltalk zur Tür zeigen, obwohl du höflich lächelst\" (159 Views, 32.4% Bindung, 35.2% nicht weitergewischt) | Hook: \"Deine Füße verraten ein Gespräch, lange bevor du gehst.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, smalltalk\n- \"Warum dein Fuß beim Flirten in eine bestimmte Richtung zeigt\" (137 Views, 40.5% Bindung, 36.5% nicht weitergewischt) | Hook: \"Dein Fuß zeigt immer dahin, wo dein Interesse wirklich liegt.\" | Themen: körpersprache, psychologie, flirten, nonverbale kommunikation\n- \"Warum deine Stimme sinkt, wenn du wirklich ehrlich meinst, was du sagst\" (101 Views, 42.5% Bindung, 37.6% nicht weitergewischt) | Hook: \"Eine tiefere Stimme klingt für dein Gehirn automatisch ehrlicher.\" | Themen: psychologie, körpersprache, stimme, nonverbale kommunikation\n- \"Dein Gehirn erkennt echtes Interesse an der Richtung deiner Schuhspitzen\" (100 Views, 33.4% Bindung, 31.0% nicht weitergewischt) | Hook: \"Deine Schuhspitzen zeigen, wen du wirklich spannend findest.\" | Themen: körpersprache, psychologie, füße, gruppendynamik\n- \"Warum deine Füße beim Zuhören verraten, wie sehr du gelangweilt bist\" (94 Views, 34.5% Bindung, 36.2% nicht weitergewischt) | Hook: \"Deine Füße verraten Langeweile, bevor dein Gesicht es tut.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, fußstellung\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum deine Hand beim Zweifeln öfter zum Nacken wandert\" (15 Views, 49.5% Bindung, 33.3% nicht weitergewischt) | Hook: \"Deine Hand greift zum Nacken, wenn Stress aufkommt.\" | Themen: körpersprache, psychologie, stress, nonverbale kommunikation\n- \"Dein Gehirn hält eine aufrechte Haltung für kompetenter als ein Lächeln\" (16 Views, 19.2% Bindung, 37.5% nicht weitergewischt) | Hook: \"Eine aufrechte Haltung wirkt kompetenter als jedes Lächeln.\" | Themen: körpersprache, psychologie, haltung, kompetenz\n- \"Warum derselbe Spruch mal lustig und mal verletzend wirkt\" (17 Views, 7.2% Bindung, 23.5% nicht weitergewischt)\n- \"Warum manche Menschen beim Reden vor Gruppen automatisch ernster genommen werden\" (18 Views, 21.3% Bindung, 94.4% nicht weitergewischt)\n- \"3 Sekunden Verzögerung beim Händeschütteln verraten echtes Interesse\" (21 Views, 50.9% Bindung, 42.9% nicht weitergewischt) | Hook: \"3 Sekunden Verzögerung beim Loslassen zeigen echtes Interesse.\" | Themen: körpersprache, psychologie, händedruck, berührung"
+  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"2 Zentimeter mehr Abstand verraten, ob du jemandem wirklich vertraust\" (172 Views, 27.0% Bindung, 39.5% nicht weitergewischt) | Hook: \"2 Zentimeter Abstand verraten, wie sehr du vertraust.\" | Themen: körpersprache, psychologie, proxemik, vertrauen\n- \"Warum dein Fuß beim Flirten in eine bestimmte Richtung zeigt\" (138 Views, 40.5% Bindung, 36.2% nicht weitergewischt) | Hook: \"Dein Fuß zeigt immer dahin, wo dein Interesse wirklich liegt.\" | Themen: körpersprache, psychologie, flirten, nonverbale kommunikation\n- \"Warum deine Stimme sinkt, wenn du wirklich ehrlich meinst, was du sagst\" (101 Views, 42.5% Bindung, 37.6% nicht weitergewischt) | Hook: \"Eine tiefere Stimme klingt für dein Gehirn automatisch ehrlicher.\" | Themen: psychologie, körpersprache, stimme, nonverbale kommunikation\n- \"Dein Gehirn erkennt echtes Interesse an der Richtung deiner Schuhspitzen\" (100 Views, 33.4% Bindung, 31.0% nicht weitergewischt) | Hook: \"Deine Schuhspitzen zeigen, wen du wirklich spannend findest.\" | Themen: körpersprache, psychologie, füße, gruppendynamik\n- \"Dein Gehirn erkennt einen unsicheren Händedruck in unter einer Sekunde\" (96 Views, 47.0% Bindung, 40.6% nicht weitergewischt) | Hook: \"Ein Händedruck verrät Unsicherheit, bevor ein Wort fällt.\" | Themen: körpersprache, psychologie, händedruck, erster eindruck\n- \"Warum deine Füße beim Zuhören verraten, wie sehr du gelangweilt bist\" (94 Views, 34.5% Bindung, 36.2% nicht weitergewischt) | Hook: \"Deine Füße verraten Langeweile, bevor dein Gesicht es tut.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, fußstellung\n- \"Warum deine Augen beim Gehen durch eine Menge automatisch Gesichter suchen\" (93 Views, 42.7% Bindung, 35.5% nicht weitergewischt) | Hook: \"Dein Blick findet Gesichter in der Menge in Millisekunden.\" | Themen: psychologie, körpersprache, gesichtserkennung, gehirn\n- \"Warum deine Stimme beim Lügen über WhatsApp-Sprachnachrichten langsamer klingt\" (79 Views, 41.7% Bindung, 32.9% nicht weitergewischt) | Hook: \"Lügner sprechen in Sprachnachrichten messbar langsamer.\" | Themen: psychologie, körpersprache, lügen erkennen, stimme\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum du bei einer Umarmung zuerst klopfst statt zu halten\" (15 Views, 25.9% Bindung, 53.3% nicht weitergewischt) | Hook: \"Ein kurzes Klopfen auf den Rücken heißt oft: Lass uns loslassen.\" | Themen: körpersprache, psychologie, umarmung, nähe\n- \"Warum deine Hand beim Zweifeln öfter zum Nacken wandert\" (16 Views, 41.2% Bindung, 37.5% nicht weitergewischt) | Hook: \"Deine Hand greift zum Nacken, wenn Stress aufkommt.\" | Themen: körpersprache, psychologie, stress, nonverbale kommunikation\n- \"Warum manche Menschen beim Reden vor Gruppen automatisch ernster genommen werden\" (18 Views, 21.3% Bindung, 94.4% nicht weitergewischt)\n- \"Dein Gehirn braucht nur einen Satz, um eine Stimme sympathisch zu finden\" (22 Views, 44.5% Bindung, 45.5% nicht weitergewischt) | Hook: \"Ein einziger Satz entscheidet, ob eine Stimme dir gefällt.\" | Themen: psychologie, stimme, erster eindruck, sympathie\n- \"Dein Gehirn braucht nur einen Wimpernschlag, um Sympathie zu erkennen\" (35 Views, 27.0% Bindung, 54.3% nicht weitergewischt) | Hook: \"Dein Gehirn entscheidet in 0,2 Sekunden, ob es dich mag.\" | Themen: psychologie, erster eindruck, körpersprache, gehirn"
 }

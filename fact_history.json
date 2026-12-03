@@ -1,46 +1,4 @@
 {
- "Dein Gehirn bewertet dieselbe Nachricht anders, je nachdem woher sie kommt": {
-  "title": "Dein Gehirn bewertet dieselbe Nachricht anders, je nachdem woher sie kommt",
-  "hook": "Dieselbe Nachricht wirkt völlig anders, je nachdem wer sie sendet.",
-  "tags": [
-   "psychologie",
-   "kommunikation",
-   "wahrnehmung",
-   "beziehungen",
-   "sozialpsychologie",
-   "gehirn fakten",
-   "nachrichten",
-   "alltagspsychologie"
-  ]
- },
- "Warum dir dein eigener Name in einem lauten Raum sofort auffällt": {
-  "title": "Warum dir dein eigener Name in einem lauten Raum sofort auffällt",
-  "hook": "Stell dir vor, zehn Leute reden gleichzeitig – und trotzdem hörst du deinen Namen.",
-  "tags": [
-   "psychologie",
-   "gehirn fakten",
-   "cocktailparty effekt",
-   "aufmerksamkeit",
-   "wahrnehmung",
-   "name hören",
-   "soziale psychologie",
-   "alltag psychologie"
-  ]
- },
- "Dein Gehirn vertraut einem tiefen Lachen mehr als einem hohen": {
-  "title": "Dein Gehirn vertraut einem tiefen Lachen mehr als einem hohen",
-  "hook": "Zwei Menschen lachen über denselben Witz – einem glaubst du mehr.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "lachen",
-   "vertrauen",
-   "körpersprache",
-   "soziale wahrnehmung",
-   "gehirn fakten",
-   "stimmlage"
-  ]
- },
  "3 Sekunden – so lange brauchst du, um einen Raum emotional einzuschätzen": {
   "title": "3 Sekunden – so lange brauchst du, um einen Raum emotional einzuschätzen",
   "hook": "Du betrittst einen Raum und weißt sofort, ob die Stimmung kippt.",
@@ -6195,6 +6153,58 @@
    "körperhaltung"
   ],
   "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum deine Augenbrauen beim Lügen kurz verschwinden": {
+  "title": "Warum deine Augenbrauen beim Lügen kurz verschwinden",
+  "hook": "Beim Lügen entspannt sich oft genau ein Muskel zu früh.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "mimik",
+   "lügen erkennen",
+   "nonverbale kommunikation",
+   "augenbrauen",
+   "gesichtsausdruck",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "3 Zentimeter Kopfneigung verraten echtes Mitgefühl": {
+  "title": "3 Zentimeter Kopfneigung verraten echtes Mitgefühl",
+  "hook": "3 Zentimeter Kopfneigung zeigen, ob Mitgefühl echt ist.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "empathie",
+   "kopfneigung",
+   "zuhören",
+   "nonverbale kommunikation",
+   "mitgefühl",
+   "beziehungen",
+   "gesprächspsychologie",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum deine Augenbrauen beim Grüßen kurz nach oben zucken": {
+  "title": "Warum deine Augenbrauen beim Grüßen kurz nach oben zucken",
+  "hook": "Eine sechstel Sekunde entscheidet über Sympathie beim Grüßen.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "augenbrauen",
+   "mimik",
+   "begrüßung",
+   "nonverbale kommunikation",
+   "erster eindruck",
+   "sympathie",
+   "gesichtsausdruck",
+   "verhaltensbiologie"
+  ],
+  "abo_aufruf": true,
   "optik": "papierwelt"
  }
 }
