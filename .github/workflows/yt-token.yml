@@ -1,0 +1,44 @@
+name: YouTube-Zugang fuer neuen Kanal (Hilfslauf)
+
+# Schritt 1: schritt=url -> Anmeldelink im Log. Schritt 2: schritt=tausch, code + public_key -> verschluesselter Zugang im Log.
+on:
+  workflow_dispatch:
+    inputs:
+      schritt:
+        type: choice
+        options: [url, tausch]
+        default: url
+      code:
+        type: string
+        default: ""
+      public_key:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  token:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pynacl
+      - name: Client
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: printf '%s' "$YT_CLIENT_SECRET" > client_secret.json
+      - name: Anmeldelink
+        if: inputs.schritt == 'url'
+        run: python -m upload.token_helfer url
+      - name: Tausch
+        if: inputs.schritt == 'tausch'
+        env:
+          CODE: ${{ inputs.code }}
+          PUB: ${{ inputs.public_key }}
+        run: |
+          echo "::add-mask::$CODE"
+          python -m upload.token_helfer tausch "$CODE" "$PUB"
