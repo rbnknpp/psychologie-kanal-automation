@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Neuesten Stand holen (Läufe kurz nacheinander)
-        run: git pull --ff-only origin main
+        run: git fetch --depth 1 origin main && git reset --hard origin/main
       - name: Erlaubte Streamer vorhanden?
         id: chk
         run: |
