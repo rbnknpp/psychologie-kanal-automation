@@ -65,5 +65,39 @@
     470
    ]
   ]
+ },
+ {
+  "key": "ohnepixel",
+  "name": "ohnePixel",
+  "platform": "twitch",
+  "channel": "ohnepixel",
+  "per_day": 2,
+  "lang": "en",
+  "overlay": "overlay_ohnepixel.png",
+  "caption_suffix": "twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+  "cam_box": [
+   230,
+   700,
+   460,
+   380
+  ],
+  "cam_border": "face",
+  "formats": "funny moments & fails, genuine reactions, hype moments (GTA VI, CS2 case openings, big skin pulls), chat banter, wild one-liners",
+  "erlaubnis": "Clipster-Kampagne 'OhnePixel [CLIPPING] 7' (Stand 20.11.2026, clyper.io/clipping-programs/ohnepixel): Clips erlaubt NUR fuer TikTok und Instagram Reels, Bedingungen: Wasserzeichen @ohnePixel, englische Untertitel, mind. 6 s. KEIN YouTube. Robin 03.12.2026: nur TikTok (gg.cuts), ohne Clipster-Bezahlung.",
+  "nur_tiktok": true,
+  "active": true,
+  "game_area": [
+   0,
+   1920
+  ],
+  "game_fit": true,
+  "blur_boxes": [
+   [
+    220,
+    690,
+    490,
+    390
+   ]
+  ]
  }
 ]
