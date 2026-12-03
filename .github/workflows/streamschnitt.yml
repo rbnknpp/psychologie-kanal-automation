@@ -3,13 +3,13 @@ name: Streamschnitt (YouTube-Clips deutscher Streamer)
 # Robin 03.12.2026: 5. YouTube-Kanal @streamschnitt, komplett in der Cloud.
 # Nur Streamer mit belegter Erlaubnis (streamschnitt/streamers.json). Ohne Eintrag passiert nichts.
 on:
-  schedule:
-    - cron: "30 8 * * *"   # 09:30 MEZ – Shorts werden per publishAt über den Tag verteilt
+  # Täglicher Lauf 09:30 MEZ kommt per Supabase-Cron gh-streamschnitt (art=auto);
+  # GitHub-Schedules liefen hier nicht zuverlässig (04.12.2026).
   workflow_dispatch:
     inputs:
       art:
         type: choice
-        options: [shorts, lang, beides]
+        options: [auto, shorts, lang, beides]
         default: shorts
       count:
         description: "Anzahl Shorts (leer = SHORTS_PRO_TAG)"
@@ -79,7 +79,7 @@ jobs:
         if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || inputs.art != 'lang')
         run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }}
       - name: Langvideo
-        if: steps.chk.outputs.n != '0' && ((github.event_name == 'schedule' && env.LANGVIDEO == 'true') || inputs.art == 'lang' || inputs.art == 'beides')
+        if: steps.chk.outputs.n != '0' && (((github.event_name == 'schedule' || inputs.art == 'auto') && env.LANGVIDEO == 'true') || inputs.art == 'lang' || inputs.art == 'beides')
         run: python -m streamschnitt.make lang ${{ inputs.test && '--test' || '' }}
       - name: Testclips sichern
         if: inputs.test

@@ -1,8 +1,7 @@
 name: pod-mockups
 # Raum-Mockups für Schritt4Schritt-Poster (Robin 03.12.2026): echtes Motiv im Wohnraum als Etsy-Bild 1+2
 on:
-  schedule:
-    - cron: "20 * * * *"
+  # stündlich per Supabase-Cron gh-pod-mockups (GitHub-Schedule lief nicht, 04.12.2026)
   workflow_dispatch:
     inputs:
       limit:
