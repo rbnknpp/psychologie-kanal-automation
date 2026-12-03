@@ -23,7 +23,9 @@
   "rente": 1,
   "fachbegriffe": 1,
   "pflegegeld-sachleistung": 1,
-  "aspiration": 1
+  "aspiration": 1,
+  "verhinderungspflege": 1,
+  "haut": 1
  },
  "themen": [
   {
@@ -243,6 +245,30 @@
    "slug": "aspiration",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-02",
+   "folgen": false
+  },
+  {
+   "thema": "Verhinderungspflege: Frist 31. Dezember nicht verpassen",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.handelsblatt.com/technik/medizin/pflegeneuordnungsgesetz-reform-naht-was-pflegebeduerftige-besser-noch-2026-erledigen/100274627.html",
+   "datum": "2026-12-03",
+   "folgen": false
+  },
+  {
+   "thema": "Verhinderungspflege: So kommt die Auszeit von der Kasse",
+   "reihe": "angehoerige",
+   "slug": "verhinderungspflege",
+   "url": "https://pflege-mit-plan.com/verhinderungspflege",
+   "datum": "2026-12-03",
+   "folgen": false
+  },
+  {
+   "thema": "Haut beobachten: Rötung, Fingertest, Dekubitus erkennen",
+   "reihe": "azubi",
+   "slug": "haut",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-03",
    "folgen": false
   }
  ]
