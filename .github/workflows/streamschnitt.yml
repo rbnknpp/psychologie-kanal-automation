@@ -28,8 +28,8 @@ permissions:
   contents: write
 
 env:
-  SHORTS_PRO_TAG: "3"      # Stufe 1. Stufe 2 (nach Kontingent-Erhöhung): 6–8
-  LANGVIDEO: "false"       # Stufe 2: "true" -> Mo/Mi/Fr/Sa/So ein Zusammenschnitt
+  SHORTS_PRO_TAG: "6"      # Robin 03.12.2026: hochgedreht (gratis, Upload-Kontingent 100/Tag reicht). Mehr erst mit weiteren Streamern
+  LANGVIDEO: "true"        # Mo/Mi/Fr/Sa/So ein Zusammenschnitt der besten Clips
 
 jobs:
   run:
