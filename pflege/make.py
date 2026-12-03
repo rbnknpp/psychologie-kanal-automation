@@ -41,7 +41,7 @@ STATE = Path(__file__).resolve().parent / "state.json"
 OUT = ROOT / "output" / "pflege"
 TZ = ZoneInfo("Europe/Berlin")
 REVIEW = os.getenv("PFLEGE_REVIEW", "1") == "1"
-LONG_DAYS = {0, 2, 4}  # Mo, Mi, Fr
+LONG_DAYS = set()  # Robin 03.12.2026: Erklärvideos pausiert (vorher {0, 2, 4} = Mo, Mi, Fr); --only long geht weiter
 SHORT_TIMES = ["12:30", "18:30"]
 LONG_TIME = "17:00"
 LONG_MIN_SECONDS = 600  # Regel Robin 09.11.2026: Longform immer mindestens 10 Minuten

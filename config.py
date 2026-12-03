@@ -126,7 +126,7 @@ HYPNOSIS_PUBLISH_TIME = "20:30"    # abends, wenn die Leute schlafen gehen
 LONGFORM_MODE = "themen"
 # Robin 25.11.2026: Themen-Langvideos nur noch Mi + Sa (taeglich brachten sie im Schnitt 10 Aufrufe, 32 Stueck in 30 Tagen).
 # Sonntags bleibt das Hypnose-Video. None = jeden Tag.
-LONGFORM_WEEKDAYS = [2, 5]
+LONGFORM_WEEKDAYS = [5]  # Robin 03.12.2026: nur noch 1 Langvideo/Woche (Samstag)
 # Shorts-Hintergrund: animierte KI-Szenenbilder (video/ai_scenes.py) statt Pexels-Stockvideos. False = wieder Pexels.
 SHORTS_AI_SCENES = True
 # Optik-Test ab 01.12.2026 (Robin 30.11.: "setz alles um"): animiert und Stockvideo im Wechsel, gleiche Skriptlaenge.

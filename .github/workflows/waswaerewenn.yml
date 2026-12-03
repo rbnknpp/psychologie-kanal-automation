@@ -110,6 +110,7 @@ jobs:
           N="${SHORTS_DAYS:-$([ "$DOW" = "7" ] && echo 1 || echo 2)}"
           ARGS="--shorts-from $DAY --shorts-days $N"
           if [ "${{ inputs.test }}" != "true" ]; then ARGS="$ARGS --publish $DAY"; fi
+          ARGS="$ARGS --no-long"  # Robin 03.12.2026: Langfolgen pausiert, nur Shorts
           if [ -n "$FOLGE" ]; then python -m waswaerewenn.make "$FOLGE" $ARGS
           else python -m waswaerewenn.make --auto $ARGS; fi
       - name: Videos als Artefakt (3 Tage)

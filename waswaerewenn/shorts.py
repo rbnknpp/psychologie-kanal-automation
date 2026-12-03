@@ -141,7 +141,7 @@ def slots(start, days):
     return out
 
 
-def make_shorts(ep, wd, start, days, upload=False, main_video=None):
+def make_shorts(ep, wd, start, days, upload=False, main_video=None, no_long=False):
     tl = json.loads((wd / "timeline.json").read_text(encoding="utf-8"))
     segs = ep.get("shorts") or auto_segments(tl, n=len(TIMES) * days)
     plan = slots(start, days)
