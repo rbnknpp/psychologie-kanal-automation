@@ -380,8 +380,8 @@ def build_project(a, plates, out):
 
 
 def faecher_job(a, auth, photo, opts, out):
-    """Foto → Lithophan-Fächer (Platten + Ständer). Robin bekommt EIN 3MF-Projekt mit allen Platten;
-    klappt das nicht, wie bisher je Platte einen G-Code."""
+    """Foto → Lithophan-Fächer (Platten + Ständer). Robin bekommt je Druckplatte einen fertigen G-Code (vom Handy druckbar);
+    nur mit options.projekt = true zusätzlich EIN 3MF-Projekt statt der Einzeldateien."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import faecher
     teile = faecher.build(photo, os.path.join(a.work, "faecher"), int(opts.get("lamellen") or 10))
@@ -399,12 +399,15 @@ def faecher_job(a, auth, photo, opts, out):
         gcodes.append({"file": new[0], "name": fname, "minutes": minutes, "grams": grams, "platte": _pn})
 
     results = []
-    try:
-        proj, plog = build_project(a, [(pn, m, x) for m, _f, _o, pn, x in jobs], out)
-        logs.append(plog[-600:])
-    except Exception as ex:  # noqa: BLE001
-        proj = None
-        logs.append(f"3MF-Projekt fehlgeschlagen: {ex}")
+    proj = None
+    # Robin 03.12.: lieber je Druckplatte eine fertige G-Code-Datei (vom Handy aus druckbar) statt EINEM 3MF-Projekt.
+    # Das 3MF-Projekt bleibt nur auf Wunsch (options.projekt = true) – z. B. für den PC-Slicer.
+    if opts.get("projekt") is True:
+        try:
+            proj, plog = build_project(a, [(pn, m, x) for m, _f, _o, pn, x in jobs], out)
+            logs.append(plog[-600:])
+        except Exception as ex:  # noqa: BLE001
+            logs.append(f"3MF-Projekt fehlgeschlagen: {ex}")
     if proj:
         name = f"Faecher_{n}Lamellen_Kobra-X_PLA.3mf"
         results.append({"name": name, "path": send_file(a, auth, proj, name), "bytes": os.path.getsize(proj),
@@ -414,7 +417,7 @@ def faecher_job(a, auth, photo, opts, out):
                         "teile": [{"platte": g["platte"], "minutes": g["minutes"], "grams": g["grams"]} for g in gcodes]})
     else:
         for g in gcodes:
-            results.append({"name": g["name"], "path": send_file(a, auth, g["file"], g["name"]),
+            results.append({"name": g["name"], "path": send_file(a, auth, g["file"], g["name"]), "platte": g["platte"],
                             "minutes": g["minutes"], "grams": g["grams"], "bytes": os.path.getsize(g["file"])})
     pv = send_file(a, auth, teile["vorschau"], "Faecher_Vorschau.png")
     results.insert(0, {"name": "Faecher_Vorschau.png", "path": pv, "bytes": os.path.getsize(teile["vorschau"]),
