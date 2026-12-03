@@ -1,0 +1,118 @@
+{
+ "vods": {
+  "2946225354": {
+   "streamer": "rewinside",
+   "title": "BIG TUESDAY mit GTA, REACTS & WERWOLF PAPIKAKI UVM",
+   "clips": [
+    {
+     "start": 9779.1,
+     "end": 9801.3,
+     "hook": "Trinkt der NPC wirklich Benzin?",
+     "caption": "Rewinside kanns nicht fassen 😂",
+     "date": "2026-12-03",
+     "score": 8,
+     "youtube": "bZxAZZtsvU8",
+     "publish_at": "2026-12-03T11:00:00Z"
+    },
+    {
+     "start": 10766.0,
+     "end": 10810.7,
+     "hook": "Schlagring oder Messer – Rewi will beides",
+     "caption": "Er will einfach alles haben 😂",
+     "date": "2026-12-03",
+     "score": 8,
+     "youtube": "nLxbzEmhZzU",
+     "publish_at": "2026-12-03T14:00:00Z"
+    },
+    {
+     "start": 19176.8,
+     "end": 19204.8,
+     "hook": "Warte bis du Rewis Henke-Theorie hoerst",
+     "caption": "Werwolf-Theorien auf nem anderen Level 😂",
+     "date": "2026-12-03",
+     "score": 7,
+     "youtube": "5hwQ_YKJuIA",
+     "publish_at": "2026-12-03T17:00:00Z"
+    }
+   ],
+   "rejected": [
+    [
+     5690.0,
+     5745.0
+    ],
+    [
+     5980.0,
+     6035.0
+    ],
+    [
+     6506.0,
+     6561.0
+    ],
+    [
+     6670.0,
+     6725.0
+    ],
+    [
+     6966.0,
+     7021.0
+    ],
+    [
+     7124.0,
+     7179.0
+    ],
+    [
+     8672.0,
+     8727.0
+    ],
+    [
+     9564.0,
+     9619.0
+    ],
+    [
+     9750.0,
+     9805.0
+    ],
+    [
+     10428.0,
+     10483.0
+    ],
+    [
+     10536.0,
+     10591.0
+    ],
+    [
+     10758.0,
+     10813.0
+    ],
+    [
+     15004.0,
+     15059.0
+    ],
+    [
+     19168.0,
+     19223.0
+    ]
+   ]
+  }
+ },
+ "uploads": [
+  {
+   "id": "bZxAZZtsvU8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-03T11:00:00Z"
+  },
+  {
+   "id": "nLxbzEmhZzU",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-03T14:00:00Z"
+  },
+  {
+   "id": "5hwQ_YKJuIA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-03T17:00:00Z"
+  }
+ ]
+}
