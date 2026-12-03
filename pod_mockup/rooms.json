@@ -1,0 +1,6 @@
+{
+  "xmas":   {"file": "xmas.jpg",   "frame": [680, 168, 1672, 768],  "tags": ["weihnachten", "winter", "wohnzimmer"], "scale": 1.15, "frame_color": [32, 31, 30]},
+  "skandi": {"file": "skandi.jpg", "frame": [712, 100, 1632, 800],  "tags": ["wohnzimmer", "neutral", "modern"], "scale": 1.15, "frame_color": [178, 141, 99]},
+  "kinder": {"file": "kinder.jpg", "frame": [780, 168, 1488, 768],  "tags": ["kinderzimmer", "tiere", "pastell"], "scale": 1.22, "frame_color": [244, 243, 239], "mat_color": [250, 249, 246]},
+  "boho":   {"file": "boho.jpg",   "frame": [804, 128, 1528, 992],  "tags": ["schlafzimmer", "boho", "warm", "botanik"], "scale": 1.0, "frame_color": [30, 28, 26]}
+}
