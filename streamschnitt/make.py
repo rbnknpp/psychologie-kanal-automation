@@ -69,6 +69,60 @@ def vods(s):
     return [(e.get("url") if s["platform"] == "kick" else e["id"], e.get("title", ""), e.get("duration") or 0) for e in ent]
 
 
+
+HOOK_REGELN = """Du schreibst Hooks fuer deutsche YouTube-Shorts mit Stream-Clips. Der Hook steht die ganze Zeit oben im Bild
+und entscheidet in der ersten Sekunde, ob jemand weiterschaut.
+
+Gute Hooks:
+- erzeugen eine Frage im Kopf (Neugier-Luecke), verraten aber NICHT die Pointe
+- sind konkret (wer, was, wie hoch steht es) statt allgemein ("Chaos", "krass", "versagt", "eskaliert" sind verboten)
+- klingen gesprochen, wie ein Kumpel der dir das Handy hinhaelt
+- max. 7 Woerter, kein Emoji, keine Hashtags, korrekte Umlaute
+- sind wahr: nichts versprechen, was im Clip nicht passiert
+
+Muster (abwandeln, nicht kopieren):
+- Spannung/Einsatz: "Er hatte 3 Sekunden fuer diese Entscheidung"
+- Erwartungsbruch: "Niemand im Chat hat damit gerechnet"
+- Zitat-Anriss aus dem Transkript: "„Digger, das kann nicht sein“"
+- Direkte Ansprache: "Warte, bis du sein Gesicht siehst"
+- Konflikt: "Der Chat gegen Rewi – wer gewinnt?"
+"""
+
+
+def better_hook(s, clip, segs):
+    """Zweiter Claude-Schritt: 6 Hook-Ideen + YouTube-Titel, beste auswaehlen. Faellt bei Fehlern auf den alten Hook zurueck."""
+    import anthropic
+    a, b = float(clip["start"]), float(clip["end"])
+    text = " ".join(t for x, y, t in segs if y >= a - 1 and x <= b + 1) or "(kaum Sprache)"
+    prompt = f"""{HOOK_REGELN}
+Streamer: {s['name']}. Bisheriger Hook (zu schwach): {clip.get('hook')!r}. Beschreibung: {clip.get('caption')!r}
+Transkript des Clips ({b - a:.0f} s):
+{text}
+
+Schreib 6 verschiedene Hooks nach unterschiedlichen Mustern, bewerte jeden ehrlich 1-10 (Neugier, Konkretheit, Wahrheit)
+und waehle den besten. Schreib ausserdem einen YouTube-Titel (max. 60 Zeichen, Neugier + Streamername, ohne Hashtag).
+Nur JSON: {{"ideen":[{{"hook":"...","score":8}}],"bester":"...","titel":"..."}}"""
+    try:
+        msg = anthropic.Anthropic().messages.create(model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
+                                                    max_tokens=3000, messages=[{"role": "user", "content": prompt}])
+        txt = "".join(getattr(x, "text", "") for x in msg.content if getattr(x, "type", "") == "text")
+        d = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])
+        print("  Hook-Ideen:", [(i["hook"], i["score"]) for i in d.get("ideen", [])], flush=True)
+        hook = (d.get("bester") or "").strip()
+        if hook and len(hook.split()) <= 8:
+            clip["hook_alt"], clip["hook"] = clip.get("hook"), hook
+        if d.get("titel"):
+            clip["titel"] = d["titel"].strip()[:70]
+    except Exception as e:  # noqa: BLE001
+        print("  Hook-Schritt fehlgeschlagen:", e, flush=True)
+    return clip
+
+
+def hook_ganze_zeit(ass):
+    """Hook nicht nur 3,2 s, sondern den ganzen Clip oben stehen lassen (Zuschauer steigen auch spaeter ein)."""
+    t = ass.read_text(encoding="utf-8").replace("Dialogue: 1,0:00:00.00,0:00:03.20,H,", "Dialogue: 1,0:00:00.00,9:00:00.00,H,")
+    ass.write_text(t, encoding="utf-8")
+
 # ---------------------------------------------------------------- Rendern (9:16, streamer-unabhaengig)
 def render_short(s, vod, start, end, name, hook):
     W = gg.WORK
@@ -77,6 +131,7 @@ def render_short(s, vod, start, end, name, hook):
            "--download-sections", f"*{start:.1f}-{end:.1f}", "--force-keyframes-at-cuts", "-o", str(raw), vod_url(s, vod)])
     # 16:9 in voller Breite: 1080x608 bei y=656; Hook darueber (y 470), Untertitel darunter (y 1400)
     text = gg.subtitles(raw, ass, hook, 1400, 470)
+    hook_ganze_zeit(ass)
     fc = ("[0:v]scale=1920:1080,split=2[a][b];"
           "[b]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.15[bg];"
           "[a]scale=1080:608[fg];[bg][fg]overlay=0:656,format=yuv420p[st];"
@@ -164,12 +219,13 @@ def shorts(count, test):
                     a, b = float(c["start"]), float(c["end"])
                     if any(not (b <= us or a >= ue) for us, ue in used):
                         continue
+                    better_hook(s, c, [seg for _, sg in cands for seg in sg])
                     out, text = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""))
                     if out is None:
                         info["rejected"].append([a, b])
                         continue
                     hook = (c.get("hook") or c.get("caption", "")[:60]).strip()
-                    ytitle = f"{hook} | {s['name']} #shorts"
+                    ytitle = f"{c.get('titel') or hook} #shorts"
                     clip = {"start": a, "end": b, "hook": hook, "caption": c.get("caption", ""), "date": dt.date.today().isoformat(),
                             "score": c.get("score")}
                     if not test:
