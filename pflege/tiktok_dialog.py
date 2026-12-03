@@ -489,16 +489,72 @@ SUB_Y = 1240
 
 
 # ---------------------------------------------------------------- Rendern
-def cover(data):
-    fr = camera(shot("wohnzimmer_alle"), 0.5, 1).convert("RGBA")
-    fr.alpha_composite(vignette())
-    t = card_titel(data["titel"], data.get("unter", ""))
-    fr.alpha_composite(t, (0, 260))
+# Titelbild (Robin 03.12.2026): Vorher war es bei jedem Video dieselbe Wohnzimmer-Totale – im Profil-Raster sah alles gleich
+# aus. Jetzt: Nahaufnahme der ersten sprechenden Figur + Themenfarbe + großer Hook. Inhalt liegt im mittleren 3:4-Bereich
+# (y 240-1680), den Instagram/TikTok im Profil zeigen. Das Titelbild sind auch die ersten Bilder des Videos (Vorschau).
+COVER_KAT = [  # (Label, Farbe, Stichwörter) – erstes passendes gewinnt
+    ("PFLEGEGRAD & GUTACHTEN", (46, 109, 164), r"pflegegrad|gutacht|begutacht|\bmd\b|medizinischer dienst|widerspruch|höherstuf"),
+    ("GELD & LEISTUNGEN", (224, 123, 57), r"pflegegeld|entlastungsbetrag|verhinderungspflege|kurzzeitpflege|rente|zuschuss|€|euro|"
+                                           r"kosten|steuer|kombination|sachleistung|budget|kasse zahlt|zahlt die kasse|hilfsmittel"),
+    ("BERUF & FAMILIE", (123, 94, 167), r"\bjob\b|beruf|arbeit|pflegezeit|familienpflegezeit|kündig|chef|geschwister|familie"),
+    ("PFLEGEWISSEN", (31, 128, 110), r"prophylaxe|prüfung|fachbegriff|dekubitus|aspiration|lagerung|azubi|ausbildung|hygiene"),
+]
+COVER_REIHE = {"news": ("PFLEGE-NEWS", (194, 69, 61)), "azubi": ("PFLEGEWISSEN", (31, 128, 110))}
+COVER_STANDARD = ("ALLTAG & ENTLASTUNG", GREEN)
+
+
+def cover_kategorie(data):
+    text = " ".join(str(data.get(k) or "") for k in ("thema", "titel", "unter")).lower()
+    reihe = data.get("_reihe")
+    if reihe == "news":
+        return COVER_REIHE["news"]
+    for label, col, rx in COVER_KAT:
+        if re.search(rx, text):
+            return label, col
+    return COVER_REIHE.get(reihe, COVER_STANDARD)
+
+
+def cover_shot(data, lines=None):
+    """Nahaufnahme der ersten Figur, die spricht (Hilde, Anja, Jana, …) – so wechselt das Gesicht von Video zu Video."""
+    for ln in lines or data.get("zeilen") or []:
+        c = CAST.get(ln.get("wer"))
+        if c and (ASSETS / f"{c['shot']}.jpg").exists():
+            return c["shot"]
+    return "anja_nah"
+
+
+def cover(data, lines=None):
+    label, col = cover_kategorie(data)
+    im = shot(cover_shot(data, lines))
+    # Bildteil oben (y 0-1090): Gesicht etwas unterhalb der Mitte des sichtbaren Raster-Ausschnitts
+    s = W / im.width
+    ph = int(im.height * s)
+    pic = im.resize((W, ph), Image.LANCZOS)
+    top = max(0, min(ph - 1090, int(ph * 0.16)))
+    fr = Image.new("RGBA", (W, H), SAND + (255,))
+    fr.paste(pic.crop((0, top, W, top + 1090)), (0, 0))
     d = ImageDraw.Draw(fr)
-    f = font(40, "ExtraBold")
-    w = tw(d, "PFLEGE MIT PLAN", f) + 50
-    rr(d, ((W - w) / 2, 1560, (W + w) / 2, 1630), 35, GREEN)
-    d.text((W / 2, 1595), "PFLEGE MIT PLAN", font=f, fill=WHITE, anchor="mm")
+    d.rectangle((0, 1090, W, 1106), fill=col)
+    d.text((80, 1150), label, font=font(38, "ExtraBold"), fill=col)
+    hook = (data.get("titel") or data.get("thema") or "").strip()
+    size = 116
+    while True:
+        f = font(size, "ExtraBold")
+        lines_h = wrap(d, hook, f, W - 160)
+        if len(lines_h) <= 2 or size <= 86:
+            break
+        size -= 6
+    y = 1212
+    for ln in lines_h[:3]:
+        d.text((80, y), ln, font=f, fill=INK)
+        y += int(size * 1.1)
+    unter = (data.get("unter") or "").strip()
+    if unter and y < 1560:
+        fu = font(44, "SemiBold")
+        for ln in wrap(d, unter, fu, W - 160)[:2]:
+            d.text((80, y + 14), ln, font=fu, fill=MUTED)
+            y += 56
+    d.text((80, 1610), "PFLEGE MIT PLAN", font=font(34, "ExtraBold"), fill=GREEN_D)
     return fr
 
 
@@ -538,7 +594,7 @@ def render(data, wd):
                 segs[-1]["t1"] = t0
             segs.append({"shot": ln["_shot"], "t0": t0, "t1": ln["t1"], "seed": i})
     segs[-1]["t1"] = total
-    cov = cover(data)
+    cov = cover(data, lines)
     cov.convert("RGB").save(wd / "cover.jpg", quality=92)
     music = wd / "music.wav"
     try:
@@ -893,6 +949,7 @@ def main():
                 else:
                     avoid = [x["thema"] for x in st["themen"][-60:] if x.get("reihe") == "news"]
                 data = add_folgen(script(reihe, topic, avoid), reihe, dt.date.fromisoformat(day))
+            data["_reihe"] = reihe
             print(f"[{i}] {reihe}: {data['thema']} ({data.get('quelle')})")
             wd = OUT / day / f"{i}-{reihe}"
             wd.mkdir(parents=True, exist_ok=True)
