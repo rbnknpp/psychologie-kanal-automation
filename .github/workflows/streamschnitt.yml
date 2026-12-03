@@ -60,7 +60,7 @@ jobs:
           echo "/tmp/ff/bin" >> "$GITHUB_PATH"
       - name: Python-Pakete
         if: steps.chk.outputs.n != '0'
-        run: pip install -U yt-dlp "faster-whisper==1.2.1" "av==18.0.0" anthropic requests numpy Pillow "opencv-python-headless<5" google-api-python-client google-auth-oauthlib google-auth-httplib2
+        run: pip install -U yt-dlp "faster-whisper==1.2.1" "av==18.0.0" anthropic requests numpy Pillow "opencv-python-headless<5" google-api-python-client google-auth-oauthlib google-auth-httplib2 python-dotenv
       - name: Whisper-Modell (Cache)
         if: steps.chk.outputs.n != '0'
         uses: actions/cache@v4
