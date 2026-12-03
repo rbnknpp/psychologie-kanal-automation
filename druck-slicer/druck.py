@@ -53,7 +53,7 @@ def upload(signed_url, path):
     with open(path, "rb") as f:
         body = f.read()
     req = urllib.request.Request(signed_url, data=body, method="PUT",
-                                 headers={"Content-Type": "image/png" if path.endswith(".png") else "text/x-gcode", "x-upsert": "true"})
+                                 headers={"Content-Type": "image/png" if path.endswith(".png") else "application/octet-stream" if path.endswith(".3mf") else "text/x-gcode", "x-upsert": "true"})
     with urllib.request.urlopen(req, timeout=300) as r:
         r.read()
 
@@ -349,26 +349,77 @@ def send_file(a, auth, path, name):
     return up["path"]
 
 
+def build_project(a, plates, out):
+    """Alle Platten in EIN 3MF-Projekt (Orca --load-assemble-list): Platte je Teil, Ständer mit eigenen
+    Einstellungen, gesliced (G-Code je Platte im 3MF) inkl. Vorschaubildern. plates = [(name, stl, extra)]."""
+    work = os.path.join(a.work, "projekt")
+    os.makedirs(work, exist_ok=True)
+    pout = os.path.join(out, "projekt")
+    os.makedirs(pout, exist_ok=True)
+    files, _ = build_profiles(a.profiles, options(LITHO), work)
+    liste = {"plates": [{"plate_name": name, "need_arrange": True,
+                         "objects": [{"path": stl, "count": 1, "filaments": [1],
+                                      **({"print_params": extra} if extra else {})}]}
+                        for name, stl, extra in plates]}
+    lp = os.path.join(work, "platten.json")
+    with open(lp, "w", encoding="utf-8") as f:
+        json.dump(liste, f, ensure_ascii=False)
+    target = os.path.join(pout, "projekt.3mf")
+    log = ""
+    for _ in range(6):
+        cmd = [a.orca, "--load-settings", f"{files['machine']};{files['process']}",
+               "--load-filaments", files["filament"], "--allow-newer-file",
+               "--load-assemble-list", lp, "--slice", "0", "--export-3mf", "projekt.3mf", "--outputdir", pout]
+        print("+", " ".join(cmd), flush=True)
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+        log = (p.stdout + "\n" + p.stderr)[-4000:]
+        print(log[-2000:], flush=True)
+        if os.path.exists(target) or not clamp_profiles(files, log):
+            break
+    return (target if os.path.exists(target) and os.path.getsize(target) > 1000 else None), log
+
+
 def faecher_job(a, auth, photo, opts, out):
-    """Foto → Lithophan-Fächer (Platten + Ständer) → G-Codes."""
+    """Foto → Lithophan-Fächer (Platten + Ständer). Robin bekommt EIN 3MF-Projekt mit allen Platten;
+    klappt das nicht, wie bisher je Platte einen G-Code."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import faecher
     teile = faecher.build(photo, os.path.join(a.work, "faecher"), int(opts.get("lamellen") or 10))
-    results, logs = [], []
-    jobs = [(p, f"Faecher_Platte{i}_{teile['lamellen']}Lamellen_PLA_0.12mm.gcode", LITHO)
+    n = teile["lamellen"]
+    gcodes, logs = [], []
+    jobs = [(p, f"Faecher_Platte{i}_{n}Lamellen_PLA_0.12mm.gcode", LITHO, f"Lamellen {i}", None)
             for i, p in enumerate(teile["platten"], 1)]
-    jobs.append((teile["staender"], "Faecher_Staender_PLA_0.20mm.gcode", STAENDER))
-    for i, (model, fname, o) in enumerate(jobs):
-        o = options(o)
-        new, _p, log = slice_once(a, model, o, os.path.join(a.work, f"p{i}"), os.path.join(out, f"p{i}"), orient=False)
-        logs.append(log[-800:])
+    jobs.append((teile["staender"], "Faecher_Staender_PLA_0.20mm.gcode", STAENDER, "Ständer",
+                 {"layer_height": "0.2", "sparse_infill_density": "15%", "brim_type": "auto_brim",
+                  "enable_support": "0"}))
+    for i, (model, fname, o, _pn, _x) in enumerate(jobs):
+        new, _p, log = slice_once(a, model, options(o), os.path.join(a.work, f"p{i}"), os.path.join(out, f"p{i}"), orient=False)
+        logs.append(log[-600:])
         minutes, grams = gcode_stats(new[0])
-        results.append({"name": fname, "path": send_file(a, auth, new[0], fname), "minutes": minutes,
-                        "grams": grams, "bytes": os.path.getsize(new[0])})
+        gcodes.append({"file": new[0], "name": fname, "minutes": minutes, "grams": grams, "platte": _pn})
+
+    results = []
+    try:
+        proj, plog = build_project(a, [(pn, m, x) for m, _f, _o, pn, x in jobs], out)
+        logs.append(plog[-600:])
+    except Exception as ex:  # noqa: BLE001
+        proj = None
+        logs.append(f"3MF-Projekt fehlgeschlagen: {ex}")
+    if proj:
+        name = f"Faecher_{n}Lamellen_Kobra-X_PLA.3mf"
+        results.append({"name": name, "path": send_file(a, auth, proj, name), "bytes": os.path.getsize(proj),
+                        "projekt": True,
+                        "minutes": sum(g["minutes"] or 0 for g in gcodes),
+                        "grams": round(sum(g["grams"] or 0 for g in gcodes), 1),
+                        "teile": [{"platte": g["platte"], "minutes": g["minutes"], "grams": g["grams"]} for g in gcodes]})
+    else:
+        for g in gcodes:
+            results.append({"name": g["name"], "path": send_file(a, auth, g["file"], g["name"]),
+                            "minutes": g["minutes"], "grams": g["grams"], "bytes": os.path.getsize(g["file"])})
     pv = send_file(a, auth, teile["vorschau"], "Faecher_Vorschau.png")
     results.insert(0, {"name": "Faecher_Vorschau.png", "path": pv, "bytes": os.path.getsize(teile["vorschau"]),
                        "vorschau": True})
-    info = {**opts, "lamellen": teile["lamellen"], "schraube": teile["schraube"]}
+    info = {**opts, "lamellen": n, "schraube": teile["schraube"]}
     call(a.api, "fertig", {**auth, "ok": True, "outputs": results, "profil": "Lithophan-Fächer",
                             "optionen": info, "log": "\n".join(logs)[-3000:]})
 
