@@ -53,7 +53,15 @@ class Photo:
         else:
             nh = int(w / aspect); im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
         im = im.resize((px, max(2, int(px / aspect))), Image.LANCZOS)
-        return np.asarray(ImageOps.autocontrast(im, cutoff=1), dtype=np.float32) / 255.0
+        # Lithophanie-Aufbereitung: lokaler Kontrast (große Unschärfemaske), Details schärfen,
+        # Schatten anheben – sonst werden dunkle Fotos zu dicken, fast schwarzen Flächen.
+        im = ImageOps.autocontrast(im, cutoff=1)
+        eq = ImageOps.equalize(im)
+        im = Image.blend(im, eq, 0.25)
+        im = im.filter(ImageFilter.UnsharpMask(radius=max(8, px // 40), percent=70, threshold=0))
+        im = im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=55, threshold=3))
+        a = np.asarray(ImageOps.autocontrast(im, cutoff=0.5), dtype=np.float32) / 255.0
+        return a ** 0.8
 
 
 def sample(img, u, v):
@@ -191,7 +199,9 @@ def render(surfs, title, path, extra=None, view_deg=(0.0, 12.0), size=760):
     light = np.array([-0.4, -0.8, 0.45]); light /= np.linalg.norm(light)
     lam = np.clip(Nn @ light, 0, 1)
     day = np.clip(0.62 + 0.3 * lam - 0.1 * rel, 0, 1)
+    # Durchlicht (Beer-Lambert) + Anzeige-Tonkurve wie eine Kamera im dunklen Raum
     night = np.exp(-(T - tmin) * 1.25) * (0.85 + 0.15 * np.clip(-Nn[:, 1], 0, 1))
+    night = np.clip(night, 0, 1) ** 0.55
     order = np.argsort(-depth)                   # weit hinten zuerst, vorne überschreibt
     out = []
     for val, bg, tint in ((day, (236, 233, 227), (1.0, 0.99, 0.96)), (night, (16, 16, 18), (1.0, 0.86, 0.62))):
