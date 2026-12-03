@@ -78,7 +78,11 @@ Gute Hooks:
 - sind konkret (wer, was, wie hoch steht es) statt allgemein ("Chaos", "krass", "versagt", "eskaliert" sind verboten)
 - klingen gesprochen, wie ein Kumpel der dir das Handy hinhaelt
 - max. 7 Woerter, kein Emoji, keine Hashtags, korrekte Umlaute
-- sind wahr: nichts versprechen, was im Clip nicht passiert
+- sind wahr: nichts versprechen, was im Clip nicht passiert. Keine Zahlen, Zeiten, Tode oder Ereignisse, die nicht
+  eindeutig im Transkript stehen
+- sind OHNE Vorwissen sofort verstaendlich: ein Fremder versteht in 1 Sekunde die Situation. Insider, Spielstaende
+  oder Zitate, die allein keinen Sinn ergeben, sind verboten
+- Bauplan: klare Situation + offene Frage, z. B. "NPC trinkt Benzin – Rewi kann nicht mehr"
 
 Muster (abwandeln, nicht kopieren):
 - Spannung/Einsatz: "Er hatte 3 Sekunden fuer diese Entscheidung"
@@ -99,7 +103,7 @@ Streamer: {s['name']}. Bisheriger Hook (zu schwach): {clip.get('hook')!r}. Besch
 Transkript des Clips ({b - a:.0f} s):
 {text}
 
-Schreib 6 verschiedene Hooks nach unterschiedlichen Mustern, bewerte jeden ehrlich 1-10 (Neugier, Konkretheit, Wahrheit)
+Schreib 6 verschiedene Hooks nach unterschiedlichen Mustern, bewerte jeden ehrlich 1-10 (Verständlich ohne Vorwissen? Neugier? Wahr laut Transkript? Ein Punkt Abzug pro Rechtschreibfehler)
 und waehle den besten. Schreib ausserdem einen YouTube-Titel (max. 60 Zeichen, Neugier + Streamername, ohne Hashtag).
 Nur JSON: {{"ideen":[{{"hook":"...","score":8}}],"bester":"...","titel":"..."}}"""
     try:
