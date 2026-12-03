@@ -648,40 +648,44 @@ def chunks(words, maxw=4, maxc=26):
 COVER_FRAMES = 3  # die ersten 0,1 s zeigen das Titelbild -> TikTok nimmt das erste Bild als Vorschaubild
 
 
+COVER_SAND, COVER_INK, COVER_MUTED = (247, 242, 234), (28, 31, 30), (110, 116, 112)
+COVER_GREEN_D, COVER_NEWS = (24, 64, 50), (194, 69, 61)
+
+
 def cover_image(data, bg, img):
-    """Einheitliches Vorschaubild fürs Profil: Marke oben, Schlagzeile groß, Illustration, Marke unten.
-    Alles Wichtige liegt im 3:4-Ausschnitt der Profil-Kachel (y 240–1680)."""
-    fr = bg.copy()
-    d = ImageDraw.Draw(fr)
-    # Kopf: grüne Pille "PFLEGE-NEWS"
-    fk = font(44, "ExtraBold")
-    tag = "PFLEGE-NEWS"
-    w = tw(d, tag, fk) + 70
-    rr(d, ((W - w) / 2, 300, (W + w) / 2, 380), 40, GREEN)
-    d.text((W / 2, 340), tag, font=fk, fill=WHITE, anchor="mm")
-    # Schlagzeile (Hook aus Szene 1, sonst Thema)
-    sc0 = (data.get("szenen") or [{}])[0]
-    head = ((sc0.get("element") or {}).get("text") if (sc0.get("element") or {}).get("typ") == "hook" else None) or data.get("thema", "")
-    head = head.replace("[[", "").replace("]]", "")
-    f = font(92, "ExtraBold")
-    lines = wrap(d, head, f, 900)[:4]
-    lh = 112
-    y0 = 450
-    for i, ln in enumerate(lines):
-        lw = tw(d, ln, f)
-        x = (W - lw) / 2
-        rr(d, (x - 24, y0 + i * lh - 6, x + lw + 24, y0 + i * lh + lh - 6), 12, WHITE)
-        d.text((x, y0 + i * lh), ln, font=f, fill=DARK)
-    # Illustration darunter
+    """Vorschaubild im selben Stil wie die Dialog-Reels (03.12.2026): Bild oben, Farbbalken,
+    Kategorie, große Schlagzeile, Quelle, Marke. Alles Wichtige im 3:4-Ausschnitt (y 240–1680)."""
+    fr = Image.new("RGBA", (W, H), COVER_SAND + (255,))
+    fr.paste(bg.crop((0, 0, W, 1090)), (0, 0))
     if img is not None:
-        top = y0 + len(lines) * lh + 30
-        room = 1560 - top
-        s = min(1.0, room / img.height)
+        # Illustration mittig im sichtbaren Bildteil (y 240–1090)
+        s = min(940 / img.width, 800 / img.height)
         ii = img.resize((int(img.width * s), int(img.height * s)), Image.LANCZOS)
-        fr.alpha_composite(ii, (int((W - ii.width) / 2), int(top)))
-    # Fuß: Marke
-    ff = font(46, "Bold")
-    d.text((W / 2, 1610), "Pflege mit Plan", font=ff, fill=GREEN_T, anchor="mm")
+        fr.alpha_composite(ii, (int((W - ii.width) / 2), int(665 - ii.height / 2)))
+    d = ImageDraw.Draw(fr)
+    d.rectangle((0, 1090, W, 1106), fill=COVER_NEWS)
+    d.text((80, 1150), "PFLEGE-NEWS", font=font(38, "ExtraBold"), fill=COVER_NEWS)
+    sc0 = (data.get("szenen") or [{}])[0]
+    el0 = sc0.get("element") or {}
+    head = (el0.get("text") if el0.get("typ") == "hook" else None) or data.get("thema", "")
+    head = head.replace("[[", "").replace("]]", "").strip()
+    size = 116
+    while True:
+        f = font(size, "ExtraBold")
+        lines = wrap(d, head, f, W - 160)
+        if len(lines) <= 2 or size <= 86:
+            break
+        size -= 6
+    y = 1212
+    for ln in lines[:3]:
+        d.text((80, y), ln, font=f, fill=COVER_INK)
+        y += int(size * 1.1)
+    quelle = (data.get("quelle") or "").strip()
+    if quelle and y < 1560:
+        fu = font(44, "SemiBold")
+        ln = wrap(d, f"Quelle: {quelle}", fu, W - 160)[0]
+        d.text((80, y + 14), ln, font=fu, fill=COVER_MUTED)
+    d.text((80, 1610), "PFLEGE MIT PLAN", font=font(34, "ExtraBold"), fill=COVER_GREEN_D)
     return fr
 
 
