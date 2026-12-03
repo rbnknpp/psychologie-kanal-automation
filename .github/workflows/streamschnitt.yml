@@ -1,0 +1,97 @@
+name: Streamschnitt (YouTube-Clips deutscher Streamer)
+
+# Robin 03.12.2026: 5. YouTube-Kanal @streamschnitt, komplett in der Cloud.
+# Nur Streamer mit belegter Erlaubnis (streamschnitt/streamers.json). Ohne Eintrag passiert nichts.
+on:
+  schedule:
+    - cron: "30 8 * * *"   # 09:30 MEZ – Shorts werden per publishAt über den Tag verteilt
+  workflow_dispatch:
+    inputs:
+      art:
+        type: choice
+        options: [shorts, lang, beides]
+        default: shorts
+      count:
+        description: "Anzahl Shorts (leer = SHORTS_PRO_TAG)"
+        type: string
+        default: ""
+      test:
+        description: "Testlauf: rendern, nicht hochladen"
+        type: boolean
+        default: false
+
+concurrency:
+  group: streamschnitt
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  SHORTS_PRO_TAG: "3"      # Stufe 1. Stufe 2 (nach Kontingent-Erhöhung): 6–8
+  LANGVIDEO: "false"       # Stufe 2: "true" -> Mo/Mi/Fr/Sa/So ein Zusammenschnitt
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: utf-8
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Erlaubte Streamer vorhanden?
+        id: chk
+        run: |
+          n=$(python3 -c "import json;print(sum(1 for s in json.load(open('streamschnitt/streamers.json')) if s.get('active',True) and (s.get('erlaubnis') or {}).get('quelle') and (s.get('erlaubnis') or {}).get('youtube')))")
+          echo "Streamer mit Erlaubnis: $n"
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.chk.outputs.n != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: ffmpeg (aktueller Static-Build)
+        if: steps.chk.outputs.n != '0'
+        run: |
+          curl -sL --retry 3 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+          mkdir -p /tmp/ff && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1
+          echo "/tmp/ff/bin" >> "$GITHUB_PATH"
+      - name: Python-Pakete
+        if: steps.chk.outputs.n != '0'
+        run: pip install -U yt-dlp "faster-whisper==1.2.1" "av==18.0.0" anthropic requests numpy Pillow "opencv-python-headless<5" google-api-python-client google-auth-oauthlib google-auth-httplib2
+      - name: Whisper-Modell (Cache)
+        if: steps.chk.outputs.n != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: YouTube-Zugang (Kanal Streamschnitt)
+        if: steps.chk.outputs.n != '0'
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YT_TOKEN: ${{ secrets.YOUTUBE_TOKEN_STREAMSCHNITT }}
+        run: |
+          printf '%s' "$YT_CLIENT_SECRET" > client_secret.json
+          printf '%s' "$YT_TOKEN" > token.json
+      - name: Shorts
+        if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || inputs.art != 'lang')
+        run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }}
+      - name: Langvideo
+        if: steps.chk.outputs.n != '0' && ((github.event_name == 'schedule' && env.LANGVIDEO == 'true') || inputs.art == 'lang' || inputs.art == 'beides')
+        run: python -m streamschnitt.make lang ${{ inputs.test && '--test' || '' }}
+      - name: Testclips sichern
+        if: inputs.test
+        uses: actions/upload-artifact@v4
+        with:
+          name: streamschnitt-test
+          path: streamschnitt/work/*.mp4
+          retention-days: 3
+      - name: Stand speichern
+        if: ${{ always() && !inputs.test && steps.chk.outputs.n != '0' }}
+        run: |
+          git config user.name "streamschnitt-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add streamschnitt/state.json || true
+          git diff --cached --quiet || (git commit -m "Streamschnitt: Stand $(date -u +%F) [skip ci]" && git pull --rebase -q && git push)

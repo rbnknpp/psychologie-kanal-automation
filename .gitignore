@@ -14,3 +14,5 @@ report/token_*.json
 report/client_secret.json
 report/reports/
 ggcuts/work/
+
+streamschnitt/work/
