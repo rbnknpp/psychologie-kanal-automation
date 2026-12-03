@@ -8,7 +8,7 @@ Läuft im GitHub-Workflow druck-slicen.yml. Ablauf:
   4. OrcaSlicer-CLI slicen lassen, Druckzeit und Filament aus dem G-Code lesen
   5. G-Code hochladen und dem HQ melden → Telegram schickt die Datei an Robin
 
-Nur Standardbibliothek. Startet nie einen Druck.
+Nur Standardbibliothek (Fächer aus Foto: faecher.py mit numpy + Pillow). Startet nie einen Druck.
 """
 import argparse
 import glob
@@ -24,6 +24,10 @@ PROCESS = "{layer}mm Standard @Anycubic Kobra X"
 FILAMENT = "Anycubic PLA @Anycubic Kobra X 0.4 nozzle"
 LAYERS = {"0.08", "0.12", "0.16", "0.20", "0.24", "0.28"}
 MODEL_EXT = (".stl", ".3mf", ".obj", ".step", ".stp")
+PHOTO_EXT = (".jpg", ".jpeg", ".png", ".webp")
+# Lithophan: fein, voll gefüllt, ohne Stützen/Brim (Fächer-Lamellen liegen flach)
+LITHO = {"layer": "0.12", "supports": "aus", "infill": 100, "brim": "aus"}
+STAENDER = {"layer": "0.20", "supports": "aus", "infill": 15, "brim": "auto"}
 
 
 # ---------- HQ ----------
@@ -48,7 +52,7 @@ def upload(signed_url, path):
     with open(path, "rb") as f:
         body = f.read()
     req = urllib.request.Request(signed_url, data=body, method="PUT",
-                                 headers={"Content-Type": "text/x-gcode", "x-upsert": "true"})
+                                 headers={"Content-Type": "image/png" if path.endswith(".png") else "text/x-gcode", "x-upsert": "true"})
     with urllib.request.urlopen(req, timeout=300) as r:
         r.read()
 
@@ -148,8 +152,10 @@ def gcode_stats(path):
     return minutes, grams
 
 
-def slice_model(orca, model, files, outdir):
+def slice_model(orca, model, files, outdir, orient=None):
     is3mf = model.lower().endswith(".3mf")
+    if orient is None:
+        orient = not is3mf
     cmd = [orca,
            "--load-settings", f"{files['machine']};{files['process']}",
            "--load-filaments", files["filament"],
@@ -157,7 +163,7 @@ def slice_model(orca, model, files, outdir):
            "--allow-newer-file",
            "--ensure-on-bed",
            "--arrange", "0" if is3mf else "1",   # MakerWorld-3MF: Platten so lassen, STL: anordnen
-           "--orient", "0" if is3mf else "1",    # STL: beste Lage suchen
+           "--orient", "1" if orient else "0",   # STL: beste Lage suchen (Fächer: nie drehen)
            "--slice", "0",
            "--outputdir", outdir,
            model]
@@ -198,6 +204,55 @@ def clamp_profiles(files, log):
     return fixed
 
 
+def slice_once(a, model, opts, work, out, orient=None):
+    """Ein Modell mit eigenen Profilen slicen (inkl. Profil-Korrektur)."""
+    os.makedirs(work, exist_ok=True)
+    os.makedirs(out, exist_ok=True)
+    before = set(glob.glob(os.path.join(out, "*.gcode")))
+    files, pname = build_profiles(a.profiles, opts, work)
+    for _ in range(6):
+        code, _g, log = slice_model(a.orca, model, files, out, orient)
+        new = sorted(set(glob.glob(os.path.join(out, "*.gcode"))) - before)
+        if new or not clamp_profiles(files, log):
+            break
+        print("Profilwerte angepasst, neuer Versuch", flush=True)
+    if not new:
+        raise SystemExit(f"OrcaSlicer hat keinen G-Code erzeugt (Code {code}).\n{log[-1500:]}")
+    return new, pname, log
+
+
+def send_file(a, auth, path, name):
+    up = call(a.api, "upload", {**auth, "name": name})
+    if up.get("error"):
+        raise SystemExit(f"HQ upload: {up['error']}")
+    upload(up["signed_url"], path)
+    return up["path"]
+
+
+def faecher_job(a, auth, photo, opts, out):
+    """Foto → Lithophan-Fächer (Platten + Ständer) → G-Codes."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import faecher
+    teile = faecher.build(photo, os.path.join(a.work, "faecher"), int(opts.get("lamellen") or 10))
+    results, logs = [], []
+    jobs = [(p, f"Faecher_Platte{i}_{teile['lamellen']}Lamellen_PLA_0.12mm.gcode", LITHO)
+            for i, p in enumerate(teile["platten"], 1)]
+    jobs.append((teile["staender"], "Faecher_Staender_PLA_0.20mm.gcode", STAENDER))
+    for i, (model, fname, o) in enumerate(jobs):
+        o = options(o)
+        new, _p, log = slice_once(a, model, o, os.path.join(a.work, f"p{i}"), os.path.join(out, f"p{i}"), orient=False)
+        logs.append(log[-800:])
+        minutes, grams = gcode_stats(new[0])
+        results.append({"name": fname, "path": send_file(a, auth, new[0], fname), "minutes": minutes,
+                        "grams": grams, "bytes": os.path.getsize(new[0])})
+    pv = send_file(a, auth, teile["vorschau"], "Faecher_Vorschau.png")
+    results.insert(0, {"name": "Faecher_Vorschau.png", "path": pv, "bytes": os.path.getsize(teile["vorschau"]),
+                       "vorschau": True})
+    info = {**opts, "lamellen": teile["lamellen"], "schraube": teile["schraube"]}
+    call(a.api, "fertig", {**auth, "ok": True, "outputs": results, "profil": "Lithophan-Fächer",
+                            "optionen": info, "log": "\n".join(logs)[-3000:]})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", required=True)
@@ -219,12 +274,19 @@ def main():
         if job.get("error"):
             raise SystemExit(f"HQ: {job['error']}")
         name = os.path.basename(job["file_name"]) or "modell.stl"
+        opts = options(job.get("options"))
+        if opts.get("typ") == "faecher":
+            if not name.lower().endswith(PHOTO_EXT):
+                raise SystemExit(f"Für den Fächer wird ein Foto gebraucht (jpg/png), nicht {name}")
+            photo = os.path.join(a.work, re.sub(r"[^\w.\-]", "_", name))
+            download(job["input_url"], photo)
+            faecher_job(a, auth, photo, opts, out)
+            return
         if not name.lower().endswith(MODEL_EXT):
             raise SystemExit(f"Dateityp nicht unterstützt: {name}")
         model = os.path.join(a.work, re.sub(r"[^\w.\-]", "_", name))
         download(job["input_url"], model)
 
-        opts = options(job.get("options"))
         files, pname = build_profiles(a.profiles, opts, a.work)
         for _ in range(6):
             code, gcodes, log = slice_model(a.orca, model, files, out)

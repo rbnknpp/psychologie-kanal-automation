@@ -23,7 +23,7 @@ env:
 jobs:
   slice:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -49,6 +49,12 @@ jobs:
           git remote add origin https://github.com/OrcaSlicer/OrcaSlicer
           git sparse-checkout set resources/profiles/Anycubic
           git fetch -q --depth 1 --filter=blob:none origin "$PROFILE_REF" && git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: Python-Pakete (Fächer aus Foto)
+        run: python3 -m pip install -q numpy pillow
 
       - name: Laufzeit-Bibliotheken
         run: |
