@@ -514,13 +514,19 @@ def cover_kategorie(data):
     return COVER_REIHE.get(reihe, COVER_STANDARD)
 
 
+COVER_REIHENFOLGE = ["hilde", "anja", "jana", "becker", "leon"]
+
+
 def cover_shot(data, lines=None):
-    """Nahaufnahme der ersten Figur, die spricht (Hilde, Anja, Jana, …) – so wechselt das Gesicht von Video zu Video."""
-    for ln in lines or data.get("zeilen") or []:
-        c = CAST.get(ln.get("wer"))
-        if c and (ASSETS / f"{c['shot']}.jpg").exists():
-            return c["shot"]
-    return "anja_nah"
+    """Cover-Person wechselt von Reel zu Reel: jeweils die übernächste Figur im Cast
+    (Robin 03.12.2026), übersprungen wird, wer im Reel nicht mitspielt."""
+    n = len(COVER_REIHENFOLGE)
+    folge = [COVER_REIHENFOLGE[(2 * k) % n] for k in range(n)]  # Hilde, Jana, Leon, Anja, Becker
+    dabei = {ln.get("wer") for ln in lines or data.get("zeilen") or []}
+    wahl = [w for w in folge if w in dabei and (ASSETS / f"{CAST[w]['shot']}.jpg").exists()]
+    if not wahl:
+        return "anja_nah"
+    return CAST[wahl[int(data.get("_cover_n") or 0) % len(wahl)]]["shot"]
 
 
 def cover(data, lines=None):
@@ -950,6 +956,7 @@ def main():
                     avoid = [x["thema"] for x in st["themen"][-60:] if x.get("reihe") == "news"]
                 data = add_folgen(script(reihe, topic, avoid), reihe, dt.date.fromisoformat(day))
             data["_reihe"] = reihe
+            data["_cover_n"] = len(st["themen"])
             print(f"[{i}] {reihe}: {data['thema']} ({data.get('quelle')})")
             wd = OUT / day / f"{i}-{reihe}"
             wd.mkdir(parents=True, exist_ok=True)
