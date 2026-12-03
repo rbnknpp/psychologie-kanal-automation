@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Lithophan-Fächer aus einem Foto (Agent-HQ, 03.12.2026) – eigene Umsetzung, kein MakerLab.
 
-Das Foto wird über den ganzen geöffneten Fächer gelegt (gebogen, wie bei MakerLab):
-jede Lamelle zeigt ihr Stück vom Bild. Helle Stellen = dünn, dunkle = dick (Gegenlicht).
+Das Foto liegt flach und unverzerrt über dem geöffneten Fächer (Robin 03.12.2026: nicht biegen/strecken),
+die Fächerform schneidet es nur aus; jede Lamelle zeigt ihr Stück vom Bild. Helle Stellen = dünn, dunkle = dick (Gegenlicht).
 Lamellen liegen flach (Relief oben), sind nummeriert (1 = unten im Stapel, links) und
 werden mit einer M3-Schraube (30 mm) + Mutter verbunden. Dazu ein Ständer mit V-Rinne,
 in der der geöffnete Fächer steht (die äußeren Lamellen liegen auf, er kann nicht kippen).
@@ -38,8 +38,10 @@ class Fan:
     # ---------- Bild ----------
     def prepare(self, path):
         im = ImageOps.exif_transpose(Image.open(path)).convert("L")
-        mid = (self.R + self.r_in) / 2
-        aspect = math.radians(self.spread) * mid / (self.R - self.r_in)   # Bogen : Höhe
+        # Bildfläche = Rechteck um den Bildbereich des geöffneten Fächers (Drehpunkt bei 0/0)
+        beta = math.radians((180 - self.spread) / 2)
+        self.box = (-self.R * math.cos(beta), self.R * math.cos(beta), self.r_in * math.sin(beta), self.R)
+        aspect = (self.box[1] - self.box[0]) / (self.box[3] - self.box[2])
         w, h = im.size
         if w / h > aspect:
             nw = int(h * aspect); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
@@ -48,6 +50,13 @@ class Fan:
         im = ImageOps.autocontrast(im.resize((1800, int(1800 / aspect)), Image.LANCZOS), cutoff=1)
         self.img = np.asarray(im, dtype=np.float32) / 255.0
         return self
+
+    def at(self, r, psi):
+        """Helligkeit an Fächer-Position (Radius, Winkel ab linkem Rand) – flache Abbildung, ohne Verzerrung."""
+        phi = np.radians(180 - (180 - self.spread) / 2 - psi)
+        x, z = r * np.cos(phi), r * np.sin(phi)
+        x0, x1, z0, z1 = self.box
+        return self.sample((x - x0) / (x1 - x0), (z1 - z) / (z1 - z0))
 
     def sample(self, u, v):
         """Bilineare Abtastung, u/v in 0..1 (u links→rechts, v oben→unten)."""
@@ -83,7 +92,7 @@ class Fan:
         litho = (r >= self.r_in + self.border) & (r <= self.R - self.border) & \
                 (al >= -self.a / 2 + b) & (al <= self.a / 2 - b)
         psi = (k + 0.5) * self.a + al
-        lum = self.sample(psi / self.spread, (self.R - r) / (self.R - self.r_in))
+        lum = self.at(r, psi)
         t = np.where(litho, self.t_min + (1 - lum ** 0.9) * (self.t_max - self.t_min), t)
         t = np.where(al > self.a / 2, self.t_min, t)            # Überlappungsstreifen
         if nummer is not None:
@@ -255,7 +264,7 @@ def preview(fan, path):
     ang = np.degrees(np.arctan2(Z, X))                 # 0 = rechts, 180 = links
     psi = (180 - beta) - ang
     on = (r >= fan.r_in) & (r <= fan.R) & (psi >= 0) & (psi <= fan.spread)
-    lum = fan.sample(psi / fan.spread, (fan.R - r) / (fan.R - fan.r_in))
+    lum = fan.at(r, psi)
     t = fan.t_min + (1 - lum ** 0.9) * (fan.t_max - fan.t_min)
     light = np.exp(-(t - fan.t_min) * 1.25)
     im = np.where(on, (light * 235 + 15).astype(np.uint8), im)
