@@ -13,6 +13,7 @@ Nur Standardbibliothek (Fächer aus Foto: faecher.py mit numpy + Pillow). Starte
 import argparse
 import glob
 import json
+import math
 import os
 import re
 import subprocess
@@ -204,6 +205,123 @@ def clamp_profiles(files, log):
     return fixed
 
 
+# ---------- Vorschaubild (Anycubic-App) ----------
+# Die Orca-Kommandozeile schreibt kein Vorschaubild in den G-Code (export_gcode ohne Thumbnail-Callback).
+# Darum zeichnen wir es selbst aus den Druckbahnen und setzen es im Orca-Format hinter HEADER_BLOCK_END.
+
+def render_thumbnail(gcode, w, h):
+    from PIL import Image, ImageDraw
+    segs, pre = [], []                                # pre = vor der ersten Schicht (Reinigungslinie)
+    x = y = z = e = 0.0
+    rel_e = False
+    started = False
+    num = re.compile(r"([XYZE])(-?[\d.]+)")
+    with open(gcode, encoding="utf-8", errors="ignore") as f:
+        for ln in f:
+            if ln.startswith(";LAYER_CHANGE"):
+                started = True
+            elif ln.startswith("M83"):
+                rel_e = True
+            elif ln.startswith("M82"):
+                rel_e = False
+            elif ln.startswith("G92"):
+                m = re.search(r"E(-?[\d.]+)", ln)
+                if m:
+                    e = float(m.group(1))
+            elif ln.startswith(("G1 ", "G0 ", "G2 ", "G3 ")):
+                v = dict(num.findall(ln.split(";", 1)[0]))
+                nx, ny, nz = float(v.get("X", x)), float(v.get("Y", y)), float(v.get("Z", z))
+                ext = False
+                if "E" in v:
+                    ne = float(v["E"])
+                    ext = ne > 0 if rel_e else ne > e
+                    e = e + ne if rel_e else ne
+                if ext and (nx != x or ny != y):
+                    (segs if started else pre).append((x, y, nx, ny, nz))
+                x, y, z = nx, ny, nz
+    if not segs:
+        segs = pre
+    if not segs:
+        return None
+    step = max(1, len(segs) // 400_000)               # sehr große Dateien: ausdünnen
+    segs = segs[::step]
+    c, sn = math.cos(math.radians(30)), math.sin(math.radians(30))
+    def pr(px, py, pz):
+        return (px - py) * c, -(px + py) * sn - pz
+    pts = [pr(a, b, zz) for a, b, _, _, zz in segs] + [pr(a, b, zz) for _, _, a, b, zz in segs]
+    us, vs = [p[0] for p in pts], [p[1] for p in pts]
+    u0, u1, v0, v1 = min(us), max(us), min(vs), max(vs)
+    S = 4
+    W, H = w * S, h * S
+    k = min((W * 0.9) / max(u1 - u0, 1e-6), (H * 0.9) / max(v1 - v0, 1e-6))
+    ou, ov = (W - (u1 - u0) * k) / 2 - u0 * k, (H - (v1 - v0) * k) / 2 - v0 * k
+    zs = [sg[4] for sg in segs]
+    z0, z1 = min(zs), max(zs)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = max(1, int(S * 0.8))
+    for a, b, a2, b2, zz in segs:                      # Reihenfolge = Schichten von unten nach oben
+        t = 0.55 + 0.45 * ((zz - z0) / (z1 - z0) if z1 > z0 else 1)
+        col = (int(255 * t), int(140 * t), int(60 * t), 255)
+        p1, p2 = pr(a, b, zz), pr(a2, b2, zz)
+        d.line((p1[0] * k + ou, p1[1] * k + ov, p2[0] * k + ou, p2[1] * k + ov), fill=col, width=lw)
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def add_thumbnails(gcode, sizes=((230, 110),)):
+    """Vorschaubild(er) wie OrcaSlicer einbetten; ohne Pillow oder bei Fehlern bleibt der G-Code unverändert."""
+    import base64, io
+    try:
+        with open(gcode, encoding="utf-8", errors="ignore") as f:
+            head = f.read(200_000)
+        if "; THUMBNAIL_BLOCK_START" in head or "; HEADER_BLOCK_END" not in head:
+            return False
+        block = ""
+        for w, h in sizes:
+            im = render_thumbnail(gcode, w, h)
+            if im is None:
+                return False
+            buf = io.BytesIO(); im.save(buf, "PNG")
+            enc = base64.b64encode(buf.getvalue()).decode()
+            block += f"; THUMBNAIL_BLOCK_START\n\n;\n; thumbnail begin {w}x{h} {len(enc)}\n"
+            block += "".join(f"; {enc[i:i + 78]}\n" for i in range(0, len(enc), 78))
+            block += "; thumbnail end\n; THUMBNAIL_BLOCK_END\n\n"
+        tmp = gcode + ".tmp"
+        marker = "; HEADER_BLOCK_END\n"
+        with open(gcode, encoding="utf-8", errors="surrogateescape", newline="") as src, \
+             open(tmp, "w", encoding="utf-8", errors="surrogateescape", newline="") as dst:
+            done = False
+            for ln in src:
+                dst.write(ln)
+                if not done and ln.replace("\r", "") == marker:
+                    nxt = src.readline()
+                    if nxt.strip() == "":
+                        dst.write(nxt); dst.write(block)
+                    else:
+                        dst.write("\n"); dst.write(block); dst.write(nxt)
+                    done = True
+        if not done:
+            os.remove(tmp)
+            return False
+        os.replace(tmp, gcode)
+        return True
+    except Exception as ex:  # noqa: BLE001
+        print("Vorschaubild übersprungen:", ex, flush=True)
+        return False
+
+
+def thumb_sizes(files):
+    """Größen aus dem Druckerprofil (Kobra X: 230x110/PNG)."""
+    try:
+        with open(files["machine"], encoding="utf-8") as f:
+            t = json.load(f).get("thumbnails", "230x110/PNG")
+        t = ",".join(t) if isinstance(t, list) else str(t)
+        out = [tuple(int(n) for n in m) for m in re.findall(r"(\d+)x(\d+)", t)]
+        return tuple(out[:3]) or ((230, 110),)
+    except Exception:  # noqa: BLE001
+        return ((230, 110),)
+
+
 def slice_once(a, model, opts, work, out, orient=None):
     """Ein Modell mit eigenen Profilen slicen (inkl. Profil-Korrektur)."""
     os.makedirs(work, exist_ok=True)
@@ -218,6 +336,8 @@ def slice_once(a, model, opts, work, out, orient=None):
         print("Profilwerte angepasst, neuer Versuch", flush=True)
     if not new:
         raise SystemExit(f"OrcaSlicer hat keinen G-Code erzeugt (Code {code}).\n{log[-1500:]}")
+    for g in new:
+        add_thumbnails(g, thumb_sizes(files))
     return new, pname, log
 
 
@@ -295,6 +415,8 @@ def main():
             print("Profilwerte angepasst, neuer Versuch", flush=True)
         if not gcodes:
             raise SystemExit(f"OrcaSlicer hat keinen G-Code erzeugt (Code {code}).\n{log[-1500:]}")
+        for g in gcodes:
+            add_thumbnails(g, thumb_sizes(files))
 
         base = re.sub(r"\.(stl|3mf|obj|step|stp)$", "", os.path.basename(model), flags=re.I)
         results = []
