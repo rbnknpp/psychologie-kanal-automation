@@ -156,7 +156,7 @@ def make_shorts(ep, wd, start, days, upload=False, main_video=None, no_long=Fals
         if upload:
             from upload.upload_video import upload as yt_upload
             from waswaerewenn.make import publish_at
-            link = f"\n\n▶ Ganze Folge: https://youtu.be/{main_video}" if main_video else "\n\n▶ Die ganze Folge findest du auf dem Kanal."
+            link = f"\n\n▶ Ganze Folge: https://youtu.be/{main_video}" if main_video else ("" if no_long else "\n\n▶ Die ganze Folge findest du auf dem Kanal.")
             desc = (f"{titel}\n\n{frage}{link}\n\nNeue Folgen jeden Mo, Mi und Fr um 17 Uhr.\n\n"
                     "#shorts #waswärewenn #wissen #gedankenexperiment")
             title = titel[:90] + " #shorts"
