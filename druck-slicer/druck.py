@@ -32,9 +32,9 @@ STAENDER = {"layer": "0.20", "supports": "aus", "infill": 15, "brim": "auto"}
 # Weitere Lichtprodukte (lithophane.py): Druckprofil je Teil
 LITHO_TYPEN = ("rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel")
 LITHO_PROFILE = {
-    "litho_flach": (LITHO, None),
-    "litho_stehend": ({"layer": "0.12", "supports": "aus", "infill": 100, "brim": "an"}, None),
-    "litho_kugel": ({"layer": "0.16", "supports": "auto", "infill": 100, "brim": "auto"}, None),
+    "litho_flach": ({**LITHO, "arc": True}, None),
+    "litho_stehend": ({"layer": "0.12", "supports": "aus", "infill": 100, "brim": "an", "arc": True}, None),
+    "litho_kugel": ({"layer": "0.16", "supports": "auto", "infill": 100, "brim": "auto", "arc": True}, None),
     "teil": (STAENDER, None),
 }
 
@@ -129,6 +129,10 @@ def build_profiles(vendor_dir, opts, outdir):
         process["support_on_build_plate_only"] = "0"
     if opts["infill"]:
         process["sparse_infill_density"] = f"{int(opts['infill'])}%"
+    if opts.get("arc"):
+        # Lichtprodukte: Bögen statt tausender Mini-Segmente + keine Kommentare → deutlich kleinere G-Codes
+        process["enable_arc_fitting"] = "1"
+        process["gcode_comments"] = "0"
     if opts["brim"] in ("an", "aus", "auto"):
         process["brim_type"] = {"an": "outer_only", "aus": "no_brim", "auto": "auto_brim"}[opts["brim"]]
 
@@ -349,7 +353,18 @@ def slice_once(a, model, opts, work, out, orient=None):
     return new, pname, log
 
 
+SPEICHER_MAX = 48 * 1024 * 1024   # Supabase-Speicher nimmt höchstens 50 MB je Datei
+
+
 def send_file(a, auth, path, name):
+    if os.path.getsize(path) > SPEICHER_MAX and name.endswith(".gcode"):
+        # zu groß für den Speicher: gepackt ablegen (G-Code schrumpft auf etwa ein Fünftel); ungepackt liegt er in der Dropbox
+        import gzip
+        import shutil
+        gz = path + ".gz"
+        with open(path, "rb") as fi, gzip.open(gz, "wb", compresslevel=6) as fo:
+            shutil.copyfileobj(fi, fo)
+        path, name = gz, name + ".gz"
     up = call(a.api, "upload", {**auth, "name": name})
     if up.get("error"):
         raise SystemExit(f"HQ upload: {up['error']}")
@@ -461,8 +476,10 @@ def litho_job(a, auth, photos, opts, out, job=None):
         layer = prof["layer"]
         fname = re.sub(r"[^\w.\-]", "_", f"{res['name']}_{i + 1}_{t['name'].split(' – ')[-1]}_PLA_{layer}mm.gcode"
                        .replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss"))
-        results.append({"name": fname, "path": send_file(a, auth, new[0], fname), "platte": t["name"],
-                        "minutes": minutes, "grams": grams, "bytes": os.path.getsize(new[0])})
+        sp = send_file(a, auth, new[0], fname)
+        results.append({"name": os.path.basename(sp), "gcode_name": fname, "path": sp, "platte": t["name"],
+                        "minutes": minutes, "grams": grams,
+                        "bytes": os.path.getsize(new[0] + ".gz" if sp.endswith(".gz") else new[0])})
     vname = f"{typ}_Vorschau.png"
     results.insert(0, {"name": vname, "path": send_file(a, auth, res["vorschau"], vname),
                        "bytes": os.path.getsize(res["vorschau"]), "vorschau": True})
@@ -475,7 +492,7 @@ def litho_job(a, auth, photos, opts, out, job=None):
             files.append((t["stl"], f"{i + 1}_{os.path.basename(t['stl'])}"))
         for g in sorted(glob.glob(os.path.join(out, "l*", "*.gcode"))):
             idx = int(os.path.basename(os.path.dirname(g))[1:])
-            files.append((g, results[idx + 1]["name"]))
+            files.append((g, results[idx + 1]["gcode_name"]))
         hochgeladen = []
         for local, name in files:
             try:
