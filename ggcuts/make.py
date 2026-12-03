@@ -347,6 +347,7 @@ def render(camp, vod, start, end, name, hook):
     # Facecam-Layout: Kamera oben (0..760), Hook im Gameplay darunter. Kamera bildfuellend: Gesicht sitzt
     # ca. bei y 450..900 -> Hook unterhalb des Gesichts. Untertitel immer ueber der TikTok-Caption-Zone (< 1400).
     sub_y, hook_y = (1270, 900) if cam_layout else (1320, 1170)
+    hook_y = camp.get("hook_y", hook_y)  # je Streamer verschiebbar (z. B. wegen Wasserzeichen)
     text = subtitles(raw, ass, hook, sub_y, hook_y)
     ov_file = HERE / camp["overlay"] if camp.get("overlay") else None
     if cam_layout:
@@ -380,7 +381,7 @@ def render(camp, vod, start, end, name, hook):
                     f"[a]crop={w}:{h}:{x}:{y},scale=1080:{cam_h},format=yuv420p[cam];"
                     f"[b]crop={gw}:1080:{gx}:0,scale=1080:{game_h},format=yuv420p[game];"
                     f"[cam][game]vstack=inputs=2[st]")
-        ov_y = cam_h - 80
+        ov_y = cam_h - camp.get("overlay_up", 80)
     elif lay == "track":
         cmd = WORK / f"{name}.cmd"
         cmd.write_text("".join(f"{t:.3f} crop@trk x {x};\n" for t, x in box), encoding="utf-8")
@@ -391,7 +392,7 @@ def render(camp, vod, start, end, name, hook):
         base = "[0:v]scale=1920:1080,crop=608:1080:656:0,scale=1080:1920,format=yuv420p[st]"
         ov_y = 240
     if ov_file:
-        fc = base + f";[1:v]scale=980:-2,format=rgba[ov];[st][ov]overlay=(W-w)/2:{ov_y}[o1];[o1]ass={ass.name}:fontsdir=fonts[v]"
+        fc = base + f";[1:v]scale={camp.get('overlay_w', 980)}:-2,format=rgba[ov];[st][ov]overlay=(W-w)/2:{ov_y}[o1];[o1]ass={ass.name}:fontsdir=fonts[v]"
     else:
         fc = base + f";[st]ass={ass.name}:fontsdir=fonts[v]"
     fonts = WORK / "fonts"
