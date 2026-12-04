@@ -25,7 +25,9 @@
   "pflegegeld-sachleistung": 1,
   "aspiration": 1,
   "verhinderungspflege": 1,
-  "haut": 1
+  "haut": 1,
+  "pflegebox": 1,
+  "pflegeprozess": 1
  },
  "themen": [
   {
@@ -270,6 +272,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-03",
    "folgen": false
+  },
+  {
+   "thema": "Entlastungsbetrag 2026: Belege vor der Reform einreichen",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.t-online.de/gesundheit/gesundheitswesen/pflege/id_101559702/pflegereform-2027-warum-pflegebeduerftige-jetzt-schnell-handeln-muessen.html",
+   "datum": "2026-12-04",
+   "folgen": true
+  },
+  {
+   "thema": "Pflegebox ohne Zuzahlung: So beantragen Sie sie",
+   "reihe": "angehoerige",
+   "slug": "pflegebox",
+   "url": "https://pflege-mit-plan.com/pflegebox-beantragen",
+   "datum": "2026-12-04",
+   "folgen": true
+  },
+  {
+   "thema": "Pflegeprozess in 6 Schritten – prüfungsnah erklärt",
+   "reihe": "azubi",
+   "slug": "pflegeprozess",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-04",
+   "folgen": true
   }
  ]
 }
