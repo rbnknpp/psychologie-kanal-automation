@@ -33,7 +33,9 @@ LITHO = {"layer": "0.12", "supports": "aus", "infill": 100, "brim": "aus"}
 STAENDER = {"layer": "0.20", "supports": "aus", "infill": 15, "brim": "auto"}
 # Fächer-Lamellen (Robin 04.12.2026: Testdruck hat sich vom Bett gelöst): lang, schmal, 0,6–2,4 mm dünn → Spitzen heben ab.
 # Darum Brim außen (6 mm), langsame erste Schicht und etwas wärmeres Bett nur für die erste Schicht.
-FAECHER_LAMELLEN = {**LITHO, "brim": "an", "brim_width": 6, "haftung": True}
+FAECHER_LAMELLEN = {**LITHO, "brim": "an", "brim_width": 10, "haftung": True}
+# Robin 04.12.2026, 2. Testdruck: löste sich trotzdem, vermutlich erst gegen Ende (texturierte PEI-Platte, unser G-Code).
+# Darum zusätzlich: Bett die ganze Zeit wärmer, Düse hebt bei Leerfahrten an, fährt nicht quer über fertige Wände.
 # Weitere Lichtprodukte (lithophane.py): Druckprofil je Teil
 LITHO_TYPEN = ("rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel")
 LITHO_PROFILE = {
@@ -143,15 +145,34 @@ def build_profiles(vendor_dir, opts, outdir):
     if opts.get("brim_width"):
         process["brim_width"] = str(opts["brim_width"])
     if opts.get("haftung"):
-        # erste Schicht langsam und etwas breiter, Bett in der ersten Schicht +5 °C
+        # erste Schicht langsam und etwas breiter
         process["initial_layer_speed"] = "20"
         process["initial_layer_infill_speed"] = "30"
         process["initial_layer_line_width"] = "0.5"
+        # Brim ohne Spalt direkt am Teil; Leerfahrten nicht über fertige Wände (Düse reißt sonst angehobene Spitzen mit)
+        process["brim_object_gap"] = "0"
+        process["reduce_crossing_wall"] = "1"
+
+        def plus(key, grad, maximum, quelle=filament):
+            if key in quelle:
+                v = quelle[key]
+                f = lambda x: str(min(int(float(x)) + grad, maximum))
+                quelle[key] = [f(x) for x in v] if isinstance(v, list) else f(v)
+
+        # Bett: erste Schicht +5 °C (max. 70), danach die GANZE Zeit +5 °C (max. 65) - vorher kühlte es nach Schicht 1 ab
         for key in ("hot_plate_temp_initial_layer", "textured_plate_temp_initial_layer"):
-            if key in filament:
-                v = filament[key]
-                bump = lambda x: str(min(int(float(x)) + 5, 70))
-                filament[key] = [bump(x) for x in v] if isinstance(v, list) else bump(v)
+            plus(key, 5, 70)
+        for key in ("hot_plate_temp", "textured_plate_temp"):
+            plus(key, 5, 65)
+
+        def setze(d, key, wert):
+            alt = d.get(key)
+            d[key] = [wert] * len(alt) if isinstance(alt, list) and alt else ([wert] if isinstance(alt, list) else wert)
+
+        # Z-Hop bei jeder Leerfahrt (Spirale), damit die Düse nie gegen das hohe Relief am Ende stößt
+        setze(machine, "z_hop", "0.4")
+        setze(machine, "z_hop_types", "Spiral Lift")
+        setze(machine, "retract_lift_enforce", "All Surfaces")
 
     files = {}
     for typ, d in (("machine", machine), ("process", process), ("filament", filament)):
