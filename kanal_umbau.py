@@ -1,4 +1,4 @@
-"""Kanal-Umbau Psychologie (Robin 04.12.2026, Punkt D): Kanalbeschreibung, Themen-Playlists, Startseite.
+"""Kanal-Umbau Psychologie (Robin 04.12.2026, Punkt D): Kanalbeschreibung und Themen-Playlists (Startseite nur anzeigen).
 
   python kanal_umbau.py plan   -> zeigt nur, was geaendert wuerde (aendert nichts)
   python kanal_umbau.py los    -> fuehrt es aus
@@ -23,18 +23,21 @@ BESCHREIBUNG = (
 )
 STICHWORTE = 'Psychologie Körpersprache Mimik "Lügen erkennen" "erster Eindruck" Alltagspsychologie Gehirn Fakten'
 
-# Reihenfolge = Reihenfolge auf der Startseite. Ein Video kommt in die erste Playlist, deren Muster passt.
+# Ein Video kommt in genau EINE Playlist: die erste, deren Muster passt (Lügen vor Körpersprache vor Nähe vor Gehirn).
+# Ausnahmen, die nur zufällig ein Körpersprache-Wort enthalten, landen über AUSNAHMEN im Gehirn-Alltag.
 PLAYLISTS = [
     ("Lügen erkennen", "Woran man Lügen wirklich erkennt – und welche Signale nur Mythen sind.",
      r"l[üu]g|ehrlich|t[äa]usch|unehrlich"),
     ("Körpersprache & Mimik", "Hände, Haltung, Blick, Lächeln: was dein Körper sagt, bevor du sprichst.",
      r"k[öo]rpersprache|h[äa]nd|arm|fu[ßs]|f[üu][ßs]|haltung|schulter|blick|augen|l[äa]cheln|mimik|nick|kopf|kinn|"
-     r"augenbrau|finger|lippe|gesicht|stimme|gang|sitz"),
+     r"augenbrau|finger|lippe|gesicht|stimme|blinzel|lach|pupille|stirn"),
     ("Nähe, Beziehungen & erster Eindruck", "Abstand, Berührung, Sympathie und die ersten Sekunden mit einem Menschen.",
-     r"abstand|n[äa]he|ber[üu]hr|umarm|handschlag|flirt|vertrau|sympath|m[öo]gen|eindruck|fremd|freund|beziehung|partner"),
+     r"abstand|n[äa]he|ber[üu]hr|umarm|handschlag|flirt|vertrau|sympath|m[öo]gen|eindruck|fremde[rmn]? (hand|person|mensch)|"
+     r"freund|beziehung|partner|k[üu]ss|lob"),
     ("Dein Gehirn im Alltag", "Warum du Dinge tust, ohne es zu merken – Alltagspsychologie kurz erklärt.",
      r"gehirn|warum du|warum dein|warum dir|dein kopf|ged[äa]chtnis|vergiss|musik|gewohnheit"),
 ]
+AUSNAHMEN = re.compile(r"zugfahren|traum|treppe|u-bahn|musik|melodie|aufr[äa]um", re.I)
 PRO_PLAYLIST = 15            # meistgesehene Videos je Playlist (jede Einfuegung kostet 50 Kontingent-Einheiten)
 SCHLAF = re.compile(r"einschlaf|hypnose|regen|schlafmusik|entspannung|meditation", re.I)
 
@@ -113,13 +116,20 @@ def main(los):
         if not token:
             break
     print("  Bestehende Playlists: " + ", ".join(bestehend))
-    vergeben, zuordnung = set(), {}
-    for titel, _, muster in PLAYLISTS:
-        rx = re.compile(muster, re.I)
-        treffer = [v for v in psycho if v["id"] not in vergeben and rx.search(v["snippet"]["title"])]
-        treffer.sort(key=lambda v: int(v["statistics"].get("viewCount", 0)), reverse=True)
-        zuordnung[titel] = treffer[:PRO_PLAYLIST]
-        vergeben |= {v["id"] for v in zuordnung[titel]}
+    zuordnung = {t: [] for t, _, _ in PLAYLISTS}
+    titel_gesehen = set()
+    for v in sorted(psycho, key=lambda v: int(v["statistics"].get("viewCount", 0)), reverse=True):
+        t = v["snippet"]["title"].strip()
+        if t.lower() in titel_gesehen:      # doppelt hochgeladene Videos nur einmal
+            continue
+        titel_gesehen.add(t.lower())
+        kandidaten = PLAYLISTS[-1:] if AUSNAHMEN.search(t) else PLAYLISTS
+        for titel, _, muster in kandidaten:
+            if re.search(muster, t, re.I):
+                zuordnung[titel].append(v)
+                break
+    for titel in zuordnung:
+        zuordnung[titel] = zuordnung[titel][:PRO_PLAYLIST]
     kontingent = 0
     try:
         for titel, beschr, _ in PLAYLISTS:
@@ -152,24 +162,8 @@ def main(los):
         pls = s.get("contentDetails", {}).get("playlists", [])
         print(f"  #{s['snippet'].get('position')} {s['snippet']['type']} {s['snippet'].get('title', '')} "
               f"{[namen.get(p, p) for p in pls]}")
-    schlaf_ids = {pid for t, pid in bestehend.items() if SCHLAF.search(t)}
-    weg = [s for s in secs if set(s.get("contentDetails", {}).get("playlists", [])) & schlaf_ids]
-    vorhanden = {p for s in secs for p in s.get("contentDetails", {}).get("playlists", [])}
-    dazu = [(t, bestehend.get(t)) for t, _, _ in PLAYLISTS if bestehend.get(t) not in vorhanden]
-    print(f"  Entfernen (Schlaf-Playlists): {len(weg)} | Neu oben: {[t for t, _ in dazu]}")
-    if los:
-        for s in weg:
-            yt.channelSections().delete(id=s["id"]).execute()
-        for pos, (t, pid) in enumerate(dazu):
-            if not pid:
-                continue
-            try:
-                yt.channelSections().insert(part="snippet,contentDetails", body={
-                    "snippet": {"type": "singlePlaylist", "position": pos},
-                    "contentDetails": {"playlists": [pid]}}).execute()
-            except HttpError as e:
-                print(f"  Abschnitt {t} nicht angelegt: {str(e)[:200]}")
-        print("  -> Startseite aktualisiert")
+    print("  Die YouTube-API liefert die Abschnitte der Startseite ohne Typ (neues Layout) - Änderungen hier könnten\n"
+          "  die Startseite beschädigen. Die Reihenfolge stellt Robin in YouTube Studio > Anpassung > Layout ein.")
     return 0
 
 
