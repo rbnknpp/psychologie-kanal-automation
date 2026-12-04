@@ -1,0 +1,420 @@
+{
+ "titel": "Was wäre, wenn du Gedanken lesen könntest?",
+ "thumb_text": "GEDANKEN LESEN?!",
+ "thumb_bild": "Leo, a 10 year old cartoon boy with messy brown hair, big curious eyes, orange hoodie and blue jeans, standing with eyes wide open and both hands on his temples, glowing blue brain-shaped thought bubbles swirling around his head, shocked and amazed facial expression, Pixar style, dramatic lighting",
+ "beschreibung": "Leo kann plötzlich hören, was andere Menschen denken – aber ist das wirklich ein Superkraft-Traum oder eher ein Albtraum? Wir schauen uns an, was Wissenschaft und Technik heute schon über Gedankenlesen wissen und wo die Grenzen liegen. Welches Szenario sollen wir als Nächstes durchspielen? Schreib es in die Kommentare! #waswärewenn #gedankenlesen #gehirn #wissenschaft #neurotechnologie",
+ "tags": [
+  "was wäre wenn",
+  "gedanken lesen",
+  "gehirn",
+  "neurowissenschaft",
+  "telepathie",
+  "fmri",
+  "neuralink",
+  "wissen für kinder",
+  "lernvideo",
+  "gedankenexperiment"
+ ],
+ "figur": "Leo, a 10 year old cartoon boy with messy brown hair, big curious eyes, orange hoodie and blue jeans",
+ "szenen": [
+  {
+   "say": "Leo sitzt beim Frühstück und starrt seine Schwester an, die total genervt guckt.",
+   "bild": "Leo sitting at a breakfast table staring intensely at his older sister who looks annoyed, cereal bowls on the table, cozy kitchen, Pixar style",
+   "titel": "Ein ganz normaler Morgen"
+  },
+  {
+   "say": "Er denkt: Was, wenn ich einfach wüsste, was sie gerade denkt, ohne dass sie ein Wort sagt?",
+   "bild": "Leo with a thought bubble above his head showing a question mark, kitchen background, curious expression, Pixar style"
+  },
+  {
+   "say": "Und dann passiert es: Ein helles Flackern im Kopf, und plötzlich hört er eine fremde Stimme, die nicht seine eigene ist.",
+   "bild": "Leo with glowing light flickering around his head, sparkles of blue energy, surprised face, Pixar style"
+  },
+  {
+   "say": "Willkommen zu einem Tag, an dem Leo Gedanken lesen kann.",
+   "bild": "gleich"
+  },
+  {
+   "say": "In diesem Video schauen wir uns an, was wirklich passieren würde, wenn du in die Köpfe anderer Menschen schauen könntest.",
+   "bild": "Leo standing in a bright room, arms spread wide, excited expression, light beams coming from his head, Pixar style"
+  },
+  {
+   "say": "Wir gucken uns an, wie dein Gehirn eigentlich tickt, was Forscher heute schon können und wo die Technik an ihre Grenzen stößt.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und am Ende erfährst du, warum echtes Gedankenlesen vielleicht gar nicht so toll wäre, wie du denkst.",
+   "bild": "Leo with a mischievous grin, crossing his arms, Pixar style"
+  },
+  {
+   "say": "Kapitel eins: Was ist ein Gedanke überhaupt?",
+   "bild": "Leo looking at a glowing brain hologram floating in front of him, curious expression, Pixar style",
+   "titel": "Was ist ein Gedanke?"
+  },
+  {
+   "say": "Dein Gehirn besteht aus etwa sechsundachtzig Milliarden Nervenzellen, den Neuronen.",
+   "bild": "zoomed in view of glowing neurons connected like a galaxy of lights inside a transparent brain model, Pixar style",
+   "titel": "86 Milliarden Neuronen"
+  },
+  {
+   "say": "Jede einzelne davon kann mit bis zu zehntausend anderen verbunden sein.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das macht insgesamt grob geschätzt rund hundert Billionen Verbindungen, sogenannte Synapsen.",
+   "bild": "gleich",
+   "titel": "100 Billionen Synapsen"
+  },
+  {
+   "say": "Ein Gedanke ist im Grunde ein elektrischer Funke, der durch dieses riesige Netzwerk rast.",
+   "bild": "Leo watching tiny lightning-like sparks traveling through a brain model, amazed face, Pixar style"
+  },
+  {
+   "say": "Und zwar schnell: Manche Nervenimpulse schaffen bis zu hundertzwanzig Meter pro Sekunde.",
+   "bild": "gleich",
+   "titel": "120 Meter/Sekunde"
+  },
+  {
+   "say": "Das sind über vierhundert Kilometer pro Stunde, schneller als ein Rennwagen.",
+   "bild": "Leo imagining a tiny race car zooming through brain pathways, playful cartoon scene, Pixar style"
+  },
+  {
+   "say": "Dabei wiegt dein Gehirn nur etwa zwei Prozent deines Körpergewichts.",
+   "bild": "Leo looking at a small brain model next to his own body silhouette, comparing sizes, Pixar style"
+  },
+  {
+   "say": "Trotzdem verbraucht es ungefähr zwanzig Prozent der Energie deines ganzen Körpers.",
+   "bild": "gleich",
+   "titel": "20 % der Energie"
+  },
+  {
+   "say": "Leo findet das verrückt: Sein Kopf ist also ein kleiner, aber extrem hungriger Hochleistungscomputer.",
+   "bild": "Leo tapping his own head with a funny surprised expression, kitchen background, Pixar style"
+  },
+  {
+   "say": "Kapitel zwei: Wie viele Gedanken hast du eigentlich pro Tag?",
+   "bild": "Leo sitting on his bed with a notebook, trying to count thoughts, thought bubbles multiplying above his head, Pixar style",
+   "titel": "Wie viele Gedanken?"
+  },
+  {
+   "say": "Du hast bestimmt schon mal gehört, Menschen hätten fünfzigtausend bis siebzigtausend Gedanken am Tag.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Diese Zahl klingt beeindruckend, aber sie stammt aus keiner echten wissenschaftlichen Studie.",
+   "bild": "Leo scratching his head, confused expression, question marks floating, Pixar style"
+  },
+  {
+   "say": "Forscher der Queen's University haben stattdessen mit Hirnscans gemessen, wie oft sich Gedankenmuster wechseln.",
+   "bild": "scientist looking at brain scan images on a screen, laboratory setting, Pixar style"
+  },
+  {
+   "say": "Sie kamen auf etwa sechstausendzweihundert sogenannte Gedanken-Übergänge pro Tag.",
+   "bild": "gleich",
+   "titel": "6.200 Gedanken-Wechsel"
+  },
+  {
+   "say": "Das ist eine ganz andere Zahl, weil sie auch ganz anders gemessen wurde.",
+   "bild": "Leo shrugging with a thoughtful smile, Pixar style"
+  },
+  {
+   "say": "Spannend ist außerdem: Nicht jeder Mensch denkt überhaupt in Worten.",
+   "bild": "Leo imagining two thought bubbles, one full of words, one full of pure images and colors, Pixar style"
+  },
+  {
+   "say": "Manche Menschen erleben kaum eine innere Stimme, das nennt man Anendophasie.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo versucht sich vorzustellen, wie es wäre, komplett ohne innere Worte zu denken, und findet das richtig schwer.",
+   "bild": "Leo closing his eyes, concentrating hard, confused but curious face, Pixar style"
+  },
+  {
+   "say": "Kapitel drei: Können Maschinen heute schon Gedanken lesen?",
+   "bild": "Leo wearing a futuristic brain scanning helmet, sitting in front of a big screen, laboratory room, Pixar style",
+   "titel": "Maschinen lesen mit?"
+  },
+  {
+   "say": "Zweitausendelf gelang es Forschern der Universität Berkeley, aus Hirnscans grobe Videos von dem zu erzeugen, was jemand gerade ansah.",
+   "bild": "blurry reconstructed video images appearing on a screen next to a brain scanner, scientist watching, Pixar style"
+  },
+  {
+   "say": "Die Bilder waren verschwommen, aber man konnte erkennen, worum es ungefähr ging.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Zweitausenddreizehn schafften es japanische Forscher sogar, grobe Bildinhalte von Träumen schlafender Menschen zu erkennen.",
+   "bild": "a sleeping person connected to brain scanning equipment, dreamy faint images floating above their head, Pixar style"
+  },
+  {
+   "say": "Zweitausenddreiundzwanzig nutzten Forscher aus Osaka künstliche Intelligenz, um aus Hirnscans erstaunlich detailreiche Bilder nachzubauen.",
+   "bild": "a glowing AI generated image forming on a screen next to a brain scan, scientist amazed, Pixar style"
+  },
+  {
+   "say": "Leo findet das gleichzeitig cool und ein bisschen gruselig.",
+   "bild": "Leo looking at a screen with wide eyes, half amazed half nervous expression, Pixar style"
+  },
+  {
+   "say": "An amerikanischen Universitäten gibt es sogar Hirnimplantate, die gedachte Sprache in Text oder eine künstliche Stimme übersetzen können.",
+   "bild": "a person with a small brain implant speaking through a computer generated voice, hospital research setting, Pixar style"
+  },
+  {
+   "say": "Das hilft zum Beispiel Menschen, die nicht mehr sprechen können, wieder zu kommunizieren.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Zweitausendvierundzwanzig steuerte ein Mensch mit einem Neuralink-Hirnimplantat allein mit Gedanken einen Computer-Cursor.",
+   "bild": "a person focusing intensely while a cursor moves on a computer screen, small device near their head, Pixar style"
+  },
+  {
+   "say": "Kein Joystick, keine Maus, nur reine Gedankenkraft.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Kapitel vier: Warum ist das so schwer, obwohl es nach Science-Fiction klingt?",
+   "bild": "Leo looking puzzled at a huge tangled web of glowing wires representing brain connections, Pixar style",
+   "titel": "Warum so schwierig?"
+  },
+  {
+   "say": "Ein Forschungsprojekt, das Facebook mitfinanziert hat, wollte stilles Tippen allein durch Gedanken ermöglichen.",
+   "bild": "a researcher adjusting a headset on a volunteer, laboratory setting, Pixar style"
+  },
+  {
+   "say": "Zweitausendeinundzwanzig wurde das Projekt pausiert, weil Gedanken in Echtzeit zu lesen technisch extrem schwierig ist.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Jeder Gedanke ist nämlich einzigartig verschlüsselt, fast wie ein Fingerabdruck in deinem Kopf.",
+   "bild": "Leo looking at his own fingerprint, then at a glowing brain pattern, comparing them, Pixar style"
+  },
+  {
+   "say": "Zweitausendvierzehn gelang Forschern sogar die erste direkte Verbindung zwischen zwei Gehirnen übers Internet.",
+   "bild": "two people in separate rooms connected by a glowing digital signal line through computers, Pixar style"
+  },
+  {
+   "say": "Aber es wurde nur ein einfaches Ja oder Nein übertragen, keine richtigen Gedanken oder Worte.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo ist ein bisschen enttäuscht: Die Zukunft ist also noch nicht ganz so weit wie in Filmen.",
+   "bild": "Leo with a disappointed but understanding smile, sitting on his bed, Pixar style"
+  },
+  {
+   "say": "Kapitel fünf: Was ist mit Lügendetektoren, lesen die nicht längst Gedanken?",
+   "bild": "Leo connected to an old fashioned polygraph lie detector machine with wires on his fingers, nervous expression, Pixar style",
+   "titel": "Lügendetektor-Mythos"
+  },
+  {
+   "say": "Ein klassischer Lügendetektor liest gar keine Gedanken.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Er misst nur Herzschlag, Schweiß und Atmung, also körperliche Erregung.",
+   "bild": "close up of polygraph needles moving on paper, heart rate lines, Pixar style"
+  },
+  {
+   "say": "Fachleute halten die Methode für wenig zuverlässig, und vor den meisten Gerichten zählt sie nicht als Beweis.",
+   "bild": "Leo looking skeptical with raised eyebrow, Pixar style"
+  },
+  {
+   "say": "Auch moderne Firmen, die Hirnscans als Lügendetektor verkaufen wollen, konnten das bisher nicht gerichtsfest beweisen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo seufzt: Also doch kein magischer Wahrheits-Knopf.",
+   "bild": "Leo sighing with crossed arms, slightly amused expression, Pixar style"
+  },
+  {
+   "say": "Kapitel sechs: Was ist mit Empathie, spüren wir nicht manchmal, was andere denken?",
+   "bild": "Leo watching his friend trip and almost fall, wincing sympathetically himself, playground scene, Pixar style",
+   "titel": "Spiegelneuronen?"
+  },
+  {
+   "say": "In den neunziger Jahren entdeckten Forscher bei Affen sogenannte Spiegelneuronen.",
+   "bild": "a scientist observing a monkey and a human brain scan side by side, laboratory setting, Pixar style"
+  },
+  {
+   "say": "Diese Zellen feuern sowohl, wenn du selbst etwas tust, als auch wenn du es nur bei jemand anderem siehst.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Sie gelten als mögliche Basis für Empathie und intuitives Verstehen.",
+   "bild": "Leo smiling warmly while comforting a sad friend, Pixar style"
+  },
+  {
+   "say": "Aber das ist kein echtes Gedankenlesen, eher ein eingebautes Mitgefühl-System.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und was ist mit Telepathie, also Gedankenübertragung ganz ohne Technik?",
+   "bild": "Leo wearing a tinfoil hat trying to concentrate, funny exaggerated expression, Pixar style"
+  },
+  {
+   "say": "Seit über hundert Jahren versuchen Forscher, Telepathie wissenschaftlich zu beweisen, zum Beispiel mit berühmten Kartenexperimenten in den dreißiger Jahren.",
+   "bild": "vintage style laboratory with cards and a researcher taking notes, black and white toned scene, Pixar style"
+  },
+  {
+   "say": "Bis heute konnte niemand echte Telepathie unter kontrollierten Bedingungen nachweisen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Interessant ist aber: Wenn du jemandem aufmerksam zuhörst, können sich eure Hirnmuster zeitlich angleichen.",
+   "bild": "Leo and a friend sitting together, both surrounded by faintly synchronized glowing brainwave patterns, Pixar style"
+  },
+  {
+   "say": "Je besser ihr euch versteht, desto ähnlicher werden eure Gehirnaktivitäten im Experiment.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das kommt dem Gedanken-Teilen erstaunlich nahe, auch wenn es kein echtes Lesen einzelner Gedanken ist.",
+   "bild": "Leo looking amazed, small lightbulb above his head, Pixar style"
+  },
+  {
+   "say": "Kapitel sieben: Was, wenn echtes Gedankenlesen eines Tages möglich wird?",
+   "bild": "Leo standing at a crossroads with glowing paths, one labeled with a brain icon, one with a lock icon, Pixar style",
+   "titel": "Ethik der Zukunft"
+  },
+  {
+   "say": "Zweitausendeinundzwanzig hat Chile als erstes Land der Welt sogenannte Neurorechte in seiner Verfassung verankert.",
+   "bild": "a government building with a glowing brain symbol on a flag, symbolic scene, Pixar style"
+  },
+  {
+   "say": "Das soll die geistige Privatsphäre der Menschen vor Neurotechnologie schützen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "International wird gerade diskutiert, wie man Hirndaten rechtlich schützen sollte.",
+   "bild": "Leo looking at a glowing document with a brain symbol and a padlock, Pixar style"
+  },
+  {
+   "say": "Aber ein richtiger Rechtsrahmen existiert noch kaum, weil sich die Technik schneller entwickelt als die Gesetze.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo überlegt: Wenn jemand wirklich seine Gedanken lesen könnte, wäre das wie ein Tagebuch ohne Schloss.",
+   "bild": "Leo hugging a diary protectively against his chest, worried expression, Pixar style"
+  },
+  {
+   "say": "Manche Forscher schätzen, dass dein Gehirn ungefähr so viele Rechenschritte pro Sekunde schafft wie die stärksten Supercomputer der Welt.",
+   "bild": "Leo standing next to a glowing holographic brain and a giant supercomputer, comparing sizes, Pixar style"
+  },
+  {
+   "say": "Diese Zahl ist aber nur eine grobe Vermutung, kein gesicherter wissenschaftlicher Fakt.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und jetzt die große Wendung: Leo merkt, dass er gerade die Gedanken seiner Schwester hört, und sie sind überhaupt nicht gemein.",
+   "bild": "Leo looking surprised and touched, his sister in the background looking softer than before, kitchen scene, Pixar style"
+  },
+  {
+   "say": "Sie denkt nur: Ich bin müde und mache mir Sorgen um die Mathe-Arbeit.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo hatte sich die ganze Zeit vorgestellt, Gedankenlesen wäre wie eine Waffe oder ein Trick.",
+   "bild": "Leo looking thoughtful, hand on chin, Pixar style"
+  },
+  {
+   "say": "Aber eigentlich zeigt es vor allem, dass jeder Mensch mit eigenen Sorgen und Gedanken herumläuft, die man von außen gar nicht sieht.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Vielleicht ist die eigentliche Superkraft gar nicht, Gedanken zu lesen, sondern einfach besser zuzuhören.",
+   "bild": "Leo sitting down next to his sister, listening to her with a kind expression, Pixar style"
+  },
+  {
+   "say": "Denn wie wir gelernt haben, können sich Gehirne beim echten Zuhören tatsächlich ein Stück weit synchronisieren.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das Flackern in Leos Kopf wird schwächer, und die fremde Stimme verschwindet langsam wieder.",
+   "bild": "Leo closing his eyes as the glowing light around his head fades away, calm expression, Pixar style"
+  },
+  {
+   "say": "Vielleicht war es nur ein Tagtraum, aber eine spannende Frage bleibt trotzdem im Raum stehen.",
+   "bild": "Leo opening his eyes again, back in the normal kitchen, smiling thoughtfully, Pixar style"
+  },
+  {
+   "say": "Stell dir noch mal kurz vor, du könntest für einen einzigen Tag wirklich alle Gedanken um dich herum hören.",
+   "bild": "Leo imagining a crowded street with many thought bubbles above different people, overwhelmed expression, Pixar style"
+  },
+  {
+   "say": "Die Gedanken deiner Lehrerin, deiner Freunde, sogar von wildfremden Menschen auf der Straße.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Würdest du dadurch die Menschen um dich herum besser verstehen, oder würde es dich einfach nur überfordern?",
+   "bild": "Leo covering his ears with a stressed but curious expression, same crowded street scene, Pixar style"
+  },
+  {
+   "say": "Forscher sind sich sicher: Dein Gehirn ist schon jetzt eines der komplexesten Dinge im bekannten Universum.",
+   "bild": "Leo looking up at a starry night sky, glowing brain hologram floating beside him, Pixar style"
+  },
+  {
+   "say": "Vielleicht ist genau das der Grund, warum wir unsere Gedanken für uns behalten können, ein eingebauter Schutzraum.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und dieser Schutzraum ist vielleicht gar nicht so schlecht, wie Leo am Anfang dachte.",
+   "bild": "Leo smiling calmly, sitting on his bed with a cozy blanket, Pixar style"
+  },
+  {
+   "say": "Jetzt bist du dran: Würdest du gerne Gedanken lesen können, oder findest du es beruhigender, dass deine Gedanken privat bleiben?",
+   "bild": "Leo looking directly ahead with a warm smile, inviting expression, Pixar style"
+  },
+  {
+   "say": "Schreib deine Antwort in die Kommentare, Leo liest sie bestimmt mit Interesse.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und wenn dir dieses Gedankenexperiment gefallen hat, abonnier den Kanal, damit du keine neue Folge verpasst.",
+   "bild": "Leo waving goodbye with a big friendly smile, kitchen background, Pixar style"
+  },
+  {
+   "say": "Bis zum nächsten Mal, wenn wir uns wieder fragen: Was wäre, wenn?",
+   "bild": "gleich"
+  }
+ ],
+ "shorts": [
+  {
+   "von": 0,
+   "bis": 9,
+   "titel": "So funktioniert dein Gehirn wirklich"
+  },
+  {
+   "von": 10,
+   "bis": 18,
+   "titel": "Hast du wirklich 50.000 Gedanken am Tag?"
+  },
+  {
+   "von": 19,
+   "bis": 28,
+   "titel": "Können Maschinen schon Gedanken lesen?"
+  },
+  {
+   "von": 29,
+   "bis": 35,
+   "titel": "Warum Gedankenlesen so schwer bleibt"
+  },
+  {
+   "von": 36,
+   "bis": 41,
+   "titel": "Lügendetektor: Der große Mythos"
+  },
+  {
+   "von": 42,
+   "bis": 51,
+   "titel": "Telepathie: Was die Wissenschaft wirklich sagt"
+  },
+  {
+   "von": 52,
+   "bis": 58,
+   "titel": "Darf man Gedanken lesen? Die Ethik-Frage"
+  },
+  {
+   "von": 59,
+   "bis": 65,
+   "titel": "Die überraschende Wendung über Leos Schwester"
+  }
+ ]
+}
