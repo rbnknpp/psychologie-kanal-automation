@@ -8,6 +8,7 @@ der YouTube-API ab, einfach am naechsten Tag noch einmal starten.
 """
 import re
 import sys
+import time
 
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -80,7 +81,12 @@ def _playlist_id(yt, titel, beschr, bestehend, los):
 def _items(yt, pid):
     vids, token = set(), None
     while pid:
-        r = yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50, pageToken=token).execute()
+        try:
+            r = yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50, pageToken=token).execute()
+        except HttpError as e:
+            if e.resp.status == 404:      # frisch angelegte Playlist ist bei YouTube noch nicht abrufbar -> leer
+                return vids
+            raise
         vids |= {i["contentDetails"]["videoId"] for i in r["items"]}
         token = r.get("nextPageToken")
         if not token:
@@ -141,8 +147,15 @@ def main(los, limit=PRO_PLAYLIST, abschnitte=False):
                 print(f"     {int(v['statistics'].get('viewCount', 0)):>5}  {v['snippet']['title'][:80]}")
             if los:
                 for v in neu:
-                    yt.playlistItems().insert(part="snippet", body={"snippet": {
-                        "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}).execute()
+                    for versuch in range(4):   # frische Playlist: YouTube braucht ein paar Sekunden
+                        try:
+                            yt.playlistItems().insert(part="snippet", body={"snippet": {
+                                "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}).execute()
+                            break
+                        except HttpError as e:
+                            if e.resp.status != 404 or versuch == 3:
+                                raise
+                            time.sleep(5)
                     kontingent += 50
     except HttpError as e:
         if "quota" in str(e).lower():
