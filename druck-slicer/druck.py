@@ -174,6 +174,16 @@ def build_profiles(vendor_dir, opts, outdir):
         setze(machine, "z_hop_types", "Spiral Lift")
         setze(machine, "retract_lift_enforce", "All Surfaces")
 
+    # Robin druckt auf der TEXTURIERTEN PEI-Platte (04.12.2026). Ohne Angabe nahm die Orca-Kommandozeile "Cool Plate"
+    # mit 35 °C Bett - alle G-Codes bis Job #36 heizten das Bett nur auf 35 °C (Fächer-Testdrucke lösten sich).
+    process["curr_bed_type"] = "Textured PEI Plate"
+    machine["default_bed_type"] = "Textured PEI Plate"
+    # Sicherheitsnetz: falls die Kommandozeile curr_bed_type trotzdem ignoriert, gelten auch für "Cool Plate" die PEI-Werte
+    for cool, tex in (("cool_plate_temp", "textured_plate_temp"),
+                      ("cool_plate_temp_initial_layer", "textured_plate_temp_initial_layer")):
+        if tex in filament:
+            filament[cool] = filament[tex]
+
     files = {}
     for typ, d in (("machine", machine), ("process", process), ("filament", filament)):
         p = os.path.join(outdir, f"{typ}.json")
