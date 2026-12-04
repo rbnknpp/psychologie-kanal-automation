@@ -1,50 +1,4 @@
 {
- "3 Sekunden – so lange brauchst du, um einen Raum emotional einzuschätzen": {
-  "title": "3 Sekunden – so lange brauchst du, um einen Raum emotional einzuschätzen",
-  "hook": "Du betrittst einen Raum und weißt sofort, ob die Stimmung kippt.",
-  "tags": [
-   "psychologie",
-   "soziale wahrnehmung",
-   "körpersprache",
-   "gehirn fakten",
-   "emotionen",
-   "stimmung",
-   "erster eindruck",
-   "unbewusste wahrnehmung"
-  ]
- },
- "Warum du beim Sprechen automatisch die Körperhaltung anpasst": {
-  "title": "Warum du beim Sprechen automatisch die Körperhaltung anpasst",
-  "hook": "Du kopierst die Körperhaltung deines Gegenübers, ohne es zu merken.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "mimicry",
-   "chamäleon effekt",
-   "spiegeln",
-   "nonverbale kommunikation",
-   "sozialpsychologie",
-   "gehirn fakten",
-   "sympathie",
-   "kommunikation"
-  ]
- },
- "Dein Gehirn erkennt eine echte Umarmung in Sekunden": {
-  "title": "Dein Gehirn erkennt eine echte Umarmung in Sekunden",
-  "hook": "Dein Körper merkt sofort, ob eine Umarmung ehrlich gemeint ist.",
-  "tags": [
-   "berührung",
-   "umarmung",
-   "oxytocin",
-   "körpersprache",
-   "psychologie",
-   "nähe",
-   "beziehungen",
-   "bindung",
-   "vertrauen",
-   "gehirn fakten"
-  ]
- },
  "Warum dir ein fremdes Gesicht sofort vertraut vorkommen kann": {
   "title": "Warum dir ein fremdes Gesicht sofort vertraut vorkommen kann",
   "hook": "Manche fremden Gesichter wirken sofort vertraut, aus einem klaren Grund.",
@@ -6205,6 +6159,60 @@
    "verhaltensbiologie"
   ],
   "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum deine Handgelenke beim Reden mehr verraten als deine Hände": {
+  "title": "Warum deine Handgelenke beim Reden mehr verraten als deine Hände",
+  "hook": "Dein Handgelenk zeigt Entspannung, bevor du es merkst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "handgelenk",
+   "nonverbale kommunikation",
+   "gestik",
+   "vertrauen",
+   "entspannung",
+   "alltagspsychologie",
+   "mimik und gestik",
+   "verhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "In 4 Sekunden entscheidet dein Gehirn, ob ein Raum dir gehört": {
+  "title": "In 4 Sekunden entscheidet dein Gehirn, ob ein Raum dir gehört",
+  "hook": "4 Sekunden reichen, um einen Raum zu bewerten.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "raumwahrnehmung",
+   "territoriales verhalten",
+   "gehirn",
+   "verhalten",
+   "nonverbale kommunikation",
+   "alltagspsychologie",
+   "soziales verhalten",
+   "wahrnehmung"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst": {
+  "title": "Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst",
+  "hook": "Ein Kratzen am Hals verrät oft mehr als Worte.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "lügen erkennen",
+   "stress",
+   "nonverbale kommunikation",
+   "gestik",
+   "nacken",
+   "alltagspsychologie",
+   "verhalten",
+   "mimik"
+  ],
+  "abo_aufruf": false,
   "optik": "papierwelt"
  }
 }
