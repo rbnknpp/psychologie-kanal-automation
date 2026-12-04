@@ -147,16 +147,17 @@ def main(los, limit=PRO_PLAYLIST, abschnitte=False):
                 print(f"     {int(v['statistics'].get('viewCount', 0)):>5}  {v['snippet']['title'][:80]}")
             if los:
                 for v in neu:
-                    for versuch in range(4):   # frische Playlist: YouTube braucht ein paar Sekunden
+                    for versuch in range(6):   # frische Playlist / 409 SERVICE_UNAVAILABLE: YouTube braucht Pausen
                         try:
                             yt.playlistItems().insert(part="snippet", body={"snippet": {
                                 "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v["id"]}}}).execute()
                             break
                         except HttpError as e:
-                            if e.resp.status != 404 or versuch == 3:
+                            if e.resp.status not in (404, 409, 500, 503) or versuch == 5:
                                 raise
-                            time.sleep(5)
+                            time.sleep(5 * (versuch + 1))
                     kontingent += 50
+                    time.sleep(1.5)
     except HttpError as e:
         if "quota" in str(e).lower():
             print(f"  ABBRUCH: YouTube-Tageskontingent erreicht ({kontingent} Einheiten verbraucht). Morgen erneut starten.")
