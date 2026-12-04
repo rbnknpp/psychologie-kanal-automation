@@ -8,6 +8,28 @@ import config
 import state
 
 _INSIGHTS_FILE = config.ROOT / "performance_insights.json"
+# Wunschthemen (Robin/Kai, 04.12.2026): Liste von Themen, die als naechstes als Short kommen sollen.
+# Pro Tageslauf wird das erste Thema als Fakt Nr. 1 der Shorts erzeugt und danach aus der Liste genommen.
+_WUNSCH_FILE = config.ROOT / "wunsch_themen.json"
+
+
+def _naechstes_wunschthema():
+    try:
+        liste = json.loads(_WUNSCH_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return liste[0] if isinstance(liste, list) and liste and isinstance(liste[0], str) else None
+
+
+def _wunschthema_erledigt(thema):
+    try:
+        liste = json.loads(_WUNSCH_FILE.read_text(encoding="utf-8"))
+        if isinstance(liste, list) and thema in liste:
+            liste.remove(thema)
+            _WUNSCH_FILE.write_text(json.dumps(liste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print(f"  Wunschthema erledigt und von der Liste genommen: {thema}")
+    except (OSError, ValueError) as e:
+        print(f"  Wunschthema konnte nicht abgehakt werden: {e}")
 
 
 def _load_performance_digest() -> str:
@@ -145,7 +167,7 @@ _REQUIRED_FIELDS = {
 }
 
 
-def _request_facts(client, n, avoid_block, theme=None):
+def _request_facts(client, n, avoid_block, theme=None, wunsch=None):
     # Grosszuegiges Token-Budget pro Fakt (Skript + Meta-Felder + JSON-Overhead),
     # damit die Tool-Antwort bei groesseren Batches (Longform) nicht abgeschnitten wird.
     max_tokens = min(64000, 1500 + n * 1200)
@@ -160,7 +182,7 @@ def _request_facts(client, n, avoid_block, theme=None):
         ),
         tools=[_TOOL],
         tool_choice={"type": "tool", "name": "submit_facts"},
-        messages=[{"role": "user", "content": f"Erzeuge {n} neue, unterschiedliche Fakten.\n\n{_theme_block(theme)}{avoid_block}"}],
+        messages=[{"role": "user", "content": f"Erzeuge {n} neue, unterschiedliche Fakten.\n\n{_theme_block(theme)}{_wunsch_block(wunsch)}{avoid_block}"}],
     )
 
     if resp.stop_reason == "max_tokens":
@@ -180,6 +202,13 @@ def _request_facts(client, n, avoid_block, theme=None):
             raise ValueError(f"Fakt fehlt Pflichtfelder: {f}")
 
     return facts
+
+
+def _wunsch_block(wunsch):
+    if not wunsch:
+        return ""
+    return (f"PFLICHT: Fakt Nr. 1 behandelt genau dieses gewuenschte Thema (Titel darf frei formuliert sein, "
+            f"Fakten muessen stimmen, alle anderen Regeln gelten): {wunsch}\n\n")
 
 
 def _theme_block(theme):
@@ -217,10 +246,13 @@ def generate_facts(n: int, max_attempts: int = 3, extra_avoid: list[str] = None,
         return ("Vermeide diese bereits verwendeten Themen/Titel (keine Wiederholung, auch nicht umformuliert):\n"
                 + "\n".join(f"- {t}" for t in titles))
 
+    wunsch = None if theme else _naechstes_wunschthema()
+    if wunsch:
+        print(f"  Wunschthema fuer Fakt 1: {wunsch}")
     last_error = None
     for attempt in range(1, max_attempts + 1):
         try:
-            facts = _request_facts(client, n, avoid_block([]), theme)
+            facts = _request_facts(client, n, avoid_block([]), theme, wunsch)
             break
         except ValueError as e:
             last_error = e
@@ -232,7 +264,7 @@ def generate_facts(n: int, max_attempts: int = 3, extra_avoid: list[str] = None,
         return facts
     # Fast gleiche Titel (z. B. dreimal "Fremder wirkt vertraut", 19.-21.10.) durch neue ersetzen
     for _ in range(2):
-        dupes = _near_duplicates(facts, history)
+        dupes = [i for i in _near_duplicates(facts, history) if not (wunsch and i == 0)]
         if not dupes:
             break
         print(f"  {len(dupes)} zu aehnliche(r) Titel, wird ersetzt: {[facts[i]['title'] for i in dupes]}")
@@ -243,6 +275,8 @@ def generate_facts(n: int, max_attempts: int = 3, extra_avoid: list[str] = None,
             break
         for i, f in zip(dupes, fresh):
             facts[i] = f
+    if wunsch:
+        _wunschthema_erledigt(wunsch)
     return facts
 
 
