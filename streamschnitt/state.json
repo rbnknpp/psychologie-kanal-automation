@@ -12,7 +12,8 @@
      "date": "2026-12-03",
      "score": 8,
      "youtube": "bZxAZZtsvU8",
-     "publish_at": "2026-12-03T11:00:00Z"
+     "publish_at": "2026-12-03T11:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
     },
     {
      "start": 10766.0,
@@ -22,7 +23,8 @@
      "date": "2026-12-03",
      "score": 8,
      "youtube": "nLxbzEmhZzU",
-     "publish_at": "2026-12-03T14:00:00Z"
+     "publish_at": "2026-12-03T14:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
     },
     {
      "start": 19176.8,
@@ -32,7 +34,8 @@
      "date": "2026-12-03",
      "score": 7,
      "youtube": "5hwQ_YKJuIA",
-     "publish_at": "2026-12-03T17:00:00Z"
+     "publish_at": "2026-12-03T17:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
     },
     {
      "start": 6433.7,
@@ -42,7 +45,8 @@
      "date": "2026-12-03",
      "score": 9,
      "youtube": "rAK5ZudlEOs",
-     "publish_at": "2026-12-04T11:00:00Z"
+     "publish_at": "2026-12-04T11:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
     },
     {
      "start": 18327.5,
@@ -52,7 +56,8 @@
      "date": "2026-12-03",
      "score": 8,
      "youtube": "PuOZp5t3434",
-     "publish_at": "2026-12-04T14:00:00Z"
+     "publish_at": "2026-12-04T14:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
     },
     {
      "start": 16709.2,
@@ -62,7 +67,74 @@
      "date": "2026-12-03",
      "score": 7,
      "youtube": "D4dFhuUdAJw",
-     "publish_at": "2026-12-04T17:00:00Z"
+     "publish_at": "2026-12-04T17:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
+    },
+    {
+     "start": 9242.8,
+     "end": 9284.6,
+     "hook": "Rewinside gegen die Tür – wer gewinnt?",
+     "caption": "Die Tür will einfach nicht aufgehen, totale Panik 😤",
+     "date": "2026-12-04",
+     "score": 8,
+     "youtube": "FBUA5bGuGJI",
+     "publish_at": "2026-12-04T13:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
+    },
+    {
+     "start": 8443.1,
+     "end": 8487.5,
+     "hook": "Warum kreist ein Polizei-Helikopter über Rewinside?",
+     "caption": "Chat stellt die wichtigste Frage überhaupt 😂",
+     "date": "2026-12-04",
+     "score": 8,
+     "youtube": "awsSHP-CtJE",
+     "publish_at": "2026-12-04T15:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
+    },
+    {
+     "start": 10318.0,
+     "end": 10354.2,
+     "hook": "„Better not follow me“ – er folgt doch",
+     "caption": "Der NPC hat echt kein Erbarmen 💀",
+     "date": "2026-12-04",
+     "score": 7,
+     "youtube": "bSavZJdm_NI",
+     "publish_at": "2026-12-04T16:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
+    },
+    {
+     "start": 5529.6,
+     "end": 5563.2,
+     "hook": "Gibt es dieses Gratis-Auto wirklich?",
+     "caption": "Er schwört, er ist nicht verrückt 😂",
+     "date": "2026-12-04",
+     "score": 6,
+     "youtube": "rQuwrK47hfs",
+     "publish_at": "2026-12-04T18:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
+    },
+    {
+     "start": 16933.0,
+     "end": 16965.0,
+     "hook": "Warum wählt der Chat immer Marcel",
+     "caption": "Marcel wird gnadenlos gemobbt im Chat 😅",
+     "date": "2026-12-04",
+     "score": 6,
+     "youtube": "4x9NDC2gTTg",
+     "publish_at": "2026-12-04T19:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
+    },
+    {
+     "start": 16064.0,
+     "end": 16091.0,
+     "hook": "„Danke, danke, danke“ – warum so oft?",
+     "caption": "Danke danke danke, er kriegt sich nicht mehr ein 🥹",
+     "date": "2026-12-04",
+     "score": 5,
+     "youtube": "xhDuBEZMNW0",
+     "publish_at": "2026-12-04T20:00:00Z",
+     "im_langvideo": "ctSx_3v5pN4"
     }
    ],
    "rejected": [
@@ -177,6 +249,62 @@
     [
      19898.0,
      19953.0
+    ],
+    [
+     5288.0,
+     5343.0
+    ],
+    [
+     5516.0,
+     5571.0
+    ],
+    [
+     6224.0,
+     6279.0
+    ],
+    [
+     6760.0,
+     6815.0
+    ],
+    [
+     7314.0,
+     7369.0
+    ],
+    [
+     7850.0,
+     7905.0
+    ],
+    [
+     8442.0,
+     8497.0
+    ],
+    [
+     9236.0,
+     9291.0
+    ],
+    [
+     10318.0,
+     10373.0
+    ],
+    [
+     16050.0,
+     16105.0
+    ],
+    [
+     16310.0,
+     16365.0
+    ],
+    [
+     16476.0,
+     16531.0
+    ],
+    [
+     16922.0,
+     16977.0
+    ],
+    [
+     19762.0,
+     19817.0
     ]
    ]
   }
@@ -224,6 +352,47 @@
    "streamer": "rewinside",
    "at": "2026-12-03T23:58:00Z",
    "hinweis": "Sofort-Upload, gleicher Clip wie rAK5ZudlEOs"
+  },
+  {
+   "id": "FBUA5bGuGJI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-04T13:00:00Z"
+  },
+  {
+   "id": "awsSHP-CtJE",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-04T15:00:00Z"
+  },
+  {
+   "id": "bSavZJdm_NI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-04T16:00:00Z"
+  },
+  {
+   "id": "rQuwrK47hfs",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-04T18:00:00Z"
+  },
+  {
+   "id": "4x9NDC2gTTg",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-04T19:00:00Z"
+  },
+  {
+   "id": "xhDuBEZMNW0",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-04T20:00:00Z"
+  },
+  {
+   "id": "ctSx_3v5pN4",
+   "art": "lang",
+   "at": "2026-12-04T09:10:11.218007"
   }
  ]
 }
