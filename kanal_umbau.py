@@ -88,7 +88,7 @@ def _items(yt, pid):
     return vids
 
 
-def main(los):
+def main(los, limit=PRO_PLAYLIST, abschnitte=False):
     yt = build("youtube", "v3", credentials=get_credentials())
     ch, videos = _alle_videos(yt)
     print(f"Kanal: {ch['snippet']['title']} | {len(videos)} Videos")
@@ -129,7 +129,7 @@ def main(los):
                 zuordnung[titel].append(v)
                 break
     for titel in zuordnung:
-        zuordnung[titel] = zuordnung[titel][:PRO_PLAYLIST]
+        zuordnung[titel] = zuordnung[titel][:limit]
     kontingent = 0
     try:
         for titel, beschr, _ in PLAYLISTS:
@@ -162,13 +162,29 @@ def main(los):
         pls = s.get("contentDetails", {}).get("playlists", [])
         print(f"  #{s['snippet'].get('position')} {s['snippet']['type']} {s['snippet'].get('title', '')} "
               f"{[namen.get(p, p) for p in pls]}")
-    print("  Die YouTube-API liefert die Abschnitte der Startseite ohne Typ (neues Layout) - Änderungen hier könnten\n"
-          "  die Startseite beschädigen. Die Reihenfolge stellt Robin in YouTube Studio > Anpassung > Layout ein.")
+    if not abschnitte:
+        print("  (unverändert - Abschnitte nur mit Modus 'abschnitte'; der fügt nur hinzu und löscht nichts)")
+        return 0
+    vorhanden = {p for s in secs for p in s.get("contentDetails", {}).get("playlists", [])}
+    for t, _, _ in reversed(PLAYLISTS):          # rückwärts an Position 0 -> erste Playlist steht ganz oben
+        pid = bestehend.get(t)
+        if not pid or pid in vorhanden:
+            print(f"  {t}: {'schon auf der Startseite' if pid else 'Playlist fehlt'}")
+            continue
+        try:
+            yt.channelSections().insert(part="snippet,contentDetails", body={
+                "snippet": {"type": "singlePlaylist", "position": 0},
+                "contentDetails": {"playlists": [pid]}}).execute()
+            print(f"  {t}: Abschnitt oben eingefügt")
+        except HttpError as e:
+            print(f"  {t}: Abschnitt NICHT angelegt: {str(e)[:300]}")
     return 0
 
 
 if __name__ == "__main__":
-    modus = (sys.argv[1:] or ["plan"])[0]
-    if modus not in ("plan", "los"):
-        sys.exit("Aufruf: python kanal_umbau.py plan|los")
-    sys.exit(main(modus == "los"))
+    args = sys.argv[1:] or ["plan"]
+    modus = args[0]
+    if modus not in ("plan", "los", "abschnitte"):
+        sys.exit("Aufruf: python kanal_umbau.py plan|los|abschnitte [anzahl_pro_playlist]")
+    anzahl = int(args[1]) if len(args) > 1 and args[1].isdigit() else PRO_PLAYLIST
+    sys.exit(main(modus in ("los", "abschnitte"), anzahl, modus == "abschnitte"))

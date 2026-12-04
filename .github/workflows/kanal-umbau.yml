@@ -6,8 +6,12 @@ on:
       modus:
         description: "plan = nur anzeigen, los = ausführen"
         type: choice
-        options: [plan, los]
+        options: [plan, los, abschnitte]
         default: plan
+      anzahl:
+        description: "Videos pro Playlist (leer = 15)"
+        type: string
+        default: "15"
 
 permissions:
   contents: read
@@ -31,4 +35,4 @@ jobs:
       - name: Umbau
         env:
           CI: "true"
-        run: python kanal_umbau.py "${{ inputs.modus }}"
+        run: python kanal_umbau.py "${{ inputs.modus }}" "${{ inputs.anzahl }}"
