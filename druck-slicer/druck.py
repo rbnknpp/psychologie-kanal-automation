@@ -31,6 +31,9 @@ PHOTO_EXT = (".jpg", ".jpeg", ".png", ".webp")
 # Lithophan: fein, voll gefüllt, ohne Stützen/Brim (Fächer-Lamellen liegen flach)
 LITHO = {"layer": "0.12", "supports": "aus", "infill": 100, "brim": "aus"}
 STAENDER = {"layer": "0.20", "supports": "aus", "infill": 15, "brim": "auto"}
+# Fächer-Lamellen (Robin 04.12.2026: Testdruck hat sich vom Bett gelöst): lang, schmal, 0,6–2,4 mm dünn → Spitzen heben ab.
+# Darum Brim außen (6 mm), langsame erste Schicht und etwas wärmeres Bett nur für die erste Schicht.
+FAECHER_LAMELLEN = {**LITHO, "brim": "an", "brim_width": 6, "haftung": True}
 # Weitere Lichtprodukte (lithophane.py): Druckprofil je Teil
 LITHO_TYPEN = ("rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel")
 LITHO_PROFILE = {
@@ -137,6 +140,18 @@ def build_profiles(vendor_dir, opts, outdir):
         process["gcode_comments"] = "0"
     if opts["brim"] in ("an", "aus", "auto"):
         process["brim_type"] = {"an": "outer_only", "aus": "no_brim", "auto": "auto_brim"}[opts["brim"]]
+    if opts.get("brim_width"):
+        process["brim_width"] = str(opts["brim_width"])
+    if opts.get("haftung"):
+        # erste Schicht langsam und etwas breiter, Bett in der ersten Schicht +5 °C
+        process["initial_layer_speed"] = "20"
+        process["initial_layer_infill_speed"] = "30"
+        process["initial_layer_line_width"] = "0.5"
+        for key in ("hot_plate_temp_initial_layer", "textured_plate_temp_initial_layer"):
+            if key in filament:
+                v = filament[key]
+                bump = lambda x: str(min(int(float(x)) + 5, 70))
+                filament[key] = [bump(x) for x in v] if isinstance(v, list) else bump(v)
 
     files = {}
     for typ, d in (("machine", machine), ("process", process), ("filament", filament)):
@@ -381,7 +396,7 @@ def build_project(a, plates, out):
     os.makedirs(work, exist_ok=True)
     pout = os.path.join(out, "projekt")
     os.makedirs(pout, exist_ok=True)
-    files, _ = build_profiles(a.profiles, options(LITHO), work)
+    files, _ = build_profiles(a.profiles, options(FAECHER_LAMELLEN), work)
     liste = {"plates": [{"plate_name": name, "need_arrange": True,
                          "objects": [{"path": stl, "count": 1, "filaments": [1],
                                       **({"print_params": extra} if extra else {})}]}
@@ -412,7 +427,7 @@ def faecher_job(a, auth, photo, opts, out):
     teile = faecher.build(photo, os.path.join(a.work, "faecher"), int(opts.get("lamellen") or 10))
     n = teile["lamellen"]
     gcodes, logs = [], []
-    jobs = [(p, f"Faecher_Platte{i}_{n}Lamellen_PLA_0.12mm.gcode", LITHO, f"Lamellen {i}", None)
+    jobs = [(p, f"Faecher_Platte{i}_{n}Lamellen_PLA_0.12mm.gcode", FAECHER_LAMELLEN, f"Lamellen {i}", None)
             for i, p in enumerate(teile["platten"], 1)]
     jobs.append((teile["staender"], "Faecher_Staender_PLA_0.20mm.gcode", STAENDER, "Ständer",
                  {"layer_height": "0.2", "sparse_infill_density": "15%", "brim_type": "auto_brim",
