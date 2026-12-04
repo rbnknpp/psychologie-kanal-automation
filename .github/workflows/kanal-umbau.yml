@@ -1,0 +1,34 @@
+name: Kanal-Umbau Psychologie (Beschreibung, Playlists, Startseite)
+
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "plan = nur anzeigen, los = ausführen"
+        type: choice
+        options: [plan, los]
+        default: plan
+
+permissions:
+  contents: read
+
+jobs:
+  umbau:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth google-auth-oauthlib python-dotenv
+      - name: Zugang
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YT_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          printf '%s' "$YT_CLIENT_SECRET" > client_secret.json
+          printf '%s' "$YT_TOKEN" > token.json
+      - name: Umbau
+        env:
+          CI: "true"
+        run: python kanal_umbau.py "${{ inputs.modus }}"

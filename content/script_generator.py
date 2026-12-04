@@ -68,14 +68,17 @@ Pro Fakt:
   "Dein Gehirn erkennt falsches Laecheln sofort"). Keine abstrakten Fakten ohne Alltagsbezug,
   kein Clickbait der nicht eingeloest wird
 - "thumbnail_text": SEHR kurze knackige Kernaussage fuers Titelbild, 2-5 Woerter,
-  komplett anders formuliert als der Titel (keine Wiederholung), wirkt wie ein Schlagwort.
+  komplett anders formuliert als der Titel (keine Wiederholung), wirkt wie ein Schlagwort. Er steht gross im
+  allerersten Bild des Shorts und muss zusammen mit dem Hook neugierig machen (Behauptung oder offene Frage).
   Normale Gross-/Kleinschreibung und echte Umlaute (z.B. "Dein Gehirn lügt", "Der 5-Euro-Fehler")
-- "hook": der allererste gesprochene Satz (max 9 Woerter), muss in der ersten Sekunde fesseln: direkt mit der ueberraschenden Aussage oder einer Du-Situation starten, keine Einleitung wie "Wusstest du" oder "Heute".
-  Wenn es der Fakt hergibt, steckt im Hook eine konkrete Zahl (Sekunden, Zentimeter, Prozent, Anzahl),
-  z.B. "3 Zentimeter entscheiden, ob du dich wohlfuehlst" (Robin 02.11.2026: Zahlen-Hooks laufen am besten)
-- "script": der komplette gesprochene Text (inkl. hook am Anfang), 170-205 Woerter (Ziel: 60-75 Sekunden).
-  30.11.2026: zurueck auf die alte Laenge. Die Kuerzung vom 25.11. beruhte auf zu wenigen Videos; bei gleichem Alter
-  hingen Laenge und Aufrufe vom 09.-25.11. nicht zusammen (51 Shorts, Korrelation 0,01). Jeder Satz bringt etwas Neues,
+- "hook": der allererste gesprochene Satz (max 9 Woerter). Robin 04.12.2026 (Kanal-Umbau): In den ersten 1-2 Sekunden
+  wischen bei uns 50-70 % weg - der Hook ist das Wichtigste am ganzen Short. Er ist entweder eine klare, steile
+  Behauptung ("Dein Fuß verrät, wen du magst.") oder ein offener Haken, der erst am Ende aufgeloest wird
+  ("Einer dieser Blicke verraet jede Luege."), oder spricht den Zuschauer in einer Situation an, die er sofort kennt.
+  Keine Einleitung wie "Wusstest du", "Heute" oder "Hast du dich mal gefragt", kein Kanalname, keine Begruessung.
+  Eine konkrete Zahl nur, wenn sie fachlich stimmt.
+- "script": der komplette gesprochene Text (inkl. hook am Anfang), {script_laenge}
+  Jeder Satz bringt etwas Neues, kein Fuelltext, keine Wiederholung des Hooks in anderen Worten,
   natuerliche gesprochene Sprache, kurze Saetze, endet mit einem einpraegsamen Schlusssatz,
   der inhaltlich wieder zum Hook passt, sodass das Video beim Wiederholen nahtlos weiterlaeuft
   (kein "abonniere" o.ae. - ein Abo-Aufruf wird bei einem Teil der Shorts automatisch angehaengt). Ein einziger Absatz, keine
@@ -107,26 +110,32 @@ Pro Fakt:
   - Keine Schrift, keine Marken, keine echten Prominenten. Je 15-35 Woerter.
 
 Abwechslung ist Pflicht - die Videos duerfen NICHT wie aus einer Schablone wirken:
-- Themen (Robin 03.11.2026, aus den Kanal-Zahlen): AUSSCHLIESSLICH Koerpersprache und Nonverbales:
-  Abstand/Naehe, Haltung, Haende, Arme, Mimik/echtes vs. falsches Laecheln, Blick, Beruehrung,
-  Stimme/Tonlage, Luegen erkennen und erste Eindruecke. Alle Shorts mit fast 1.000 Aufrufen stammen
-  aus diesen Themen (z.B. "Warum du beim Luegen die Haende versteckst", "Warum dir eine fremde Hand
-  auf der Schulter Angst macht"); andere Alltagspsychologie lief deutlich schlechter.
-- Mindestens die Haelfte der Titel enthaelt eine konkrete Zahl (z.B. "3 Zentimeter Mundwinkel entscheiden,
-  ob ein Laecheln echt wirkt", "In 3 Sekunden steht dein erster Eindruck"). Die Zahl muss fachlich
-  stimmen - lieber keine Zahl als eine erfundene.
-- Variiere die Titel-Formulierung: hoechstens die Haelfte der Titel darf mit "Warum du..."
-  beginnen. Nutze auch Fragen, Zahlen ("3 Sekunden, die..."),
-  Behauptungen ("Dein Gehirn glaubt...") oder kurze Aussagen.
-- Variiere den Aufbau der Skripte innerhalb eines Batches: z.B. Mythos vs. Fakt,
-  Alltagsszene -> Erklaerung, Kennst-du-das?-Einstieg, ueberraschende Zahl zuerst,
-  kleines Mini-Experiment zum Mitmachen, Gegenfrage am Ende. Nie zweimal derselbe Aufbau.
+- Themen (Robin 04.12.2026, Kanal-Umbau; vorher seit 03.11. nur Koerpersprache): Pro Batch hoechstens zwei Drittel
+  Koerpersprache und Nonverbales (Abstand/Naehe, Haltung, Haende, Mimik, Blick, Beruehrung, Stimme, Luegen erkennen,
+  erste Eindruecke). Mindestens ein Fakt pro Batch ist ALLTAGSPSYCHOLOGIE ausserhalb der Koerpersprache: ein
+  Phaenomen, das jeder aus seinem Alltag kennt (z. B. "Warum du beim Zugfahren lieber rueckwaerts sitzt",
+  "Warum dir Musik in Moll trotzdem gefaellt", "Dein Gehirn braucht nur einen Namen, um dich zu moegen" - alle
+  drei liefen mit 650-1.000 Aufrufen so gut wie unsere besten Koerpersprache-Shorts). Bei 3 Fakten also 2 + 1.
+- Titel: KEINE Schablone. Pro Batch beginnt hoechstens EIN Titel mit "Warum du/dein", hoechstens EINER mit
+  "Dein Gehirn" und hoechstens EINER mit einer Zahl ("3 Sekunden...", "3 Grad..."). Gute Alternativen: direkte
+  Behauptung ("Dein Fuss verraet, wen du magst"), Frage ("Wer zuerst wegschaut, hat verloren?"), Gegensatz
+  ("Laut wirkt unsicher, leise wirkt stark"), Du-Situation ("Wenn jemand beim Reden deine Haltung kopiert").
+  Kurz und sofort verstaendlich, ideal unter 60 Zeichen.
+- Variiere den Aufbau der Skripte innerhalb eines Batches, jeder Fakt ein ANDERES Format:
+  Mythos vs. Fakt ("Alle glauben X - stimmt nicht"), Mini-Test zum Mitmachen ("Mach das jetzt mal: ..."),
+  Top 3 (drei kurze Signale/Gruende, das staerkste zuletzt), Alltagsszene -> Aufloesung, Frage an den Zuschauer
+  mit Aufloesung am Ende. Nie zweimal derselbe Aufbau.
 - Erklaere den "Warum"-Mechanismus konkret und verstaendlich (eigene Einordnung statt
   blosser Aufzaehlung), nenne Studien oder Namen nur, wenn du dir absolut sicher bist.
 
 Fakten muessen wissenschaftlich plausibel und nicht erfunden sein. Keine medizinischen
 Ratschlaege oder Diagnosen. Sprache der Skripte: {language}.
 """
+
+# Robin 04.12.2026 (Kanal-Umbau): Shorts 30-40 s statt 60-75 s - die meisten Zuschauer sahen nur 27-42 % eines Shorts.
+# Kapitel der langen Videos nutzen denselben Prompt und behalten die alte Laenge.
+_SHORT_LAENGE = "90-115 Woerter (Ziel: 30-40 Sekunden). Kurz und dicht - lieber ein Gedanke weniger als ein Satz zu viel."
+_KAPITEL_LAENGE = "170-205 Woerter (Ziel: 60-75 Sekunden)."
 
 _TOOL = {
     "name": "submit_facts",
@@ -179,6 +188,7 @@ def _request_facts(client, n, avoid_block, theme=None, wunsch=None):
             niche=config.NICHE_DESCRIPTION,
             language=config.CHANNEL_LANGUAGE,
             performance_block=_performance_block(),
+            script_laenge=_KAPITEL_LAENGE if theme else _SHORT_LAENGE,
         ),
         tools=[_TOOL],
         tool_choice={"type": "tool", "name": "submit_facts"},
@@ -330,6 +340,24 @@ _THEME_TOOL = {
 }
 
 
+def _bester_short_block() -> str:
+    """Robin 04.12.2026 (Kanal-Umbau): Das Samstagsvideo greift das Thema des besten Shorts der letzten Tage auf -
+    wer den Short mochte, bekommt die ausfuehrliche Version (und YouTube sieht, dass beides zusammengehoert)."""
+    try:
+        data = json.loads(_INSIGHTS_FILE.read_text(encoding="utf-8"))
+        top = [t for t in data.get("top", []) if t.get("title")][:3]
+    except (OSError, ValueError):
+        return ""
+    if not top:
+        return ""
+    zeilen = "\n".join(f'- "{t['title']}" ({t.get('views', '?')} Aufrufe)' for t in top)
+    return ("\nPFLICHT: Das Oberthema baut auf dem erfolgreichsten Short der letzten Tage auf (der erste in dieser Liste; "
+            "ist dessen Thema schon als Oberthema verbraucht, nimm den naechsten):\n" + zeilen + "\n"
+            "Mach daraus ein groesseres, eigenstaendiges Thema, das den Short vertieft und erweitert (z. B. Short "
+            "\"Warum dein Fuss beim Flirten in eine Richtung zeigt\" -> Oberthema \"Was deine Beine und Fuesse ueber "
+            "dein Interesse verraten\"). Der Titel nimmt die Kernidee des Shorts auf, ist aber nicht wortgleich.\n")
+
+
 def generate_longform_theme(avoid: list[str] = None) -> dict:
     """Waehlt EIN Oberthema fuer das lange Video (10-13 Min) mit eigenem Titel und Thumbnail-Text.
     Robin 20.10.2026: jedes lange Video ist ein eigenstaendiges Thema statt "13 faszinierende Fakten"."""
@@ -337,7 +365,7 @@ def generate_longform_theme(avoid: list[str] = None) -> dict:
     avoid_txt = "\n".join(f"- {t}" for t in (avoid or [])) or "- (noch keine)"
     system = f"""Du planst das heutige lange Video (10-13 Minuten) fuer diesen YouTube-Kanal:
 {config.NICHE_DESCRIPTION}
-{_performance_block()}
+{_performance_block()}{_bester_short_block()}
 Rufe das Tool "submit_theme" GENAU EINMAL auf mit:
 - "theme": das Oberthema in einem Satz, konkret und alltagsnah (z. B. "Luegen erkennen: welche Signale
   wirklich etwas verraten und welche Mythen sind", "Warum wir Fremden vertrauen oder misstrauen",

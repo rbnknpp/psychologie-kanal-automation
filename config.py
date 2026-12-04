@@ -111,7 +111,9 @@ UPLOAD_CAPTIONS_FOR_SHORTS = False
 # Entspannungs-/Einschlafvideo: kommt an diesen Tagen ZUSAETZLICH zum taeglichen langen Video
 # (Robin 20.10.2026: mind. 1-2 Std, beruhigende Musik mit Melodie + sanfte Stimme)
 # Robin 03.11.2026: nur noch sonntags (4-Wochen-Test bis 30.11.) - taeglich brachten sie 0-9 Aufrufe
-HYPNOSIS_WEEKDAYS = [6]
+# Robin 04.12.2026 (Kanal-Umbau): Hypnose-Videos gestoppt - der Sonntags-Test bis 30.11. brachte 3-15 Aufrufe und
+# vermischt den Psychologie-Kanal mit Einschlafinhalten. [6] = wieder sonntags.
+HYPNOSIS_WEEKDAYS = []
 HYPNOSIS_TOTAL_SECONDS = 2 * 60 * 60   # Videolaenge; nach der Stimme laeuft die Musik weiter
 # Robin 30.11.2026: nur am Anfang 15-20 Min. sprechen (inkl. Pausen), danach nur noch Musik (vorher 3600 Wörter = 35-45 Min.)
 HYPNOSIS_SCRIPT_WORDS = 1250
@@ -156,7 +158,8 @@ HYPNOSIS_PLAYLIST_NAME = "Hypnose & Einschlafen"
 
 # Hinweis in jeder Beschreibung. Bis 23.10.2026 stand hier der Finanz-Kanal (pausiert, kaum Aufrufe);
 # jetzt verweisen wir auf die eigenen Einschlafvideos, die die meiste Wiedergabezeit bringen.
-SLEEP_LINK_TEXT = "Zum Einschlafen: Regengeräusche & Einschlaf-Hypnosen"
+# Robin 04.12.2026 (Kanal-Umbau): statt auf die Einschlafvideos verweisen wir auf die ausfuehrlichen Samstagsvideos.
+SLEEP_LINK_TEXT = "Jeden Samstag ausführlich: das ganze Thema im langen Video"
 SLEEP_LINK_URL = "https://www.youtube.com/@psychologieundalltagsfakten/videos"
 
 # Playlist-Namen, in die neue Videos automatisch einsortiert werden
