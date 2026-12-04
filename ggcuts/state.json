@@ -2235,10 +2235,26 @@
      "caption": "Pure joy over a wardrobe glitch 🤣 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
      "layout": "cam",
      "date": "2026-12-03"
+    },
+    {
+     "start": 23300.0,
+     "end": 23338.4,
+     "hook": "Thought real life was GTA",
+     "caption": "He got fooled by a real-life video 😂 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+     "layout": "cam",
+     "date": "2026-12-04"
+    },
+    {
+     "start": 18126.5,
+     "end": 18162.5,
+     "hook": "Can't figure out the pool minigame",
+     "caption": "Billiards chaos breaks his brain 😭 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+     "layout": "cam",
+     "date": "2026-12-04"
     }
    ],
    "campaign": "ohnepixel",
-   "scan_pos": 14700.0,
+   "scan_pos": 24520.0,
    "rejected": [
     [
      1724.0,
@@ -2295,6 +2311,62 @@
     [
      14446.0,
      14501.0
+    ],
+    [
+     15406.0,
+     15461.0
+    ],
+    [
+     16562.0,
+     16617.0
+    ],
+    [
+     17066.0,
+     17121.0
+    ],
+    [
+     17264.0,
+     17319.0
+    ],
+    [
+     18024.0,
+     18079.0
+    ],
+    [
+     18122.0,
+     18177.0
+    ],
+    [
+     18258.0,
+     18313.0
+    ],
+    [
+     18630.0,
+     18685.0
+    ],
+    [
+     19068.0,
+     19123.0
+    ],
+    [
+     21184.0,
+     21239.0
+    ],
+    [
+     22992.0,
+     23047.0
+    ],
+    [
+     23300.0,
+     23355.0
+    ],
+    [
+     24008.0,
+     24063.0
+    ],
+    [
+     24288.0,
+     24343.0
     ]
    ]
   }
