@@ -133,8 +133,10 @@ Ratschlaege oder Diagnosen. Sprache der Skripte: {language}.
 """
 
 # Robin 04.12.2026 (Kanal-Umbau): Shorts 30-40 s statt 60-75 s - die meisten Zuschauer sahen nur 27-42 % eines Shorts.
+# Robin 05.12.2026: 90-115 Woerter ergaben 41-48 s (Stimme ~2,4 Woerter/s) -> 70-85 Woerter, damit es sicher unter 40 s bleibt.
 # Kapitel der langen Videos nutzen denselben Prompt und behalten die alte Laenge.
-_SHORT_LAENGE = "90-115 Woerter (Ziel: 30-40 Sekunden). Kurz und dicht - lieber ein Gedanke weniger als ein Satz zu viel."
+_SHORT_LAENGE = ("70-85 Woerter, NIE mehr als 85 (Ziel: 30-36 Sekunden). Kurz und dicht - ein Gedanke, "
+                 "lieber ein Satz weniger als einer zu viel.")
 _KAPITEL_LAENGE = "170-205 Woerter (Ziel: 60-75 Sekunden)."
 
 _TOOL = {
@@ -210,6 +212,11 @@ def _request_facts(client, n, avoid_block, theme=None, wunsch=None):
     for f in facts:
         if not isinstance(f, dict) or not _REQUIRED_FIELDS.issubset(f.keys()):
             raise ValueError(f"Fakt fehlt Pflichtfelder: {f}")
+
+    if not theme:  # Robin 05.12.2026: Shorts-Laenge sichtbar machen (Ziel 70-85 Woerter = unter 40 s)
+        for f in facts:
+            w = len(str(f.get("script", "")).split())
+            print(f"  Short-Skript: {w} Woerter{' - ZU LANG (Ziel max. 85)' if w > 85 else ''}")
 
     return facts
 
