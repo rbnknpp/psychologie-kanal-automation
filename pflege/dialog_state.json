@@ -27,7 +27,9 @@
   "verhinderungspflege": 1,
   "haut": 1,
   "pflegebox": 1,
-  "pflegeprozess": 1
+  "pflegeprozess": 1,
+  "steuern": 1,
+  "bilanz": 1
  },
  "themen": [
   {
@@ -295,6 +297,30 @@
    "slug": "pflegeprozess",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-04",
+   "folgen": true
+  },
+  {
+   "thema": "Pflegeneuordnungsgesetz: Was die Anhörung bedeutet",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.bundestag.de/ausschuesse/gesundheit/anhoerungen/1232420-1232420",
+   "datum": "2026-12-05",
+   "folgen": true
+  },
+  {
+   "thema": "Pflegepauschbetrag: Was Sie bei der Steuer wissen sollten",
+   "reihe": "angehoerige",
+   "slug": "steuern",
+   "url": "https://pflege-mit-plan.com/ratgeber/steuern-pflege",
+   "datum": "2026-12-05",
+   "folgen": true
+  },
+  {
+   "thema": "Flüssigkeitsbilanz: Einfuhr, Ausfuhr und was du darfst",
+   "reihe": "azubi",
+   "slug": "bilanz",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-05",
    "folgen": true
   }
  ]
