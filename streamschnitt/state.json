@@ -135,6 +135,72 @@
      "youtube": "xhDuBEZMNW0",
      "publish_at": "2026-12-04T20:00:00Z",
      "im_langvideo": "ctSx_3v5pN4"
+    },
+    {
+     "start": 16879.0,
+     "end": 16905.0,
+     "hook": "Jemand schreit Rewi an mitten im Satz",
+     "caption": "Werwolf Diskussion eskaliert komplett 😤",
+     "date": "2026-12-05",
+     "score": 8,
+     "youtube": "Wad7cViwRy8",
+     "publish_at": "2026-12-05T11:00:00Z",
+     "im_langvideo": "72GXtXhROas"
+    },
+    {
+     "start": 15994.6,
+     "end": 16015.7,
+     "hook": "Du musst mir vertrauen",
+     "caption": "Emotionale Werwolf Szene pure Verzweiflung 😭",
+     "date": "2026-12-05",
+     "score": 8,
+     "youtube": "Q3yzoJxqfRo",
+     "publish_at": "2026-12-05T13:00:00Z",
+     "im_langvideo": "72GXtXhROas"
+    },
+    {
+     "start": 20235.4,
+     "end": 20258.2,
+     "hook": "Sein Kumpel bestimmt seine Sexualität",
+     "caption": "Chaotisches Werwolf Ende mit Lacher 😂",
+     "date": "2026-12-05",
+     "score": 8,
+     "youtube": "HfW_IBbOY8s",
+     "publish_at": "2026-12-05T14:00:00Z",
+     "im_langvideo": "72GXtXhROas"
+    },
+    {
+     "start": 17126.8,
+     "end": 17142.2,
+     "hook": "„Ist das eine Genugtuung?“, fragt Rewi",
+     "caption": "Rollen Reveal sorgt für Hype 🔥",
+     "date": "2026-12-05",
+     "score": 7,
+     "youtube": "btAHXaDoRS8",
+     "publish_at": "2026-12-05T15:00:00Z",
+     "im_langvideo": "72GXtXhROas"
+    },
+    {
+     "start": 7403.7,
+     "end": 7436.4,
+     "hook": "Rewi wollte das Auto, dann der Haken",
+     "caption": "Rewinside ist fassungslos wegen GTA Plus 😳",
+     "date": "2026-12-05",
+     "score": 7,
+     "youtube": "HHMTtVwl-b4",
+     "publish_at": "2026-12-05T17:00:00Z",
+     "im_langvideo": "72GXtXhROas"
+    },
+    {
+     "start": 19372.2,
+     "end": 19394.2,
+     "hook": "Kevin wird gehasst",
+     "caption": "Werwolf Drama nimmt kein Ende 😬",
+     "date": "2026-12-05",
+     "score": 6,
+     "youtube": "otkoFvnnCfg",
+     "publish_at": "2026-12-05T19:00:00Z",
+     "im_langvideo": "72GXtXhROas"
     }
    ],
    "rejected": [
@@ -305,6 +371,62 @@
     [
      19762.0,
      19817.0
+    ],
+    [
+     6092.0,
+     6147.0
+    ],
+    [
+     6324.0,
+     6379.0
+    ],
+    [
+     6816.0,
+     6871.0
+    ],
+    [
+     7062.0,
+     7117.0
+    ],
+    [
+     7382.0,
+     7437.0
+    ],
+    [
+     10212.0,
+     10267.0
+    ],
+    [
+     11844.0,
+     11899.0
+    ],
+    [
+     14874.0,
+     14929.0
+    ],
+    [
+     15976.0,
+     16031.0
+    ],
+    [
+     16848.0,
+     16903.0
+    ],
+    [
+     17114.0,
+     17169.0
+    ],
+    [
+     18006.0,
+     18061.0
+    ],
+    [
+     19344.0,
+     19399.0
+    ],
+    [
+     20210.0,
+     20265.0
     ]
    ]
   }
@@ -393,6 +515,47 @@
    "id": "ctSx_3v5pN4",
    "art": "lang",
    "at": "2026-12-04T09:10:11.218007"
+  },
+  {
+   "id": "Wad7cViwRy8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-05T11:00:00Z"
+  },
+  {
+   "id": "Q3yzoJxqfRo",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-05T13:00:00Z"
+  },
+  {
+   "id": "HfW_IBbOY8s",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-05T14:00:00Z"
+  },
+  {
+   "id": "btAHXaDoRS8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-05T15:00:00Z"
+  },
+  {
+   "id": "HHMTtVwl-b4",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-05T17:00:00Z"
+  },
+  {
+   "id": "otkoFvnnCfg",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-05T19:00:00Z"
+  },
+  {
+   "id": "72GXtXhROas",
+   "art": "lang",
+   "at": "2026-12-05T08:49:37.178309"
   }
  ]
 }

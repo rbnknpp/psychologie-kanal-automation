@@ -2369,6 +2369,87 @@
      24343.0
     ]
    ]
+  },
+  "2946140806": {
+   "title": "🔴[DROPS] GTA 6 FULL PLAYTHROUGH🔴",
+   "clips": [
+    {
+     "start": 1541.4,
+     "end": 1583.2,
+     "hook": "Weird massage confession goes wrong",
+     "caption": "Bro's massage story gets way too real 😳 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+     "layout": "cam",
+     "date": "2026-12-05"
+    },
+    {
+     "start": 2346.9,
+     "end": 2386.9,
+     "hook": "Hide a number in a word game",
+     "caption": "Chat tries to stump him with word riddles 🤔 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+     "layout": "cam",
+     "date": "2026-12-05"
+    }
+   ],
+   "campaign": "ohnepixel",
+   "scan_pos": 14700.0,
+   "rejected": [
+    [
+     1152.0,
+     1207.0
+    ],
+    [
+     1530.0,
+     1585.0
+    ],
+    [
+     2334.0,
+     2389.0
+    ],
+    [
+     2502.0,
+     2557.0
+    ],
+    [
+     5368.0,
+     5423.0
+    ],
+    [
+     5850.0,
+     5905.0
+    ],
+    [
+     6734.0,
+     6789.0
+    ],
+    [
+     9052.0,
+     9107.0
+    ],
+    [
+     10100.0,
+     10155.0
+    ],
+    [
+     10234.0,
+     10289.0
+    ],
+    [
+     11458.0,
+     11513.0
+    ],
+    [
+     11688.0,
+     11743.0
+    ],
+    [
+     11778.0,
+     11833.0
+    ],
+    [
+     14368.0,
+     14423.0
+    ]
+   ]
   }
  }
 }
