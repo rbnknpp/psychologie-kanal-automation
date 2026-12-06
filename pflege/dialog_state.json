@@ -29,7 +29,10 @@
   "pflegebox": 1,
   "pflegeprozess": 1,
   "steuern": 1,
-  "bilanz": 1
+  "bilanz": 1,
+  "demenz-kommunikation": 1,
+  "demenz": 1,
+  "validation": 1
  },
  "themen": [
   {
@@ -322,6 +325,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-05",
    "folgen": true
+  },
+  {
+   "thema": "Demenz: So kommunizierst du richtig (Azubi-Wissen)",
+   "reihe": "azubi",
+   "slug": "demenz-kommunikation",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-06",
+   "folgen": false
+  },
+  {
+   "thema": "Demenz zu Hause pflegen: erste Schritte",
+   "reihe": "angehoerige",
+   "slug": "demenz",
+   "url": "https://pflege-mit-plan.com/ratgeber/demenz-zu-hause-pflegen",
+   "datum": "2026-12-06",
+   "folgen": false
+  },
+  {
+   "thema": "Validation nach Naomi Feil: Gefühl vor Fakt",
+   "reihe": "azubi",
+   "slug": "validation",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-06",
+   "folgen": false
   }
  ]
 }
