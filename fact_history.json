@@ -1,52 +1,4 @@
 {
- "Warum du beim Zuhören öfter den Kopf schief legst": {
-  "title": "Warum du beim Zuhören öfter den Kopf schief legst",
-  "hook": "Wenn dich etwas wirklich interessiert, neigt sich dein Kopf von selbst.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "kopfhaltung",
-   "zuhören",
-   "nonverbale kommunikation",
-   "gehirn fakten",
-   "sympathie",
-   "soziale signale",
-   "gespräch",
-   "kommunikation"
-  ]
- },
- "Dein Gehirn erkennt eine falsche Freundlichkeit an der Stimme": {
-  "title": "Dein Gehirn erkennt eine falsche Freundlichkeit an der Stimme",
-  "hook": "Eine gespielte Freundlichkeit hört dein Gehirn fast sofort heraus.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "emotionserkennung",
-   "körpersprache",
-   "gehirn fakten",
-   "soziale situationen",
-   "telefonieren",
-   "wahrnehmung",
-   "kommunikation",
-   "prosodie"
-  ]
- },
- "Warum du Fremden in einer Schlange fast nie ins Gesicht siehst": {
-  "title": "Warum du Fremden in einer Schlange fast nie ins Gesicht siehst",
-  "hook": "In einer Warteschlange schaust du jedem Fremden bewusst aus dem Weg.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "blickkontakt",
-   "soziale situationen",
-   "fremde",
-   "öffentlicher raum",
-   "alltagspsychologie",
-   "verhalten",
-   "distanz",
-   "zivile unaufmerksamkeit"
-  ]
- },
  "Warum du beim Flirten öfter die Augenbrauen hebst": {
   "title": "Warum du beim Flirten öfter die Augenbrauen hebst",
   "hook": "Ein kurzes Augenbrauen-Heben verrät sofort, ob du jemanden interessant findest.",
@@ -6238,5 +6190,59 @@
   ],
   "abo_aufruf": false,
   "optik": null
+ },
+ "Warum du beim Treppensteigen automatisch den Rhythmus anderer übernimmst": {
+  "title": "Warum du beim Treppensteigen automatisch den Rhythmus anderer übernimmst",
+  "hook": "Zwei Fremde laufen Treppen und finden denselben Takt.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "alltagspsychologie",
+   "synchronisation",
+   "verhalten",
+   "gehen",
+   "treppe",
+   "nonverbale kommunikation",
+   "sympathie",
+   "gruppenverhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Gehirn merkt sich Gesichter besser, wenn du selbst lächelst": {
+  "title": "Dein Gehirn merkt sich Gesichter besser, wenn du selbst lächelst",
+  "hook": "Du vergisst Gesichter seltener, wenn du selbst lächelst.",
+  "tags": [
+   "psychologie",
+   "gehirn",
+   "gedächtnis",
+   "lächeln",
+   "alltagspsychologie",
+   "dopamin",
+   "wahrnehmung",
+   "erster eindruck",
+   "erinnerung",
+   "verhalten"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum dein Blick beim Zuhören öfter zum linken Gesichtsfeld wandert": {
+  "title": "Warum dein Blick beim Zuhören öfter zum linken Gesichtsfeld wandert",
+  "hook": "Dein Blick sucht automatisch die linke Gesichtshälfte des anderen.",
+  "tags": [
+   "psychologie",
+   "gehirn",
+   "mimik",
+   "körpersprache",
+   "blick",
+   "gesicht",
+   "emotionen",
+   "nonverbale kommunikation",
+   "wahrnehmung",
+   "gespräch"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
  }
 }
