@@ -201,6 +201,72 @@
      "youtube": "otkoFvnnCfg",
      "publish_at": "2026-12-05T19:00:00Z",
      "im_langvideo": "72GXtXhROas"
+    },
+    {
+     "start": 11611.4,
+     "end": 11645.4,
+     "hook": "Rewinside gründet eigene Fighting League",
+     "caption": "Cocktagon, Lucha-Libre und nur Männer am Start 😂",
+     "date": "2026-12-06",
+     "score": 9,
+     "youtube": "LtJ3Q_SwKBw",
+     "publish_at": "2026-12-06T11:00:00Z",
+     "im_langvideo": "hjW_xY7ojY8"
+    },
+    {
+     "start": 16792.0,
+     "end": 16820.0,
+     "hook": "Wer ist wirklich der Mörder hier?",
+     "caption": "Alle beschuldigen sich gegenseitig im Spiel 🐺",
+     "date": "2026-12-06",
+     "score": 8,
+     "youtube": "AzQ8p2ZYOD8",
+     "publish_at": "2026-12-06T13:00:00Z",
+     "im_langvideo": "hjW_xY7ojY8"
+    },
+    {
+     "start": 17826.0,
+     "end": 17858.2,
+     "hook": "Kevin unterstützt drei Calls gleichzeitig",
+     "caption": "Die Werwolf-Diskussion wird komplett chaotisch 😂",
+     "date": "2026-12-06",
+     "score": 7,
+     "youtube": "GQ3AQUyehxY",
+     "publish_at": "2026-12-06T14:00:00Z",
+     "im_langvideo": "hjW_xY7ojY8"
+    },
+    {
+     "start": 5152.6,
+     "end": 5171.2,
+     "hook": "Hype gegen Blase – wer gewinnt?",
+     "caption": "Rewinside komplett hyped nach dem Clip 🔥",
+     "date": "2026-12-06",
+     "score": 7,
+     "youtube": "ixqsOtDpf0U",
+     "publish_at": "2026-12-06T15:00:00Z",
+     "im_langvideo": "hjW_xY7ojY8"
+    },
+    {
+     "start": 9022.7,
+     "end": 9047.0,
+     "hook": "Bullen jucken ihn nicht mehr",
+     "caption": "Einfach drüber, Polizei komplett ignoriert 😅",
+     "date": "2026-12-06",
+     "score": 6,
+     "youtube": "w3sHefT9GXk",
+     "publish_at": "2026-12-06T17:00:00Z",
+     "im_langvideo": "hjW_xY7ojY8"
+    },
+    {
+     "start": 19466.4,
+     "end": 19492.6,
+     "hook": "Gambo macht schlechte Scherze",
+     "caption": "Die Gruppe wird richtig sauer im Spiel 😤",
+     "date": "2026-12-06",
+     "score": 6,
+     "youtube": "X-jrTluWOm8",
+     "publish_at": "2026-12-06T19:00:00Z",
+     "im_langvideo": "hjW_xY7ojY8"
     }
    ],
    "rejected": [
@@ -427,6 +493,62 @@
     [
      20210.0,
      20265.0
+    ],
+    [
+     5124.0,
+     5179.0
+    ],
+    [
+     5358.0,
+     5413.0
+    ],
+    [
+     5610.0,
+     5665.0
+    ],
+    [
+     6566.0,
+     6621.0
+    ],
+    [
+     9014.0,
+     9069.0
+    ],
+    [
+     9334.0,
+     9389.0
+    ],
+    [
+     11594.0,
+     11649.0
+    ],
+    [
+     15914.0,
+     15969.0
+    ],
+    [
+     16766.0,
+     16821.0
+    ],
+    [
+     17040.0,
+     17095.0
+    ],
+    [
+     17816.0,
+     17871.0
+    ],
+    [
+     18954.0,
+     19009.0
+    ],
+    [
+     19438.0,
+     19493.0
+    ],
+    [
+     19972.0,
+     20027.0
     ]
    ]
   }
@@ -556,6 +678,47 @@
    "id": "72GXtXhROas",
    "art": "lang",
    "at": "2026-12-05T08:49:37.178309"
+  },
+  {
+   "id": "LtJ3Q_SwKBw",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-06T11:00:00Z"
+  },
+  {
+   "id": "AzQ8p2ZYOD8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-06T13:00:00Z"
+  },
+  {
+   "id": "GQ3AQUyehxY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-06T14:00:00Z"
+  },
+  {
+   "id": "ixqsOtDpf0U",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-06T15:00:00Z"
+  },
+  {
+   "id": "w3sHefT9GXk",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-06T17:00:00Z"
+  },
+  {
+   "id": "X-jrTluWOm8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-06T19:00:00Z"
+  },
+  {
+   "id": "hjW_xY7ojY8",
+   "art": "lang",
+   "at": "2026-12-06T08:55:42.155106"
   }
  ]
 }
