@@ -40,7 +40,7 @@ TAG = config.AMAZON_TAG_GGCLIPS
 MODEL = os.getenv("GGSETUP_MODEL", "claude-sonnet-5-5")
 SLOTS = ["17:00", "12:00", "19:30"]
 OHNE = {"Gutschein- & Geschenk-Tipps"}          # Geschenk-Format endet nach Weihnachten
-PREIS = {"€": "günstig", "€€": "Mittelklasse", "€€€": "High-End"}
+PREIS = {"€": "günstig", "€€": "Mittelklasse", "€€€": "High-End", "mix": "verschiedene Preisklassen (günstig bis High-End)"}
 
 # --- Look: dieselbe Engine wie die Pflege-Shorts, aber in den GG-Setup-Farben (Lila wie Liste und Banner)
 _pt.BG_TOP, _pt.BG_BOT = (34, 22, 56), (12, 9, 22)
@@ -84,6 +84,37 @@ _pt.cover_image = cover_image
 
 
 # ---------------------------------------------------------------- Thema wählen
+# Produktart aus dem Namen (wie bei den Symbolbildern der Liste). Nur gleiche Produktarten werden verglichen
+# (Testlauf 07.12.: Powerline, SSD und Router in einem Video ergab keinen Sinn).
+STICH = [
+    (r"ryzen|core (ultra|i\d)", "desktop CPU processor chip"), (r"tomahawk|b650|b550|board|aorus", "ATX motherboard"),
+    (r"ddr|vengeance|fury|trident", "pair of RGB DDR5 RAM memory sticks"), (r"990 pro|sn850|crucial p3|nv3|ssd|sn850p", "M.2 NVMe SSD"),
+    (r"netzteil|power|rm850|pure power", "modular PC power supply unit"), (r"o11|north|h5|500dx|air 903|4000d", "glass PC case with RGB fans"),
+    (r"peerless|dark rock|nh-d15", "tower CPU air cooler"), (r"liquid freezer|aio", "360mm AIO liquid cooler"),
+    (r"p12|lüfter", "set of PC case fans"), (r"mx-6|paste", "tube of thermal paste"),
+    (r"wave:3|quadcast|nt-usb|mv7|ampligame", "USB streaming microphone"), (r"stream deck", "stream deck macro keypad with LCD keys"),
+    (r"facecam|c920|webcam", "webcam on top of a monitor"), (r"key light|ringlicht", "LED streaming light"),
+    (r"hd60|capture", "capture card"), (r"arm|psa1", "microphone boom arm with mic"),
+    (r"dualsense edge|dualsense wireless|controller|cyclone|8bitdo", "wireless game controller"), (r"ladestation", "controller charging station"),
+    (r"portal", "handheld remote play device"), (r"vr2|quest", "VR headset"), (r"t300|g29|lenkrad", "racing wheel with pedals"),
+    (r"titan|hero|formula|tc100|stuhl|bürostuhl", "ergonomic gaming chair"), (r"flexispot|tisch", "standing desk gaming setup"),
+    (r"fußstütze", "ergonomic foot rest"), (r"g640|qck|hayate|gigantus", "large desk mouse pad"),
+    (r"monitorarm|ergotron", "monitor arm on a desk"), (r"halterung", "headset stand"), (r"kabelkanal", "under-desk cable tray"),
+    (r"led strip|govee", "RGB LED strip behind a desk"), (r"hue play", "light bar behind monitor"), (r"nanoleaf", "hexagon wall light panels"),
+    (r"screenbar", "monitor light bar"), (r"handgelenk", "keyboard wrist rest"),
+    (r"router|archer", "wifi router"), (r"repeater", "wifi repeater plug"), (r"powerline", "powerline adapters"), (r"netzwerkkabel", "ethernet cable"),
+    (r"wlan adapter", "USB wifi adapter"), (r"t7|game drive", "portable external SSD"), (r"microsd", "microSD card"), (r"hub", "USB-C hub"),
+    (r"guthaben|game pass", "gift card for games"), (r"tasse", "gamer coffee mug"), (r"wand", "controller wall mount"),
+    (r"adventskalender", "gaming advent calendar box"), (r"lego", "toy brick set box"),
+]
+
+
+
+def art(kat, name):
+    for rx, a in STICH:
+        if re.search(rx, name.lower()):
+            return a
+    return kat
 def load(p, default):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
 
@@ -93,10 +124,16 @@ def thema_waehlen(st):
     kats = [k for k in load(PRODUKTE, []) if k["kategorie"] not in OHNE]
     kombis = []
     for k in kats:
-        for b in ("€", "€€", "€€€"):
-            ps = [p for p in k["produkte"] if p["budget"] == b]
-            if len(ps) >= 2:
-                kombis.append((k["kategorie"], b, ps))
+        gruppen = {}
+        for p in k["produkte"]:
+            gruppen.setdefault(art(k["kategorie"], p["name"]), []).append(p)
+        for a, ps_art in gruppen.items():
+            for b in ("€", "€€", "€€€"):
+                ps = [p for p in ps_art if p["budget"] == b]
+                if len(ps) >= 2:
+                    kombis.append((k["kategorie"], b, ps))
+            if len(ps_art) >= 2 and all(sum(p["budget"] == b for p in ps_art) < 2 for b in ("€", "€€", "€€€")):
+                kombis.append((k["kategorie"], "mix", ps_art))   # gleiche Art, verschiedene Preisklassen
     zuletzt = {(x["kategorie"], x["budget"]): i for i, x in enumerate(st["videos"])}
     random.shuffle(kombis)
     kombis.sort(key=lambda x: zuletzt.get((x[0], x[1]), -1))
@@ -126,14 +163,15 @@ FORMAT = """JSON-Format:
  "tags": ["8-12 Suchbegriffe"],
  "szenen": [ {"say": "Ein gesprochener Satz (max. 14 Wörter).", "bild": "...", "element": {...}} ]
 }
-Regeln für "szenen" (14-20 Stück, zusammen 130-170 Wörter, ca. 50-60 Sekunden):
+Regeln für "szenen" (12-16 Stück, zusammen 110-135 Wörter, höchstens 55 Sekunden – Pflicht):
 - Szene 1 = Hook (konkrete, überraschende Aussage), element {"typ":"hook","text":"Schlagzeile, max. 8 Wörter"}.
 - Szene 2 sagt kurz, was kommt.
-- Je Produkt 3-4 Szenen mit belegten Daten (Gewicht, Sensor/DPI, Akku, Hz, Anschluss, Maße …) und einer ehrlichen Schwäche.
+- Je Produkt 2-3 Szenen mit den wichtigsten belegten Daten (Gewicht, Sensor/DPI, Akku, Hz, Anschluss, Maße …) und einer ehrlichen Schwäche.
 - "bild": englische Beschreibung EINES Produkts als generisches Produktfoto OHNE Marke (z. B. "lightweight white wireless gaming mouse with honeycomb shell"), "gleich" = Bild der vorigen Szene behalten, "keins" bei Tabellen/Listen/Zahlen. Höchstens 4 verschiedene Bilder. Nie Markennamen im Bild-Text.
-- "element" (Text deutsch, kurz):
+- Alle Produkte sind dieselbe Produktart – vergleiche sie direkt miteinander.
+- "element" (Text deutsch, kurz; Tabellenzellen max. 14 Zeichen):
   {"typ":"keins"}
-  {"typ":"chip","icon":"⚖️","label":"Gewicht","wert":"60 g"}
+  {"typ":"chip","icon":"⚖️","label":"Gewicht","wert":"60 g"}   ("wert" max. 14 Zeichen, "label" max. 22)
   {"typ":"ueberschrift","text":"Platz 1: Razer Viper V3 Pro"}
   {"typ":"glow","icon":"🏆","titel":"PREIS-TIPP","unter":"Für die meisten reicht die hier."}
   {"typ":"tabelle","icon":"📊","titel":"Im Vergleich","zeilen":[["Maus A","60 g"],["Maus B","54 g"]]}
