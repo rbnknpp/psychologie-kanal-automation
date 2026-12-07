@@ -34,6 +34,7 @@ permissions:
 env:
   SHORTS_PRO_TAG: "6"      # Robin 03.12.2026: hochgedreht (gratis, Upload-Kontingent 100/Tag reicht). Mehr erst mit weiteren Streamern
   LANGVIDEO: "true"        # Mo/Mi/Fr/Sa/So ein Zusammenschnitt der besten Clips
+  TIKTOK_MIT: "true"       # Robin 07.12.2026: dieselben Shorts auch als Entwurf ins TikTok-Postfach (@gg.cuts.tv)
 
 jobs:
   run:
@@ -43,10 +44,12 @@ jobs:
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GGCUTS_UPLOAD_TOKEN: ${{ secrets.GGCUTS_UPLOAD_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Neuesten Stand holen (Läufe kurz nacheinander)
-        run: git fetch --depth 1 origin main && git reset --hard origin/main
+        # Testlaeufe auf einem Branch nutzen dessen Code (sonst main)
+        run: git fetch --depth 1 origin ${{ github.ref_name }} && git reset --hard FETCH_HEAD
       - name: Erlaubte Streamer vorhanden?
         id: chk
         run: |
@@ -86,13 +89,17 @@ jobs:
         run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }} ${{ inputs.sofort && '--sofort' || '' }}
       - name: Langvideo
         if: steps.chk.outputs.n != '0' && (((github.event_name == 'schedule' || inputs.art == 'auto') && env.LANGVIDEO == 'true') || inputs.art == 'lang' || inputs.art == 'beides')
+        env:
+          TEST_ALLE_CLIPS: ${{ inputs.test && '1' || '' }}
         run: python -m streamschnitt.make lang ${{ inputs.test && '--test' || '' }}
       - name: Testclips sichern
         if: inputs.test
         uses: actions/upload-artifact@v4
         with:
           name: streamschnitt-test
-          path: streamschnitt/work/*.mp4
+          path: |
+            streamschnitt/work/langvideo.mp4
+            streamschnitt/work/*_[0-9]*.mp4
           retention-days: 3
       - name: Stand speichern
         if: ${{ always() && !inputs.test && steps.chk.outputs.n != '0' }}

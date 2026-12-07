@@ -365,17 +365,19 @@ def render(camp, vod, start, end, name, hook):
             gaw = (ga1 - ga0) // 2 * 2
             fit_h = int(1080 * 1080 / gaw) // 2 * 2
             boxes = camp.get("blur_boxes", [])
-            n = 3 + len(boxes)
+            n = 2 + len(boxes)
             blur = "".join(f"[k{i}]crop={bw}:{bh}:{bx}:{by},boxblur=40:3[bl{i}];" for i, (bx, by, bw, bh) in enumerate(boxes))
             chain, cur = "", "b"
             for i, (bx, by, bw, bh) in enumerate(boxes):
                 chain += f"[{cur}][bl{i}]overlay={bx}:{by}[b{i}];"
                 cur = f"b{i}"
-            base = (f"[0:v]scale=1920:1080,split={n}[a][b][c]{''.join(f'[k{i}]' for i in range(len(boxes)))};"
+            # Robin 07.12.2026: wie Streamschnitt – kein verschwommener Hintergrund mehr, sondern Graphit mit orangen Linien
+            base = (f"[0:v]scale=1920:1080,split={n}[a][b]{''.join(f'[k{i}]' for i in range(len(boxes)))};"
                     f"[a]crop={w}:{h}:{x}:{y},scale=1080:{cam_h}[cam];" + blur + chain +
                     f"[{cur}]crop={gaw}:1080:{ga0}:0,scale=1080:{fit_h}[game];"
-                    f"[c]crop={gaw}:1080:{ga0}:0,scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.12[bg];"
-                    f"[bg][cam]overlay=0:0[t1];[t1][game]overlay=0:{cam_h},format=yuv420p[st]")
+                    f"color=c=0x16171A:s=1080x1920:r=30[bg];"
+                    f"[bg][cam]overlay=0:0:shortest=1[t1];[t1][game]overlay=0:{cam_h}:shortest=1,"
+                    f"drawbox=x=0:y={cam_h + fit_h}:w=1080:h=10:color=0xFF6A1A:t=fill,format=yuv420p[st]")
         else:
             base = (f"[0:v]scale=1920:1080,split=2[a][b];"
                     f"[a]crop={w}:{h}:{x}:{y},scale=1080:{cam_h},format=yuv420p[cam];"
