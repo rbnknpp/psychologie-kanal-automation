@@ -133,13 +133,14 @@ def render_short(s, vod, start, end, name, hook):
     raw, out, ass = W / f"{name}_raw.mp4", W / f"{name}.mp4", W / f"{name}.ass"
     gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=none][height<=1080]/b[vcodec!=none]", "-S", "res:1080,fps",
            "--download-sections", f"*{start:.1f}-{end:.1f}", "--force-keyframes-at-cuts", "-o", str(raw), vod_url(s, vod)])
-    # 16:9 in voller Breite: 1080x608 bei y=656; Hook darueber (y 470), Untertitel darunter (y 1400)
-    text = gg.subtitles(raw, ass, hook, 1400, 470)
+    # Robin 07.12.2026: kein verschwommener Hintergrund mehr. Spielbild groesser (1080x720, Seiten leicht beschnitten)
+    # auf Graphit mit orangen Akzentlinien; Hook darueber (y 470), Untertitel darunter (y 1460)
+    text = gg.subtitles(raw, ass, hook, 1460, 470)
     hook_ganze_zeit(ass)
-    fc = ("[0:v]scale=1920:1080,split=2[a][b];"
-          "[b]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.15[bg];"
-          "[a]scale=1080:608[fg];[bg][fg]overlay=0:656,format=yuv420p[st];"
-          f"[st]ass={ass.name}:fontsdir=fonts[v]")
+    fc = ("[0:v]scale=1280:720,crop=1080:720[fg];"
+          "color=c=0x16171A:s=1080x1920:r=30[bg0];[bg0][fg]overlay=0:600:shortest=1,"
+          "drawbox=x=0:y=588:w=1080:h=10:color=0xFF6A1A:t=fill,drawbox=x=0:y=1322:w=1080:h=10:color=0xFF6A1A:t=fill,"
+          f"format=yuv420p[st];[st]ass={ass.name}:fontsdir=fonts[v]")
     fonts = W / "fonts"
     fonts.mkdir(exist_ok=True)
     (fonts / "Anton-Regular.ttf").write_bytes((gg.HERE / "fonts" / "Anton-Regular.ttf").read_bytes())
@@ -259,60 +260,105 @@ def shorts(count, test, sofort=False):
     return done
 
 
-def lang(test, tage=7, max_clips=14):
-    """Zusammenschnitt (16:9) der besten Clips der letzten Tage, mit Kapitelmarken."""
+def lang(test, tage=7, max_clips=12):
+    """Zusammenschnitt (16:9) der besten Clips der letzten Tage als Countdown: Intro, je Clip eine Karte (#N),
+    Bauchbinde, Untertitel, Zoom + Popup am lautesten Moment, Outro. Jeder Clip wird vorher geprueft
+    (Schwarzbild/Standbild/unscharf) und sonst weggelassen. Robin 07.12.2026."""
+    from streamschnitt import fx
     st = load_state()
-    gg.WORK.mkdir(exist_ok=True)
+    W = gg.WORK
+    W.mkdir(exist_ok=True)
+    gg.LANG = "de"
+    fonts = W / "fonts"
+    fonts.mkdir(exist_ok=True)
+    (fonts / "Anton-Regular.ttf").write_bytes((gg.HERE / "fonts" / "Anton-Regular.ttf").read_bytes())
     erlaubt = {s["key"]: s for s in streamers()}
-    seit = (dt.date.today() - dt.timedelta(days=tage)).isoformat()
+    alle = test and os.environ.get("TEST_ALLE_CLIPS") == "1"   # Testlauf: auch schon verwendete Clips nehmen
+    seit = (dt.date.today() - dt.timedelta(days=14 if alle else tage)).isoformat()
     pool = []
     for vid, info in st["vods"].items():
         s = erlaubt.get(info.get("streamer"))
         if not s:
             continue
         for c in info["clips"]:
-            if c.get("date", "") >= seit and not c.get("im_langvideo"):
+            if c.get("date", "") >= seit and (alle or not c.get("im_langvideo")):
                 pool.append((float(c.get("score") or 5), vid, s, c))
     pool.sort(key=lambda x: -x[0])
-    pool = pool[:max_clips]
+    pool = pool[:max_clips + 4]          # Reserve fuer Clips, die die Pruefung nicht bestehen
     if len(pool) < 5:
         print(f"nur {len(pool)} Clips – kein Langvideo")
         return 0
-    parts, chapters, t = [], [], 0.0
-    for k, (_, vid, s, c) in enumerate(pool):
-        p = gg.WORK / f"lang_{k}.mp4"
-        gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=none][height<=1080]/b[vcodec!=none]", "-S", "res:1080,fps",
-               "--download-sections", f"*{c['start'] - 1:.1f}-{c['end'] + 1:.1f}", "--force-keyframes-at-cuts",
-               "-o", str(p), vod_url(s, vid)])
-        q = gg.WORK / f"lang_{k}n.mp4"
-        label = f"{s['name']} – twitch.tv/{s['channel']}".replace(":", "\\:").replace("'", "")
-        gg.sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-vf",
-               "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,"
-               f"drawtext=text='{label}':x=40:y=40:fontsize=36:fontcolor=white:box=1:boxcolor=0x11121499:boxborderw=14",
-               "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-c:a", "aac", "-ar", "48000", "-ac", "2", str(q)])
-        dur = float(gg.subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(q)],
-                                      capture_output=True, text=True).stdout or 0)
-        chapters.append(f"{int(t // 60)}:{int(t % 60):02d} {c['hook']} ({s['name']})")
-        parts.append(q)
-        t += dur
-        p.unlink(missing_ok=True)
-    lst = gg.WORK / "lang.txt"
-    lst.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
-    out = gg.WORK / "langvideo.mp4"
-    gg.sh(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst.name, "-c", "copy",
-           "-movflags", "+faststart", out.name], cwd=gg.WORK)
-    namen = sorted({s["name"] for _, _, s, _ in pool})
-    title = f"Die besten Stream-Momente der Woche: {pool[0][3]['hook']}"
-    desc = ("Die stärksten Clips deutscher Streamer der letzten Tage.\n\nKapitel:\n" + "\n".join(chapters) + "\n\nStreamer:\n" +
-            "\n".join(f"{s['name']}: {credit(s)}" for s in {x[2]['key']: x[2] for x in pool}.values()) +
+    fertig = []                          # (score, vid, s, c, pfad)
+    for k, (score, vid, s, c) in enumerate(pool):
+        if len(fertig) >= max_clips:
+            break
+        raw = W / f"lang_{k}_raw.mp4"
+        try:
+            gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=none][height<=1080]/b[vcodec!=none]", "-S", "res:1080,fps",
+                   "--download-sections", f"*{c['start'] - 1:.1f}-{c['end'] + 1:.1f}", "--force-keyframes-at-cuts",
+                   "-o", str(raw), vod_url(s, vid)])
+        except Exception as e:  # noqa: BLE001
+            print(f"  Download fehlgeschlagen: {e}", flush=True)
+            continue
+        fertig.append([score, vid, s, c, raw])
+    if len(fertig) < 5:
+        print(f"nur {len(fertig)} Clips geladen – kein Langvideo")
+        return 0
+    popups = fx.popup_words([x[3] for x in fertig])
+    good = []
+    for k, (score, vid, s, c, raw) in enumerate(fertig):
+        out = W / f"lang_{k}.mp4"
+        name_line = f"{s['name'].upper()}  ·  {credit(s).replace('https://', '')}"
+        try:
+            fx.polish(raw, out, W, name_line, popups[k])
+        except Exception as e:  # noqa: BLE001
+            print(f"  Veredeln fehlgeschlagen: {e}", flush=True)
+            continue
+        finally:
+            raw.unlink(missing_ok=True)
+        problem, info = fx.quality(out)
+        c["qualitaet"] = info
+        if problem:
+            print(f"  Clip {c['hook']!r} verworfen: {problem}", flush=True)
+            c["lang_verworfen"] = problem
+            out.unlink(missing_ok=True)
+            continue
+        good.append((score, vid, s, c, out))
+    if len(good) < 5:
+        print(f"nur {len(good)} Clips bestehen die Pruefung – kein Langvideo")
+        return 0
+    good.sort(key=lambda x: x[0])        # Countdown: bester Clip zum Schluss
+    n = len(good)
+    parts = [fx.card(W / "intro.mp4", W, "STREAMSCHNITT", f"Top {n} Stream-Momente der Woche",
+                     " · ".join(sorted({x[2]["name"] for x in good})), dur=2.6)]
+    chapters, t = [], fx.duration(parts[0])
+    for i, (score, vid, s, c, out) in enumerate(good):
+        platz = n - i
+        kc = fx.card(W / f"karte_{i}.mp4", W, f"#{platz}", c.get("hook", ""), s["name"].upper(), dur=1.8)
+        chapters.append(f"{int(t // 60)}:{int(t % 60):02d} #{platz} {c['hook']} ({s['name']})")
+        parts += [kc, out]
+        t += fx.duration(kc) + fx.duration(out)
+    parts.append(fx.card(W / "outro.mp4", W, "ABONNIEREN", "Jeden Tag die besten Momente deutscher Streamer",
+                         "STREAMSCHNITT", dur=4.0))
+    final = fx.assemble(parts, W / "langvideo.mp4", W)
+    for p in parts:
+        Path(p).unlink(missing_ok=True)
+    if chapters and not chapters[0].startswith("0:00"):
+        chapters.insert(0, "0:00 Intro")
+    namen = sorted({s["name"] for _, _, s, _, _ in good})
+    title = f"Top {n} Stream-Momente der Woche: {good[-1][3]['hook']}"
+    desc = ("Die stärksten Clips deutscher Streamer der letzten Tage – als Countdown.\n\nKapitel:\n" + "\n".join(chapters) +
+            "\n\nStreamer:\n" + "\n".join(f"{s['name']}: {credit(s)}" for s in {x[2]['key']: x[2] for x in good}.values()) +
             "\n\nAlle Clips mit Erlaubnis der Streamer.")
+    print("Titel:", title)
+    print(desc)
     if not test:
-        vid = yt_upload(out, title[:100], desc, namen + ["stream highlights", "twitch clips deutsch"])
+        vid = yt_upload(final, title[:100], desc, namen + ["stream highlights", "twitch clips deutsch"])
         st["uploads"].append({"id": vid, "art": "lang", "at": dt.datetime.utcnow().isoformat()})
-        for _, _, _, c in pool:
+        for _, _, _, c, _ in good:
             c["im_langvideo"] = vid
         save_state(st)
-    print(f"Langvideo: {len(pool)} Clips, {t / 60:.1f} min")
+    print(f"Langvideo: {n} Clips, {fx.duration(final) / 60:.1f} min")
     return 1
 
 
