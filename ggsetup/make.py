@@ -188,26 +188,35 @@ def script(kat, budget, ps, avoid):
     import anthropic
     client = anthropic.Anthropic()
     heute = dt.datetime.now(TZ).strftime("%d.%m.%Y")
-    namen = "\n".join(f"- {p['name']} ({p['notiz']})" for p in ps)
-    research = (f"Heute ist der {heute}. Kategorie: {kat}, Preisklasse: {PREIS[budget]}.\nProdukte:\n{namen}\n"
-                "Recherchiere für jedes Produkt 4-6 belegte technische Daten und je eine echte Schwäche aus Tests, "
-                "plus (nur wenn belegbar) UVP oder aktuellen Preisbereich mit Monat. Gib ein Faktenblatt mit Quellen-URLs aus. Noch kein Skript.")
-    msgs = [{"role": "user", "content": research}]
-    parts = []
-    for _ in range(5):
-        resp = client.messages.create(model=MODEL, max_tokens=8000, system=SYSTEM.rsplit("\n", 1)[0],
-                                      tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 5}],
-                                      messages=msgs)
-        if resp.stop_reason == "refusal":
-            raise RuntimeError("Recherche abgelehnt")
-        parts += [b.text for b in resp.content if b.type == "text"]
-        if resp.stop_reason == "pause_turn":
-            msgs = msgs + [{"role": "assistant", "content": resp.content}]
-            continue
-        break
-    facts = "".join(parts).strip()
-    if len(facts) < 300:
-        raise RuntimeError(f"Recherche zu dünn: {facts[:200]}")
+    # Recherche je Produkt in einer eigenen Anfrage (Testlauf 07.12.: eine Sammelanfrage lief ins Suchlimit,
+    # danach fehlten 2 von 3 Produkten). Produkte ohne belegte Daten fliegen raus, es bleiben mind. 2.
+    blaetter = []
+    for p in ps:
+        frage = (f"Heute ist der {heute}. Produkt: {p['name']} ({p['notiz']}), Kategorie {kat}.\n"
+                 "Recherchiere 4-6 belegte technische Daten und eine echte Schwäche aus Tests, plus (nur wenn belegbar) "
+                 "UVP oder aktuellen Preisbereich mit Monat. Gib ein kurzes Faktenblatt mit Quellen-URLs aus. Noch kein Skript. "
+                 "Findest du keine belegten Daten, schreib nur: KEINE DATEN.")
+        msgs, parts = [{"role": "user", "content": frage}], []
+        for _ in range(4):
+            resp = client.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM.rsplit("\n", 1)[0],
+                                          tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 4}],
+                                          messages=msgs)
+            if resp.stop_reason == "refusal":
+                break
+            parts += [b.text for b in resp.content if b.type == "text"]
+            if resp.stop_reason == "pause_turn":
+                msgs = msgs + [{"role": "assistant", "content": resp.content}]
+                continue
+            break
+        txt = "".join(parts).strip()
+        if len(txt) > 250 and "KEINE DATEN" not in txt[:200] and "http" in txt:
+            blaetter.append(f"## {p['name']}\n{txt}")
+            print(f"  recherchiert: {p['name']}")
+        else:
+            print(f"  keine belegten Daten: {p['name']} – fliegt raus")
+    if len(blaetter) < 2:
+        raise RuntimeError("weniger als 2 Produkte mit belegten Daten")
+    facts = "\n\n".join(blaetter)
     last = ""
     for _ in range(2):
         resp = client.messages.create(model=MODEL, max_tokens=12000, system=SYSTEM, messages=[{
