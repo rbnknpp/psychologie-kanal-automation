@@ -110,13 +110,13 @@ Pro Fakt:
   - Keine Schrift, keine Marken, keine echten Prominenten. Je 15-35 Woerter.
 
 Abwechslung ist Pflicht - die Videos duerfen NICHT wie aus einer Schablone wirken:
-- Themen (Robin 04.12.2026, Kanal-Umbau; vorher seit 03.11. nur Koerpersprache): Pro Batch hoechstens zwei Drittel
-  Koerpersprache und Nonverbales (Abstand/Naehe, Haltung, Haende, Mimik, Blick, Beruehrung, Stimme, Luegen erkennen,
-  erste Eindruecke). Mindestens ein Fakt pro Batch ist ALLTAGSPSYCHOLOGIE ausserhalb der Koerpersprache: ein
-  Phaenomen, das jeder aus seinem Alltag kennt (z. B. "Warum du beim Zugfahren lieber rueckwaerts sitzt",
-  "Warum dir Musik in Moll trotzdem gefaellt", "Dein Gehirn braucht nur einen Namen, um dich zu moegen" - alle
-  drei liefen mit 650-1.000 Aufrufen so gut wie unsere besten Koerpersprache-Shorts). Bei 3 Fakten also 2 + 1.
-- Titel: KEINE Schablone. Pro Batch beginnt hoechstens EIN Titel mit "Warum du/dein", hoechstens EINER mit
+- Themen (Robin 07.12.2026, nach Wochenauswertung: die 4 besten Shorts der Woche 30.11.-07.12. waren alle
+  Koerpersprache, z. B. "Warum du beim Zweifeln an einem Plan mit dem Fuss wippst" mit 670 Aufrufen): Pro Batch
+  mindestens ZWEI Fakten zu Koerpersprache und Nonverbalem (Abstand/Naehe, Haltung, Haende, Fuesse, Mimik, Blick,
+  Beruehrung, Stimme, Luegen erkennen, erste Eindruecke), am liebsten als kleine Du-Situation: "Warum du ...,
+  wenn ...". Hoechstens EIN Fakt ist ALLTAGSPSYCHOLOGIE ausserhalb der Koerpersprache (z. B. "Warum du beim
+  Zugfahren lieber rueckwaerts sitzt") - nur, wenn er sich genauso greifbar anfuehlt; sonst alle drei Koerpersprache.
+- Titel: KEINE Schablone. Pro Batch beginnen hoechstens ZWEI Titel mit "Warum du/dein", hoechstens EINER mit
   "Dein Gehirn" und hoechstens EINER mit einer Zahl ("3 Sekunden...", "3 Grad..."). Gute Alternativen: direkte
   Behauptung ("Dein Fuss verraet, wen du magst"), Frage ("Wer zuerst wegschaut, hat verloren?"), Gegensatz
   ("Laut wirkt unsicher, leise wirkt stark"), Du-Situation ("Wenn jemand beim Reden deine Haltung kopiert").

@@ -40,7 +40,7 @@ Regeln:
 - "bild": eine konkrete englische Szene im Pixar-Stil (Leo kommt in jedem 3. Bild vor, immer mit dem Wort "Leo"), "gleich" = vorheriges Bild bleibt (max. 3x hintereinander). 50-65 verschiedene Bilder. Keine Schrift in Bildern. Planeten/Erde ohne Ringe. Das Bild muss sachlich zum Gesagten passen (richtige Tierart, z. B. Grönlandhai statt Weißer Hai; keine Planeten unter Wasser oder Weltraum-Deko in Erdszenen).
 - "titel": nur bei Kapitelstarts und starken Zahlen (z. B. "1.670 km/h"), max. 22 Zeichen, sonst weglassen.
 - Zahlen im "say" ausschreiben, wie man sie spricht.
-- "shorts": 6-8 Abschnitte (von/bis = Szenen-Indizes, 0-basiert), je 25-55 Sekunden (ca. 70-140 Wörter), jeder für sich verständlich, starker erster Satz.""" % FIGUR
+- "shorts": 6-8 Abschnitte (von/bis = Szenen-Indizes, 0-basiert), je 25-55 Sekunden (ca. 70-140 Wörter), jeder für sich verständlich, starker erster Satz. Jeder Abschnitt bekommt einen eigenen "titel" (max. 60 Zeichen): eine konkrete, überraschende Aussage mit Zahl oder greifbarem Bild aus genau diesem Abschnitt (wie „Die Antarktis versteckt 90% des Eises der Welt“, 768 Aufrufe). Keine allgemeinen Titel wie „So funktioniert dein Gehirn wirklich“ (30 Aufrufe) und keine Wiederholung der Folgenfrage.""" % FIGUR
 
 
 def load(p, default):
