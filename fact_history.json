@@ -1,46 +1,4 @@
 {
- "Warum du beim Flirten öfter die Augenbrauen hebst": {
-  "title": "Warum du beim Flirten öfter die Augenbrauen hebst",
-  "hook": "Ein kurzes Augenbrauen-Heben verrät sofort, ob du jemanden interessant findest.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "flirten",
-   "mimik",
-   "erster eindruck",
-   "soziale signale",
-   "nonverbale kommunikation",
-   "begrüßung"
-  ]
- },
- "Dein Gehirn hört Unsicherheit in deiner Stimme, bevor du sie fühlst": {
-  "title": "Dein Gehirn hört Unsicherheit in deiner Stimme, bevor du sie fühlst",
-  "hook": "Deine Stimme verrät Nervosität, bevor du selbst merkst, dass du nervös bist.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "körpersprache",
-   "emotionserkennung",
-   "nervosität",
-   "gehirn fakten",
-   "kommunikation",
-   "stress"
-  ]
- },
- "Warum dir ein Fremder beim Lächeln öfter vertraut vorkommt": {
-  "title": "Warum dir ein Fremder beim Lächeln öfter vertraut vorkommt",
-  "hook": "Ein Lächeln reicht aus, damit dein Gehirn einen Fremden als sicher einstuft.",
-  "tags": [
-   "psychologie",
-   "lächeln",
-   "vertrauen",
-   "erster eindruck",
-   "körpersprache",
-   "sozialpsychologie",
-   "fremde",
-   "mimik"
-  ]
- },
  "3 Zentimeter Mundwinkel entscheiden, ob ein Lächeln echt wirkt": {
   "title": "3 Zentimeter Mundwinkel entscheiden, ob ein Lächeln echt wirkt",
   "hook": "Ein paar Millimeter am Mundwinkel entscheiden, ob dein Lächeln glaubwürdig wirkt.",
@@ -6243,6 +6201,60 @@
    "gespräch"
   ],
   "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum dir ein Ohrwurm nicht aus dem Kopf geht": {
+  "title": "Warum dir ein Ohrwurm nicht aus dem Kopf geht",
+  "hook": "Dein Gehirn spielt dieses Lied ab, weil es nie fertig wurde.",
+  "tags": [
+   "ohrwurm",
+   "psychologie",
+   "gehirn",
+   "musik",
+   "alltagspsychologie",
+   "gedächtnis",
+   "fakten",
+   "wissen",
+   "musikpsychologie",
+   "gewohnheiten"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Dein Gehirn glaubt der ersten Zahl, die du hörst": {
+  "title": "Dein Gehirn glaubt der ersten Zahl, die du hörst",
+  "hook": "Die erste Zahl, die du hörst, verändert jede Entscheidung danach.",
+  "tags": [
+   "ankereffekt",
+   "psychologie",
+   "gehirn",
+   "entscheidungen",
+   "alltagspsychologie",
+   "preise",
+   "shopping",
+   "verhandeln",
+   "wissen",
+   "fakten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Zugfahren lieber rückwärts guckst wenn du müde bist": {
+  "title": "Warum du beim Zugfahren lieber rückwärts guckst wenn du müde bist",
+  "hook": "Manche Menschen wählen im Zug immer denselben Sitzplatz.",
+  "tags": [
+   "psychologie",
+   "alltagspsychologie",
+   "zugfahren",
+   "gehirn fakten",
+   "gleichgewichtssinn",
+   "müdigkeit",
+   "reisen",
+   "shorts",
+   "wissenschaft alltag",
+   "nonverbal"
+  ],
+  "abo_aufruf": true,
   "optik": "papierwelt"
  }
 }
