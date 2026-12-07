@@ -169,7 +169,7 @@ Regeln für "szenen" (12-16 Stück, zusammen 110-135 Wörter, höchstens 55 Seku
 - Je Produkt 2-3 Szenen mit den wichtigsten belegten Daten (Gewicht, Sensor/DPI, Akku, Hz, Anschluss, Maße …) und einer ehrlichen Schwäche.
 - "bild": englische Beschreibung EINES Produkts als generisches Produktfoto OHNE Marke (z. B. "lightweight white wireless gaming mouse with honeycomb shell"), "gleich" = Bild der vorigen Szene behalten, "keins" bei Tabellen/Listen/Zahlen. Höchstens 4 verschiedene Bilder. Nie Markennamen im Bild-Text.
 - Alle Produkte sind dieselbe Produktart – vergleiche sie direkt miteinander.
-- "element" (Text deutsch, kurz; Tabellenzellen max. 14 Zeichen):
+- "element" (Text deutsch, kurz; in der Tabelle: 1. Spalte nur Kurzname max. 9 Zeichen wie „MSI“ oder „Viper V3“, 2. Spalte max. 14 Zeichen):
   {"typ":"keins"}
   {"typ":"chip","icon":"⚖️","label":"Gewicht","wert":"60 g"}   ("wert" max. 14 Zeichen, "label" max. 22)
   {"typ":"ueberschrift","text":"Platz 1: Razer Viper V3 Pro"}
