@@ -31,6 +31,10 @@ import config  # noqa: E402
 import pflege.tiktok_news as _pt  # noqa: E402
 from pflege.tiktok_news import TZ, W, H, font, wrap  # noqa: E402
 
+# eigene, natürliche Stimme (tts/stimme.py, Profil "ggsetup"); edge-tts nur als Rückfall
+_tts_alt = _pt.tts
+_pt.tts = lambda text, mp3, profil="ggsetup": _tts_alt(text, mp3, profil)
+
 HERE = Path(__file__).resolve().parent
 STATE = HERE / "state.json"
 PRODUKTE = HERE / "produkte.json"

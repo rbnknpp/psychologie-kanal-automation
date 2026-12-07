@@ -34,6 +34,8 @@ PROFILE = {
     "leon": ("Puck", FLASH, "Azubi, etwa zwanzig, neugierig und etwas unsicher, natürlich gesprochen."),
     "becker": ("Algieba", FLASH, "Pflegeberater um die fünfzig, sachlich, freundlich und vertrauenswürdig."),
     # Noch nicht von Robin ausgewählt (Vorschlag: Janas Stimme) -> eigener Schalter "pflege-erklaerung"
+    # GG Setup (Robin 07.12.2026: keine Roboterstimme) – junger, lockerer Tech-Erklärer
+    "ggsetup": ("Puck", FLASH, "Junger deutscher Gaming- und Tech-YouTuber, locker, begeistert und schnell, wie im Gespräch mit Freunden. Natürliche Betonung, keine Werbestimme."),
     "pflege-erklaerung": ("Sulafat", LITE, "Freundlich, ruhig und verständlich erklärt, natürliche Betonung, angenehmes Tempo."),
 }
 BEREICH = {k: "pflege" for k in ("hilde", "anja", "jana", "leon", "becker")}

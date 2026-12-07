@@ -28,6 +28,8 @@ jobs:
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
       CI: "1"
+      # Robin 07.12.2026: keine Roboterstimme -> Gemini-Stimme (tts/stimme.py). Leer = edge-tts.
+      STIMME_AN: "ggsetup"
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
       # 1 = als "privat" hochladen, Robin prüft und schaltet frei. Auf 0 erst nach Robins OK.
@@ -46,6 +48,11 @@ jobs:
           done
       - name: Python-Pakete
         run: pip install -r requirements.txt
+      - name: Spracherkennung für Wortzeiten (Cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
       - name: YouTube-Zugang (Kanal GG Setup)
         if: ${{ inputs.test != true }}
         env:
