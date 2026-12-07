@@ -128,7 +128,9 @@ HYPNOSIS_PUBLISH_TIME = "20:30"    # abends, wenn die Leute schlafen gehen
 LONGFORM_MODE = "themen"
 # Robin 25.11.2026: Themen-Langvideos nur noch Mi + Sa (taeglich brachten sie im Schnitt 10 Aufrufe, 32 Stueck in 30 Tagen).
 # Sonntags bleibt das Hypnose-Video. None = jeden Tag.
-LONGFORM_WEEKDAYS = [5]  # Robin 03.12.2026: nur noch 1 Langvideo/Woche (Samstag)
+# Robin 07.12.2026: Langvideos ganz pausiert - die Samstagsvideos kamen auf 15-20 Aufrufe, Shorts auf 155 (Median).
+# [5] = wieder samstags. Leere Liste = kein Themen-Langvideo.
+LONGFORM_WEEKDAYS = []
 # Shorts-Hintergrund: animierte KI-Szenenbilder (video/ai_scenes.py) statt Pexels-Stockvideos. False = wieder Pexels.
 SHORTS_AI_SCENES = True
 # Optik-Test ab 01.12.2026 (Robin 30.11.: "setz alles um"): animiert und Stockvideo im Wechsel, gleiche Skriptlaenge.
@@ -159,8 +161,9 @@ HYPNOSIS_PLAYLIST_NAME = "Hypnose & Einschlafen"
 # Hinweis in jeder Beschreibung. Bis 23.10.2026 stand hier der Finanz-Kanal (pausiert, kaum Aufrufe);
 # jetzt verweisen wir auf die eigenen Einschlafvideos, die die meiste Wiedergabezeit bringen.
 # Robin 04.12.2026 (Kanal-Umbau): statt auf die Einschlafvideos verweisen wir auf die ausfuehrlichen Samstagsvideos.
-SLEEP_LINK_TEXT = "Jeden Samstag ausführlich: das ganze Thema im langen Video"
-SLEEP_LINK_URL = "https://www.youtube.com/@psychologieundalltagsfakten/videos"
+# Robin 07.12.2026: Langvideos pausiert - Hinweis zeigt jetzt auf alle Shorts des Kanals.
+SLEEP_LINK_TEXT = "Jeden Tag neue Psychologie-Fakten"
+SLEEP_LINK_URL = "https://www.youtube.com/@psychologieundalltagsfakten/shorts"
 
 # Playlist-Namen, in die neue Videos automatisch einsortiert werden
 SHORTS_PLAYLIST_NAME = "Shorts"
