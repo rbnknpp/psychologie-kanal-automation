@@ -32,7 +32,9 @@
   "bilanz": 1,
   "demenz-kommunikation": 1,
   "demenz": 1,
-  "validation": 1
+  "validation": 1,
+  "entlastungsbetrag": 1,
+  "zwischenpruefung": 1
  },
  "themen": [
   {
@@ -348,6 +350,30 @@
    "slug": "validation",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-06",
+   "folgen": false
+  },
+  {
+   "thema": "Pflegegrad-Anträge steigen: Was steckt dahinter?",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.handelsblatt.com/politik/deutschland/gesundheit-vor-reform-steigt-zahl-neuer-pflegegrad-antraege-deutlich/100275405.html",
+   "datum": "2026-12-07",
+   "folgen": false
+  },
+  {
+   "thema": "Entlastungsbetrag: 131 € im Monat richtig nutzen",
+   "reihe": "angehoerige",
+   "slug": "entlastungsbetrag",
+   "url": "https://pflege-mit-plan.com/entlastungsbetrag",
+   "datum": "2026-12-07",
+   "folgen": false
+  },
+  {
+   "thema": "Zwischenprüfung Pflegeausbildung: So lernst du richtig",
+   "reihe": "azubi",
+   "slug": "zwischenpruefung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-07",
    "folgen": false
   }
  ]
