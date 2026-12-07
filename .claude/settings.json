@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "mcp__Supabase"
+      "mcp__Supabase",
+      "Bash(gh api -X PUT repos/rbnknpp/psychologie-kanal-automation/pulls/*/merge *)"
     ]
   }
 }
