@@ -267,6 +267,61 @@
      "youtube": "X-jrTluWOm8",
      "publish_at": "2026-12-06T19:00:00Z",
      "im_langvideo": "hjW_xY7ojY8"
+    },
+    {
+     "start": 8763.5,
+     "end": 8781.8,
+     "hook": "„Digger, das ist ja ultra ass“",
+     "caption": "Rewinside rastet komplett aus im Game 😤",
+     "date": "2026-12-07",
+     "score": 8,
+     "youtube": "qOU6PEfaCFM",
+     "publish_at": "2026-12-07T11:00:00Z",
+     "im_langvideo": "127SJg4hzgA"
+    },
+    {
+     "start": 9852.4,
+     "end": 9869.5,
+     "hook": "Warum schmeckt Benzin so gut?",
+     "caption": "Beste Chat-Frage ever 😂",
+     "date": "2026-12-07",
+     "score": 8,
+     "youtube": "b_yS9iSXPTw",
+     "publish_at": "2026-12-07T13:00:00Z",
+     "im_langvideo": "127SJg4hzgA"
+    },
+    {
+     "start": 11279.0,
+     "end": 11317.0,
+     "hook": "Rewinside ruft Marcel mit irrer Idee an",
+     "caption": "Rewinside pitcht die irrste Idee 😂",
+     "date": "2026-12-07",
+     "score": 7,
+     "youtube": "77pW-4hIlcE",
+     "publish_at": "2026-12-07T14:00:00Z",
+     "im_langvideo": "127SJg4hzgA"
+    },
+    {
+     "start": 10078.0,
+     "end": 10102.0,
+     "hook": "Gesucht von der Polizei, trotzdem pünktlich",
+     "caption": "Perfektes Timing im GTA Event 🔥",
+     "date": "2026-12-07",
+     "score": 6,
+     "youtube": "oElmwO2Uwfs",
+     "publish_at": "2026-12-07T15:00:00Z",
+     "im_langvideo": "127SJg4hzgA"
+    },
+    {
+     "start": 7452.3,
+     "end": 7496.7,
+     "hook": "Chat gegen Rewi: Bleibt GTA Plus?",
+     "caption": "Rewinside verhandelt live mit dem Chat 😂",
+     "date": "2026-12-07",
+     "score": 6,
+     "youtube": "5H7h3hgHWoY",
+     "publish_at": "2026-12-07T17:00:00Z",
+     "im_langvideo": "127SJg4hzgA"
     }
    ],
    "rejected": [
@@ -549,6 +604,137 @@
     [
      19972.0,
      20027.0
+    ],
+    [
+     5914.0,
+     5969.0
+    ],
+    [
+     7444.0,
+     7499.0
+    ],
+    [
+     8746.0,
+     8801.0
+    ],
+    [
+     9828.0,
+     9883.0
+    ],
+    [
+     10048.0,
+     10103.0
+    ],
+    [
+     11264.0,
+     11319.0
+    ],
+    [
+     15216.0,
+     15271.0
+    ],
+    [
+     17460.0,
+     17515.0
+    ],
+    [
+     17566.0,
+     17621.0
+    ],
+    [
+     17724.0,
+     17779.0
+    ],
+    [
+     18396.0,
+     18451.0
+    ],
+    [
+     18518.0,
+     18573.0
+    ],
+    [
+     18766.0,
+     18821.0
+    ],
+    [
+     20084.0,
+     20139.0
+    ]
+   ]
+  },
+  "2941406673": {
+   "streamer": "rewinside",
+   "title": "ADHD MAXXING IN GTA VI (BAUSTELLEN AUF LOGIK PRÜFEN); Dann QuizShow mit Marli, Ali, Schmobin UVM",
+   "clips": [
+    {
+     "start": 7713.0,
+     "end": 7748.5,
+     "hook": "Warum ist Jason sein Auto so egal?",
+     "caption": "Rewi und die Jungs ziehen Jason um 😂",
+     "date": "2026-12-07",
+     "score": 8,
+     "youtube": "by7EjLqa798",
+     "publish_at": "2026-12-07T19:00:00Z",
+     "im_langvideo": "127SJg4hzgA"
+    }
+   ],
+   "rejected": [
+    [
+     4046.0,
+     4101.0
+    ],
+    [
+     6064.0,
+     6119.0
+    ],
+    [
+     6558.0,
+     6613.0
+    ],
+    [
+     6648.0,
+     6703.0
+    ],
+    [
+     6842.0,
+     6897.0
+    ],
+    [
+     7150.0,
+     7205.0
+    ],
+    [
+     7424.0,
+     7479.0
+    ],
+    [
+     7710.0,
+     7765.0
+    ],
+    [
+     7934.0,
+     7989.0
+    ],
+    [
+     8092.0,
+     8147.0
+    ],
+    [
+     8190.0,
+     8245.0
+    ],
+    [
+     8440.0,
+     8495.0
+    ],
+    [
+     8664.0,
+     8719.0
+    ],
+    [
+     8834.0,
+     8889.0
     ]
    ]
   }
@@ -719,6 +905,47 @@
    "id": "hjW_xY7ojY8",
    "art": "lang",
    "at": "2026-12-06T08:55:42.155106"
+  },
+  {
+   "id": "qOU6PEfaCFM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-07T11:00:00Z"
+  },
+  {
+   "id": "b_yS9iSXPTw",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-07T13:00:00Z"
+  },
+  {
+   "id": "77pW-4hIlcE",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-07T14:00:00Z"
+  },
+  {
+   "id": "oElmwO2Uwfs",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-07T15:00:00Z"
+  },
+  {
+   "id": "5H7h3hgHWoY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-07T17:00:00Z"
+  },
+  {
+   "id": "by7EjLqa798",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-07T19:00:00Z"
+  },
+  {
+   "id": "127SJg4hzgA",
+   "art": "lang",
+   "at": "2026-12-07T09:14:33.434840"
   }
  ]
 }
