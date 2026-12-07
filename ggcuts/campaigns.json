@@ -51,7 +51,7 @@
   "cam_border": "face",
   "formats": "lustige Momente & Fails, echte Reaktionen, Chat-Interaktionen, Hype-Momente in GTA VI, starke Sprüche",
   "erlaubnis": "Robin 24.11.2026: Rewinside hat am 23.11. das OK zum Clippen gegeben",
-  "active": true,
+  "active": false,
   "game_area": [
    0,
    1920
@@ -64,7 +64,8 @@
     496,
     470
    ]
-  ]
+  ],
+  "pausiert": "07.12.2026: Rewinside-Clips kommen jetzt aus dem Streamschnitt (dieselben Shorts wie auf YouTube) als TikTok-Entwurf"
  },
  {
   "key": "ohnepixel",

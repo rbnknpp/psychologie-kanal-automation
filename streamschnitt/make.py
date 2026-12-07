@@ -13,6 +13,8 @@ import datetime as dt
 import json
 import os
 import sys
+
+import requests
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -155,6 +157,29 @@ def render_short(s, vod, start, end, name, hook):
     return out, text
 
 
+def tiktok_aktiv():
+    """Robin 07.12.2026: dieselben Shorts zusaetzlich als Entwurf ins TikTok-Postfach von @gg.cuts.tv.
+    Aus, wenn TIKTOK_MIT nicht 'true' ist, kein GGCUTS_UPLOAD_TOKEN da ist oder der Kanal tt-ggcuts im Agent-HQ ruht."""
+    if os.environ.get("TIKTOK_MIT", "").lower() != "true" or not os.environ.get("GGCUTS_UPLOAD_TOKEN", "").strip():
+        return False
+    try:
+        k = "sb_publishable_TvKHtP7D400zXCBFj4icPA_c7T6Hosp"
+        st = requests.post("https://kfiiaqjzzwwacthzrcut.supabase.co/rest/v1/rpc/project_status_all", json={},
+                           headers={"apikey": k, "Authorization": f"Bearer {k}"}, timeout=15).json()
+        return (st.get("tt-ggcuts") or "aktiv") == "aktiv"
+    except Exception:  # noqa: BLE001  Status nicht lesbar -> wie bisher: aktiv
+        return True
+
+
+def tiktok_caption(s, caption):
+    try:
+        camp = next(c for c in json.loads((gg.HERE / "campaigns.json").read_text(encoding="utf-8")) if c["key"] == s["key"])
+        suffix = camp["caption_suffix"]
+    except (StopIteration, KeyError, OSError, ValueError):
+        suffix = f"twitch.tv/{s['channel']} #{s['key']} #twitchclips #gaming"
+    return f"{caption.strip()} {suffix}".strip()
+
+
 def publish_slots(n, st=None):
     """Naechste freie Uhrzeiten ab jetzt + 45 min, schon belegte (state uploads) ausgelassen."""
     now = dt.datetime.now(BERLIN)
@@ -246,6 +271,12 @@ def shorts(count, test, sofort=False):
                                                     None if (sofort and done == 0) else when)
                         clip["publish_at"] = when
                         st["uploads"].append({"id": clip["youtube"], "art": "short", "streamer": s["key"], "at": when})
+                        if tiktok_aktiv():
+                            try:
+                                gg.queue(out, f"{s['name']}: {hook}"[:90], tiktok_caption(s, c.get("caption", "")), round(b - a, 1))
+                                clip["tiktok"] = True
+                            except Exception as e:  # noqa: BLE001  YouTube-Upload ist schon durch
+                                print("  TikTok-Entwurf fehlgeschlagen:", e, flush=True)
                     info["clips"].append(clip)
                     used.append((a, b))
                     done += 1

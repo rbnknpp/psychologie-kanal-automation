@@ -34,6 +34,7 @@ permissions:
 env:
   SHORTS_PRO_TAG: "6"      # Robin 03.12.2026: hochgedreht (gratis, Upload-Kontingent 100/Tag reicht). Mehr erst mit weiteren Streamern
   LANGVIDEO: "true"        # Mo/Mi/Fr/Sa/So ein Zusammenschnitt der besten Clips
+  TIKTOK_MIT: "true"       # Robin 07.12.2026: dieselben Shorts auch als Entwurf ins TikTok-Postfach (@gg.cuts.tv)
 
 jobs:
   run:
@@ -43,6 +44,7 @@ jobs:
       PYTHONUNBUFFERED: "1"
       PYTHONIOENCODING: utf-8
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GGCUTS_UPLOAD_TOKEN: ${{ secrets.GGCUTS_UPLOAD_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Neuesten Stand holen (Läufe kurz nacheinander)
