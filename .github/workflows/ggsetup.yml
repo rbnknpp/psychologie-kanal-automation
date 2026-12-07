@@ -1,0 +1,80 @@
+name: GG Setup (YouTube-Shorts)
+
+# Start über Supabase (pg_cron -> workflow_dispatch), wie die anderen Kanäle. Kein GitHub-Zeitplan (lief in diesem Repo nicht zuverlässig).
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Anzahl Shorts (Robin 07.12.2026: wenige, keine Massenware)"
+        type: string
+        default: "1"
+      test:
+        description: "Testlauf: nur rendern, nichts hochladen"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ggsetup
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: utf-8
+      CI: "1"
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
+      # 1 = als "privat" hochladen, Robin prüft und schaltet frei. Auf 0 erst nach Robins OK.
+      GGSETUP_REVIEW: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: ffmpeg und Schriften
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-liberation fonts-noto-color-emoji && break
+            sleep 60
+          done
+      - name: Python-Pakete
+        run: pip install -r requirements.txt
+      - name: YouTube-Zugang (Kanal GG Setup)
+        if: ${{ inputs.test != true }}
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YT_TOKEN: ${{ secrets.YOUTUBE_TOKEN_GGSETUP }}
+        run: |
+          printf '%s' "$YT_CLIENT_SECRET" > client_secret.json
+          if [ -n "$YT_TOKEN" ]; then printf '%s' "$YT_TOKEN" > token.json; else echo "Secret YOUTUBE_TOKEN_GGSETUP fehlt noch"; fi
+      - name: Shorts erzeugen
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then python -m ggsetup.make --test
+          else python -m ggsetup.make --count "${{ inputs.count || '1' }}"; fi
+      - name: Videos als Artefakt (3 Tage)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ggsetup
+          path: |
+            output/ggsetup/**/video.mp4
+            output/ggsetup/**/cover.jpg
+            output/ggsetup/**/script.json
+          retention-days: 3
+      - name: Stand sichern
+        if: ${{ always() && inputs.test != true }}
+        run: |
+          git config user.name "ggsetup-bot"
+          git config user.email "ggsetup-bot@users.noreply.github.com"
+          git add ggsetup/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "GG Setup: Stand [skip ci]"
+            git pull --rebase -q && git push -q
+          fi

@@ -1,0 +1,881 @@
+[
+ {
+  "kategorie": "Gaming-Mäuse",
+  "emoji": "🖱️",
+  "produkte": [
+   {
+    "name": "Logitech G Pro X Superlight 2",
+    "notiz": "ultraleicht, kabellos, Esport-Liebling",
+    "budget": "€€€"
+   },
+   {
+    "name": "Razer DeathAdder V3 Pro",
+    "notiz": "ergonomisch, sehr leicht",
+    "budget": "€€€"
+   },
+   {
+    "name": "Razer Viper V3 Pro",
+    "notiz": "symmetrisch, 54 g",
+    "budget": "€€€"
+   },
+   {
+    "name": "Logitech G502 X Plus",
+    "notiz": "viele Tasten, RGB, kabellos",
+    "budget": "€€€"
+   },
+   {
+    "name": "Logitech G305 Lightspeed",
+    "notiz": "kabellos für wenig Geld",
+    "budget": "€"
+   },
+   {
+    "name": "Logitech G203 Lightsync",
+    "notiz": "Einsteiger mit Kabel",
+    "budget": "€"
+   },
+   {
+    "name": "Razer Basilisk V3",
+    "notiz": "Daumenablage, Scrollrad mit Freilauf",
+    "budget": "€€"
+   },
+   {
+    "name": "SteelSeries Rival 3",
+    "notiz": "günstig und solide",
+    "budget": "€"
+   },
+   {
+    "name": "Glorious Model O 2 Wireless",
+    "notiz": "leicht, beliebt bei Shootern",
+    "budget": "€€"
+   },
+   {
+    "name": "Pulsar X2 V2",
+    "notiz": "Enthusiasten-Maus, sehr leicht",
+    "budget": "€€"
+   },
+   {
+    "name": "Corsair Harpoon RGB Wireless",
+    "notiz": "Budget kabellos",
+    "budget": "€"
+   },
+   {
+    "name": "Endgame Gear OP1 8k",
+    "notiz": "8.000 Hz Polling",
+    "budget": "€€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Tastaturen",
+  "emoji": "⌨️",
+  "produkte": [
+   {
+    "name": "Logitech G Pro X TKL Lightspeed",
+    "notiz": "kompakt, kabellos",
+    "budget": "€€€"
+   },
+   {
+    "name": "Razer Huntsman V3 Pro TKL",
+    "notiz": "analoge Schalter, Rapid Trigger",
+    "budget": "€€€"
+   },
+   {
+    "name": "SteelSeries Apex Pro TKL",
+    "notiz": "einstellbare Auslösung",
+    "budget": "€€€"
+   },
+   {
+    "name": "Wooting 60HE",
+    "notiz": "Rapid Trigger, Esport",
+    "budget": "€€"
+   },
+   {
+    "name": "Keychron K2",
+    "notiz": "mechanisch, kabellos, Mac und PC",
+    "budget": "€€"
+   },
+   {
+    "name": "Keychron V1 Max",
+    "notiz": "Custom-Feeling für wenig Geld",
+    "budget": "€€"
+   },
+   {
+    "name": "Corsair K70 RGB Pro",
+    "notiz": "Vollformat, robust",
+    "budget": "€€"
+   },
+   {
+    "name": "HyperX Alloy Origins Core",
+    "notiz": "TKL, Aluminium",
+    "budget": "€€"
+   },
+   {
+    "name": "Razer BlackWidow V4",
+    "notiz": "Makro-Tasten, Handballenauflage",
+    "budget": "€€"
+   },
+   {
+    "name": "Logitech G213 Prodigy",
+    "notiz": "Einsteiger, leise",
+    "budget": "€"
+   },
+   {
+    "name": "Redragon K552 Kumara",
+    "notiz": "mechanisch unter 40 €",
+    "budget": "€"
+   },
+   {
+    "name": "Cherry MX Board 3.0 S",
+    "notiz": "Klassiker aus Deutschland",
+    "budget": "€€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Headsets",
+  "emoji": "🎧",
+  "produkte": [
+   {
+    "name": "SteelSeries Arctis Nova Pro Wireless",
+    "notiz": "zwei Akkus, ANC",
+    "budget": "€€€"
+   },
+   {
+    "name": "Logitech G Pro X 2 Lightspeed",
+    "notiz": "großer Klang, kabellos",
+    "budget": "€€€"
+   },
+   {
+    "name": "Razer BlackShark V2 Pro",
+    "notiz": "leicht, gutes Mikro",
+    "budget": "€€€"
+   },
+   {
+    "name": "HyperX Cloud III Wireless",
+    "notiz": "bequem, lange Akkulaufzeit",
+    "budget": "€€"
+   },
+   {
+    "name": "HyperX Cloud II",
+    "notiz": "der Dauerbrenner",
+    "budget": "€€"
+   },
+   {
+    "name": "SteelSeries Arctis Nova 7",
+    "notiz": "PC, PS5, Switch",
+    "budget": "€€"
+   },
+   {
+    "name": "Corsair HS80 RGB Wireless",
+    "notiz": "Dolby Atmos",
+    "budget": "€€"
+   },
+   {
+    "name": "Sony INZONE H9",
+    "notiz": "ANC, ideal für PS5",
+    "budget": "€€€"
+   },
+   {
+    "name": "Logitech G435",
+    "notiz": "leicht, günstig, kabellos",
+    "budget": "€"
+   },
+   {
+    "name": "HyperX Cloud Stinger 2",
+    "notiz": "Einsteiger",
+    "budget": "€"
+   },
+   {
+    "name": "Beyerdynamic MMX 300",
+    "notiz": "Studio-Qualität aus Deutschland",
+    "budget": "€€€"
+   },
+   {
+    "name": "Turtle Beach Stealth 600 Gen 3",
+    "notiz": "Konsole und PC",
+    "budget": "€€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Monitore",
+  "emoji": "🖥️",
+  "produkte": [
+   {
+    "name": "LG UltraGear 27GR95QE",
+    "notiz": "OLED, 240 Hz, WQHD",
+    "budget": "€€€"
+   },
+   {
+    "name": "Samsung Odyssey OLED G6",
+    "notiz": "OLED, 360 Hz",
+    "budget": "€€€"
+   },
+   {
+    "name": "ASUS ROG Swift PG27AQDM",
+    "notiz": "OLED WQHD 240 Hz",
+    "budget": "€€€"
+   },
+   {
+    "name": "LG UltraGear 27GP850-B",
+    "notiz": "WQHD 180 Hz, Nano-IPS",
+    "budget": "€€"
+   },
+   {
+    "name": "Gigabyte M27Q",
+    "notiz": "WQHD 170 Hz, Preis-Leistung",
+    "budget": "€€"
+   },
+   {
+    "name": "Dell G2724D",
+    "notiz": "WQHD 165 Hz",
+    "budget": "€€"
+   },
+   {
+    "name": "AOC 24G2SPU",
+    "notiz": "Full HD 165 Hz, Budget-Tipp",
+    "budget": "€"
+   },
+   {
+    "name": "BenQ ZOWIE XL2546K",
+    "notiz": "Esport, 240 Hz, DyAc",
+    "budget": "€€€"
+   },
+   {
+    "name": "MSI G274QPF",
+    "notiz": "WQHD 170 Hz IPS",
+    "budget": "€€"
+   },
+   {
+    "name": "Samsung Odyssey G5 34 Zoll",
+    "notiz": "Ultrawide, gebogen",
+    "budget": "€€"
+   },
+   {
+    "name": "LG 27GS75Q-B",
+    "notiz": "WQHD 180 Hz",
+    "budget": "€€"
+   },
+   {
+    "name": "iiyama G-Master GB2470HSU",
+    "notiz": "Full HD 165 Hz, günstig",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Grafikkarten",
+  "emoji": "🎮",
+  "produkte": [
+   {
+    "name": "NVIDIA GeForce RTX 5090",
+    "notiz": "das Maximum",
+    "budget": "€€€"
+   },
+   {
+    "name": "NVIDIA GeForce RTX 5080",
+    "notiz": "4K-Gaming",
+    "budget": "€€€"
+   },
+   {
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "notiz": "WQHD bis 4K",
+    "budget": "€€€"
+   },
+   {
+    "name": "NVIDIA GeForce RTX 5070",
+    "notiz": "WQHD-Allrounder",
+    "budget": "€€"
+   },
+   {
+    "name": "NVIDIA GeForce RTX 5060 Ti 16GB",
+    "notiz": "Full HD bis WQHD",
+    "budget": "€€"
+   },
+   {
+    "name": "NVIDIA GeForce RTX 5060",
+    "notiz": "Full HD",
+    "budget": "€€"
+   },
+   {
+    "name": "AMD Radeon RX 9070 XT",
+    "notiz": "starke WQHD-Leistung",
+    "budget": "€€€"
+   },
+   {
+    "name": "AMD Radeon RX 9070",
+    "notiz": "Preis-Leistung WQHD",
+    "budget": "€€"
+   },
+   {
+    "name": "AMD Radeon RX 9060 XT 16GB",
+    "notiz": "Full HD mit viel Speicher",
+    "budget": "€€"
+   },
+   {
+    "name": "Intel Arc B580",
+    "notiz": "Budget-Tipp",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Prozessoren & Mainboards",
+  "emoji": "🧠",
+  "produkte": [
+   {
+    "name": "AMD Ryzen 7 9800X3D",
+    "notiz": "schnellste Gaming-CPU",
+    "budget": "€€€"
+   },
+   {
+    "name": "AMD Ryzen 7 7800X3D",
+    "notiz": "Gaming-Preis-Leistung",
+    "budget": "€€€"
+   },
+   {
+    "name": "AMD Ryzen 5 9600X",
+    "notiz": "Mittelklasse AM5",
+    "budget": "€€"
+   },
+   {
+    "name": "AMD Ryzen 5 7600",
+    "notiz": "günstiger Einstieg AM5",
+    "budget": "€€"
+   },
+   {
+    "name": "AMD Ryzen 5 5600",
+    "notiz": "Budget AM4",
+    "budget": "€"
+   },
+   {
+    "name": "Intel Core Ultra 7 265K",
+    "notiz": "Gaming und Arbeit",
+    "budget": "€€€"
+   },
+   {
+    "name": "Intel Core i5-14400F",
+    "notiz": "Budget Intel",
+    "budget": "€€"
+   },
+   {
+    "name": "MSI MAG B650 Tomahawk WiFi",
+    "notiz": "AM5-Mainboard",
+    "budget": "€€"
+   },
+   {
+    "name": "ASUS TUF Gaming B650-Plus WiFi",
+    "notiz": "robustes AM5-Board",
+    "budget": "€€"
+   },
+   {
+    "name": "Gigabyte B650 Aorus Elite AX",
+    "notiz": "AM5 mit WLAN",
+    "budget": "€€"
+   },
+   {
+    "name": "MSI B550 Tomahawk",
+    "notiz": "AM4-Klassiker",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "RAM, SSD & Netzteile",
+  "emoji": "💾",
+  "produkte": [
+   {
+    "name": "Kingston FURY Beast DDR5 32GB 6000",
+    "notiz": "Sweet Spot für AM5",
+    "budget": "€€"
+   },
+   {
+    "name": "Corsair Vengeance DDR5 32GB 6000 CL30",
+    "notiz": "schneller DDR5",
+    "budget": "€€"
+   },
+   {
+    "name": "G.Skill Trident Z5 Neo 32GB",
+    "notiz": "für Ryzen optimiert",
+    "budget": "€€"
+   },
+   {
+    "name": "Corsair Vengeance LPX 16GB DDR4 3200",
+    "notiz": "Budget DDR4",
+    "budget": "€"
+   },
+   {
+    "name": "Samsung 990 Pro 2TB",
+    "notiz": "schnelle NVMe",
+    "budget": "€€"
+   },
+   {
+    "name": "WD Black SN850X 2TB",
+    "notiz": "Gaming-SSD, PS5-tauglich",
+    "budget": "€€"
+   },
+   {
+    "name": "Crucial P3 Plus 2TB",
+    "notiz": "viel Platz für wenig Geld",
+    "budget": "€€"
+   },
+   {
+    "name": "Kingston NV3 1TB",
+    "notiz": "Budget-NVMe",
+    "budget": "€"
+   },
+   {
+    "name": "be quiet! Pure Power 12 M 850W",
+    "notiz": "leise, ATX 3.0",
+    "budget": "€€"
+   },
+   {
+    "name": "Corsair RM850x",
+    "notiz": "Netzteil-Klassiker",
+    "budget": "€€"
+   },
+   {
+    "name": "be quiet! System Power 10 650W",
+    "notiz": "Budget-Netzteil",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Gehäuse & Kühlung",
+  "emoji": "🧊",
+  "produkte": [
+   {
+    "name": "Lian Li O11 Dynamic EVO",
+    "notiz": "Showcase mit viel Glas",
+    "budget": "€€€"
+   },
+   {
+    "name": "Fractal Design North",
+    "notiz": "Holzfront, edel",
+    "budget": "€€"
+   },
+   {
+    "name": "NZXT H5 Flow",
+    "notiz": "kompakt, guter Airflow",
+    "budget": "€€"
+   },
+   {
+    "name": "be quiet! Pure Base 500DX",
+    "notiz": "leise, Airflow",
+    "budget": "€€"
+   },
+   {
+    "name": "Montech AIR 903 Max",
+    "notiz": "viel Airflow für wenig Geld",
+    "budget": "€"
+   },
+   {
+    "name": "Corsair 4000D Airflow",
+    "notiz": "Bestseller",
+    "budget": "€€"
+   },
+   {
+    "name": "Thermalright Peerless Assassin 120 SE",
+    "notiz": "Top-Luftkühler unter 40 €",
+    "budget": "€"
+   },
+   {
+    "name": "be quiet! Dark Rock Pro 5",
+    "notiz": "sehr leise",
+    "budget": "€€"
+   },
+   {
+    "name": "Noctua NH-D15 G2",
+    "notiz": "Luftkühler-Referenz",
+    "budget": "€€€"
+   },
+   {
+    "name": "Arctic Liquid Freezer III 360",
+    "notiz": "AiO mit Top-Preis-Leistung",
+    "budget": "€€"
+   },
+   {
+    "name": "Arctic P12 PWM PST 5er-Pack",
+    "notiz": "günstige leise Lüfter",
+    "budget": "€"
+   },
+   {
+    "name": "Arctic MX-6 Wärmeleitpaste",
+    "notiz": "für jeden Umbau",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Streaming & Mikrofone",
+  "emoji": "🎙️",
+  "produkte": [
+   {
+    "name": "Elgato Wave:3",
+    "notiz": "Streamer-Standard",
+    "budget": "€€"
+   },
+   {
+    "name": "HyperX QuadCast S",
+    "notiz": "RGB-Mikro, Plug and Play",
+    "budget": "€€"
+   },
+   {
+    "name": "Rode NT-USB Mini",
+    "notiz": "kompakt, klarer Klang",
+    "budget": "€€"
+   },
+   {
+    "name": "Shure MV7+",
+    "notiz": "USB und XLR",
+    "budget": "€€€"
+   },
+   {
+    "name": "Fifine AmpliGame A8",
+    "notiz": "Budget-Mikro mit RGB",
+    "budget": "€"
+   },
+   {
+    "name": "Elgato Stream Deck MK.2",
+    "notiz": "15 Tasten für Szenen und Sounds",
+    "budget": "€€"
+   },
+   {
+    "name": "Elgato Stream Deck Mini",
+    "notiz": "Einstieg",
+    "budget": "€"
+   },
+   {
+    "name": "Elgato Facecam MK.2",
+    "notiz": "Full HD 60 fps",
+    "budget": "€€"
+   },
+   {
+    "name": "Logitech C920 HD Pro",
+    "notiz": "Webcam-Klassiker",
+    "budget": "€"
+   },
+   {
+    "name": "Elgato Key Light Air",
+    "notiz": "weiches Licht",
+    "budget": "€€"
+   },
+   {
+    "name": "Elgato HD60 X",
+    "notiz": "Capture Card für Konsole",
+    "budget": "€€"
+   },
+   {
+    "name": "Elgato Wave Mic Arm LP",
+    "notiz": "flacher Mikrofonarm",
+    "budget": "€€"
+   },
+   {
+    "name": "Rode PSA1+",
+    "notiz": "Profi-Mikrofonarm",
+    "budget": "€€"
+   },
+   {
+    "name": "Neewer Ringlicht 18 Zoll",
+    "notiz": "günstiges Licht",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Controller & Konsolen-Zubehör",
+  "emoji": "🕹️",
+  "produkte": [
+   {
+    "name": "Sony DualSense Edge",
+    "notiz": "Pro-Controller PS5",
+    "budget": "€€€"
+   },
+   {
+    "name": "Sony DualSense Wireless-Controller",
+    "notiz": "Standard PS5",
+    "budget": "€€"
+   },
+   {
+    "name": "Xbox Wireless Controller",
+    "notiz": "PC und Xbox",
+    "budget": "€€"
+   },
+   {
+    "name": "Xbox Elite Wireless Controller Series 2",
+    "notiz": "Pro-Controller Xbox und PC",
+    "budget": "€€€"
+   },
+   {
+    "name": "8BitDo Ultimate 2 Wireless Controller",
+    "notiz": "Hall-Effekt-Sticks",
+    "budget": "€€"
+   },
+   {
+    "name": "GameSir Cyclone 2",
+    "notiz": "Budget mit Hall-Sticks",
+    "budget": "€"
+   },
+   {
+    "name": "Nintendo Switch 2 Pro Controller",
+    "notiz": "für Switch 2",
+    "budget": "€€"
+   },
+   {
+    "name": "PlayStation Portal Remote Player",
+    "notiz": "PS5 überall im Haus",
+    "budget": "€€€"
+   },
+   {
+    "name": "Sony PS5 DualSense Ladestation",
+    "notiz": "lädt zwei Controller",
+    "budget": "€"
+   },
+   {
+    "name": "PlayStation VR2",
+    "notiz": "VR für PS5 und PC",
+    "budget": "€€€"
+   },
+   {
+    "name": "Meta Quest 3S",
+    "notiz": "Einstieg in VR",
+    "budget": "€€€"
+   },
+   {
+    "name": "Thrustmaster T300 RS GT",
+    "notiz": "Lenkrad für Rennspiele",
+    "budget": "€€€"
+   },
+   {
+    "name": "Logitech G29 Driving Force",
+    "notiz": "Einsteiger-Lenkrad",
+    "budget": "€€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Gaming-Stühle & Tische",
+  "emoji": "🪑",
+  "produkte": [
+   {
+    "name": "Secretlab Titan Evo",
+    "notiz": "Premium-Gaming-Stuhl",
+    "budget": "€€€"
+   },
+   {
+    "name": "noblechairs Hero",
+    "notiz": "Kunstleder, robust",
+    "budget": "€€€"
+   },
+   {
+    "name": "DXRacer Formula",
+    "notiz": "Klassiker",
+    "budget": "€€"
+   },
+   {
+    "name": "Corsair TC100 Relaxed",
+    "notiz": "Budget-Stuhl",
+    "budget": "€€"
+   },
+   {
+    "name": "Hbada Ergonomischer Bürostuhl",
+    "notiz": "Mesh, günstig",
+    "budget": "€"
+   },
+   {
+    "name": "Flexispot E7",
+    "notiz": "elektrischer Steh-Schreibtisch",
+    "budget": "€€€"
+   },
+   {
+    "name": "Flexispot E5",
+    "notiz": "Steh-Schreibtisch, günstiger",
+    "budget": "€€"
+   },
+   {
+    "name": "Gaming Tisch 140 cm Carbon",
+    "notiz": "einfacher Gaming-Tisch",
+    "budget": "€"
+   },
+   {
+    "name": "Fußstütze ergonomisch Schreibtisch",
+    "notiz": "für lange Sessions",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Mauspads & Schreibtisch-Setup",
+  "emoji": "🧩",
+  "produkte": [
+   {
+    "name": "Logitech G640",
+    "notiz": "großes Stoffpad",
+    "budget": "€"
+   },
+   {
+    "name": "SteelSeries QcK Heavy XXL",
+    "notiz": "dick, ganzer Tisch",
+    "budget": "€"
+   },
+   {
+    "name": "Artisan Hayate Otsu",
+    "notiz": "Kult-Pad für Shooter",
+    "budget": "€€"
+   },
+   {
+    "name": "Razer Gigantus V2 XXL",
+    "notiz": "Schreibtischunterlage",
+    "budget": "€"
+   },
+   {
+    "name": "Monitorarm Dual Gasfeder",
+    "notiz": "zwei Monitore, mehr Platz",
+    "budget": "€€"
+   },
+   {
+    "name": "Ergotron LX Monitorarm",
+    "notiz": "Premium-Arm",
+    "budget": "€€€"
+   },
+   {
+    "name": "Headset Halterung Schreibtisch",
+    "notiz": "Headset immer griffbereit",
+    "budget": "€"
+   },
+   {
+    "name": "Kabelkanal Schreibtisch unter Tisch",
+    "notiz": "Kabelchaos weg",
+    "budget": "€"
+   },
+   {
+    "name": "Govee LED Strip Gaming",
+    "notiz": "Ambientelicht",
+    "budget": "€"
+   },
+   {
+    "name": "Philips Hue Play Lightbar",
+    "notiz": "Licht hinter dem Monitor",
+    "budget": "€€"
+   },
+   {
+    "name": "Nanoleaf Shapes Hexagons",
+    "notiz": "Wandlicht für Streams",
+    "budget": "€€€"
+   },
+   {
+    "name": "BenQ ScreenBar Halo",
+    "notiz": "Monitorlampe, entlastet die Augen",
+    "budget": "€€"
+   },
+   {
+    "name": "Handgelenkauflage Tastatur Memory Foam",
+    "notiz": "gegen Handschmerzen",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Netzwerk & Speicher",
+  "emoji": "📶",
+  "produkte": [
+   {
+    "name": "TP-Link Archer AX55",
+    "notiz": "Wi-Fi 6 Router",
+    "budget": "€€"
+   },
+   {
+    "name": "AVM FRITZ!Repeater 1200 AX",
+    "notiz": "WLAN verstärken",
+    "budget": "€€"
+   },
+   {
+    "name": "TP-Link TL-PA7017 Powerline",
+    "notiz": "Netzwerk über die Steckdose",
+    "budget": "€€"
+   },
+   {
+    "name": "Cat 7 Netzwerkkabel 10m",
+    "notiz": "LAN schlägt WLAN",
+    "budget": "€"
+   },
+   {
+    "name": "TP-Link USB WLAN Adapter AX1800",
+    "notiz": "Wi-Fi 6 für den PC",
+    "budget": "€"
+   },
+   {
+    "name": "Samsung T7 Shield 2TB",
+    "notiz": "externe SSD, robust",
+    "budget": "€€"
+   },
+   {
+    "name": "Seagate Game Drive PS5 2TB",
+    "notiz": "Speicher für PS4-Spiele",
+    "budget": "€€"
+   },
+   {
+    "name": "WD Black SN850P PS5 2TB",
+    "notiz": "offizielle PS5-SSD",
+    "budget": "€€€"
+   },
+   {
+    "name": "SanDisk microSDXC 512GB Switch",
+    "notiz": "Speicher für Switch",
+    "budget": "€"
+   },
+   {
+    "name": "Anker USB-C Hub 7 in 1",
+    "notiz": "mehr Anschlüsse",
+    "budget": "€"
+   }
+  ]
+ },
+ {
+  "kategorie": "Gutschein- & Geschenk-Tipps",
+  "emoji": "🎁",
+  "produkte": [
+   {
+    "name": "PlayStation Store Guthaben",
+    "notiz": "Geschenk für PS-Gamer",
+    "budget": "€"
+   },
+   {
+    "name": "Xbox Game Pass Ultimate",
+    "notiz": "Hunderte Spiele im Abo",
+    "budget": "€"
+   },
+   {
+    "name": "Nintendo eShop Guthaben",
+    "notiz": "für Switch-Spieler",
+    "budget": "€"
+   },
+   {
+    "name": "Steam Guthabenkarte",
+    "notiz": "für PC-Gamer",
+    "budget": "€"
+   },
+   {
+    "name": "Gaming Tasse",
+    "notiz": "kleines Mitbringsel",
+    "budget": "€"
+   },
+   {
+    "name": "Controller Halter Wand",
+    "notiz": "Deko und Ordnung",
+    "budget": "€"
+   },
+   {
+    "name": "Gaming Adventskalender",
+    "notiz": "jedes Jahr gefragt",
+    "budget": "€€"
+   },
+   {
+    "name": "LEGO Super Mario",
+    "notiz": "für Nintendo-Fans",
+    "budget": "€€"
+   }
+  ]
+ }
+]

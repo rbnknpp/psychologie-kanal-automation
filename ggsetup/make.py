@@ -1,0 +1,262 @@
+"""Kanal „GG Setup" (@GGSetupDE, seit 07.12.2026): Gaming-Setup-Kaufberatung als YouTube-Shorts.
+
+Robin 07.12.2026: „ja bau um, GG Setup und direkt einen Link mit Affiliate-Liste“.
+Je Short: 2-3 Produkte EINER Kategorie und Preisklasse aus ggsetup/produkte.json (= die Zubehör-Liste
+https://rbnknpp.github.io/ggsetup/) -> Claude recherchiert echte Daten (Herstellerseiten, Testmagazine) per Websuche
+-> Skript im Format von pflege/tiktok_news (Karten, Tabellen, Zahlen) -> Render mit derselben Engine in Lila
+-> YouTube-Short mit Link zur Liste und Anzeige-Hinweis.
+
+YouTube-Regel „inauthentic content“ (13.07.2026, gilt für den ganzen Kanal): jedes Video braucht eigene, belegte Daten
+und ein Fazit, keine Schablonen-Massenware. Darum: echte Recherche je Video, Quellen in der Beschreibung, wenige Videos am Tag.
+Produktbilder sind KI-Symbolbilder (ohne Logos) und werden im Video so benannt.
+
+Aufruf:  python -m ggsetup.make [--count 1] [--test] [--script datei.json]
+Upload nur mit token.json (Secret YOUTUBE_TOKEN_GGSETUP). GGSETUP_REVIEW=1 (Standard): als „privat“ hochladen,
+Robin prüft und schaltet frei. GGSETUP_REVIEW=0: geplant öffentlich zu den Slots.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import random
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import config  # noqa: E402
+import pflege.tiktok_news as _pt  # noqa: E402
+from pflege.tiktok_news import TZ, W, H, font, wrap  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+STATE = HERE / "state.json"
+PRODUKTE = HERE / "produkte.json"
+OUT = ROOT / "output" / "ggsetup"
+LISTE_URL = "https://rbnknpp.github.io/ggsetup/"
+TAG = config.AMAZON_TAG_GGCLIPS
+MODEL = os.getenv("GGSETUP_MODEL", "claude-sonnet-5-5")
+SLOTS = ["17:00", "12:00", "19:30"]
+OHNE = {"Gutschein- & Geschenk-Tipps"}          # Geschenk-Format endet nach Weihnachten
+PREIS = {"€": "günstig", "€€": "Mittelklasse", "€€€": "High-End"}
+
+# --- Look: dieselbe Engine wie die Pflege-Shorts, aber in den GG-Setup-Farben (Lila wie Liste und Banner)
+_pt.BG_TOP, _pt.BG_BOT = (34, 22, 56), (12, 9, 22)
+_pt.GREEN, _pt.GREEN_T = (124, 58, 237), (221, 214, 254)
+_pt.STYLE = ("professional studio product photo, generic unbranded design, sleek modern gaming hardware, "
+             "isolated on plain flat dark charcoal background, soft purple rim light, sharp focus, "
+             "no text, no letters, no logos, no brand names, centered composition")
+_pt.RATE = os.getenv("GGSETUP_RATE", "+8%")
+INK, LILA, LILA_D, HELL = (245, 243, 255), (167, 139, 250), (91, 33, 182), (190, 180, 220)
+
+
+def cover_image(data, bg, img):
+    """Vorschaubild (erste 0,1 s): Produktbild oben, Lila-Balken, Kategorie, Schlagzeile, Marke."""
+    fr = bg.copy()
+    if img is not None:
+        s = min(940 / img.width, 800 / img.height)
+        ii = img.resize((int(img.width * s), int(img.height * s)), Image.LANCZOS)
+        fr.alpha_composite(ii, (int((W - ii.width) / 2), int(665 - ii.height / 2)))
+    d = ImageDraw.Draw(fr)
+    d.rectangle((0, 1090, W, 1106), fill=_pt.GREEN)
+    d.text((80, 1150), (data.get("kategorie") or "SETUP-CHECK").upper(), font=font(38, "ExtraBold"), fill=LILA)
+    el0 = ((data.get("szenen") or [{}])[0].get("element") or {})
+    head = (el0.get("text") if el0.get("typ") == "hook" else None) or data.get("thema", "")
+    head = head.replace("[[", "").replace("]]", "").strip()
+    size = 116
+    while True:
+        f = font(size, "ExtraBold")
+        lines = wrap(d, head, f, W - 160)
+        if len(lines) <= 2 or size <= 86:
+            break
+        size -= 6
+    y = 1212
+    for ln in lines[:3]:
+        d.text((80, y), ln, font=f, fill=INK)
+        y += int(size * 1.1)
+    d.text((80, 1610), "GG SETUP", font=font(34, "ExtraBold"), fill=LILA)
+    return fr
+
+
+_pt.cover_image = cover_image
+
+
+# ---------------------------------------------------------------- Thema wählen
+def load(p, default):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+def thema_waehlen(st):
+    """Nächste Kombination Kategorie + Preisklasse, die am längsten nicht dran war (mind. 2 Produkte)."""
+    kats = [k for k in load(PRODUKTE, []) if k["kategorie"] not in OHNE]
+    kombis = []
+    for k in kats:
+        for b in ("€", "€€", "€€€"):
+            ps = [p for p in k["produkte"] if p["budget"] == b]
+            if len(ps) >= 2:
+                kombis.append((k["kategorie"], b, ps))
+    zuletzt = {(x["kategorie"], x["budget"]): i for i, x in enumerate(st["videos"])}
+    random.shuffle(kombis)
+    kombis.sort(key=lambda x: zuletzt.get((x[0], x[1]), -1))
+    kat, b, ps = kombis[0]
+    benutzt = {n for x in st["videos"][-30:] for n in x.get("produkte", [])}
+    ps = sorted(ps, key=lambda p: (p["name"] in benutzt, random.random()))[:3]
+    return kat, b, ps
+
+
+# ---------------------------------------------------------------- Skript (Claude + Websuche)
+SYSTEM = """Du schreibst Skripte für YouTube-Shorts des deutschen Kanals „GG Setup" (ehrliche Kaufberatung für Gaming-Setups).
+Stil: locker, schnell, direkt („du"), wie ein Kumpel, der sich auskennt. Kein Hype, kein Clickbait, klare Empfehlung am Ende.
+WICHTIG: Nur echte, belegte Daten aus deiner Websuche (Herstellerseiten, seriöse Testmagazine wie PC Games Hardware, ComputerBase,
+Rtings, heise/c't, GameStar, Tom's Hardware). Keine erfundenen Werte. Preise nur, wenn du sie belegen kannst, dann als
+„UVP" bzw. „ab ca." mit Monat und Jahr – sonst keine Preise nennen. Nichts über Rabatte oder „nur heute".
+Antworte am Ende ausschließlich mit einem JSON-Objekt (ohne Markdown)."""
+
+FORMAT = """JSON-Format:
+{
+ "thema": "kurzer Videotitel, max. 60 Zeichen, konkret (z. B. „3 Gaming-Mäuse unter 60 € im Vergleich“)",
+ "kategorie": "%s",
+ "produkte": ["genaue Produktnamen wie vorgegeben"],
+ "fazit": "1 Satz: wer soll was kaufen",
+ "quellen": [{"name": "z. B. Rtings", "url": "https://..."}],
+ "caption": "1-2 Sätze für die Beschreibung mit Hauptsuchwort, eine Frage an die Zuschauer. Ohne Hashtags.",
+ "hashtags": ["#gaming", "... 4 weitere passende"],
+ "tags": ["8-12 Suchbegriffe"],
+ "szenen": [ {"say": "Ein gesprochener Satz (max. 14 Wörter).", "bild": "...", "element": {...}} ]
+}
+Regeln für "szenen" (14-20 Stück, zusammen 130-170 Wörter, ca. 50-60 Sekunden):
+- Szene 1 = Hook (konkrete, überraschende Aussage), element {"typ":"hook","text":"Schlagzeile, max. 8 Wörter"}.
+- Szene 2 sagt kurz, was kommt.
+- Je Produkt 3-4 Szenen mit belegten Daten (Gewicht, Sensor/DPI, Akku, Hz, Anschluss, Maße …) und einer ehrlichen Schwäche.
+- "bild": englische Beschreibung EINES Produkts als generisches Produktfoto OHNE Marke (z. B. "lightweight white wireless gaming mouse with honeycomb shell"), "gleich" = Bild der vorigen Szene behalten, "keins" bei Tabellen/Listen/Zahlen. Höchstens 4 verschiedene Bilder. Nie Markennamen im Bild-Text.
+- "element" (Text deutsch, kurz):
+  {"typ":"keins"}
+  {"typ":"chip","icon":"⚖️","label":"Gewicht","wert":"60 g"}
+  {"typ":"ueberschrift","text":"Platz 1: Razer Viper V3 Pro"}
+  {"typ":"glow","icon":"🏆","titel":"PREIS-TIPP","unter":"Für die meisten reicht die hier."}
+  {"typ":"tabelle","icon":"📊","titel":"Im Vergleich","zeilen":[["Maus A","60 g"],["Maus B","54 g"]]}
+  {"typ":"liste","tag":"laut Rtings","titel":"Darauf kommt's an:","punkte":[{"icon":"✅","text":"Gewicht"}]}
+  {"typ":"zahl","oben":"Akkulaufzeit laut Hersteller:","wert":"95 Std.","balken":0.8}
+  {"typ":"frage","text":"Welche würdest [[du]] nehmen?"}
+- PFLICHT: mind. 8 Szenen mit Element außer "keins", davon eine "tabelle" mit allen Produkten. Jede genannte Zahl als "chip", "zahl" oder in der Tabelle.
+- Vorletzte Szene: Fazit (wer soll was kaufen) mit "glow".
+- Letzte Szene: „Alle Modelle und Links findest du in der Zubehör-Liste, Link in der Beschreibung." + Frage, element frage.
+- Zahlen im "say" so schreiben, wie man sie spricht (z. B. „sechzig Gramm")."""
+
+
+def script(kat, budget, ps, avoid):
+    import anthropic
+    client = anthropic.Anthropic()
+    heute = dt.datetime.now(TZ).strftime("%d.%m.%Y")
+    namen = "\n".join(f"- {p['name']} ({p['notiz']})" for p in ps)
+    research = (f"Heute ist der {heute}. Kategorie: {kat}, Preisklasse: {PREIS[budget]}.\nProdukte:\n{namen}\n"
+                "Recherchiere für jedes Produkt 4-6 belegte technische Daten und je eine echte Schwäche aus Tests, "
+                "plus (nur wenn belegbar) UVP oder aktuellen Preisbereich mit Monat. Gib ein Faktenblatt mit Quellen-URLs aus. Noch kein Skript.")
+    msgs = [{"role": "user", "content": research}]
+    parts = []
+    for _ in range(5):
+        resp = client.messages.create(model=MODEL, max_tokens=8000, system=SYSTEM.rsplit("\n", 1)[0],
+                                      tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 5}],
+                                      messages=msgs)
+        if resp.stop_reason == "refusal":
+            raise RuntimeError("Recherche abgelehnt")
+        parts += [b.text for b in resp.content if b.type == "text"]
+        if resp.stop_reason == "pause_turn":
+            msgs = msgs + [{"role": "assistant", "content": resp.content}]
+            continue
+        break
+    facts = "".join(parts).strip()
+    if len(facts) < 300:
+        raise RuntimeError(f"Recherche zu dünn: {facts[:200]}")
+    last = ""
+    for _ in range(2):
+        resp = client.messages.create(model=MODEL, max_tokens=12000, system=SYSTEM, messages=[{
+            "role": "user", "content": f"Faktenblatt (nur diese Fakten verwenden):\n{facts}\n\nDiese Titel gab es schon: {avoid or 'keine'}\n\n"
+                                       f"{FORMAT % kat}\n\nAntworte nur mit dem JSON-Objekt."}])
+        last = "".join(b.text for b in resp.content if b.type == "text")
+        i, j = last.find("{"), last.rfind("}")
+        try:
+            data = json.loads(last[i:j + 1])
+            if data.get("szenen"):
+                data["budget"], data["faktenblatt"] = budget, facts
+                return data
+        except Exception as e:  # noqa: BLE001
+            print("  JSON-Fehler, neuer Versuch:", e)
+    raise RuntimeError(f"kein gültiges JSON: {last[-300:]}")
+
+
+# ---------------------------------------------------------------- Upload
+def beschreibung(data):
+    q = "\n".join(f"- {x.get('name', '')}: {x.get('url', '')}" for x in (data.get("quellen") or [])[:6])
+    return "\n".join([
+        data.get("caption", data.get("thema", "")).strip(), "",
+        f"Fazit: {data.get('fazit', '').strip()}", "",
+        f"🎮 Alle Produkte aus dem Video + 150 weitere Empfehlungen: {LISTE_URL}",
+        "(Anzeige: Die Links in der Liste sind Amazon-Affiliate-Links. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen – für dich ändert sich am Preis nichts.)",
+        "", "Quellen der technischen Daten:", q, "",
+        f"Stand: {dt.datetime.now(TZ):%m/%Y}. Preise ändern sich – aktuellen Preis bitte bei Amazon prüfen.",
+        "Produktbilder im Video sind KI-Symbolbilder, nicht das echte Produkt. Stimme mit KI-Unterstützung erstellt.", "",
+        " ".join((data.get("hashtags") or ["#gaming"])[:5]) + " #GGSetup #Shorts",
+    ])
+
+
+def youtube_short(path, data, slot):
+    if not Path(ROOT / "token.json").exists() and not Path("token.json").exists():
+        print("  kein YouTube-Token (token.json) – kein Upload")
+        return None
+    from upload.upload_video import upload as yt_upload
+    title = re.sub(r"\s+", " ", data.get("thema", "Setup-Check")).strip()[:88] + " #Shorts"
+    tags = list(dict.fromkeys((data.get("tags") or [])[:12] + ["GG Setup", "Gaming Setup", "Kaufberatung"]))
+    if os.getenv("GGSETUP_REVIEW", "1") == "1":
+        return yt_upload(str(path), title, beschreibung(data), tags, privacy_status="private")
+    h, m = map(int, slot.split(":"))
+    local = dt.datetime.combine(dt.datetime.now(TZ).date(), dt.time(h, m), TZ)
+    when = None if local < dt.datetime.now(TZ) + dt.timedelta(minutes=20) else local.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return yt_upload(str(path), title, beschreibung(data), tags, publish_at=when, privacy_status=None if when else "public")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--test", action="store_true", help="nur rendern, nichts hochladen, Stand nicht ändern")
+    ap.add_argument("--script", default="", help="fertiges Skript-JSON rendern (ohne Recherche)")
+    a = ap.parse_args()
+    import projekt
+    if not a.test and not a.script and not projekt.aktiv("yt-ggclips"):
+        print("Kanal-Schalter: GG Setup (yt-ggclips) ruht – nichts zu tun.")
+        return
+    st = load(STATE, {"videos": []})
+    day = dt.datetime.now(TZ).date().isoformat()
+    ok = 0
+    for i in range(1 if a.script else a.count):
+        try:
+            if a.script:
+                data = json.loads(Path(a.script).read_text(encoding="utf-8"))
+            else:
+                kat, b, ps = thema_waehlen(st)
+                print(f"[{i}] {kat} {b}: {', '.join(p['name'] for p in ps)}")
+                data = script(kat, b, ps, [x["thema"] for x in st["videos"][-30:]])
+            print(f"  Thema: {data['thema']}")
+            wd = OUT / day / str(i)
+            wd.mkdir(parents=True, exist_ok=True)
+            (wd / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+            path, secs = _pt.render(data, wd)
+            print(f"  gerendert: {path} ({secs:.0f} s)")
+            if not a.test and not a.script:
+                vid = youtube_short(path, data, SLOTS[ok % len(SLOTS)])
+                print("  YouTube-Short:", vid)
+                st["videos"].append({"datum": day, "thema": data["thema"], "kategorie": data.get("kategorie"),
+                                     "budget": data.get("budget"), "produkte": data.get("produkte", []), "video": vid})
+                st["videos"] = st["videos"][-300:]
+                STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+            ok += 1
+        except Exception as e:  # noqa: BLE001
+            print("  FEHLER:", str(e)[:400])
+    if ok == 0:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
