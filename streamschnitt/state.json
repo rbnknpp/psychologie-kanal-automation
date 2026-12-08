@@ -322,6 +322,71 @@
      "youtube": "5H7h3hgHWoY",
      "publish_at": "2026-12-07T17:00:00Z",
      "im_langvideo": "127SJg4hzgA"
+    },
+    {
+     "start": 18844.2,
+     "end": 18887.4,
+     "hook": "Niemand merkt wenn er angekackt wird",
+     "caption": "Die Möwe kackt einfach alle an 😂",
+     "date": "2026-12-08",
+     "score": 8,
+     "youtube": "ja4Hma7gMQI",
+     "publish_at": "2026-12-08T11:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 4491.0,
+     "end": 4522.5,
+     "hook": "Rewi fragt dreimal nach der Aufstellung",
+     "caption": "Dieser Verein macht ihn wahnsinnig 😤",
+     "date": "2026-12-08",
+     "score": 8,
+     "youtube": "h1ossBpHgg0",
+     "publish_at": "2026-12-08T13:00:00Z"
+    },
+    {
+     "start": 14436.8,
+     "end": 14456.5,
+     "hook": "Gibt es diese Werwolf-Rolle wirklich?",
+     "caption": "Chat ist komplett verwirrt gerade 😂",
+     "date": "2026-12-08",
+     "score": 7,
+     "youtube": "g6Y6EwELfR4",
+     "publish_at": "2026-12-08T14:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 14965.8,
+     "end": 14987.8,
+     "hook": "Warum nennt Rewinside Kevin plötzlich Dummchat?",
+     "caption": "Rewinside haut raus ohne Gnade 😂",
+     "date": "2026-12-08",
+     "score": 6,
+     "youtube": "g94DJpmu4Ig",
+     "publish_at": "2026-12-08T15:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 12710.0,
+     "end": 12749.7,
+     "hook": "Henke wacht nicht auf – Chat lacht nur",
+     "caption": "Alle lachen sich kaputt im Chat 😂",
+     "date": "2026-12-08",
+     "score": 6,
+     "youtube": "bx_iZXL7Qsw",
+     "publish_at": "2026-12-08T17:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 13128.0,
+     "end": 13164.1,
+     "hook": "„Bist du dumm?“ fragt Rewi seinen Kumpel",
+     "caption": "Wer ist hier eigentlich das Krokodil 🐊",
+     "date": "2026-12-08",
+     "score": 5,
+     "youtube": "B3GoREdvQjE",
+     "publish_at": "2026-12-08T19:00:00Z",
+     "tiktok": true
     }
    ],
    "rejected": [
@@ -660,6 +725,62 @@
     [
      20084.0,
      20139.0
+    ],
+    [
+     4474.0,
+     4529.0
+    ],
+    [
+     7620.0,
+     7675.0
+    ],
+    [
+     8910.0,
+     8965.0
+    ],
+    [
+     9400.0,
+     9455.0
+    ],
+    [
+     9496.0,
+     9551.0
+    ],
+    [
+     9944.0,
+     9999.0
+    ],
+    [
+     12710.0,
+     12765.0
+    ],
+    [
+     13128.0,
+     13183.0
+    ],
+    [
+     13366.0,
+     13421.0
+    ],
+    [
+     14406.0,
+     14461.0
+    ],
+    [
+     14680.0,
+     14735.0
+    ],
+    [
+     14940.0,
+     14995.0
+    ],
+    [
+     18670.0,
+     18725.0
+    ],
+    [
+     18832.0,
+     18887.0
     ]
    ]
   },
@@ -946,6 +1067,42 @@
    "id": "127SJg4hzgA",
    "art": "lang",
    "at": "2026-12-07T09:14:33.434840"
+  },
+  {
+   "id": "ja4Hma7gMQI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-08T11:00:00Z"
+  },
+  {
+   "id": "h1ossBpHgg0",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-08T13:00:00Z"
+  },
+  {
+   "id": "g6Y6EwELfR4",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-08T14:00:00Z"
+  },
+  {
+   "id": "g94DJpmu4Ig",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-08T15:00:00Z"
+  },
+  {
+   "id": "bx_iZXL7Qsw",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-08T17:00:00Z"
+  },
+  {
+   "id": "B3GoREdvQjE",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-08T19:00:00Z"
   }
  ]
 }
