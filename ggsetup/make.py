@@ -268,12 +268,72 @@ def youtube_short(path, data, slot):
     return yt_upload(str(path), title, beschreibung(data), tags, publish_at=when, privacy_status=None if when else "public")
 
 
+IG_UPLOAD = "https://kfiiaqjzzwwacthzrcut.supabase.co/functions/v1/ggsetup-upload"
+
+
+def ig_caption(data):
+    """Instagram: Links in der Caption sind nicht klickbar -> Hinweis auf den Link in der Bio."""
+    tags = [t if t.startswith("#") else "#" + t for t in (data.get("hashtags") or ["#gaming"])[:8]]
+    return "\n".join([
+        data.get("caption", data.get("thema", "")).strip(), "",
+        f"Fazit: {data.get('fazit', '').strip()}", "",
+        "🎮 Alle Produkte aus dem Video + Links: Link in der Bio (rbnknpp.github.io/ggsetup)",
+        "Anzeige: Die Links in der Liste sind Amazon-Affiliate-Links. Als Amazon-Partner verdiene ich an qualifizierten "
+        "Verkäufen – für dich ändert sich am Preis nichts.",
+        "Produktbilder sind KI-Symbolbilder, nicht das echte Produkt. Stimme mit KI-Unterstützung erstellt.", "",
+        " ".join(dict.fromkeys(tags + ["#GGSetup", "#gamingsetup", "#reels"])),
+    ])[:2100]
+
+
+def instagram_einreihen(path, data, name):
+    """Robin 08.12.2026: dieselben Videos auch als Instagram-Reel (Konto ggsetup, 12:00/18:00, social-publish)."""
+    import requests
+    tok = os.getenv("PFLEGE_UPLOAD_TOKEN", "").strip()
+    if not tok:
+        print("  kein PFLEGE_UPLOAD_TOKEN – kein Instagram-Reel")
+        return None
+    h = {"x-gaming-token": tok, "Content-Type": "application/json"}
+    name = re.sub(r"[^\w\-]", "_", name)[:70] + ".mp4"
+    r = requests.post(IG_UPLOAD, json={"action": "upload_url", "name": name}, headers=h, timeout=60).json()
+    if "signed_url" not in r:
+        raise RuntimeError(f"Instagram: kein Speicherplatz ({r.get('error')})")
+    with open(path, "rb") as f:
+        requests.put(r["signed_url"], data=f, headers={"Content-Type": "video/mp4", "x-upsert": "true"}, timeout=300).raise_for_status()
+    e = requests.post(IG_UPLOAD, json={"action": "register", "path": r["path"], "caption": ig_caption(data),
+                                       "title": data.get("thema", "")}, headers=h, timeout=60).json()
+    if "id" not in e:
+        raise RuntimeError(f"Instagram: nicht eingeplant ({e.get('error')})")
+    return e
+
+
+def instagram_nachholen(ordner):
+    """Fertige Videos (Artefakt: <ordner>/**/video.mp4 + script.json) als Reels einreihen."""
+    ok = 0
+    for sj in sorted(Path(ordner).rglob("script.json")):
+        mp4 = sj.parent / "video.mp4"
+        if not mp4.exists():
+            continue
+        data = json.loads(sj.read_text(encoding="utf-8"))
+        name = "nach_" + "_".join(sj.parent.relative_to(ordner).parts)
+        try:
+            print(f"{sj.parent}: {data.get('thema')} ->", instagram_einreihen(mp4, data, name))
+            ok += 1
+        except Exception as e:  # noqa: BLE001
+            print(f"{sj.parent}: FEHLER", str(e)[:300])
+    print(f"{ok} Reels eingereiht")
+    if ok == 0:
+        sys.exit(1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--test", action="store_true", help="nur rendern, nichts hochladen, Stand nicht ändern")
     ap.add_argument("--script", default="", help="fertiges Skript-JSON rendern (ohne Recherche)")
+    ap.add_argument("--instagram", default="", help="Ordner mit fertigen Videos nur als Instagram-Reels einreihen")
     a = ap.parse_args()
+    if a.instagram:
+        return instagram_nachholen(a.instagram)
     import projekt
     if not a.test and not a.script and not projekt.aktiv("yt-ggclips"):
         print("Kanal-Schalter: GG Setup (yt-ggclips) ruht – nichts zu tun.")
@@ -298,6 +358,10 @@ def main():
             if not a.test and not a.script:
                 vid = youtube_short(path, data, SLOTS[ok % len(SLOTS)])
                 print("  YouTube-Short:", vid)
+                try:
+                    print("  Instagram-Reel:", instagram_einreihen(path, data, f"{day}_{i}_{os.getenv('GITHUB_RUN_ID', 'lokal')}"))
+                except Exception as e:  # noqa: BLE001
+                    print("  Instagram FEHLER:", str(e)[:300])
                 st["videos"].append({"datum": day, "thema": data["thema"], "kategorie": data.get("kategorie"),
                                      "budget": data.get("budget"), "produkte": data.get("produkte", []), "video": vid})
                 st["videos"] = st["videos"][-300:]
