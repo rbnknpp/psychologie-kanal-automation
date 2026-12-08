@@ -1,10 +1,11 @@
-"""Stellt alte Videobeschreibungen nach und nach auf den Amazon-Partnerlink um (Robin 21.10.2026).
+"""Robin 08.12.2026: entfernt den Workbook-Hinweis ("Das Buch zum Kanal", B0HNFH6PC4) nach und nach aus alten
+Beschreibungen. (Frueher, 21.10.2026: stellte alte Beschreibungen auf den Amazon-Partnerlink um.)
 
 - Videos mit dem alten Buch-Link (ohne ?tag=) bekommen die aktuelle config.BOOK_LINE statt der alten Zeile.
 - Videos ganz ohne Buch-Hinweis bekommen config.BOOK_LINE vor den Hashtags bzw. am Ende angehaengt.
 - Private Videos werden uebersprungen (z. B. die am 16.10. versteckten Doppel-Uploads).
 - Hoechstens --max Videos pro Lauf, damit YouTube es nicht als Massenaenderung wertet und das API-Kontingent reicht
-  (videos.update = 50 Einheiten). Erledigte Video-IDs stehen in affiliate_done.json.
+  (videos.update = 50 Einheiten). Erledigte Video-IDs stehen in buch_entfernt_done.json.
 
 Aufruf: python update_affiliate.py [--max 25] [--dry-run]
 """
@@ -18,21 +19,22 @@ from googleapiclient.discovery import build
 import config
 from upload.youtube_auth import get_credentials
 
-DONE_FILE = config.ROOT / "affiliate_done.json"
+DONE_FILE = config.ROOT / "buch_entfernt_done.json"
 OLD_LINE = re.compile(r"^Das Buch zum Kanal:.*amazon\.de/dp/B0HNFH6PC4(?!\?tag=).*$", re.M)
 SNIPPET_KEYS = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
 
 
+BUCH_ZEILE = re.compile(r"^.*(Das Buch zum Kanal|amazon\.de/dp/B0HNFH6PC4).*\n?", re.M)
+WERBUNG_ZEILE = re.compile(r"^\(Werbung: Als Amazon-Partner[^\n]*\)[ \t]*\n?", re.M)
+
+
 def new_description(desc: str) -> str | None:
-    if "amazon.de/dp/B0HNFH6PC4?tag=" in desc:   # hat schon einen Partnerlink (egal welche Tracking-ID)
+    if not BUCH_ZEILE.search(desc):
         return None
-    if OLD_LINE.search(desc):
-        return OLD_LINE.sub(lambda _m: config.BOOK_LINE, desc, count=1)
-    # kein Buch-Hinweis: vor dem Hashtag-Block einfuegen, sonst ans Ende
-    m = re.search(r"\n\s*(#\w[^\n]*)\s*$", desc)
-    if m:
-        return desc[: m.start()].rstrip() + f"\n\n{config.BOOK_LINE}\n\n" + m.group(1)
-    return desc.rstrip() + f"\n\n{config.BOOK_LINE}"
+    neu = BUCH_ZEILE.sub("", desc)
+    if "amazon." not in neu and "amzn." not in neu:  # kein anderer Partnerlink mehr -> Werbehinweis entfaellt
+        neu = WERBUNG_ZEILE.sub("", neu)
+    return re.sub(r"\n{3,}", "\n\n", neu).strip()
 
 
 def main():
@@ -70,7 +72,7 @@ def main():
                     print(f"  [Probe] {v['id']} {snippet['title'][:50]}")
                 else:
                     yt.videos().update(part="snippet", body={"id": v["id"], "snippet": snippet}).execute()
-                    print(f"  umgestellt: {v['id']} {snippet['title'][:50]}")
+                    print(f"  Buch entfernt: {v['id']} {snippet['title'][:50]}")
                 done.add(v["id"])
                 changed += 1
         token = page.get("nextPageToken")
@@ -78,7 +80,7 @@ def main():
             break
     if not a.dry_run:
         DONE_FILE.write_text(json.dumps(sorted(done), indent=0), encoding="utf-8")
-    print(f"Partnerlink: {changed} Videos umgestellt, {checked} geprueft, {len(done)} insgesamt erledigt.")
+    print(f"Workbook-Hinweis: {changed} Videos bereinigt, {checked} geprueft, {len(done)} insgesamt erledigt.")
 
 
 if __name__ == "__main__":
