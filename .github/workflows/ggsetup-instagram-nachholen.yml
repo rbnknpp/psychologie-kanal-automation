@@ -1,0 +1,46 @@
+name: GG Setup → Instagram nachholen
+
+# Robin 08.12.2026: die schon gerenderten GG-Setup-Videos (Artefakte früherer Läufe) auch als Instagram-Reels einreihen.
+# Nur manuell. Eingeplant wird über die Supabase-Funktion ggsetup-upload (12:00 / 18:00 Berlin, social-publish).
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: "Run-IDs der GG-Setup-Läufe (Leerzeichen getrennt)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: utf-8
+      CI: "1"
+      PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Python-Pakete
+        run: pip install -r requirements.txt
+      - name: Artefakte laden
+        env:
+          RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          mkdir -p nachholen
+          for id in $RUN_IDS; do
+            case "$id" in (*[!0-9]*|"") echo "ungültige Run-ID: $id"; exit 1;; esac
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n ggsetup -D "nachholen/$id" || echo "Run $id: kein Artefakt (abgelaufen?)"
+          done
+          find nachholen -name video.mp4
+      - name: Als Reels einreihen
+        run: python -m ggsetup.make --instagram nachholen
