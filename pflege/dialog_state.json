@@ -34,7 +34,9 @@
   "demenz": 1,
   "validation": 1,
   "entlastungsbetrag": 1,
-  "zwischenpruefung": 1
+  "zwischenpruefung": 1,
+  "pflegekurs": 1,
+  "kinaesthetik": 1
  },
  "themen": [
   {
@@ -375,6 +377,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-07",
    "folgen": false
+  },
+  {
+   "thema": "Pflegereform-Entwurf: Bleibt der Pflegegrad bestehen?",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://dserver.bundestag.de/btd/21/092/2109239.pdf",
+   "datum": "2026-12-08",
+   "folgen": true
+  },
+  {
+   "thema": "Kostenloser Pflegekurs für Angehörige",
+   "reihe": "angehoerige",
+   "slug": "pflegekurs",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegekurs-kostenlos",
+   "datum": "2026-12-08",
+   "folgen": true
+  },
+  {
+   "thema": "Kinästhetik kurz erklärt: Anleiten statt Heben",
+   "reihe": "azubi",
+   "slug": "kinaesthetik",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-08",
+   "folgen": true
   }
  ]
 }
