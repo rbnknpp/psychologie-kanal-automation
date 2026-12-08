@@ -1,46 +1,4 @@
 {
- "3 Zentimeter Mundwinkel entscheiden, ob ein Lächeln echt wirkt": {
-  "title": "3 Zentimeter Mundwinkel entscheiden, ob ein Lächeln echt wirkt",
-  "hook": "Ein paar Millimeter am Mundwinkel entscheiden, ob dein Lächeln glaubwürdig wirkt.",
-  "tags": [
-   "psychologie",
-   "lächeln",
-   "mimik",
-   "körpersprache",
-   "emotionen",
-   "gesichtsausdruck",
-   "soziale signale",
-   "echtheit"
-  ]
- },
- "Warum du bei einem Streit lauter wirst, obwohl es nichts bringt": {
-  "title": "Warum du bei einem Streit lauter wirst, obwohl es nichts bringt",
-  "hook": "Je lauter du im Streit wirst, desto weniger hört dich dein Gegenüber wirklich.",
-  "tags": [
-   "psychologie",
-   "streit",
-   "kommunikation",
-   "beziehung",
-   "stimme",
-   "konflikt",
-   "paarpsychologie",
-   "emotionen"
-  ]
- },
- "Warum dir enger Körperkontakt in der U-Bahn so unangenehm ist": {
-  "title": "Warum dir enger Körperkontakt in der U-Bahn so unangenehm ist",
-  "hook": "In der U-Bahn verletzt jeder fremde Körper eine Grenze, die du nicht siehst, aber spürst.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "nähe",
-   "persönlicher raum",
-   "öffentliche verkehrsmittel",
-   "sozialpsychologie",
-   "alltag",
-   "stress"
-  ]
- },
  "Dein Gehirn merkt sich Gesichter besser, wenn sie etwas Besonderes haben": {
   "title": "Dein Gehirn merkt sich Gesichter besser, wenn sie etwas Besonderes haben",
   "hook": "Ein kleines, ungewöhnliches Merkmal reicht, damit du ein Gesicht nie vergisst.",
@@ -6255,6 +6213,60 @@
    "nonverbal"
   ],
   "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum deine Hand beim Zuhören am Kinn hängen bleibt": {
+  "title": "Warum deine Hand beim Zuhören am Kinn hängen bleibt",
+  "hook": "Deine Hand wandert zum Kinn, wenn du wirklich abwägst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "gestik",
+   "nonverbale kommunikation",
+   "mimik",
+   "entscheidung",
+   "nachdenken",
+   "alltagspsychologie",
+   "body language",
+   "menschliches verhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Gehirn erkennt ein geliehenes Lächeln an den Augen": {
+  "title": "Dein Gehirn erkennt ein geliehenes Lächeln an den Augen",
+  "hook": "Ein echtes Lächeln lügt nie in den Augenwinkeln.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "mimik",
+   "lächeln",
+   "gefühle erkennen",
+   "echte emotionen",
+   "gesichtsausdruck",
+   "alltagspsychologie",
+   "body language",
+   "duchenne lächeln"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum deine Stimme beim Lob leiser statt lauter wird": {
+  "title": "Warum deine Stimme beim Lob leiser statt lauter wird",
+  "hook": "Ein echtes Kompliment klingt oft leiser als erwartet.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "stimme",
+   "kompliment",
+   "lob",
+   "nonverbale kommunikation",
+   "alltagspsychologie",
+   "gehirn",
+   "beziehungen",
+   "kommunikation"
+  ],
+  "abo_aufruf": false,
   "optik": "papierwelt"
  }
 }
