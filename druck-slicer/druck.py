@@ -37,7 +37,7 @@ FAECHER_LAMELLEN = {**LITHO, "brim": "an", "brim_width": 10, "haftung": True}
 # Robin 04.12.2026, 2. Testdruck: löste sich trotzdem, vermutlich erst gegen Ende (texturierte PEI-Platte, unser G-Code).
 # Darum zusätzlich: Bett die ganze Zeit wärmer, Düse hebt bei Leerfahrten an, fährt nicht quer über fertige Wände.
 # Weitere Lichtprodukte (lithophane.py): Druckprofil je Teil
-LITHO_TYPEN = ("rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel")
+LITHO_TYPEN = ("rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel", "kerze")
 LITHO_PROFILE = {
     "litho_flach": ({**LITHO, "arc": True}, None),
     "litho_stehend": ({"layer": "0.12", "supports": "aus", "infill": 100, "brim": "an", "arc": True}, None),
@@ -523,7 +523,8 @@ def litho_job(a, auth, photos, opts, out, job=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import lithophane
     typ = opts["typ"]
-    res = lithophane.build(typ, photos, os.path.join(a.work, "litho"), text=str(opts.get("text") or "")[:24])
+    res = lithophane.build(typ, photos, os.path.join(a.work, "litho"), text=str(opts.get("text") or "")[:24],
+                            seiten=opts.get("seiten") if isinstance(opts.get("seiten"), list) else None)
     results, logs = [], []
     for i, t in enumerate(res["teile"]):
         prof, _ = LITHO_PROFILE.get(t["profil"], (LITHO, None))
