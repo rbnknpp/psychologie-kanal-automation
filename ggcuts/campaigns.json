@@ -88,18 +88,11 @@
   "nur_tiktok": true,
   "active": true,
   "game_area": [
-   0,
+   700,
    1920
   ],
   "game_fit": true,
-  "blur_boxes": [
-   [
-    220,
-    690,
-    490,
-    390
-   ]
-  ],
+  "blur_boxes": [],
   "overlay_w": 600,
   "overlay_up": 30,
   "hook_y": 1010
