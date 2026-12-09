@@ -9,6 +9,9 @@ Produkte (typ):
   zylinder    Zylinderlampe Ø 90 × 120 mm, wird über ein LED-Teelicht gestellt
   laterne     Sechseck-Laterne (Seite 50 mm, 130 mm hoch), über ein LED-Teelicht
   wuerfel     Fotowürfel: 4 Seiten 80 × 80 mm (1–4 Fotos) + 2 gleiche Rahmen (Boden/Deckel)
+  kerze       Kerzenständer (Windlicht) viereckig, innen 80 × 80 mm, 110 mm hoch, in einem Stück gedruckt;
+              jede der 4 Seiten bekommt ihr eigenes Foto (seiten = [Fotonr. je Seite vorne, rechts, hinten, links],
+              None = Seite ohne Foto) + Sockel mit Nut und Mulde für ein LED-Teelicht (Robin 09.12.2026)
   mond        Mondlampe Ø 100 mm mit eingeprägtem Text (Name/Datum), unten offen für LED-Sockel
   kugel       Weihnachtskugel Ø 80 mm mit Fotofenster, Aufhänger, unten offen für Mini-LED
 
@@ -31,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAMEN = {
     "rahmen": "Fotolicht", "nachtlicht": "Nachtlicht", "herz": "Herz-Licht", "gebogen": "Gebogenes Fotolicht",
     "zylinder": "Zylinderlampe", "laterne": "Laterne", "wuerfel": "Fotowürfel", "mond": "Mondlampe", "kugel": "Weihnachtskugel",
+    "kerze": "Kerzenständer",
 }
 
 
@@ -431,6 +435,98 @@ def build_cube(photos, outdir):
     ], surfs, "Seiten in die Nut des Bodens stecken (Windmühle, Relief nach außen), Deckel drauf, über ein LED-Teelicht stellen.", (35.0, 14.0)
 
 
+# ---------- Kerzenständer (viereckig, je Seite ein Foto) ----------
+
+SEITEN = ("vorne", "rechts", "hinten", "links")
+
+
+def square_profile(hs, rc, res):
+    """Innenprofil eines Quadrats mit gerundeten Ecken (halbe Innenbreite hs, Eckradius rc), Start hinten (+y),
+    gegen den Uhrzeigersinn wie ring_profile. Je Punkt: Seite (0 vorne, 1 rechts, 2 hinten, 3 links, -1 Ecke)
+    und Lage auf der Seite (-a..a), von außen gesehen links → rechts."""
+    a = hs - rc
+    # Abschnitte: ("gerade", p0, p1, normale, seite, lage0, lage1) / ("ecke", mitte, winkel0, winkel1)
+    segs = [
+        ("g", (0, hs), (-a, hs), (0, 1), 2, 0.0, a),
+        ("e", (-a, a), 90, 180),
+        ("g", (-hs, a), (-hs, -a), (-1, 0), 3, -a, a),
+        ("e", (-a, -a), 180, 270),
+        ("g", (-a, -hs), (a, -hs), (0, -1), 0, -a, a),
+        ("e", (a, -a), 270, 360),
+        ("g", (hs, -a), (hs, a), (1, 0), 1, -a, a),
+        ("e", (a, a), 0, 90),
+        ("g", (a, hs), (0, hs), (0, 1), 2, -a, 0.0),
+    ]
+    lens = [math.dist(g[1], g[2]) if g[0] == "g" else math.radians(g[3] - g[2]) * rc for g in segs]
+    L = sum(lens); n = int(round(L / res)); t = np.arange(n) * L / n
+    pts, nrm, seite, lage = [], [], [], []
+    acc = np.concatenate([[0], np.cumsum(lens)])
+    for ti in t:
+        k = min(int(np.searchsorted(acc, ti, side="right") - 1), len(segs) - 1)
+        g = segs[k]; f = (ti - acc[k]) / lens[k]
+        if g[0] == "g":
+            p = np.array(g[1]) * (1 - f) + np.array(g[2]) * f
+            pts.append(p); nrm.append(g[3]); seite.append(g[4]); lage.append(g[5] + (g[6] - g[5]) * f)
+        else:
+            w = math.radians(g[2] + (g[3] - g[2]) * f); d = np.array([math.cos(w), math.sin(w)])
+            pts.append(np.array(g[1]) + d * rc); nrm.append(d); seite.append(-1); lage.append(0.0)
+    return np.array(pts), np.array(nrm, float), np.array(seite), np.array(lage), a
+
+
+def build_candle(photos, outdir, seiten=None):
+    res = RES_WRAP
+    hs, rc, H, b_bot, b_top, b_side = 40.0, 4.0, 110.0, 8.0, 4.0, 3.0
+    prof, nrm, seite, lage, a = square_profile(hs, rc, res)
+    img_w, img_h = 2 * a - 2 * b_side, H - b_bot - b_top
+    # Zuordnung Seite → Foto (Standard: der Reihe nach, bei weniger Fotos wiederholt)
+    if not seiten:
+        seiten = [i % len(photos) for i in range(4)] if photos else [None] * 4
+    zuord = [s if isinstance(s, int) and 0 <= s < len(photos) else None for s in (list(seiten) + [None] * 4)[:4]]
+    imgs = {i: photos[i].fit(img_w / img_h) for i in set(z for z in zuord if z is not None)}
+    zs = np.arange(0, H + res / 2, res)
+    Z = np.broadcast_to(zs[:, None], (len(zs), len(prof)))
+    v = 1 - (Z - b_bot) / img_h
+    T = np.full(Z.shape, TRAND, np.float32)
+    band = (v >= 0) & (v <= 1)
+    for k in range(4):
+        col = seite == k
+        u = (lage[col] + a - b_side) / img_w
+        inside_u = (u >= 0) & (u <= 1)
+        cols = np.nonzero(col)[0][inside_u]
+        if not len(cols):
+            continue
+        U = np.broadcast_to(u[inside_u][None, :], (len(zs), len(cols)))
+        sub = band[:, cols]
+        if zuord[k] is None:
+            vals = np.where(sub, 2.2, TRAND)                      # Seite ohne Foto: gleichmäßig, leuchtet schwach
+        else:
+            vals = np.where(sub, lum_t(sample(imgs[zuord[k]], U, v[:, cols])), TRAND)
+        T[:, cols] = vals
+    P = np.stack([np.broadcast_to(prof[:, 0], Z.shape), np.broadcast_to(prof[:, 1], Z.shape), Z], -1)
+    N = np.stack([np.broadcast_to(nrm[:, 0], Z.shape), np.broadcast_to(nrm[:, 1], Z.shape), np.zeros_like(Z)], -1)
+    p1 = os.path.join(outdir, "kerze_huelle.stl"); write_stl(p1, place(shell(P, N, T, closed_u=True)))
+    # Sockel: Nut (3 mm tief) für die Hülle, Mulde Ø 41 mm für ein LED-Teelicht
+    r2, top, nut, mulde = 0.4, 7.0, 3.0, 4.0
+    out_ = 2 * (hs + TRAND + 7.0)
+    xs = np.arange(-out_ / 2, out_ / 2 + r2, r2); X, Y = np.meshgrid(xs, xs)
+    def sdist(X, Y):                                               # Abstand zur Innenwand der Hülle (außen positiv)
+        dx, dy = np.abs(X) - a, np.abs(Y) - a
+        return np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0) - rc
+    d = sdist(X, Y)
+    z = np.full(X.shape, top, np.float32)
+    z = np.where((d >= -0.4) & (d <= TRAND + 0.4), top - nut, z)
+    z = np.where(np.hypot(X, Y) <= 20.5, mulde, z)
+    cx, cy = np.meshgrid((xs[:-1] + xs[1:]) / 2, (xs[:-1] + xs[1:]) / 2)
+    mask = sdist(cx, cy) <= TRAND + 6.0
+    p2 = os.path.join(outdir, "kerze_sockel.stl"); write_stl(p2, place(heightfield(xs, xs, z, mask)))
+    surf = Surf(P + N * T[..., None], N, T)
+    hinweis = "Hülle in die Nut des Sockels stecken, LED-Teelicht in die Mulde. Nur LED-Licht, keine echte Kerze."
+    return [
+        {"stl": p1, "name": "Kerzenständer – Fotohülle", "profil": "litho_stehend"},
+        {"stl": p2, "name": "Kerzenständer – Sockel", "profil": "teil"},
+    ], [surf], hinweis, (35.0, 14.0)
+
+
 # ---------- Kugeln ----------
 
 def moon_texture(text, w=2048, h=1024, seed=7):
@@ -527,7 +623,7 @@ def build_sphere(typ, photos, outdir, text=""):
 
 # ---------- Einstieg ----------
 
-def build(typ, photo_paths, outdir, text=""):
+def build(typ, photo_paths, outdir, text="", seiten=None):
     os.makedirs(outdir, exist_ok=True)
     photos = [Photo(p) for p in photo_paths if p]
     if typ in ("rahmen", "nachtlicht", "herz"):
@@ -536,6 +632,8 @@ def build(typ, photo_paths, outdir, text=""):
         teile, surfs, hinweis, view = build_wrap(typ, photos, outdir)
     elif typ == "wuerfel":
         teile, surfs, hinweis, view = build_cube(photos, outdir)
+    elif typ == "kerze":
+        teile, surfs, hinweis, view = build_candle(photos, outdir, seiten=seiten)
     elif typ in ("mond", "kugel"):
         teile, surfs, hinweis, view = build_sphere(typ, photos, outdir, text=text)
     else:
@@ -549,7 +647,9 @@ if __name__ == "__main__":
     import sys
     t, out = sys.argv[1], sys.argv[2]
     rest = sys.argv[3:]
-    text = ""
+    text, seiten = "", None
     if rest and rest[0].startswith("text="):
         text = rest.pop(0)[5:]
-    print(json.dumps(build(t, rest, out, text=text), ensure_ascii=False, indent=1))
+    if rest and rest[0].startswith("seiten="):     # z. B. seiten=0,1,-,2  (- = Seite ohne Foto)
+        seiten = [None if x in ("-", "") else int(x) for x in rest.pop(0)[7:].split(",")]
+    print(json.dumps(build(t, rest, out, text=text, seiten=seiten), ensure_ascii=False, indent=1))
