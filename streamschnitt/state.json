@@ -332,7 +332,12 @@
      "score": 8,
      "youtube": "ja4Hma7gMQI",
      "publish_at": "2026-12-08T11:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1349.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
     },
     {
      "start": 4491.0,
@@ -342,7 +347,12 @@
      "date": "2026-12-08",
      "score": 8,
      "youtube": "h1ossBpHgg0",
-     "publish_at": "2026-12-08T13:00:00Z"
+     "publish_at": "2026-12-08T13:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1146.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
     },
     {
      "start": 14436.8,
@@ -353,7 +363,12 @@
      "score": 7,
      "youtube": "g6Y6EwELfR4",
      "publish_at": "2026-12-08T14:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1391.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
     },
     {
      "start": 14965.8,
@@ -364,7 +379,12 @@
      "score": 6,
      "youtube": "g94DJpmu4Ig",
      "publish_at": "2026-12-08T15:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1276.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
     },
     {
      "start": 12710.0,
@@ -375,7 +395,12 @@
      "score": 6,
      "youtube": "bx_iZXL7Qsw",
      "publish_at": "2026-12-08T17:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1368.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
     },
     {
      "start": 13128.0,
@@ -386,7 +411,12 @@
      "score": 5,
      "youtube": "B3GoREdvQjE",
      "publish_at": "2026-12-08T19:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1319.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
     }
    ],
    "rejected": [
@@ -858,6 +888,167 @@
      8889.0
     ]
    ]
+  },
+  "2952973428": {
+   "streamer": "rewinside",
+   "title": "Es muss so sein, es geht nicht anders (Realtolks, Chatting & GTA Later)",
+   "clips": [
+    {
+     "start": 8815.8,
+     "end": 8843.6,
+     "hook": "Er wird live nach seinem Streamer-Crush gefragt",
+     "caption": "Rewi wird live komplett kalt erwischt 😳",
+     "date": "2026-12-09",
+     "score": 9,
+     "youtube": "MuM4cWwzBwA",
+     "publish_at": "2026-12-09T11:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1274.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
+    },
+    {
+     "start": 12959.2,
+     "end": 12985.7,
+     "hook": "Rewi geht durchs Gehege voller Löwen",
+     "caption": "Rewi fühlt sich wie ein Lamm unter Löwen 🦁",
+     "date": "2026-12-09",
+     "score": 8,
+     "youtube": "JRwU1oK8E7c",
+     "publish_at": "2026-12-09T13:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1507.6,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
+    },
+    {
+     "start": 13201.5,
+     "end": 13229.5,
+     "hook": "Oh Mann Oh Mann Oh Mann",
+     "caption": "Rewi dreht wegen diesem Hut komplett durch 🤯",
+     "date": "2026-12-09",
+     "score": 8,
+     "youtube": "wPtlEwojKlY",
+     "publish_at": "2026-12-09T14:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1172.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
+    },
+    {
+     "start": 10296.6,
+     "end": 10334.8,
+     "hook": "„Nein, nein, nein“, schreit Rewi plötzlich",
+     "caption": "Rewi flippt wegen Login Problem richtig aus 😤",
+     "date": "2026-12-09",
+     "score": 8,
+     "youtube": "V0lHvE8LNvM",
+     "publish_at": "2026-12-09T15:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1692.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
+    },
+    {
+     "start": 9116.0,
+     "end": 9144.0,
+     "hook": "Alle wissen es, nur Rewinside nicht",
+     "caption": "Chat deckt ihn live komplett auf 😂",
+     "date": "2026-12-09",
+     "score": 7,
+     "youtube": "m6ID1zR3Tw8",
+     "publish_at": "2026-12-09T17:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1535.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
+    },
+    {
+     "start": 14352.9,
+     "end": 14389.6,
+     "hook": "Chat entscheidet Rewis komplettes Outfit",
+     "caption": "Rewi lässt den Chat sein Outfit wählen 👟",
+     "date": "2026-12-09",
+     "score": 5,
+     "youtube": "NrS5mG3dMxY",
+     "publish_at": "2026-12-09T19:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1288.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "6vD0qAeOBfs"
+    }
+   ],
+   "rejected": [
+    [
+     8788.0,
+     8843.0
+    ],
+    [
+     9096.0,
+     9151.0
+    ],
+    [
+     9784.0,
+     9839.0
+    ],
+    [
+     10284.0,
+     10339.0
+    ],
+    [
+     10458.0,
+     10513.0
+    ],
+    [
+     11470.0,
+     11525.0
+    ],
+    [
+     11694.0,
+     11749.0
+    ],
+    [
+     12670.0,
+     12725.0
+    ],
+    [
+     12944.0,
+     12999.0
+    ],
+    [
+     13186.0,
+     13241.0
+    ],
+    [
+     13376.0,
+     13431.0
+    ],
+    [
+     13982.0,
+     14037.0
+    ],
+    [
+     14342.0,
+     14397.0
+    ],
+    [
+     14488.0,
+     14543.0
+    ]
+   ],
+   "scan_pos": 14700.0
   }
  },
  "uploads": [
@@ -1103,6 +1294,47 @@
    "art": "short",
    "streamer": "rewinside",
    "at": "2026-12-08T19:00:00Z"
+  },
+  {
+   "id": "MuM4cWwzBwA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-09T11:00:00Z"
+  },
+  {
+   "id": "JRwU1oK8E7c",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-09T13:00:00Z"
+  },
+  {
+   "id": "wPtlEwojKlY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-09T14:00:00Z"
+  },
+  {
+   "id": "V0lHvE8LNvM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-09T15:00:00Z"
+  },
+  {
+   "id": "m6ID1zR3Tw8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-09T17:00:00Z"
+  },
+  {
+   "id": "NrS5mG3dMxY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-09T19:00:00Z"
+  },
+  {
+   "id": "6vD0qAeOBfs",
+   "art": "lang",
+   "at": "2026-12-09T09:04:43.112276"
   }
  ]
 }
