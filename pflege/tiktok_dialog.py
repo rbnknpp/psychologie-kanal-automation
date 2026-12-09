@@ -974,6 +974,8 @@ def main():
                     except Exception as e:  # noqa: BLE001
                         print("  TikTok FEHLER:", str(e)[:300])
                 if yt_on and not WEB_ONLY:
+                    seite = topic[2] if reihe == "angehoerige" and topic else "/pflege-lernen" if reihe == "azubi" else "/pflege-videos"
+                    data["seite_url"] = SITE + seite
                     try:
                         print("  YouTube-Short:", youtube_short(path, data, YT_SLOTS[ok % len(YT_SLOTS)]))
                     except Exception as e:  # noqa: BLE001
