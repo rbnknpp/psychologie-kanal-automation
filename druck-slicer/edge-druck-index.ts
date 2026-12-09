@@ -9,7 +9,8 @@
 //   POST /druck {action:"neu", name, base64 oder url (raw.githubusercontent.com), options?} + Header x-hq-token → Auftrag ohne Telegram anlegen + slicen
 // Kundenauftrag (options.bestellung = faecher_bestellungen.id): Ausgaben gehen nicht an Robin, sondern als Vorschau an den Kunden (faecher-shop).
 // Schlüssel: print_jobs.job_token (einmalig je Auftrag, 3 h gültig, wird beim Abschluss gelöscht).
-// Lichtprodukte (options.typ = rahmen|nachtlicht|herz|gebogen|zylinder|laterne|wuerfel|mond|kugel, lithophane.py):
+// Lichtprodukte (options.typ = rahmen|nachtlicht|herz|gebogen|zylinder|laterne|wuerfel|mond|kugel|kerze, lithophane.py):
+//   Kerzenständer: options.seiten = [Fotonr. je Seite vorne, rechts, hinten, links | null].
 //   Eingabe Foto (+ options.extra_paths für weitere Fotos, z. B. Würfel), options.text (Mond). Ausgaben = Vorschau + G-Code je Teil.
 //   options.dropbox = "/Agent-HQ/…": der Workflow bekommt beim Abholen einen kurzlebigen Dropbox-Zugang und legt
 //   Vorschau, STL und G-Codes direkt dort ab; Telegram bekommt dann nur eine kurze Nachricht mit Vorschau.
@@ -21,10 +22,10 @@ const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN") ?? "";
 const CHAT_ID = Deno.env.get("TELEGRAM_CHAT_ID") ?? "";
 const BUCKET = "druck";
 const TG_MAX = 49 * 1024 * 1024;
-const LITHO = ["rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel"];
+const LITHO = ["rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel", "kerze"];
 const NAMEN: Record<string, string> = {
   rahmen: "Fotolicht", nachtlicht: "Nachtlicht", herz: "Herz-Licht", gebogen: "Gebogenes Fotolicht", zylinder: "Zylinderlampe",
-  laterne: "Laterne", wuerfel: "Fotowürfel", mond: "Mondlampe", kugel: "Weihnachtskugel",
+  laterne: "Laterne", wuerfel: "Fotowürfel", mond: "Mondlampe", kugel: "Weihnachtskugel", kerze: "Kerzenständer",
 };
 const DBX_KEY = Deno.env.get("DROPBOX_APP_KEY") ?? "";
 const DBX_SECRET = Deno.env.get("DROPBOX_APP_SECRET") ?? "";
