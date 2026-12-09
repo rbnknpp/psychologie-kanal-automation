@@ -47,7 +47,8 @@ def _fmt_timestamp(seconds: float) -> str:
 
 
 def _cross_link_line() -> str:
-    return f"{config.BOOK_LINE}\n\n{config.SLEEP_LINK_TEXT}: {config.SLEEP_LINK_URL}"
+    sleep = f"{config.SLEEP_LINK_TEXT}: {config.SLEEP_LINK_URL}"
+    return f"{config.BOOK_LINE}\n\n{sleep}" if config.BOOK_LINE else sleep
 
 
 def _plan_optik(i: int, day: datetime.date) -> str:

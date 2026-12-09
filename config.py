@@ -67,12 +67,8 @@ AMAZON_TAG_PFLEGE_YT = "pflegemitplanyt-21"  # YouTube Pflege mit Plan
 AMAZON_TAG_GGCLIPS = "ggclipsyt-21"          # YouTube GG-Clips (eigene Gaming-Videos)
 import datetime as _dt
 _XMAS = _dt.date.today().month == 11 and _dt.date.today().day >= 15 or _dt.date.today().month == 12 and _dt.date.today().day <= 24
-BOOK_LINE = (
-    ("🎁 Geschenkidee zu Weihnachten – " if _XMAS else "")
-    + "Das Buch zum Kanal: Alltagspsychologie – 30 Aha-Momente zum Mitmachen: "
-    f"https://www.amazon.de/dp/B0HNFH6PC4?tag={AMAZON_TAG}\n"
-    "(Werbung: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.)"
-)
+# Robin 08.12.2026: Das Workbook wird nicht mehr beworben (Fokus Romane). Leer = keine Buchzeile.
+BOOK_LINE = ""
 
 # Anzahl Shorts pro Tag. Robin 23.10.2026: zurueck auf 5 - der Test mit 10/Tag (14.-22.10.) brachte
 # nicht mehr Aufrufe; lieber weniger, dafuer staerkere Shorts.

@@ -1,46 +1,4 @@
 {
- "Dein Gehirn merkt sich Gesichter besser, wenn sie etwas Besonderes haben": {
-  "title": "Dein Gehirn merkt sich Gesichter besser, wenn sie etwas Besonderes haben",
-  "hook": "Ein kleines, ungewöhnliches Merkmal reicht, damit du ein Gesicht nie vergisst.",
-  "tags": [
-   "psychologie",
-   "gehirn fakten",
-   "gesichtserkennung",
-   "gedächtnis",
-   "wahrnehmung",
-   "mimik",
-   "soziale psychologie",
-   "alltag"
-  ]
- },
- "Warum du beim Zuhören öfter 'mhm' sagst, ohne es zu merken": {
-  "title": "Warum du beim Zuhören öfter 'mhm' sagst, ohne es zu merken",
-  "hook": "Ein kleines 'mhm' zwischendurch hält ein Gespräch am Laufen, ganz ohne Absicht.",
-  "tags": [
-   "psychologie",
-   "kommunikation",
-   "gespräch",
-   "sprache",
-   "zuhören",
-   "soziale interaktion",
-   "linguistik",
-   "alltag"
-  ]
- },
- "Dein Gehirn braucht nur einen Blick, um Rangordnung einzuschätzen": {
-  "title": "Dein Gehirn braucht nur einen Blick, um Rangordnung einzuschätzen",
-  "hook": "Dein Gehirn ordnet Fremde innerhalb von Sekunden in eine unsichtbare Rangfolge ein.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "status",
-   "haltung",
-   "sozialpsychologie",
-   "erster eindruck",
-   "meeting",
-   "selbstbewusstsein"
-  ]
- },
  "3 Fragen reichen, damit sich ein Fremder dir näher fühlt": {
   "title": "3 Fragen reichen, damit sich ein Fremder dir näher fühlt",
   "hook": "Ein paar persönliche Fragen reichen, damit sich zwei Fremde plötzlich vertraut fühlen.",
@@ -6267,6 +6225,60 @@
    "kommunikation"
   ],
   "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum deine Schultern beim Zuhören einer schlechten Nachricht nach innen fallen": {
+  "title": "Warum deine Schultern beim Zuhören einer schlechten Nachricht nach innen fallen",
+  "hook": "Schlechte Nachrichten lassen deine Schultern sofort einsacken.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "schultern",
+   "nonverbale kommunikation",
+   "schutzreflex",
+   "emotionen",
+   "body language",
+   "alltagspsychologie",
+   "gehirn",
+   "reaktion"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Dein Gehirn braucht nur den Tonfall, um eine Entschuldigung zu bewerten": {
+  "title": "Dein Gehirn braucht nur den Tonfall, um eine Entschuldigung zu bewerten",
+  "hook": "Nicht das Wort 'Entschuldigung' zählt, sondern wie es klingt.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "stimme",
+   "entschuldigung",
+   "kommunikation",
+   "tonfall",
+   "nonverbale kommunikation",
+   "alltagspsychologie",
+   "emotionen",
+   "vertrauen"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum dein Blick beim Überlegen nach oben wandert": {
+  "title": "Warum dein Blick beim Überlegen nach oben wandert",
+  "hook": "Dein Blick schnellt nach oben, wenn dir die Antwort fehlt.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "blick",
+   "augenkontakt",
+   "nachdenken",
+   "mimik",
+   "nonverbale kommunikation",
+   "gehirn",
+   "alltagspsychologie",
+   "konzentration"
+  ],
+  "abo_aufruf": true,
   "optik": "papierwelt"
  }
 }

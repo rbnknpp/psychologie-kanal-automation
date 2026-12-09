@@ -427,10 +427,7 @@ def description(data, topic, kind):
     lines = [data["beschreibung"].strip(), "",
              f"👉 Alles Wichtige zum Thema: {link}",
              f"📚 Passende Bücher auf Amazon: {amazon}"]
-    if topic["reihe"] == "angehoerige":
-        # Robin 13.11.2026: eigene Bücher (live auf Amazon) in jede Angehörigen-Beschreibung
-        lines += [f"📖 Mein Pflegetagebuch zum Ausfüllen: https://www.amazon.de/dp/B0HR97VS62?tag={config.AMAZON_TAG_PFLEGE_YT}",
-                  f"🆘 Meine Pflege-Notfallmappe: https://www.amazon.de/dp/B0HRKB47NW?tag={config.AMAZON_TAG_PFLEGE_YT}"]
+    # Robin 08.12.2026: eigene Pflegebücher werden nicht mehr beworben (Fokus Romane).
     lines += ["(Werbung: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.)", "",
              DISCLAIMER, "",
              "#Pflege #" + ("pflegendeAngehörige" if topic["reihe"] == "angehoerige" else "Pflegeausbildung") + " #PflegeMitPlan"]
