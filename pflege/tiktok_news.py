@@ -988,8 +988,11 @@ def youtube_short(path, data, slot):
     from upload.upload_video import upload as yt_upload
     title = re.sub(r"\s+", " ", data.get("thema", "Pflege-News")).strip()[:85] + " #Shorts"
     tags = [t.lstrip("#") for t in (data.get("hashtags") or [])][:10] + ["Pflege", "Pflege mit Plan", "Pflegenews"]
+    # Robin 09.12.2026: die passende Seite direkt oben verlinken (Klicks auf pflege-mit-plan.com)
+    seite = data.get("seite_url") or ""
     desc = "\n".join([
         data.get("caption", data.get("thema", "")).strip(), "",
+        *([f"👉 Ausführlich erklärt: {seite}", ""] if seite else []),
         f"Quelle: {data.get('quelle', '')} {data.get('quelle_url', '')}".strip(),
         f"👉 Mehr Hilfe für pflegende Angehörige: {SITE}",
         *([f"🎁 Geschenkideen für Senioren & pflegende Angehörige: {SITE}/geschenkideen-senioren-pflege"]
