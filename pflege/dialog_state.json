@@ -36,7 +36,9 @@
   "entlastungsbetrag": 1,
   "zwischenpruefung": 1,
   "pflegekurs": 1,
-  "kinaesthetik": 1
+  "kinaesthetik": 1,
+  "krankenhaus-entlassung": 1,
+  "mundpflege": 1
  },
  "themen": [
   {
@@ -400,6 +402,30 @@
    "slug": "kinaesthetik",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-08",
+   "folgen": true
+  },
+  {
+   "thema": "Barmer-Pflegereport 2026: Warum Pflegeplätze fehlen",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.bibliomed-pflege.de/news/barmer-pflegereport-2026-pflegebedarf-versorgungssicherheit",
+   "datum": "2026-12-09",
+   "folgen": true
+  },
+  {
+   "thema": "Krankenhaus-Entlassung: Pflege zu Hause richtig organisieren",
+   "reihe": "angehoerige",
+   "slug": "krankenhaus-entlassung",
+   "url": "https://pflege-mit-plan.com/ratgeber/entlassung-krankenhaus-pflege",
+   "datum": "2026-12-09",
+   "folgen": true
+  },
+  {
+   "thema": "Mundpflege und Zahnprothese richtig versorgen",
+   "reihe": "azubi",
+   "slug": "mundpflege",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-09",
    "folgen": true
   }
  ]
