@@ -29,7 +29,8 @@ LAYERS = {"0.08", "0.12", "0.16", "0.20", "0.24", "0.28"}
 MODEL_EXT = (".stl", ".3mf", ".obj", ".step", ".stp")
 PHOTO_EXT = (".jpg", ".jpeg", ".png", ".webp")
 # Lithophan: fein, voll gefüllt, ohne Stützen/Brim (Fächer-Lamellen liegen flach)
-LITHO = {"layer": "0.12", "supports": "aus", "infill": 100, "brim": "aus"}
+# Lichter druckt Robin immer in WEISS (09.12.2026) → Filamentfarbe im G-Code fest auf Weiß, Dateiname mit „weiss“
+LITHO = {"layer": "0.12", "supports": "aus", "infill": 100, "brim": "aus", "farbe": "weiss"}
 STAENDER = {"layer": "0.20", "supports": "aus", "infill": 15, "brim": "auto"}
 # Fächer-Lamellen (Robin 04.12.2026: Testdruck hat sich vom Bett gelöst): lang, schmal, 0,6–2,4 mm dünn → Spitzen heben ab.
 # Darum Brim außen (6 mm), langsame erste Schicht und etwas wärmeres Bett nur für die erste Schicht.
@@ -40,8 +41,8 @@ FAECHER_LAMELLEN = {**LITHO, "brim": "an", "brim_width": 10, "haftung": True}
 LITHO_TYPEN = ("rahmen", "nachtlicht", "herz", "gebogen", "zylinder", "laterne", "wuerfel", "mond", "kugel", "kerze")
 LITHO_PROFILE = {
     "litho_flach": ({**LITHO, "arc": True}, None),
-    "litho_stehend": ({"layer": "0.12", "supports": "aus", "infill": 100, "brim": "an", "arc": True}, None),
-    "litho_kugel": ({"layer": "0.16", "supports": "auto", "infill": 100, "brim": "auto", "arc": True}, None),
+    "litho_stehend": ({"layer": "0.12", "supports": "aus", "infill": 100, "brim": "an", "arc": True, "farbe": "weiss"}, None),
+    "litho_kugel": ({"layer": "0.16", "supports": "auto", "infill": 100, "brim": "auto", "arc": True, "farbe": "weiss"}, None),
     "teil": (STAENDER, None),
 }
 
@@ -173,6 +174,12 @@ def build_profiles(vendor_dir, opts, outdir):
         setze(machine, "z_hop", "0.4")
         setze(machine, "z_hop_types", "Spiral Lift")
         setze(machine, "retract_lift_enforce", "All Surfaces")
+
+    if opts.get("farbe") == "weiss":
+        # Weißes PLA vorgeben: Farbfeld im Slicer und ";filament_colour" im G-Code (Kobra X/ACE ordnet danach den Slot zu)
+        filament["filament_colour"] = ["#FFFFFF"]
+        if "default_filament_colour" in machine:
+            machine["default_filament_colour"] = ["#FFFFFF"]
 
     # Robin druckt auf der TEXTURIERTEN PEI-Platte (04.12.2026). Ohne Angabe nahm die Orca-Kommandozeile "Cool Plate"
     # mit 35 °C Bett - alle G-Codes bis Job #36 heizten das Bett nur auf 35 °C (Fächer-Testdrucke lösten sich).
@@ -458,7 +465,7 @@ def faecher_job(a, auth, photo, opts, out):
     teile = faecher.build(photo, os.path.join(a.work, "faecher"), int(opts.get("lamellen") or 10))
     n = teile["lamellen"]
     gcodes, logs = [], []
-    jobs = [(p, f"Faecher_Platte{i}_{n}Lamellen_PLA_0.12mm.gcode", FAECHER_LAMELLEN, f"Lamellen {i}", None)
+    jobs = [(p, f"Faecher_Platte{i}_{n}Lamellen_PLA_weiss_0.12mm.gcode", FAECHER_LAMELLEN, f"Lamellen {i}", None)
             for i, p in enumerate(teile["platten"], 1)]
     jobs.append((teile["staender"], "Faecher_Staender_PLA_0.20mm.gcode", STAENDER, "Ständer",
                  {"layer_height": "0.2", "sparse_infill_density": "15%", "brim_type": "auto_brim",
@@ -532,7 +539,7 @@ def litho_job(a, auth, photos, opts, out, job=None):
         logs.append(log[-600:])
         minutes, grams = gcode_stats(new[0])
         layer = prof["layer"]
-        fname = re.sub(r"[^\w.\-]", "_", f"{res['name']}_{i + 1}_{t['name'].split(' – ')[-1]}_PLA_{layer}mm.gcode"
+        fname = re.sub(r"[^\w.\-]", "_", f"{res['name']}_{i + 1}_{t['name'].split(' – ')[-1]}_PLA_{'weiss_' if prof.get('farbe') == 'weiss' else ''}{layer}mm.gcode"
                        .replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss"))
         sp = send_file(a, auth, new[0], fname)
         results.append({"name": os.path.basename(sp), "gcode_name": fname, "path": sp, "platte": t["name"],
