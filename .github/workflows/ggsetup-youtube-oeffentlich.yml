@@ -1,0 +1,66 @@
+name: GG Setup – private YouTube-Videos öffentlich schalten
+
+# Nur manuell (Robin 09.12.2026: "ja, alle öffentlich schalten").
+# Schaltet alle privaten Videos des GG-Setup-Kanals auf öffentlich. modus=plan zeigt nur die Liste.
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "plan = nur anzeigen, los = öffentlich schalten"
+        default: "plan"
+
+permissions:
+  contents: read
+
+jobs:
+  oeffentlich:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Private Videos öffentlich schalten
+        env:
+          CI: "1"
+          MODUS: ${{ inputs.modus }}
+          YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YT_TOKEN: ${{ secrets.YOUTUBE_TOKEN_GGSETUP }}
+        run: |
+          printf '%s' "$YT_CLIENT_SECRET" > client_secret.json
+          printf '%s' "$YT_TOKEN" > token.json
+          python - <<'PY'
+          import os
+          from googleapiclient.discovery import build
+          from upload.youtube_auth import get_credentials
+          yt = build("youtube", "v3", credentials=get_credentials())
+          ch = yt.channels().list(part="snippet,contentDetails", mine=True).execute()["items"][0]
+          print("Kanal:", ch["snippet"]["title"])
+          ups = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+          ids, tok = [], None
+          while True:
+              r = yt.playlistItems().list(part="contentDetails", playlistId=ups, maxResults=50, pageToken=tok).execute()
+              ids += [i["contentDetails"]["videoId"] for i in r["items"]]
+              tok = r.get("nextPageToken")
+              if not tok:
+                  break
+          n = 0
+          for k in range(0, len(ids), 50):
+              for v in yt.videos().list(part="status,snippet", id=",".join(ids[k:k + 50])).execute()["items"]:
+                  s = v["status"]
+                  if s["privacyStatus"] != "private":
+                      continue
+                  n += 1
+                  print(f"privat: {v['id']} {v['snippet']['title'][:70]}")
+                  if os.getenv("MODUS") == "los":
+                      neu = {"privacyStatus": "public", "embeddable": s.get("embeddable", True),
+                             "license": s.get("license", "youtube"), "publicStatsViewable": s.get("publicStatsViewable", True),
+                             "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+                      yt.videos().update(part="status", body={"id": v["id"], "status": neu}).execute()
+                      print("  -> öffentlich")
+          print(f"ERGEBNIS: {len(ids)} Videos, {n} privat, Modus {os.getenv('MODUS')}")
+          PY
+          rm -f token.json client_secret.json
