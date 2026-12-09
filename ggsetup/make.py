@@ -12,7 +12,7 @@ Produktbilder sind KI-Symbolbilder (ohne Logos) und werden im Video so benannt.
 
 Aufruf:  python -m ggsetup.make [--count 1] [--test] [--script datei.json]
 Upload nur mit token.json (Secret YOUTUBE_TOKEN_GGSETUP). GGSETUP_REVIEW=1 (Standard): als „privat“ hochladen,
-Robin prüft und schaltet frei. GGSETUP_REVIEW=0: geplant öffentlich zu den Slots.
+Robin prüft und schaltet frei. GGSETUP_REVIEW=0 (seit 09.12.2026 im Workflow): geplant öffentlich zu den Slots.
 """
 import argparse
 import datetime as dt

@@ -33,7 +33,7 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       PFLEGE_UPLOAD_TOKEN: ${{ secrets.PFLEGE_UPLOAD_TOKEN }}
       # 1 = als "privat" hochladen, Robin prüft und schaltet frei. Auf 0 erst nach Robins OK.
-      GGSETUP_REVIEW: "1"
+      GGSETUP_REVIEW: "0"   # Robin 09.12.2026: YouTube automatisch öffentlich zu den Slots
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
