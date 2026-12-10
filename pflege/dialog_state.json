@@ -38,7 +38,10 @@
   "pflegekurs": 1,
   "kinaesthetik": 1,
   "krankenhaus-entlassung": 1,
-  "mundpflege": 1
+  "mundpflege": 1,
+  "praxisanleitung": 1,
+  "hausnotruf": 1,
+  "essen-anreichen": 1
  },
  "themen": [
   {
@@ -427,6 +430,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-09",
    "folgen": true
+  },
+  {
+   "thema": "Praxisanleitung: so holst du am meisten raus",
+   "reihe": "azubi",
+   "slug": "praxisanleitung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-10",
+   "folgen": false
+  },
+  {
+   "thema": "Hausnotruf: Was die Pflegekasse zahlt und worauf Sie achten",
+   "reihe": "angehoerige",
+   "slug": "hausnotruf",
+   "url": "https://pflege-mit-plan.com/hausnotruf-zuschuss",
+   "datum": "2026-12-10",
+   "folgen": false
+  },
+  {
+   "thema": "Essen anreichen – würdevoll und sicher",
+   "reihe": "azubi",
+   "slug": "essen-anreichen",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-10",
+   "folgen": false
   }
  ]
 }
