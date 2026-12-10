@@ -1049,6 +1049,136 @@
     ]
    ],
    "scan_pos": 14700.0
+  },
+  "2953914580": {
+   "streamer": "rewinside",
+   "title": "Ganz ehrlich, ich will das hier auch nicht (Später Wer bin ich)",
+   "clips": [
+    {
+     "start": 13300.0,
+     "end": 13339.4,
+     "hook": "„Ich bin der Auserwaehlte“ wieso denn",
+     "caption": "Rewinside rastet komplett aus 😱",
+     "date": "2026-12-10",
+     "score": 9,
+     "youtube": "uCBehzvDVpA",
+     "publish_at": "2026-12-10T11:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 11407.6,
+     "end": 11451.0,
+     "hook": "Rewis Call trifft komplett ins Schwarze",
+     "caption": "Der Call war einfach Weltklasse 🔥",
+     "date": "2026-12-10",
+     "score": 9,
+     "youtube": "qsdkjWlrv14",
+     "publish_at": "2026-12-10T13:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 13828.0,
+     "end": 13870.1,
+     "hook": "Rewi soll ein Wort im Kopf behalten",
+     "caption": "Arschgeweih sorgt für Lachflash 😂",
+     "date": "2026-12-10",
+     "score": 8,
+     "youtube": "5IlXTeNlZwY",
+     "publish_at": "2026-12-10T14:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 3223.6,
+     "end": 3241.0,
+     "hook": "Schneidegerät fliegt viel zu hoch",
+     "caption": "Rewinside kann es einfach nicht fassen 😳",
+     "date": "2026-12-10",
+     "score": 8,
+     "youtube": "-a5Zr7LJlII",
+     "publish_at": "2026-12-10T15:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 7589.2,
+     "end": 7621.0,
+     "hook": "Rewi wird zum Flugzeugträger - wieso?",
+     "caption": "Das wird richtig geil, Leute 🔥",
+     "date": "2026-12-10",
+     "score": 7,
+     "youtube": "ll-vqgkxM7c",
+     "publish_at": "2026-12-10T17:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 6439.1,
+     "end": 6479.6,
+     "hook": "„Lebe ich noch?“ – zwölf Mal Ja",
+     "caption": "Zwölfmal Ja und totale Verwirrung 😂",
+     "date": "2026-12-10",
+     "score": 7,
+     "youtube": "eFym4GiR_K4",
+     "publish_at": "2026-12-10T19:00:00Z",
+     "tiktok": true
+    }
+   ],
+   "rejected": [
+    [
+     3216.0,
+     3271.0
+    ],
+    [
+     3414.0,
+     3469.0
+    ],
+    [
+     6424.0,
+     6479.0
+    ],
+    [
+     6584.0,
+     6639.0
+    ],
+    [
+     7348.0,
+     7403.0
+    ],
+    [
+     7570.0,
+     7625.0
+    ],
+    [
+     7702.0,
+     7757.0
+    ],
+    [
+     8978.0,
+     9033.0
+    ],
+    [
+     10672.0,
+     10727.0
+    ],
+    [
+     10866.0,
+     10921.0
+    ],
+    [
+     11138.0,
+     11193.0
+    ],
+    [
+     11396.0,
+     11451.0
+    ],
+    [
+     13294.0,
+     13349.0
+    ],
+    [
+     13828.0,
+     13883.0
+    ]
+   ]
   }
  },
  "uploads": [
@@ -1335,6 +1465,42 @@
    "id": "6vD0qAeOBfs",
    "art": "lang",
    "at": "2026-12-09T09:04:43.112276"
+  },
+  {
+   "id": "uCBehzvDVpA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-10T11:00:00Z"
+  },
+  {
+   "id": "qsdkjWlrv14",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-10T13:00:00Z"
+  },
+  {
+   "id": "5IlXTeNlZwY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-10T14:00:00Z"
+  },
+  {
+   "id": "-a5Zr7LJlII",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-10T15:00:00Z"
+  },
+  {
+   "id": "ll-vqgkxM7c",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-10T17:00:00Z"
+  },
+  {
+   "id": "eFym4GiR_K4",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-10T19:00:00Z"
   }
  ]
 }
