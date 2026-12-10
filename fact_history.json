@@ -1,50 +1,4 @@
 {
- "3 Fragen reichen, damit sich ein Fremder dir näher fühlt": {
-  "title": "3 Fragen reichen, damit sich ein Fremder dir näher fühlt",
-  "hook": "Ein paar persönliche Fragen reichen, damit sich zwei Fremde plötzlich vertraut fühlen.",
-  "tags": [
-   "psychologie",
-   "nähe",
-   "beziehung",
-   "vertrauen",
-   "kommunikation",
-   "sozialpsychologie",
-   "fremde",
-   "gespräch"
-  ]
- },
- "Warum du beim Bezahlen mit Karte lockerer wirst als mit Bargeld": {
-  "title": "Warum du beim Bezahlen mit Karte lockerer wirst als mit Bargeld",
-  "hook": "Geld geben tut deinem Gehirn tatsächlich weh.",
-  "tags": [
-   "geldpsychologie",
-   "bezahlen",
-   "bargeld",
-   "kartenzahlung",
-   "verhaltensökonomie",
-   "psychologie",
-   "gehirn fakten",
-   "konsumverhalten",
-   "pain of paying",
-   "alltagspsychologie"
-  ]
- },
- "Dein Blick verrät, wie viel Trinkgeld du geben willst, bevor du es weißt": {
-  "title": "Dein Blick verrät, wie viel Trinkgeld du geben willst, bevor du es weißt",
-  "hook": "Noch bevor du die Rechnung siehst, entscheidet dein Blick über das Trinkgeld.",
-  "tags": [
-   "trinkgeld",
-   "körpersprache",
-   "blickkontakt",
-   "geldpsychologie",
-   "soziale psychologie",
-   "kellner",
-   "restaurant",
-   "alltagspsychologie",
-   "verhaltensforschung",
-   "sympathie"
-  ]
- },
  "Warum du beim Verhandeln automatisch leiser wirst, wenn du unsicher bist": {
   "title": "Warum du beim Verhandeln automatisch leiser wirst, wenn du unsicher bist",
   "hook": "An der Lautstärke einer Verhandlung hörst du, wer gerade verliert.",
@@ -6279,6 +6233,60 @@
    "konzentration"
   ],
   "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum Smalltalk mit Verwandten mehr Energie kostet als mit Freunden": {
+  "title": "Warum Smalltalk mit Verwandten mehr Energie kostet als mit Freunden",
+  "hook": "Mit Tante und Onkel redest du, aber bist nie ganz du selbst.",
+  "tags": [
+   "smalltalk",
+   "familie",
+   "psychologie",
+   "soziale beziehungen",
+   "alltagspsychologie",
+   "familientreffen",
+   "gespraeche",
+   "verwandte",
+   "stress",
+   "kognitive last"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum deine Hand beim Zuhören öfter dein Handgelenk umfasst": {
+  "title": "Warum deine Hand beim Zuhören öfter dein Handgelenk umfasst",
+  "hook": "Eine Hand am eigenen Handgelenk heißt oft: Ich beruhige mich selbst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "selbstberührung",
+   "nonverbale kommunikation",
+   "stresssignale",
+   "handgelenk",
+   "gestik",
+   "beruhigung",
+   "alltagspsychologie",
+   "body language"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum ein Schritt zurück beim Streit mehr zeigt als Worte": {
+  "title": "Warum ein Schritt zurück beim Streit mehr zeigt als Worte",
+  "hook": "Ein einzelner Schritt zurueck sagt oft mehr als ein ganzer Satz.",
+  "tags": [
+   "koerpersprache",
+   "streit",
+   "konflikt",
+   "psychologie",
+   "beziehung",
+   "distanz",
+   "nonverbale kommunikation",
+   "fluchtreaktion",
+   "paare",
+   "kommunikation"
+  ],
+  "abo_aufruf": false,
   "optik": "papierwelt"
  }
 }
