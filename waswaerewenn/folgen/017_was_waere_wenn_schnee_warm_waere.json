@@ -1,0 +1,428 @@
+{
+ "titel": "Was wäre, wenn Schnee warm wäre?",
+ "thumb_text": "WARMER SCHNEE?!",
+ "thumb_bild": "Pixar style 3D render, Leo a 10 year old cartoon boy with messy brown hair, big curious eyes, orange hoodie and blue jeans, shocked excited face, standing in a snowy landscape catching a glowing orange-red snowflake that radiates heat waves, steam rising from the snowy ground around him, dramatic warm light contrasting with cool blue winter background",
+ "beschreibung": "Schnee ist eigentlich nie wärmer als null Grad – aber was, wenn sich das ändern würde? Leo nimmt dich mit auf eine Reise durch schmelzende Gletscher, auftauenden Permafrost und eine Welt ohne weiße Winter. Welches Szenario sollen wir als Nächstes durchspielen? Schreib es in die Kommentare! #waswärewenn #wissenschaft #klimawandel #schnee #gedankenexperiment",
+ "tags": [
+  "was wäre wenn",
+  "schnee",
+  "klimawandel",
+  "permafrost",
+  "albedo",
+  "gletscher",
+  "wissenschaft für kinder",
+  "leo",
+  "gedankenexperiment",
+  "physik erklärt"
+ ],
+ "figur": "Leo, a 10 year old cartoon boy with messy brown hair, big curious eyes, orange hoodie and blue jeans",
+ "szenen": [
+  {
+   "say": "Leo steht im Garten und fängt eine Schneeflocke mit der Zunge auf – und zuckt zusammen, weil sie eiskalt ist.",
+   "bild": "Leo catching a snowflake on his tongue in a snowy garden, shivering, Pixar style"
+  },
+  {
+   "say": "Autsch! Was, wenn Schnee nicht kalt wäre, sondern warm – richtig kuschelig warm?",
+   "bild": "gleich"
+  },
+  {
+   "say": "Klingt verrückt, oder? Aber genau das spielen wir heute durch.",
+   "bild": "Leo looking thoughtfully at falling snow, Pixar style"
+  },
+  {
+   "say": "In diesem Video schauen wir uns an, was wirklich passieren würde, wenn Schnee warm wäre – von Schneeflocken bis zum ganzen Weltklima.",
+   "bild": "gleich",
+   "titel": "Das Experiment"
+  },
+  {
+   "say": "Aber zuerst müssen wir verstehen, wie Schnee überhaupt entsteht.",
+   "bild": "Close-up of a six-sided snowflake crystal, icy blue sparkling details, Pixar style"
+  },
+  {
+   "say": "Hoch oben in den Wolken schweben winzige Wassertröpfchen herum.",
+   "bild": "Clouds with tiny glowing water droplets floating inside, dreamy blue sky, Pixar style"
+  },
+  {
+   "say": "Wenn es dort kalt genug wird, unter null Grad, gefrieren diese Tröpfchen zu Eiskristallen.",
+   "bild": "gleich",
+   "titel": "Kapitel 1: Wie Schnee entsteht"
+  },
+  {
+   "say": "Manchmal muss es sogar noch kälter werden, unter zwölf Grad minus, damit das Wasser sich wirklich in Eis verwandelt.",
+   "bild": "Thermometer inside a cloud showing minus twelve degrees, icy crystals forming, Pixar style"
+  },
+  {
+   "say": "Forscher haben herausgefunden: Es müssen sich mindestens zweihundertfünfundsiebzig Wassermoleküle verbinden, damit ein Kristall überhaupt wächst.",
+   "bild": "Microscopic animated view of water molecules connecting into a hexagon shape, glowing blue, Pixar style"
+  },
+  {
+   "say": "Und weil sich Wassermoleküle im Eis zu Sechsecken anordnen, bekommt jede Schneeflocke ihre typische Sternform.",
+   "bild": "Giant glowing six-armed snowflake crystal spinning slowly, Pixar style"
+  },
+  {
+   "say": "Leo hält eine Lupe an eine Schneeflocke und staunt über die filigranen Muster.",
+   "bild": "Leo holding a magnifying glass up to a snowflake on his mitten, amazed expression, Pixar style"
+  },
+  {
+   "say": "Jetzt stell dir vor: Diese wunderschönen Kristalle wären plötzlich warm statt kalt.",
+   "bild": "Leo looking at a glowing orange-red snowflake instead of white, Pixar style"
+  },
+  {
+   "say": "Das erste Problem: Physikalisch ist das eigentlich unmöglich.",
+   "bild": "gleich",
+   "titel": "Kapitel 2: Das Problem"
+  },
+  {
+   "say": "Schnee kann gar nicht wärmer als null Grad sein – sobald es wärmer wird, schmilzt er einfach.",
+   "bild": "Snowflake melting into a water droplet, Pixar style"
+  },
+  {
+   "say": "Aber wir spielen das Gedankenexperiment trotzdem weiter: Schnee, der warm bleibt, ohne zu schmelzen.",
+   "bild": "Leo imagining with a thought bubble showing warm glowing snow, Pixar style"
+  },
+  {
+   "say": "Dafür müssten wir die Regeln der Physik ein kleines bisschen biegen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und genau das macht Gedankenexperimente so spannend.",
+   "bild": "Leo grinning mischievously, sparkles around him, Pixar style"
+  },
+  {
+   "say": "Schauen wir uns zuerst an, was Schnee eigentlich für Tiere und Pflanzen bedeutet.",
+   "bild": "gleich",
+   "titel": "Kapitel 3: Die Heizdecke"
+  },
+  {
+   "say": "Schnee wirkt nämlich wie eine Heizdecke für den Boden, obwohl er selbst eiskalt ist.",
+   "bild": "Cross-section illustration of snow layer covering ground, warm glow underneath, Pixar style"
+  },
+  {
+   "say": "Unter einer Schneedecke kann der Boden bis zu elf Grad wärmer sein als die Luft darüber.",
+   "bild": "gleich",
+   "titel": "+11 °C unterm Schnee"
+  },
+  {
+   "say": "Während die Luft auf minus zehn Grad sinkt, bleibt es direkt unter dem Schnee oft nahe null Grad.",
+   "bild": "Split screen showing freezing air above snow and warmer ground below, Pixar style"
+  },
+  {
+   "say": "Leo gräbt mit einer Schaufel ein kleines Loch in den Schnee und steckt die Hand hinein.",
+   "bild": "Leo digging a small hole in snow with a shovel, curious face, Pixar style"
+  },
+  {
+   "say": "Darunter liegt die sogenannte subnivane Zone – ein geheimes Winterversteck.",
+   "bild": "gleich",
+   "titel": "Die geheime Zone"
+  },
+  {
+   "say": "Dort leben Lemminge, Wühlmäuse, Spitzmäuse und sogar kleine Insekten, geschützt vor der eisigen Luft.",
+   "bild": "Cute animated lemming and vole hiding in a cozy tunnel under snow, Pixar style"
+  },
+  {
+   "say": "Sogar Vögel wie Schneehühner graben sich in Schneewehen ein, um die Nacht zu überstehen.",
+   "bild": "Cute snow grouse bird burrowing into a snowdrift, Pixar style"
+  },
+  {
+   "say": "Wäre Schnee jetzt tatsächlich warm, würde diese Heizdecke noch viel besser funktionieren.",
+   "bild": "Leo smiling, imagining warm snow glowing gently over a meadow, Pixar style"
+  },
+  {
+   "say": "Die kleinen Tiere hätten im Winter richtig gemütlich warme Wohnungen statt nur kühle Verstecke.",
+   "bild": "Animated underground animal burrow with warm orange snow glowing above, cozy atmosphere, Pixar style"
+  },
+  {
+   "say": "Klingt erstmal schön – aber warte, es gibt einen großen Haken.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Denn Schnee hat noch eine zweite, viel größere Aufgabe: Er ist der größte Sonnenspiegel der Erde.",
+   "bild": "gleich",
+   "titel": "Kapitel 4: Der Sonnenspiegel"
+  },
+  {
+   "say": "Frischer Schnee reflektiert bis zu neunzig Prozent des Sonnenlichts zurück ins All.",
+   "bild": "Aerial view of snowy mountain landscape reflecting bright sunlight, Pixar style",
+   "titel": "90% Reflexion"
+  },
+  {
+   "say": "Dieser Effekt heißt Albedo, und er hält unseren Planeten kühl.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Zum Vergleich: Wald reflektiert nur etwa fünf bis zehn Prozent des Lichts.",
+   "bild": "Split image showing bright reflective snow next to a dark absorbing forest, Pixar style"
+  },
+  {
+   "say": "Leo steht auf einem Gletscher und hält eine Sonnenbrille gegen das gleißende Licht.",
+   "bild": "Leo standing on a glacier wearing sunglasses, squinting against bright reflected sunlight, Pixar style"
+  },
+  {
+   "say": "Jetzt stell dir vor, dieser riesige Spiegel wäre plötzlich warm statt kalt.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Warmer Schnee würde wahrscheinlich viel schneller schmelzen oder zumindest viel weicher und matschiger werden.",
+   "bild": "Melting orange-glowing snow turning into slush on a mountainside, Pixar style"
+  },
+  {
+   "say": "Und genau da beginnt das eigentliche Problem unseres Gedankenexperiments.",
+   "bild": "gleich",
+   "titel": "Kapitel 5: Die Kettenreaktion"
+  },
+  {
+   "say": "Wenn weniger Schnee und Eis die Erde bedecken, trifft die Sonne auf dunkles Wasser oder dunkle Erde.",
+   "bild": "Ocean water absorbing sunlight where ice used to be, Pixar style"
+  },
+  {
+   "say": "Dunkles Wasser reflektiert nur rund zehn Prozent des Lichts – der Rest heizt den Ozean auf.",
+   "bild": "gleich",
+   "titel": "Nur 10% Reflexion"
+  },
+  {
+   "say": "Das bedeutet: Wenn Schnee warm wird und schneller verschwindet, wird es auf der ganzen Erde noch wärmer.",
+   "bild": "Earth globe showing shrinking white ice caps and growing dark ocean areas, no rings, Pixar style"
+  },
+  {
+   "say": "Leo schaut besorgt auf eine Weltkugel, auf der die weißen Flächen langsam schrumpfen.",
+   "bild": "Leo looking worried at a shrinking globe model on his desk, Pixar style"
+  },
+  {
+   "say": "Ein warmer Winter mit warmem Schnee würde sich also selbst noch wärmer machen – ein Teufelskreis.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Aber damit nicht genug, denn Schnee und Eis sind auch unser größter Wasserspeicher.",
+   "bild": "gleich",
+   "titel": "Kapitel 6: Der Wasserspeicher"
+  },
+  {
+   "say": "Fast siebzig Prozent des gesamten Süßwassers der Erde steckt in Gletschern und Eis.",
+   "bild": "Massive glacier landscape with icy peaks, Pixar style",
+   "titel": "70% Süßwasser"
+  },
+  {
+   "say": "Ein Drittel der gesamten Weltbevölkerung ist für die Wasserversorgung davon abhängig.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Nur zweieinhalb Prozent des Wassers auf der Erde ist überhaupt Trinkwasser – der Rest ist salziges Meerwasser.",
+   "bild": "Illustration comparing tiny freshwater droplet to huge ocean, Pixar style"
+  },
+  {
+   "say": "Leo füllt ein Glas mit klarem Wasser aus einem schmelzenden Eiszapfen.",
+   "bild": "Leo filling a glass with water from a melting icicle, Pixar style"
+  },
+  {
+   "say": "Wäre Schnee warm, würde er wahrscheinlich viel schneller schmelzen und abfließen, statt sich als Vorrat zu halten.",
+   "bild": "Warm glowing snow rapidly melting into rivers, Pixar style"
+  },
+  {
+   "say": "Das würde bedeuten: Im Frühling und Sommer hätten viele Flüsse plötzlich kein Wasser mehr, weil der Speicher im Winter schon weggeschmolzen ist.",
+   "bild": "Dry riverbed where a mountain river used to flow, cracked earth, Pixar style"
+  },
+  {
+   "say": "Bauern, Städte und ganze Länder, die auf Schmelzwasser angewiesen sind, hätten ein riesiges Problem.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Kommen wir zu einem weiteren großen Speicher, der eng mit Schnee verbunden ist: dem Permafrost.",
+   "bild": "gleich",
+   "titel": "Kapitel 7: Der Permafrost"
+  },
+  {
+   "say": "Permafrost ist Boden, der das ganze Jahr über gefroren bleibt – vor allem in der Arktis.",
+   "bild": "Frozen arctic tundra landscape with permanently frozen ground, Pixar style"
+  },
+  {
+   "say": "Darin stecken gewaltige Mengen Kohlenstoff, die seit Tausenden von Jahren eingeschlossen sind.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Forscher schätzen: Im Permafrost der Nordhalbkugel liegen etwa eintausendsechshundert Gigatonnen Kohlenstoff.",
+   "bild": "Cross-section of frozen soil showing layers of trapped ancient plant material, Pixar style",
+   "titel": "1.600 Gigatonnen"
+  },
+  {
+   "say": "Das ist mehr Kohlenstoff, als alle Pflanzen der Erde zusammen überhaupt enthalten.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo steht auf gefrorenem Tundra-Boden und stampft testweise mit dem Fuß auf.",
+   "bild": "Leo standing on frozen tundra ground, stomping curiously, Pixar style"
+  },
+  {
+   "say": "Schnee hält diesen Boden zusätzlich isoliert und schützt ihn vor der Sonnenwärme im Sommer.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Wäre Schnee jetzt warm statt kalt, würde er den Permafrost darunter viel schneller auftauen lassen.",
+   "bild": "Permafrost ground cracking and melting under glowing warm snow, Pixar style"
+  },
+  {
+   "say": "Und wenn gefrorener Boden auftaut, fangen winzige Mikroorganismen an, den uralten Kohlenstoff zu zersetzen.",
+   "bild": "Animated microorganisms breaking down organic material in thawing soil, Pixar style"
+  },
+  {
+   "say": "Dabei entstehen Treibhausgase wie Kohlendioxid und Methan, die in die Atmosphäre entweichen.",
+   "bild": "Gas bubbles rising from thawing ground into the sky, Pixar style"
+  },
+  {
+   "say": "Das würde die Erderwärmung also noch weiter anheizen – ein weiterer Teufelskreis obendrauf.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo kratzt sich nachdenklich am Kopf, während er das alles zusammenrechnet.",
+   "bild": "Leo scratching his head thoughtfully with a worried expression, Pixar style"
+  },
+  {
+   "say": "Warmer Schnee klingt also gemütlich, wäre aber in Wirklichkeit eine Katastrophe fürs Weltklima.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Schauen wir uns noch an, was mit dem Wintersport und unserem Alltag passieren würde.",
+   "bild": "gleich",
+   "titel": "Kapitel 8: Der Alltag"
+  },
+  {
+   "say": "Skifahren und Snowboarden würden komplett unmöglich, denn warmer, weicher Schnee hält keine Spur und keinen Halt.",
+   "bild": "Leo attempting to ski on slushy melting orange snow, slipping comically, Pixar style"
+  },
+  {
+   "say": "Schneemänner würden einfach in sich zusammensacken, kaum dass man sie gebaut hat.",
+   "bild": "A snowman made of warm glowing snow slumping and melting immediately, Pixar style"
+  },
+  {
+   "say": "Auch Lawinen könnten sich verändern: Warmer, feuchter Schnee ist oft schwerer und instabiler als trockener Pulverschnee.",
+   "bild": "Mountain slope with heavy wet snow sliding down, Pixar style"
+  },
+  {
+   "say": "Das würde Lawinen in warmen Wintern sogar gefährlicher machen statt sicherer.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo blickt aus dem Fenster auf eine Winterlandschaft, die eher aussieht wie ein matschiger Herbsttag.",
+   "bild": "Leo looking out a window at a slushy brownish winter landscape, Pixar style"
+  },
+  {
+   "say": "Jetzt kommt die große Wendung in unserem Gedankenexperiment.",
+   "bild": "gleich",
+   "titel": "Die Wendung"
+  },
+  {
+   "say": "Wir haben die ganze Zeit angenommen, warmer Schnee wäre einfach nur gemütlicher.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Aber in Wahrheit hängt das gesamte Klimasystem der Erde genau an der Kälte des Schnees.",
+   "bild": "Earth globe with glowing white polar ice caps, no rings, Pixar style"
+  },
+  {
+   "say": "Die Kälte sorgt für die Reflexion des Sonnenlichts, für gefrorenen Permafrost und für gespeichertes Trinkwasser.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Nimmt man dem Schnee seine Kälte, nimmt man der Erde gleichzeitig drei ihrer wichtigsten Schutzmechanismen weg.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das zeigt: Manchmal ist genau die Eigenschaft, die unangenehm wirkt, in Wahrheit lebenswichtig.",
+   "bild": "Leo nodding thoughtfully with a small smile, understanding expression, Pixar style"
+  },
+  {
+   "say": "Kalter Schnee ist also keine Laune der Natur, sondern ein cleveres Gleichgewicht.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Übrigens: Auch ohne unser Gedankenexperiment verändert sich echter Schnee gerade wirklich.",
+   "bild": "gleich",
+   "titel": "Die Realität"
+  },
+  {
+   "say": "Durch den echten Klimawandel schmelzen Gletscher und Permafrost schon heute schneller als früher.",
+   "bild": "Real-world style glacier with visible melting edges, Pixar style"
+  },
+  {
+   "say": "Das zeigt: Unser Gedankenexperiment ist gar nicht so weit weg von echten Entwicklungen auf unserem Planeten.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo steht wieder im Garten, fängt erneut eine Schneeflocke auf und lächelt diesmal, weil sie kalt ist.",
+   "bild": "Leo catching a snowflake on his tongue again, smiling, satisfied expression, Pixar style"
+  },
+  {
+   "say": "Vielleicht ist kalter Schnee also gar nicht so langweilig, wie wir dachten.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Er ist eine Heizdecke für kleine Tiere, ein riesiger Spiegel fürs Klima und ein Wasserspeicher für Milliarden Menschen.",
+   "bild": "Montage style image showing small animals under snow, sunlight reflecting off snow, and a river flowing from melting ice, Pixar style"
+  },
+  {
+   "say": "Und das alles nur, weil er eben nicht warm ist.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Was denkst du: Würdest du lieber in einer Welt mit warmem Schnee leben, oder bleibt Schnee besser eiskalt?",
+   "bild": "Leo shrugging with a playful curious expression, holding a snowball, Pixar style"
+  },
+  {
+   "say": "Schreib deine Meinung gerne in die Kommentare, das würde uns riesig interessieren.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Wenn dir dieses Gedankenexperiment gefallen hat, dann abonniere den Kanal, damit du keine Folge mehr verpasst.",
+   "bild": "Leo waving at the camera with a big friendly smile, Pixar style"
+  },
+  {
+   "say": "Und sag uns, welches Szenario wir als Nächstes durchspielen sollen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Bis zum nächsten Mal, bei 'Was wäre wenn'!",
+   "bild": "Leo waving goodbye, snow falling gently around him, Pixar style"
+  }
+ ],
+ "shorts": [
+  {
+   "von": 0,
+   "bis": 11,
+   "titel": "Was wäre wenn Schnee eigentlich warm wäre?"
+  },
+  {
+   "von": 18,
+   "bis": 26,
+   "titel": "Unter dem Schnee ist es 11°C wärmer als man denkt"
+  },
+  {
+   "von": 30,
+   "bis": 38,
+   "titel": "Schnee reflektiert 90% der Sonne zurück ins All"
+  },
+  {
+   "von": 39,
+   "bis": 44,
+   "titel": "Warmer Schnee würde die Erde noch heißer machen"
+  },
+  {
+   "von": 45,
+   "bis": 50,
+   "titel": "70% des Süßwassers der Erde steckt im Eis"
+  },
+  {
+   "von": 55,
+   "bis": 63,
+   "titel": "Im Permafrost schlummern 1.600 Gigatonnen Kohlenstoff"
+  },
+  {
+   "von": 64,
+   "bis": 69,
+   "titel": "Warmer Schnee würde den Permafrost auftauen lassen"
+  },
+  {
+   "von": 70,
+   "bis": 76,
+   "titel": "Warum Skifahren mit warmem Schnee unmöglich wäre"
+  }
+ ]
+}
