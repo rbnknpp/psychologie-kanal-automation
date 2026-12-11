@@ -2934,6 +2934,87 @@
      15703.0
     ]
    ]
+  },
+  "2954578303": {
+   "title": "🔴G2 VS NIP [QUARTERFINAL] PGL MAJOR SINGAPORE 2026🔴",
+   "clips": [
+    {
+     "start": 3866.4,
+     "end": 3895.0,
+     "hook": "67 thousand new subs, what",
+     "caption": "He can't believe the sub count explosion 🔥 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+     "layout": "cam",
+     "date": "2026-12-11"
+    },
+    {
+     "start": 9099.0,
+     "end": 9140.3,
+     "hook": "GTA recap turns into strip club",
+     "caption": "Stream history gets wild real fast 😂 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+     "layout": "cam",
+     "date": "2026-12-11"
+    }
+   ],
+   "campaign": "ohnepixel",
+   "scan_pos": 14700.0,
+   "rejected": [
+    [
+     3206.0,
+     3261.0
+    ],
+    [
+     3658.0,
+     3713.0
+    ],
+    [
+     3840.0,
+     3895.0
+    ],
+    [
+     4174.0,
+     4229.0
+    ],
+    [
+     4794.0,
+     4849.0
+    ],
+    [
+     6024.0,
+     6079.0
+    ],
+    [
+     7016.0,
+     7071.0
+    ],
+    [
+     8404.0,
+     8459.0
+    ],
+    [
+     8602.0,
+     8657.0
+    ],
+    [
+     8778.0,
+     8833.0
+    ],
+    [
+     9084.0,
+     9139.0
+    ],
+    [
+     9218.0,
+     9273.0
+    ],
+    [
+     10590.0,
+     10645.0
+    ],
+    [
+     10790.0,
+     10845.0
+    ]
+   ]
   }
  }
 }
