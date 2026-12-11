@@ -41,7 +41,9 @@
   "mundpflege": 1,
   "praxisanleitung": 1,
   "hausnotruf": 1,
-  "essen-anreichen": 1
+  "essen-anreichen": 1,
+  "widerspruch": 1,
+  "intertrigo": 1
  },
  "themen": [
   {
@@ -453,6 +455,30 @@
    "slug": "essen-anreichen",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-10",
+   "folgen": false
+  },
+  {
+   "thema": "Digitaler Leistungsnachweis: Papier bald weg?",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.carevor9.de/",
+   "datum": "2026-12-11",
+   "folgen": false
+  },
+  {
+   "thema": "Pflegegrad abgelehnt: Widerspruch rechtzeitig einlegen",
+   "reihe": "angehoerige",
+   "slug": "widerspruch",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegegrad-abgelehnt-widerspruch",
+   "datum": "2026-12-11",
+   "folgen": false
+  },
+  {
+   "thema": "Intertrigoprophylaxe: Hautfalten richtig schützen",
+   "reihe": "azubi",
+   "slug": "intertrigo",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-11",
    "folgen": false
   }
  ]
