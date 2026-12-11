@@ -1,52 +1,4 @@
 {
- "Warum du beim Verhandeln automatisch leiser wirst, wenn du unsicher bist": {
-  "title": "Warum du beim Verhandeln automatisch leiser wirst, wenn du unsicher bist",
-  "hook": "An der Lautstärke einer Verhandlung hörst du, wer gerade verliert.",
-  "tags": [
-   "verhandeln",
-   "stimme",
-   "körpersprache",
-   "psychologie",
-   "verhandlungstechnik",
-   "geldpsychologie",
-   "selbstbewusstsein",
-   "soziale signale",
-   "verkaufspsychologie",
-   "alltagspsychologie"
-  ]
- },
- "Dein Gehirn hält runde Preise für ehrlicher als krumme": {
-  "title": "Dein Gehirn hält runde Preise für ehrlicher als krumme",
-  "hook": "Ein Preis mit vielen Nachkommastellen wirkt auf dein Gehirn plötzlich glaubwürdiger.",
-  "tags": [
-   "preispsychologie",
-   "geldpsychologie",
-   "verhandeln",
-   "gehirn fakten",
-   "konsumverhalten",
-   "verkaufstricks",
-   "psychologie",
-   "preisgestaltung",
-   "alltagspsychologie",
-   "kaufverhalten"
-  ]
- },
- "Warum du beim Geld zählen automatisch langsamer sprichst": {
-  "title": "Warum du beim Geld zählen automatisch langsamer sprichst",
-  "hook": "Sobald Geld gezählt wird, wird im Raum automatisch leiser gesprochen.",
-  "tags": [
-   "geldpsychologie",
-   "aufmerksamkeit",
-   "gehirn fakten",
-   "alltagspsychologie",
-   "kassierer",
-   "wechselgeld",
-   "kognitive psychologie",
-   "körpersprache",
-   "soziales verhalten",
-   "konzentration"
-  ]
- },
  "Dein Gehirn traut einer festen Unterschrift mehr als einer zittrigen": {
   "title": "Dein Gehirn traut einer festen Unterschrift mehr als einer zittrigen",
   "hook": "Wie fest du unterschreibst, entscheidet, wie vertrauenswürdig dein Geschäft wirkt.",
@@ -6287,6 +6239,60 @@
    "kommunikation"
   ],
   "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum dein Blick beim Auspacken verrät, ob dir ein Geschenk gefällt": {
+  "title": "Warum dein Blick beim Auspacken verrät, ob dir ein Geschenk gefällt",
+  "hook": "Dein Mund lächelt, dein Blick entscheidet erst Sekunden später.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "mimik",
+   "geschenke auspacken",
+   "echte freude",
+   "gespielte freude",
+   "nonverbale kommunikation",
+   "gesichtsausdruck",
+   "alltagspsychologie",
+   "soziale signale"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Dein Gehirn merkt, wenn ein Kompliment zu lange auf sich warten lässt": {
+  "title": "Dein Gehirn merkt, wenn ein Kompliment zu lange auf sich warten lässt",
+  "hook": "Ein Kompliment nach zwei Sekunden Pause wirkt plötzlich falsch.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "komplimente",
+   "kommunikation",
+   "stimme",
+   "timing",
+   "nonverbale signale",
+   "soziale wahrnehmung",
+   "zwischenmenschlich",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum dein Kopf beim Lob automatisch leicht nickt": {
+  "title": "Warum dein Kopf beim Lob automatisch leicht nickt",
+  "hook": "Dein Kopf nickt, bevor du überhaupt zustimmst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nicken",
+   "zustimmung",
+   "nonverbale kommunikation",
+   "gestik",
+   "mimik",
+   "soziale signale",
+   "unbewusstes verhalten",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": true,
   "optik": "papierwelt"
  }
 }
