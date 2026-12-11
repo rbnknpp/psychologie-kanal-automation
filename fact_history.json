@@ -1,52 +1,4 @@
 {
- "Dein Gehirn traut einer festen Unterschrift mehr als einer zittrigen": {
-  "title": "Dein Gehirn traut einer festen Unterschrift mehr als einer zittrigen",
-  "hook": "Wie fest du unterschreibst, entscheidet, wie vertrauenswürdig dein Geschäft wirkt.",
-  "tags": [
-   "unterschrift",
-   "vertrauen",
-   "körpersprache",
-   "geldpsychologie",
-   "psychologie",
-   "vertrag",
-   "hauskauf",
-   "motorik",
-   "alltagspsychologie",
-   "entscheidungen"
-  ]
- },
- "Warum du beim Shoppen mit Freunden mehr Geld ausgibst": {
-  "title": "Warum du beim Shoppen mit Freunden mehr Geld ausgibst",
-  "hook": "Allein im Laden kaufst du anders ein als in Begleitung.",
-  "tags": [
-   "shopping psychologie",
-   "geldpsychologie",
-   "sozialpsychologie",
-   "konsumverhalten",
-   "soziale bestätigung",
-   "gruppenverhalten",
-   "kaufentscheidung",
-   "alltagspsychologie",
-   "einkaufen",
-   "psychologie"
-  ]
- },
- "Dein Gehirn schätzt Preise anders ein, wenn du lächelst": {
-  "title": "Dein Gehirn schätzt Preise anders ein, wenn du lächelst",
-  "hook": "Ein Lächeln während des Verhandelns verändert tatsächlich, wie der Preis empfunden wird.",
-  "tags": [
-   "lächeln",
-   "preiswahrnehmung",
-   "verhandeln",
-   "geldpsychologie",
-   "verkaufspsychologie",
-   "körpersprache",
-   "psychologie",
-   "affekt",
-   "alltagspsychologie",
-   "kaufverhalten"
-  ]
- },
  "Warum du beim Geldgeben die Handfläche unbewusst anders hältst": {
   "title": "Warum du beim Geldgeben die Handfläche unbewusst anders hältst",
   "hook": "Wie du Geld in die Hand legst, verrät mehr als dir bewusst ist.",
@@ -6291,6 +6243,56 @@
    "soziale signale",
    "unbewusstes verhalten",
    "alltagspsychologie"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum das Warten aufs Konzert schöner ist als das Konzert selbst": {
+  "title": "Warum das Warten aufs Konzert schöner ist als das Konzert selbst",
+  "hook": "Der Moment davor fühlt sich oft besser an als danach.",
+  "tags": [
+   "psychologie",
+   "vorfreude",
+   "dopamin",
+   "alltagspsychologie",
+   "gehirn",
+   "glücksgefühl",
+   "erwartung",
+   "motivation"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum deine Hand beim Zuhören öfter die eigene Wange berührt": {
+  "title": "Warum deine Hand beim Zuhören öfter die eigene Wange berührt",
+  "hook": "Deine Hand wandert zur Wange, wenn dich etwas wirklich bewegt.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nonverbale kommunikation",
+   "gestik",
+   "emotionen",
+   "selbstberuhigung",
+   "mimik",
+   "zuhören"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum deine Hand beim Abschied kurz in der Tasche verschwindet": {
+  "title": "Warum deine Hand beim Abschied kurz in der Tasche verschwindet",
+  "hook": "Deine Hand verschwindet in der Tasche, kurz bevor du 'Tschüss' sagst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "abschied",
+   "gestik",
+   "nonverbale kommunikation",
+   "hände",
+   "emotionen",
+   "alltagspsychologie",
+   "menschliches verhalten",
+   "gefühle verstecken"
   ],
   "abo_aufruf": true,
   "optik": "papierwelt"
