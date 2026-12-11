@@ -1063,7 +1063,12 @@
      "score": 9,
      "youtube": "uCBehzvDVpA",
      "publish_at": "2026-12-10T11:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 2197.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
     },
     {
      "start": 11407.6,
@@ -1074,7 +1079,12 @@
      "score": 9,
      "youtube": "qsdkjWlrv14",
      "publish_at": "2026-12-10T13:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 2272.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
     },
     {
      "start": 13828.0,
@@ -1085,7 +1095,12 @@
      "score": 8,
      "youtube": "5IlXTeNlZwY",
      "publish_at": "2026-12-10T14:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 2236.4,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
     },
     {
      "start": 3223.6,
@@ -1096,7 +1111,12 @@
      "score": 8,
      "youtube": "-a5Zr7LJlII",
      "publish_at": "2026-12-10T15:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 868.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
     },
     {
      "start": 7589.2,
@@ -1107,7 +1127,12 @@
      "score": 7,
      "youtube": "ll-vqgkxM7c",
      "publish_at": "2026-12-10T17:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1816.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
     },
     {
      "start": 6439.1,
@@ -1118,7 +1143,12 @@
      "score": 7,
      "youtube": "eFym4GiR_K4",
      "publish_at": "2026-12-10T19:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1680.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
     }
    ],
    "rejected": [
@@ -1177,6 +1207,166 @@
     [
      13828.0,
      13883.0
+    ]
+   ]
+  },
+  "2954681647": {
+   "streamer": "rewinside",
+   "title": "Ich kaufe meinen Mods ALLES zu WEIHNACHTEN | What Goes Around Comes Back Around |",
+   "clips": [
+    {
+     "start": 7661.4,
+     "end": 7704.9,
+     "hook": "Jemand trägt ein Baby-Kostüm – Rewinside tobt",
+     "caption": "Rewinside flippt bei diesem Anblick komplett aus 😂",
+     "date": "2026-12-11",
+     "score": 9,
+     "youtube": "1M5GUgNfMF8",
+     "publish_at": "2026-12-11T11:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 699.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
+    },
+    {
+     "start": 7759.4,
+     "end": 7799.2,
+     "hook": "Welches Meme taucht hier plötzlich auf?",
+     "caption": "Rewinside erkennt sofort dieses Meme 😄",
+     "date": "2026-12-11",
+     "score": 8,
+     "youtube": "adr6ErrBG1U",
+     "publish_at": "2026-12-11T13:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1069.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
+    },
+    {
+     "start": 11708.0,
+     "end": 11740.2,
+     "hook": "Das ist die höchste Form der Dominanz",
+     "caption": "Rewinside mit einem legendären Spruch 🔥",
+     "date": "2026-12-11",
+     "score": 8,
+     "youtube": "ThNceulF9ns",
+     "publish_at": "2026-12-11T14:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1006.6,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
+    },
+    {
+     "start": 5856.4,
+     "end": 5888.2,
+     "hook": "Satellit oder Black Box – was stimmt?",
+     "caption": "Rewinside entdeckt eine mysteriöse Black Box 👀",
+     "date": "2026-12-11",
+     "score": 7,
+     "youtube": "AqJjJT_xNIc",
+     "publish_at": "2026-12-11T15:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 994.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
+    },
+    {
+     "start": 9675.0,
+     "end": 9707.8,
+     "hook": "Jemand schiesst Tyrone die Kniescheibe weg",
+     "caption": "Verfolgungsjagd eskaliert komplett 🚗",
+     "date": "2026-12-11",
+     "score": 7,
+     "youtube": "15VGw8DdBqM",
+     "publish_at": "2026-12-11T17:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1018.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
+    },
+    {
+     "start": 9283.7,
+     "end": 9303.4,
+     "hook": "Wie stark müssen diese Gegner wirklich sein?",
+     "caption": "Rewinside kämpft sich durch den Hype 💪",
+     "date": "2026-12-11",
+     "score": 7,
+     "youtube": "D4Mbrt36XyI",
+     "publish_at": "2026-12-11T19:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1033.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "qhcBwspPgtk"
+    }
+   ],
+   "rejected": [
+    [
+     5836.0,
+     5891.0
+    ],
+    [
+     6122.0,
+     6177.0
+    ],
+    [
+     7654.0,
+     7709.0
+    ],
+    [
+     7750.0,
+     7805.0
+    ],
+    [
+     8044.0,
+     8099.0
+    ],
+    [
+     8264.0,
+     8319.0
+    ],
+    [
+     8488.0,
+     8543.0
+    ],
+    [
+     9256.0,
+     9311.0
+    ],
+    [
+     9492.0,
+     9547.0
+    ],
+    [
+     9674.0,
+     9729.0
+    ],
+    [
+     10364.0,
+     10419.0
+    ],
+    [
+     11024.0,
+     11079.0
+    ],
+    [
+     11702.0,
+     11757.0
+    ],
+    [
+     11892.0,
+     11947.0
     ]
    ]
   }
@@ -1501,6 +1691,47 @@
    "art": "short",
    "streamer": "rewinside",
    "at": "2026-12-10T19:00:00Z"
+  },
+  {
+   "id": "1M5GUgNfMF8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-11T11:00:00Z"
+  },
+  {
+   "id": "adr6ErrBG1U",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-11T13:00:00Z"
+  },
+  {
+   "id": "ThNceulF9ns",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-11T14:00:00Z"
+  },
+  {
+   "id": "AqJjJT_xNIc",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-11T15:00:00Z"
+  },
+  {
+   "id": "15VGw8DdBqM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-11T17:00:00Z"
+  },
+  {
+   "id": "D4Mbrt36XyI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-11T19:00:00Z"
+  },
+  {
+   "id": "qhcBwspPgtk",
+   "art": "lang",
+   "at": "2026-12-11T09:10:52.419462"
   }
  ]
 }
