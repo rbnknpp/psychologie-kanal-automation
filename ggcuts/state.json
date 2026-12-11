@@ -2953,10 +2953,26 @@
      "caption": "Stream history gets wild real fast 😂 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
      "layout": "cam",
      "date": "2026-12-11"
+    },
+    {
+     "start": 22598.6,
+     "end": 22628.2,
+     "hook": "Sniping GTA cars like a scam bag",
+     "caption": "ohnePixel confesses his GTA Online scam era 💰 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+     "layout": "cam",
+     "date": "2026-12-11"
+    },
+    {
+     "start": 23580.8,
+     "end": 23606.7,
+     "hook": "How did Nintendo lose this",
+     "caption": "ohnePixel jokes he's getting sued live 😂 twitch.tv/ohnepixel @ohnePixel #ohnepixel #twitchclips #gta6 #cs2",
+     "layout": "cam",
+     "date": "2026-12-11"
     }
    ],
    "campaign": "ohnepixel",
-   "scan_pos": 14700.0,
+   "scan_pos": 24670.0,
    "rejected": [
     [
      3206.0,
@@ -3013,6 +3029,66 @@
     [
      10790.0,
      10845.0
+    ],
+    [
+     18499.0,
+     18535.0
+    ],
+    [
+     16242.0,
+     16297.0
+    ],
+    [
+     16344.0,
+     16399.0
+    ],
+    [
+     17188.0,
+     17243.0
+    ],
+    [
+     17952.0,
+     18007.0
+    ],
+    [
+     18480.0,
+     18535.0
+    ],
+    [
+     20698.0,
+     20753.0
+    ],
+    [
+     20816.0,
+     20871.0
+    ],
+    [
+     22342.0,
+     22397.0
+    ],
+    [
+     22472.0,
+     22527.0
+    ],
+    [
+     22586.0,
+     22641.0
+    ],
+    [
+     22932.0,
+     22987.0
+    ],
+    [
+     23572.0,
+     23627.0
+    ],
+    [
+     23808.0,
+     23863.0
+    ],
+    [
+     24188.0,
+     24243.0
     ]
    ]
   }
