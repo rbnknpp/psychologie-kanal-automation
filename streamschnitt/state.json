@@ -1309,6 +1309,102 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "qhcBwspPgtk"
+    },
+    {
+     "start": 344.6,
+     "end": 371.0,
+     "hook": "Dieser Satz lässt Rewi einfach nicht los",
+     "caption": "Rewinside wiederholt sein neues Motto immer wieder 🔄",
+     "date": "2026-12-12",
+     "score": 9,
+     "youtube": "gE9flJoT_gY",
+     "publish_at": "2026-12-12T11:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 636.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "867qBwPTZPk"
+    },
+    {
+     "start": 6859.6,
+     "end": 6901.0,
+     "hook": "Schon wieder reißt ein Controller",
+     "caption": "Schon wieder ein Controller im Eimer 😩",
+     "date": "2026-12-12",
+     "score": 8,
+     "youtube": "ZuTct-6GPI0",
+     "publish_at": "2026-12-12T13:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 867.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "867qBwPTZPk"
+    },
+    {
+     "start": 10190.6,
+     "end": 10225.9,
+     "hook": "„Dieser Controller fickt meinen Arsch“",
+     "caption": "Rewinside flippt wegen dem Controller aus 😤",
+     "date": "2026-12-12",
+     "score": 8,
+     "youtube": "_cW0BHitLJI",
+     "publish_at": "2026-12-12T14:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1327.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "867qBwPTZPk"
+    },
+    {
+     "start": 10731.3,
+     "end": 10763.3,
+     "hook": "Dieses Auto ist reiner Nostalgie Wahn",
+     "caption": "Erinnert euch dieses Auto auch an San Andreas? 🚗",
+     "date": "2026-12-12",
+     "score": 7,
+     "youtube": "KkZtHyP0syU",
+     "publish_at": "2026-12-12T15:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1338.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "867qBwPTZPk"
+    },
+    {
+     "start": 9198.9,
+     "end": 9228.6,
+     "hook": "Wie lange hält dieser Controller noch?",
+     "caption": "Nächster Controller gibt den Geist auf 😵",
+     "date": "2026-12-12",
+     "score": 6,
+     "youtube": "uDR19MJy2WU",
+     "publish_at": "2026-12-12T17:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 973.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "867qBwPTZPk"
+    },
+    {
+     "start": 11286.6,
+     "end": 11310.8,
+     "hook": "Rewi fragt: Schaffe ich den Sprung?",
+     "caption": "Dieser Sprung lässt ihn komplett durchdrehen 😲",
+     "date": "2026-12-12",
+     "score": 6,
+     "youtube": "DxDAMPCCnv0",
+     "publish_at": "2026-12-12T19:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1212.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "867qBwPTZPk"
     }
    ],
    "rejected": [
@@ -1367,6 +1463,62 @@
     [
      11892.0,
      11947.0
+    ],
+    [
+     316.0,
+     371.0
+    ],
+    [
+     6854.0,
+     6909.0
+    ],
+    [
+     7400.0,
+     7455.0
+    ],
+    [
+     8102.0,
+     8157.0
+    ],
+    [
+     8356.0,
+     8411.0
+    ],
+    [
+     9182.0,
+     9237.0
+    ],
+    [
+     9990.0,
+     10045.0
+    ],
+    [
+     10186.0,
+     10241.0
+    ],
+    [
+     10464.0,
+     10519.0
+    ],
+    [
+     10620.0,
+     10675.0
+    ],
+    [
+     10718.0,
+     10773.0
+    ],
+    [
+     10856.0,
+     10911.0
+    ],
+    [
+     11256.0,
+     11311.0
+    ],
+    [
+     11350.0,
+     11405.0
     ]
    ]
   }
@@ -1732,6 +1884,47 @@
    "id": "qhcBwspPgtk",
    "art": "lang",
    "at": "2026-12-11T09:10:52.419462"
+  },
+  {
+   "id": "gE9flJoT_gY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-12T11:00:00Z"
+  },
+  {
+   "id": "ZuTct-6GPI0",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-12T13:00:00Z"
+  },
+  {
+   "id": "_cW0BHitLJI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-12T14:00:00Z"
+  },
+  {
+   "id": "KkZtHyP0syU",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-12T15:00:00Z"
+  },
+  {
+   "id": "uDR19MJy2WU",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-12T17:00:00Z"
+  },
+  {
+   "id": "DxDAMPCCnv0",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-12T19:00:00Z"
+  },
+  {
+   "id": "867qBwPTZPk",
+   "art": "lang",
+   "at": "2026-12-12T08:57:24.555119"
   }
  ]
 }
