@@ -1,42 +1,4 @@
 {
- "Dein Gehirn erkennt ein erzwungenes Lachen an der Tonlage": {
-  "title": "Dein Gehirn erkennt ein erzwungenes Lachen an der Tonlage",
-  "hook": "Ein gespieltes Lachen klingt anders, auch wenn du es nicht bewusst hörst.",
-  "tags": [
-   "psychologie",
-   "lachen",
-   "stimme",
-   "emotionen",
-   "körpersprache",
-   "gehirn fakten",
-   "sozialpsychologie"
-  ]
- },
- "Warum du beim Lügen öfter Füllwörter benutzt": {
-  "title": "Warum du beim Lügen öfter Füllwörter benutzt",
-  "hook": "Wer lügt, braucht mehr Zeit zum Denken, und das hört man.",
-  "tags": [
-   "psychologie",
-   "lügen erkennen",
-   "kommunikation",
-   "sprache",
-   "körpersprache",
-   "gehirn fakten"
-  ]
- },
- "Dein Gehirn hält Menschen für ehrlicher, wenn sie dir die offene Handfläche zeigen": {
-  "title": "Dein Gehirn hält Menschen für ehrlicher, wenn sie dir die offene Handfläche zeigen",
-  "hook": "Eine offene Handfläche wirkt automatisch vertrauenswürdiger auf dich.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "vertrauen",
-   "gestik",
-   "kommunikation",
-   "erster eindruck",
-   "gehirn fakten"
-  ]
- },
  "Kennst du das? Fremde wirken sympathischer, wenn sie dich beim Reden ansehen": {
   "title": "Kennst du das? Fremde wirken sympathischer, wenn sie dich beim Reden ansehen",
   "hook": "Jemand, der dich beim Zuhören ansieht, bleibt dir länger im Kopf.",
@@ -6301,6 +6263,60 @@
    "gestik",
    "beziehung",
    "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum du in der Weihnachtszeit viel lockerer Geld ausgibst": {
+  "title": "Warum du in der Weihnachtszeit viel lockerer Geld ausgibst",
+  "hook": "An Weihnachten rechnet dein Gehirn plötzlich anders.",
+  "tags": [
+   "weihnachten",
+   "konsumpsychologie",
+   "geld ausgeben",
+   "psychologie",
+   "dopamin",
+   "shopping",
+   "alltagspsychologie",
+   "gehirn",
+   "weihnachtsshopping",
+   "konsumverhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum deine Hand öfter zur Krawatte oder zum Kragen wandert": {
+  "title": "Warum deine Hand öfter zur Krawatte oder zum Kragen wandert",
+  "hook": "Deine Hand greift zum Kragen, bevor du nervös wirkst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nonverbale kommunikation",
+   "stress signale",
+   "gestik",
+   "hals",
+   "nervosität",
+   "lügen erkennen",
+   "mimik",
+   "verhalten"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum deine Stimme in einem leeren Raum automatisch leiser wird": {
+  "title": "Warum deine Stimme in einem leeren Raum automatisch leiser wird",
+  "hook": "In einem leeren Raum senkst du automatisch deine Stimme.",
+  "tags": [
+   "psychologie",
+   "körpersprache",
+   "stimme",
+   "alltagspsychologie",
+   "gehirn",
+   "nonverbal",
+   "akustik",
+   "wahrnehmung",
+   "verhalten",
+   "shorts"
   ],
   "abo_aufruf": false,
   "optik": "papierwelt"
