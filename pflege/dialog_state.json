@@ -43,7 +43,10 @@
   "hausnotruf": 1,
   "essen-anreichen": 1,
   "widerspruch": 1,
-  "intertrigo": 1
+  "intertrigo": 1,
+  "hygiene": 1,
+  "vorsorge": 1,
+  "ausbildung-ueberblick": 1
  },
  "themen": [
   {
@@ -480,6 +483,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-11",
    "folgen": false
+  },
+  {
+   "thema": "Hygiene & Schutzkleidung: Handschuhe ersetzen keine Desinfektion",
+   "reihe": "azubi",
+   "slug": "hygiene",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-12",
+   "folgen": true
+  },
+  {
+   "thema": "Vorsorgevollmacht und Patientenverfügung: Wer darf entscheiden?",
+   "reihe": "angehoerige",
+   "slug": "vorsorge",
+   "url": "https://pflege-mit-plan.com/ratgeber/vorsorgevollmacht-patientenverfuegung",
+   "datum": "2026-12-12",
+   "folgen": true
+  },
+  {
+   "thema": "Pflegefachkraft oder Assistenz: Welche Ausbildung passt?",
+   "reihe": "azubi",
+   "slug": "ausbildung-ueberblick",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-12",
+   "folgen": true
   }
  ]
 }
