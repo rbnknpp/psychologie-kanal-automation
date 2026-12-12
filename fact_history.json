@@ -1,50 +1,4 @@
 {
- "Warum du beim Geldgeben die Handfläche unbewusst anders hältst": {
-  "title": "Warum du beim Geldgeben die Handfläche unbewusst anders hältst",
-  "hook": "Wie du Geld in die Hand legst, verrät mehr als dir bewusst ist.",
-  "tags": [
-   "körpersprache",
-   "geldpsychologie",
-   "handgeste",
-   "nonverbale kommunikation",
-   "psychologie",
-   "geld übergeben",
-   "alltagspsychologie",
-   "verkaufspsychologie",
-   "soziales verhalten",
-   "mikroausdrücke"
-  ]
- },
- "Dein Gehirn erinnert sich an teure Fehler emotionaler als an günstige": {
-  "title": "Dein Gehirn erinnert sich an teure Fehler emotionaler als an günstige",
-  "hook": "Ein teurer Fehlkauf bleibt in deinem Gedächtnis völlig anders hängen als ein kleiner.",
-  "tags": [
-   "geldpsychologie",
-   "gehirn fakten",
-   "erinnerung",
-   "finanzverhalten",
-   "psychologie",
-   "fehlkauf",
-   "emotionen",
-   "entscheidungen",
-   "alltagspsychologie",
-   "verlustaversion"
-  ]
- },
- "Warum du beim Zuhören automatisch die Stimme des Anderen imitierst": {
-  "title": "Warum du beim Zuhören automatisch die Stimme des Anderen imitierst",
-  "hook": "Du klingst manchmal wie dein Gesprächspartner, ohne es zu merken.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "stimme",
-   "kommunikation",
-   "sozialpsychologie",
-   "gehirn fakten",
-   "alltagspsychologie",
-   "vertrauen"
-  ]
- },
  "Dein Gehirn erkennt ein erzwungenes Lachen an der Tonlage": {
   "title": "Dein Gehirn erkennt ein erzwungenes Lachen an der Tonlage",
   "hook": "Ein gespieltes Lachen klingt anders, auch wenn du es nicht bewusst hörst.",
@@ -6295,6 +6249,60 @@
    "gefühle verstecken"
   ],
   "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum sich jemand am Familientisch unter dem Tisch klein macht": {
+  "title": "Warum sich jemand am Familientisch unter dem Tisch klein macht",
+  "hook": "Unter dem Tisch zieht sich jemand gerade zurück.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "familientisch",
+   "nonverbale kommunikation",
+   "familie",
+   "unwohlsein",
+   "body language",
+   "gestik",
+   "mimik",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Blick verrät, wer am Tisch wirklich zuhört": {
+  "title": "Dein Blick verrät, wer am Tisch wirklich zuhört",
+  "hook": "Nicht jeder, der nickt, hört dir auch zu.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "blickkontakt",
+   "familientisch",
+   "zuhören",
+   "nonverbale kommunikation",
+   "mimik",
+   "gesprächspsychologie",
+   "augen",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Streiten öfter die Arme verschränkst als sonst": {
+  "title": "Warum du beim Streiten öfter die Arme verschränkst als sonst",
+  "hook": "Deine Arme bauen eine Mauer, bevor du es merkst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "streit",
+   "konflikt",
+   "arme verschränken",
+   "nonverbale kommunikation",
+   "schutzreflex",
+   "gestik",
+   "beziehung",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
   "optik": "papierwelt"
  }
 }
