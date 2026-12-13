@@ -46,7 +46,9 @@
   "intertrigo": 1,
   "hygiene": 1,
   "vorsorge": 1,
-  "ausbildung-ueberblick": 1
+  "ausbildung-ueberblick": 1,
+  "treppenlift": 1,
+  "pneumonie": 1
  },
  "themen": [
   {
@@ -506,6 +508,30 @@
    "slug": "ausbildung-ueberblick",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-12",
+   "folgen": true
+  },
+  {
+   "thema": "Pflege-Report 2026: Angehörige fühlen sich alleingelassen",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://link.springer.com/chapter/10.1007/978-3-662-74286-0_9",
+   "datum": "2026-12-13",
+   "folgen": true
+  },
+  {
+   "thema": "Treppenlift: Zuschuss beantragen, bevor Sie bestellen",
+   "reihe": "angehoerige",
+   "slug": "treppenlift",
+   "url": "https://pflege-mit-plan.com/treppenlift-zuschuss",
+   "datum": "2026-12-13",
+   "folgen": true
+  },
+  {
+   "thema": "Pneumonieprophylaxe: Das musst du für die Prüfung wissen",
+   "reihe": "azubi",
+   "slug": "pneumonie",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-13",
    "folgen": true
   }
  ]
