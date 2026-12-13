@@ -1405,6 +1405,102 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "867qBwPTZPk"
+    },
+    {
+     "start": 4124.0,
+     "end": 4144.5,
+     "hook": "Rewi gegen Mod – wessen Video ist das?",
+     "caption": "Haben seine Mods wirklich Selfpromo gemacht? 😂",
+     "date": "2026-12-13",
+     "score": 9,
+     "youtube": "Wkskect4bAQ",
+     "publish_at": "2026-12-13T11:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1639.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "o4NidYdhUDI"
+    },
+    {
+     "start": 10294.0,
+     "end": 10318.4,
+     "hook": "Niemand im Roleplay kennt diese Person",
+     "caption": "Totale Verwirrung im Roleplay 😂",
+     "date": "2026-12-13",
+     "score": 8,
+     "youtube": "L9G1wQl0peY",
+     "publish_at": "2026-12-13T13:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 866.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "o4NidYdhUDI"
+    },
+    {
+     "start": 6537.3,
+     "end": 6569.0,
+     "hook": "Warum hebt das Ding einfach nicht ab?",
+     "caption": "Geduld war heute nicht so sein Ding 😤",
+     "date": "2026-12-13",
+     "score": 7,
+     "youtube": "_BkNRgs28MM",
+     "publish_at": "2026-12-13T14:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1087.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "o4NidYdhUDI"
+    },
+    {
+     "start": 8196.1,
+     "end": 8222.1,
+     "hook": "Rewi findet das Loch am Controller nicht",
+     "caption": "Diese Frage stellt sich wirklich jeder 😂",
+     "date": "2026-12-13",
+     "score": 6,
+     "youtube": "DOlcUxm0O8U",
+     "publish_at": "2026-12-13T15:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1889.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "o4NidYdhUDI"
+    },
+    {
+     "start": 10926.3,
+     "end": 10963.0,
+     "hook": "Was ist das für ein Müll",
+     "caption": "Rewinside komplett genervt vom Game 😤",
+     "date": "2026-12-13",
+     "score": 6,
+     "youtube": "RjGtNcCaq80",
+     "publish_at": "2026-12-13T17:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1261.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "o4NidYdhUDI"
+    },
+    {
+     "start": 6692.1,
+     "end": 6735.1,
+     "hook": "Rewi gegen den Helikopter – wer gewinnt",
+     "caption": "Seine Flugkünste lassen echt zu wünschen übrig 😂",
+     "date": "2026-12-13",
+     "score": 6,
+     "youtube": "ADk6E7jJi7k",
+     "publish_at": "2026-12-13T19:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 890.4,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "o4NidYdhUDI"
     }
    ],
    "rejected": [
@@ -1519,6 +1615,62 @@
     [
      11350.0,
      11405.0
+    ],
+    [
+     4090.0,
+     4145.0
+    ],
+    [
+     5572.0,
+     5627.0
+    ],
+    [
+     5944.0,
+     5999.0
+    ],
+    [
+     6516.0,
+     6571.0
+    ],
+    [
+     6690.0,
+     6745.0
+    ],
+    [
+     7024.0,
+     7079.0
+    ],
+    [
+     7132.0,
+     7187.0
+    ],
+    [
+     8182.0,
+     8237.0
+    ],
+    [
+     9598.0,
+     9653.0
+    ],
+    [
+     9768.0,
+     9823.0
+    ],
+    [
+     10286.0,
+     10341.0
+    ],
+    [
+     10926.0,
+     10981.0
+    ],
+    [
+     11490.0,
+     11545.0
+    ],
+    [
+     11812.0,
+     11867.0
     ]
    ]
   }
@@ -1925,6 +2077,47 @@
    "id": "867qBwPTZPk",
    "art": "lang",
    "at": "2026-12-12T08:57:24.555119"
+  },
+  {
+   "id": "Wkskect4bAQ",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-13T11:00:00Z"
+  },
+  {
+   "id": "L9G1wQl0peY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-13T13:00:00Z"
+  },
+  {
+   "id": "_BkNRgs28MM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-13T14:00:00Z"
+  },
+  {
+   "id": "DOlcUxm0O8U",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-13T15:00:00Z"
+  },
+  {
+   "id": "RjGtNcCaq80",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-13T17:00:00Z"
+  },
+  {
+   "id": "ADk6E7jJi7k",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-13T19:00:00Z"
+  },
+  {
+   "id": "o4NidYdhUDI",
+   "art": "lang",
+   "at": "2026-12-13T09:02:24.897139"
   }
  ]
 }
