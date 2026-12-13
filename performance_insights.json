@@ -1,42 +1,7 @@
 {
-  "generated_at": "2026-12-12T05:17:51.976983",
+  "generated_at": "2026-12-13T00:35:39.138137",
   "lookback_days": 10,
   "top": [
-    {
-      "video_id": "jSUQ7lU-AXM",
-      "title": "Warum du beim Zweifeln an einem Plan mit dem Fuß wippst",
-      "views": 661,
-      "retention": 60.4,
-      "engaged_pct": 49.8
-    },
-    {
-      "video_id": "cQt_7Hat7Is",
-      "title": "Warum deine Fingerspitzen sich beim Nachdenken berühren",
-      "views": 479,
-      "retention": 36.4,
-      "engaged_pct": 43.2
-    },
-    {
-      "video_id": "CfvQcCua3U0",
-      "title": "Dein Gehirn merkt, wenn ein Nicken nicht zum Gesagten passt",
-      "views": 475,
-      "retention": 73.2,
-      "engaged_pct": 26.3
-    },
-    {
-      "video_id": "ujUkqsyU5xo",
-      "title": "Warum deine Augenbrauen beim Erkennen eines Fehlers kurz nach oben schnellen",
-      "views": 471,
-      "retention": 29.1,
-      "engaged_pct": 40.8
-    },
-    {
-      "video_id": "8WLhYBaQVC0",
-      "title": "Warum dein Blinzeln schneller wird, wenn ein Gespräch dich stresst",
-      "views": 294,
-      "retention": 23.7,
-      "engaged_pct": 31.3
-    },
     {
       "video_id": "iG7PuaApUTM",
       "title": "3 Grad Kinn höher – so wirkst du sofort überheblich",
@@ -47,9 +12,9 @@
     {
       "video_id": "DVVGW5KW32w",
       "title": "Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst",
-      "views": 247,
+      "views": 248,
       "retention": 37.9,
-      "engaged_pct": 58.7
+      "engaged_pct": 58.9
     },
     {
       "video_id": "cvmg7KsI3Fk",
@@ -57,21 +22,56 @@
       "views": 238,
       "retention": 55.6,
       "engaged_pct": 53.8
+    },
+    {
+      "video_id": "u52bsCcYILE",
+      "title": "Warum deine Hand beim Zuhören am Kinn hängen bleibt",
+      "views": 205,
+      "retention": 60.0,
+      "engaged_pct": 42.9
+    },
+    {
+      "video_id": "Ky6KA7Nhpn0",
+      "title": "Dein Gehirn erkennt ein geliehenes Lächeln an den Augen",
+      "views": 200,
+      "retention": 51.4,
+      "engaged_pct": 40.0
+    },
+    {
+      "video_id": "XFtFgZeM7hs",
+      "title": "Warum deine Handgelenke beim Reden mehr verraten als deine Hände",
+      "views": 185,
+      "retention": 58.5,
+      "engaged_pct": 49.2
+    },
+    {
+      "video_id": "pirK75W3b6o",
+      "title": "Warum dir ein trauriges Lied trotzdem gute Laune macht",
+      "views": 181,
+      "retention": 298.5,
+      "engaged_pct": 36.5
+    },
+    {
+      "video_id": "CgYk3CA2Hd8",
+      "title": "Dein Gehirn braucht nur eine Pause, um Spannung in der Stimme zu hören",
+      "views": 164,
+      "retention": 49.7,
+      "engaged_pct": 37.8
     }
   ],
   "flop": [
     {
-      "video_id": "J0OrO6hj70c",
-      "title": "Warum du beim Zuhören öfter die Augen kurz schließt, wenn du zustimmst",
-      "views": 16,
-      "retention": 20.8,
-      "engaged_pct": 75.0
+      "video_id": "MSGslR6T9rY",
+      "title": "Warum deine Pupillen bei echter Begeisterung größer werden",
+      "views": 15,
+      "retention": 75.4,
+      "engaged_pct": 53.3
     },
     {
-      "video_id": "eDejZl_JUok",
-      "title": "Warum du beim Essen mit anderen automatisch langsamer kaust",
-      "views": 20,
-      "retention": 12.6,
+      "video_id": "J0OrO6hj70c",
+      "title": "Warum du beim Zuhören öfter die Augen kurz schließt, wenn du zustimmst",
+      "views": 15,
+      "retention": 20.8,
       "engaged_pct": 80.0
     },
     {
@@ -96,5 +96,5 @@
       "engaged_pct": 18.2
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum du beim Zweifeln an einem Plan mit dem Fuß wippst\" (661 Views, 60.4% Bindung, 49.8% nicht weitergewischt) | Hook: \"Dein Fuß wippt, bevor dein Mund 'Ja klar' sagt.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, fuß\n- \"Warum deine Fingerspitzen sich beim Nachdenken berühren\" (479 Views, 36.4% Bindung, 43.2% nicht weitergewischt) | Hook: \"Deine Fingerspitzen berühren sich, wenn du dir sicher bist.\" | Themen: körpersprache, psychologie, gestik, steepling\n- \"Dein Gehirn merkt, wenn ein Nicken nicht zum Gesagten passt\" (475 Views, 73.2% Bindung, 26.3% nicht weitergewischt) | Hook: \"Ein Nicken zur falschen Zeit wirkt sofort unglaubwürdig.\" | Themen: körpersprache, psychologie, nicken, kopfbewegung\n- \"Warum deine Augenbrauen beim Erkennen eines Fehlers kurz nach oben schnellen\" (471 Views, 29.1% Bindung, 40.8% nicht weitergewischt) | Hook: \"Für 0,2 Sekunden hebt sich deine Braue, bevor du reagierst.\" | Themen: körpersprache, psychologie, mimik, augenbrauen\n- \"Warum dein Blinzeln schneller wird, wenn ein Gespräch dich stresst\" (294 Views, 23.7% Bindung, 31.3% nicht weitergewischt)\n- \"3 Grad Kinn höher – so wirkst du sofort überheblich\" (270 Views, 94.8% Bindung, 48.1% nicht weitergewischt) | Hook: \"Drei Grad mehr Kinnwinkel – und du wirkst arrogant.\" | Themen: körpersprache, psychologie, kinn, dominanz\n- \"Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst\" (247 Views, 37.9% Bindung, 58.7% nicht weitergewischt) | Hook: \"Ein Kratzen am Hals verrät oft mehr als Worte.\" | Themen: körpersprache, psychologie, lügen erkennen, stress\n- \"In 4 Sekunden entscheidet dein Gehirn, ob ein Raum dir gehört\" (238 Views, 55.6% Bindung, 53.8% nicht weitergewischt) | Hook: \"4 Sekunden reichen, um einen Raum zu bewerten.\" | Themen: psychologie, körpersprache, raumwahrnehmung, territoriales verhalten\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum du beim Zuhören öfter die Augen kurz schließt, wenn du zustimmst\" (16 Views, 20.8% Bindung, 75.0% nicht weitergewischt) | Hook: \"Kurzes Augenschließen heißt oft: Ich stimme zu.\" | Themen: körpersprache, psychologie, mimik, augenkontakt\n- \"Warum du beim Essen mit anderen automatisch langsamer kaust\" (20 Views, 12.6% Bindung, 80.0% nicht weitergewischt)\n- \"Was deine Füße verraten, wenn du dir bei einer Entscheidung nicht sicher bist\" (21 Views, 20.4% Bindung, 90.5% nicht weitergewischt)\n- \"Warum deine Augenbrauen beim Lügen kurz verschwinden\" (22 Views, 88.2% Bindung, 59.1% nicht weitergewischt) | Hook: \"Beim Lügen entspannt sich oft genau ein Muskel zu früh.\" | Themen: körpersprache, psychologie, mimik, lügen erkennen\n- \"Warum dir ein Ohrwurm nicht aus dem Kopf geht\" (22 Views, 57.8% Bindung, 18.2% nicht weitergewischt) | Hook: \"Dein Gehirn spielt dieses Lied ab, weil es nie fertig wurde.\" | Themen: ohrwurm, psychologie, gehirn, musik"
+  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"3 Grad Kinn höher – so wirkst du sofort überheblich\" (270 Views, 94.8% Bindung, 48.1% nicht weitergewischt) | Hook: \"Drei Grad mehr Kinnwinkel – und du wirkst arrogant.\" | Themen: körpersprache, psychologie, kinn, dominanz\n- \"Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst\" (248 Views, 37.9% Bindung, 58.9% nicht weitergewischt) | Hook: \"Ein Kratzen am Hals verrät oft mehr als Worte.\" | Themen: körpersprache, psychologie, lügen erkennen, stress\n- \"In 4 Sekunden entscheidet dein Gehirn, ob ein Raum dir gehört\" (238 Views, 55.6% Bindung, 53.8% nicht weitergewischt) | Hook: \"4 Sekunden reichen, um einen Raum zu bewerten.\" | Themen: psychologie, körpersprache, raumwahrnehmung, territoriales verhalten\n- \"Warum deine Hand beim Zuhören am Kinn hängen bleibt\" (205 Views, 60.0% Bindung, 42.9% nicht weitergewischt) | Hook: \"Deine Hand wandert zum Kinn, wenn du wirklich abwägst.\" | Themen: körpersprache, psychologie, gestik, nonverbale kommunikation\n- \"Dein Gehirn erkennt ein geliehenes Lächeln an den Augen\" (200 Views, 51.4% Bindung, 40.0% nicht weitergewischt) | Hook: \"Ein echtes Lächeln lügt nie in den Augenwinkeln.\" | Themen: körpersprache, psychologie, mimik, lächeln\n- \"Warum deine Handgelenke beim Reden mehr verraten als deine Hände\" (185 Views, 58.5% Bindung, 49.2% nicht weitergewischt) | Hook: \"Dein Handgelenk zeigt Entspannung, bevor du es merkst.\" | Themen: körpersprache, psychologie, handgelenk, nonverbale kommunikation\n- \"Warum dir ein trauriges Lied trotzdem gute Laune macht\" (181 Views, 298.5% Bindung, 36.5% nicht weitergewischt) | Hook: \"Ein trauriges Lied kann dich glücklich machen.\" | Themen: psychologie, musik, moll, emotionen\n- \"Dein Gehirn braucht nur eine Pause, um Spannung in der Stimme zu hören\" (164 Views, 49.7% Bindung, 37.8% nicht weitergewischt) | Hook: \"Eine winzige Pause verrät, ob jemand nervös ist.\" | Themen: psychologie, stimme, sprechpause, nonverbale kommunikation\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum deine Pupillen bei echter Begeisterung größer werden\" (15 Views, 75.4% Bindung, 53.3% nicht weitergewischt) | Hook: \"Deine Pupillen weiten sich, bevor du 'wow' sagst.\" | Themen: psychologie, körpersprache, pupillen, augen\n- \"Warum du beim Zuhören öfter die Augen kurz schließt, wenn du zustimmst\" (15 Views, 20.8% Bindung, 80.0% nicht weitergewischt) | Hook: \"Kurzes Augenschließen heißt oft: Ich stimme zu.\" | Themen: körpersprache, psychologie, mimik, augenkontakt\n- \"Was deine Füße verraten, wenn du dir bei einer Entscheidung nicht sicher bist\" (21 Views, 20.4% Bindung, 90.5% nicht weitergewischt)\n- \"Warum deine Augenbrauen beim Lügen kurz verschwinden\" (22 Views, 88.2% Bindung, 59.1% nicht weitergewischt) | Hook: \"Beim Lügen entspannt sich oft genau ein Muskel zu früh.\" | Themen: körpersprache, psychologie, mimik, lügen erkennen\n- \"Warum dir ein Ohrwurm nicht aus dem Kopf geht\" (22 Views, 57.8% Bindung, 18.2% nicht weitergewischt) | Hook: \"Dein Gehirn spielt dieses Lied ab, weil es nie fertig wurde.\" | Themen: ohrwurm, psychologie, gehirn, musik"
 }

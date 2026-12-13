@@ -1,40 +1,4 @@
 {
- "Kennst du das? Fremde wirken sympathischer, wenn sie dich beim Reden ansehen": {
-  "title": "Kennst du das? Fremde wirken sympathischer, wenn sie dich beim Reden ansehen",
-  "hook": "Jemand, der dich beim Zuhören ansieht, bleibt dir länger im Kopf.",
-  "tags": [
-   "psychologie",
-   "blickkontakt",
-   "körpersprache",
-   "kommunikation",
-   "sozialpsychologie",
-   "erster eindruck"
-  ]
- },
- "Warum dir eine fremde Stimme am Telefon vertrauter vorkommt als erwartet": {
-  "title": "Warum dir eine fremde Stimme am Telefon vertrauter vorkommt als erwartet",
-  "hook": "Am Telefon bildest du dir in Sekunden ein komplettes Bild von jemandem.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "telefon",
-   "erster eindruck",
-   "sozialpsychologie",
-   "gehirn fakten"
-  ]
- },
- "Dein Gehirn bewertet Menschen in Gruppen anders als allein": {
-  "title": "Dein Gehirn bewertet Menschen in Gruppen anders als allein",
-  "hook": "Derselbe Mensch wirkt in einer Gruppe oft anders als allein.",
-  "tags": [
-   "psychologie",
-   "sozialpsychologie",
-   "gruppenverhalten",
-   "erster eindruck",
-   "wahrnehmung",
-   "gehirn fakten"
-  ]
- },
  "3 Sekunden Verzögerung verraten, ob eine Entschuldigung echt gemeint ist": {
   "title": "3 Sekunden Verzögerung verraten, ob eine Entschuldigung echt gemeint ist",
   "hook": "Eine Entschuldigung zu schnell gesagt, wirkt seltsam unecht auf dich.",
@@ -6319,6 +6283,60 @@
    "shorts"
   ],
   "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Wie ein fester Stand Streit sofort leiser macht": {
+  "title": "Wie ein fester Stand Streit sofort leiser macht",
+  "hook": "Dein Stand entscheidet, ob ein Streit eskaliert.",
+  "tags": [
+   "körpersprache",
+   "streit schlichten",
+   "psychologie",
+   "kommunikation",
+   "stimme senken",
+   "konfliktgespräch",
+   "nonverbale kommunikation",
+   "beziehungstipps",
+   "ruhig bleiben",
+   "deeskalation"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Zuhören öfter an deinem Ring drehst": {
+  "title": "Warum du beim Zuhören öfter an deinem Ring drehst",
+  "hook": "Deine Finger drehen den Ring, wenn dich etwas innerlich beschäftigt.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nonverbale kommunikation",
+   "gestik",
+   "stress",
+   "selbstberuhigung",
+   "alltagspsychologie",
+   "mimik",
+   "gewohnheiten",
+   "nervosität"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Lachen wird echter, wenn du zuerst lächelst": {
+  "title": "Dein Lachen wird echter, wenn du zuerst lächelst",
+  "hook": "Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.",
+  "tags": [
+   "lächeln",
+   "psychologie",
+   "körpersprache",
+   "spiegelneuronen",
+   "mimik",
+   "soziales verhalten",
+   "alltagspsychologie",
+   "sympathie",
+   "kommunikation",
+   "emotionen"
+  ],
+  "abo_aufruf": true,
   "optik": "papierwelt"
  }
 }
