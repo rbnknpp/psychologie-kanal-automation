@@ -80,7 +80,7 @@ def fit(d, text, maxw, start, stop, max_lines):
     while True:
         f = font(size)
         lines = wrap(d, text, f, maxw)
-        longest = max((tw(d, w, f) for w in text.split()), default=0) + 40
+        longest = max((tw(d, w, f) for w in text.split()), default=0) + 64
         if (len(lines) <= max_lines and longest <= maxw) or size <= stop:
             return f, lines[:max_lines + 1], size
         size -= 4
@@ -117,12 +117,13 @@ def draw_headline(d, lines, f, x, y, fill, mark=None, mark_fill=APRIKOSE, mark_i
         cx = (W - lw) / 2 if center else x
         if mark and mark in ln:
             pre = ln[:ln.index(mark)]
-            mx = cx + tw(d, pre, f)
+            post = ln[ln.index(mark) + len(mark):]
+            mx = cx + tw(d, pre, f) + (12 if pre else 0)
             mw = tw(d, mark, f)
             d.rounded_rectangle((mx - 14, y + size * 0.08, mx + mw + 14, y + size * 1.12), 14, fill=mark_fill)
             d.text((cx, y), pre, font=f, fill=fill)
             d.text((mx, y), mark, font=f, fill=mark_ink)
-            d.text((mx + mw, y), ln[ln.index(mark) + len(mark):], font=f, fill=fill)
+            d.text((mx + mw + (12 if post.startswith(" ") else 0), y), post, font=f, fill=fill)
         else:
             d.text((cx, y), ln, font=f, fill=fill)
         y += int(size * lh)
@@ -200,7 +201,7 @@ def lay_vollbild(data, img, ser):
     fr.alpha_composite(dark)
     d = ImageDraw.Draw(fr)
     pill(d, label, 80, 290, col)
-    f, lines, _ = fit(d, headline(data), W - 200, 112, 80, 3)
+    f, lines, _ = fit(d, headline(data), W - 200, 112, 60, 3)
     y = 1600 - int(f.size * 1.12) * len(lines)
     draw_headline(d, lines, f, 80, y, WEISS, mark=merkwort(lines), mark_fill=col if ser != "news" else APRIKOSE)
     marke(fr, 80, 1700, col=WALD, ink=WEISS, bg=WEISS)
@@ -217,7 +218,7 @@ def lay_split(data, img, ser):
         fr.paste(photo, (0, 0), m)
     d = ImageDraw.Draw(fr)
     pill(d, label, 80, 1060, WEISS, fg=col)
-    f, lines, _ = fit(d, headline(data), W - 200, 104, 76, 3)
+    f, lines, _ = fit(d, headline(data), W - 200, 104, 60, 3)
     draw_headline(d, lines, f, 80, 1170, WEISS, mark=merkwort(lines), mark_fill=TINTE if ser != "geld" else WALD_D)
     marke(fr, 80, 1610, col=col, ink=WEISS, bg=WEISS)
     return fr
@@ -256,7 +257,7 @@ def lay_lernkarte(data, img, ser):
     d.rounded_rectangle(card, 44, fill=WEISS)
     d.rounded_rectangle((card[0], card[1], card[2], card[1] + 26), 12, fill=col)
     pill(d, label, 120, 300, col)
-    f, lines, _ = fit(d, headline(data), W - 280, 118, 76, 3)
+    f, lines, _ = fit(d, headline(data), W - 250, 118, 64, 4)
     y = draw_headline(d, lines, f, 130, 440, TINTE, mark=merkwort(lines), mark_fill=col)
     unter = (data.get("unter") or "").strip()
     if unter:
