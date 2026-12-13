@@ -1,40 +1,4 @@
 {
- "3 Sekunden Verzögerung verraten, ob eine Entschuldigung echt gemeint ist": {
-  "title": "3 Sekunden Verzögerung verraten, ob eine Entschuldigung echt gemeint ist",
-  "hook": "Eine Entschuldigung zu schnell gesagt, wirkt seltsam unecht auf dich.",
-  "tags": [
-   "psychologie",
-   "kommunikation",
-   "konflikt",
-   "emotionen",
-   "körpersprache",
-   "beziehungen"
-  ]
- },
- "Warum du bei neuen Bekanntschaften schneller lächelst als sonst": {
-  "title": "Warum du bei neuen Bekanntschaften schneller lächelst als sonst",
-  "hook": "Bei fremden Menschen lächelst du öfter, auch wenn dir nicht danach ist.",
-  "tags": [
-   "psychologie",
-   "lächeln",
-   "körpersprache",
-   "sozialpsychologie",
-   "erster eindruck",
-   "emotionen"
-  ]
- },
- "Dein Gehirn braucht weniger als eine Sekunde, um Dominanz in einer Stimme zu hören": {
-  "title": "Dein Gehirn braucht weniger als eine Sekunde, um Dominanz in einer Stimme zu hören",
-  "hook": "Noch bevor du den Satz verstehst, spürst du, wer das Sagen hat.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "dominanz",
-   "körpersprache",
-   "sozialpsychologie",
-   "gehirn fakten"
-  ]
- },
  "Die ersten 100 Millisekunden entscheiden über dein Urteil": {
   "title": "Die ersten 100 Millisekunden entscheiden über dein Urteil",
   "hook": "Bevor du bewusst nachdenkst, hat dein Gehirn schon geurteilt.",
@@ -6335,6 +6299,60 @@
    "sympathie",
    "kommunikation",
    "emotionen"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum ein altes Weihnachtslied dich sofort zurückversetzt": {
+  "title": "Warum ein altes Weihnachtslied dich sofort zurückversetzt",
+  "hook": "Ein Lied reicht, und du bist wieder zehn Jahre alt.",
+  "tags": [
+   "weihnachtslieder",
+   "erinnerung",
+   "psychologie",
+   "musik und gedächtnis",
+   "nostalgie",
+   "hippocampus",
+   "weihnachten",
+   "gehirn",
+   "kindheitserinnerung",
+   "musikpsychologie"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Wenn du beim Zuhören am Ohrläppchen ziehst": {
+  "title": "Wenn du beim Zuhören am Ohrläppchen ziehst",
+  "hook": "Du ziehst am Ohrläppchen, wenn dich etwas wirklich stört.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "ohrläppchen",
+   "gestik",
+   "übersprungshandlung",
+   "nonverbale kommunikation",
+   "zuhören",
+   "innerer widerstand",
+   "alltagspsychologie",
+   "mimik"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum ein Spitzname Nähe schafft, die ein Name nicht schafft": {
+  "title": "Warum ein Spitzname Nähe schafft, die ein Name nicht schafft",
+  "hook": "Ein Spitzname sagt oft mehr als ein ganzer Satz.",
+  "tags": [
+   "spitzname",
+   "beziehungspsychologie",
+   "psychologie",
+   "zugehörigkeit",
+   "freundschaft",
+   "kommunikation",
+   "alltagspsychologie",
+   "nähe",
+   "soziale bindung",
+   "gruppenbindung"
   ],
   "abo_aufruf": true,
   "optik": "papierwelt"
