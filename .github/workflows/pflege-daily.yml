@@ -126,6 +126,12 @@ jobs:
         run: |
           if [ "${{ inputs.test }}" = "true" ]; then python -m pflege.tiktok_news --test
           else python -m pflege.tiktok_news --count "$NEWS_N"; fi
+      # Robin 13.12.2026: tägliche Instagram-Story 19:00 (Di + Sa Azubi-Quiz: Frage 19:00, Antwort 19:15).
+      # Geht nur raus, wenn hq_settings.pflege_story_auto = 'an' – sonst landet sie als 'pausiert' im HQ.
+      - name: Instagram-Story (Pflege mit Plan)
+        if: ${{ inputs.test != true && inputs.only == '' && inputs.tiktok_only == '' && inputs.news == '' && inputs.dialog == '' }}
+        continue-on-error: true
+        run: python -m pflege.story_daily
       # Robin 25.11.2026: ersetzt die News-TikToks. Täglich 1 News + 1 Info (Angehörige) + 1 Lernvideo (Azubis), TikTok + YouTube-Shorts
       - name: Pflege-Dialog (Hilde, Anja, Jana, Leon, Herr Becker)
         if: ${{ inputs.dialog != '' || (inputs.test != true && inputs.only == '' && inputs.tiktok_only == '' && inputs.news == '') }}
