@@ -530,38 +530,18 @@ def cover_shot(data, lines=None):
 
 
 def cover(data, lines=None):
-    label, col = cover_kategorie(data)
-    im = shot(cover_shot(data, lines))
-    # Bildteil oben (y 0-1090): Gesicht etwas unterhalb der Mitte des sichtbaren Raster-Ausschnitts
-    s = W / im.width
-    ph = int(im.height * s)
-    pic = im.resize((W, ph), Image.LANCZOS)
-    top = max(0, min(ph - 1090, int(ph * 0.16)))
-    fr = Image.new("RGBA", (W, H), SAND + (255,))
-    fr.paste(pic.crop((0, top, W, top + 1090)), (0, 0))
-    d = ImageDraw.Draw(fr)
-    d.rectangle((0, 1090, W, 1106), fill=col)
-    d.text((80, 1150), label, font=font(38, "ExtraBold"), fill=col)
-    hook = (data.get("titel") or data.get("thema") or "").strip()
-    size = 116
-    while True:
-        f = font(size, "ExtraBold")
-        lines_h = wrap(d, hook, f, W - 160)
-        if len(lines_h) <= 2 or size <= 86:
-            break
-        size -= 6
-    y = 1212
-    for ln in lines_h[:3]:
-        d.text((80, y), ln, font=f, fill=INK)
-        y += int(size * 1.1)
-    unter = (data.get("unter") or "").strip()
-    if unter and y < 1560:
-        fu = font(44, "SemiBold")
-        for ln in wrap(d, unter, fu, W - 160)[:2]:
-            d.text((80, y + 14), ln, font=fu, fill=MUTED)
-            y += 56
-    d.text((80, 1610), "PFLEGE MIT PLAN", font=font(34, "ExtraBold"), fill=GREEN_D)
-    return fr
+    """Seit 13.12.2026: Marken-Cover mit vier wechselnden Layouts (pflege/cover_brand.py).
+    Bild: eine Einstellung, die im Reel vorkommt – von Reel zu Reel eine andere."""
+    from pflege.cover_brand import brand_cover
+    n = int(data.get("_cover_n") or 0)
+    used = []
+    for ln in lines or []:
+        k = ln.get("_shot")
+        if k and k not in used and (ASSETS / f"{k}.jpg").exists():
+            used.append(k)
+    key = used[n % len(used)] if used else cover_shot(data, lines)
+    img = Image.open(ASSETS / f"{key}.jpg").convert("RGB")
+    return brand_cover(data, img, n)
 
 
 def end_card(fr, k, folgen=False):
@@ -784,7 +764,9 @@ def news_facts(client, avoid):
     from pflege.tiktok_news import NEWS_MODEL, SYSTEM as NEWS_SYSTEM
     today = dt.datetime.now(TZ).strftime("%d.%m.%Y")
     research = (f"Heute ist der {today}. Suche EINE aktuelle, belegte Pflege-Nachricht aus Deutschland (letzte 30 Tage), die pflegende Angehörige "
-                "oder Pflegekräfte direkt betrifft: neue Regeln, Pflegegeld/Leistungen, Gerichtsurteile, Abrechnungsbetrug, Personalmangel, Studien. "
+                "oder Pflegekräfte direkt betrifft UND bei der die Zuschauer konkret etwas tun können: Frist, Geld/Zuschuss, Antrag, neue Regel ab Datum, "
+                "Gerichtsurteil mit Folge für Betroffene. KEINE reinen Politik-, Gesetzentwurf-, Verbands- oder Studien-News ohne Handlung "
+                "(Instagram 13.12.2026: solche Reels ~550 Aufrufe, Frist-News 5.000). Gibt es keine passende Nachricht, antworte nur: KEINE. "
                 f"Diese Themen gab es schon (nicht wiederholen): {avoid or 'keine'}.\n"
                 "Gib ein kurzes Faktenblatt aus. Erste Zeile genau so: QUELLE: <Name> | <URL>. Dann Thema, Zielgruppe (Angehörige oder Pflegekräfte) "
                 "und 6-12 belegte Fakten mit Zahlen. Noch kein Skript.")
@@ -869,9 +851,10 @@ def add_folgen(data, reihe, day):
 
 
 def ersatz_reihe(day):
-    """Ersatz, wenn es keine belegte News gibt: im Wechsel Azubi und Angehörige (vorher immer Angehörige).
-    Grund: YouTube-Aufrufe nach 2 Tagen, Median 95 (4 Azubi-Videos) gegen 10 (6 Angehörigen-Videos) – kleine Stichprobe."""
-    return "azubi" if day.toordinal() % 2 == 0 else "angehoerige"
+    """Ersatz, wenn es keine passende News gibt: immer Azubi (Prüfungswissen).
+    Grund (13.12.2026, Instagram, 40 Reels): Azubi-Reels im Schnitt ~1.800 Aufrufe und die meisten Speicherungen,
+    Angehörige ~900, Politik-News ~550. Vorher im Wechsel Azubi/Angehörige."""
+    return "azubi"
 
 
 def pick_topic(reihe, st):
