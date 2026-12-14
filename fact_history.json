@@ -1,46 +1,4 @@
 {
- "Die ersten 100 Millisekunden entscheiden über dein Urteil": {
-  "title": "Die ersten 100 Millisekunden entscheiden über dein Urteil",
-  "hook": "Bevor du bewusst nachdenkst, hat dein Gehirn schon geurteilt.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "erster eindruck",
-   "sozialpsychologie",
-   "gesichtserkennung",
-   "wahrnehmung",
-   "gehirn fakten",
-   "vertrauen"
-  ]
- },
- "Warum du beim Händeschütteln automatisch die Schulter drehst": {
-  "title": "Warum du beim Händeschütteln automatisch die Schulter drehst",
-  "hook": "Beim Händeschütteln verrät deine Schulter mehr als deine Hand.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "handschlag",
-   "nonverbale kommunikation",
-   "begrüßung",
-   "gestik",
-   "sozialpsychologie",
-   "erster eindruck"
-  ]
- },
- "Dein Gehirn braucht eine Pause, um Blickkontakt auszuhalten": {
-  "title": "Dein Gehirn braucht eine Pause, um Blickkontakt auszuhalten",
-  "hook": "Zu langer Blickkontakt wirkt plötzlich bedrohlich statt sympathisch.",
-  "tags": [
-   "blickkontakt",
-   "psychologie",
-   "körpersprache",
-   "nonverbale kommunikation",
-   "sozialpsychologie",
-   "sympathie",
-   "gesprächspsychologie",
-   "augenkontakt"
-  ]
- },
  "Warum offene Handflächen dich automatisch sympathischer machen": {
   "title": "Warum offene Handflächen dich automatisch sympathischer machen",
   "hook": "Zeigst du beim Reden die Handflächen, wirkst du automatisch glaubwürdiger.",
@@ -6355,6 +6313,60 @@
    "gruppenbindung"
   ],
   "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du an Weihnachten plötzlich wieder das kleine Kind bist": {
+  "title": "Warum du an Weihnachten plötzlich wieder das kleine Kind bist",
+  "hook": "Am Familientisch wirst du in Sekunden wieder vierzehn.",
+  "tags": [
+   "familie",
+   "psychologie",
+   "feiertage",
+   "weihnachten",
+   "familienrollen",
+   "regression",
+   "körpersprache",
+   "beziehungen",
+   "alltagspsychologie",
+   "familiendynamik"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Fuß zeigt, wer am Tisch wirklich das Sagen hat": {
+  "title": "Dein Fuß zeigt, wer am Tisch wirklich das Sagen hat",
+  "hook": "Am Esstisch zeigt ein Fuß schneller Macht als ein Wort.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "füße",
+   "nonverbale kommunikation",
+   "status",
+   "familientisch",
+   "beobachtung",
+   "alltagspsychologie",
+   "hierarchie",
+   "esstisch"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum deine Stimme am Familientisch automatisch lauter wird": {
+  "title": "Warum deine Stimme am Familientisch automatisch lauter wird",
+  "hook": "Neben deinen Eltern klingt deine Stimme plötzlich anders.",
+  "tags": [
+   "psychologie",
+   "stimme",
+   "familie",
+   "kommunikation",
+   "feiertage",
+   "familientisch",
+   "alltagspsychologie",
+   "körpersprache",
+   "verhalten",
+   "beziehungen"
+  ],
+  "abo_aufruf": false,
   "optik": "papierwelt"
  }
 }
