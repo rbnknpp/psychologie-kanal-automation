@@ -1501,6 +1501,102 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "o4NidYdhUDI"
+    },
+    {
+     "start": 7364.0,
+     "end": 7381.5,
+     "hook": "Niemand im Chat hat diese Antwort erwartet",
+     "caption": "Rewinside roastet den Chat richtig krass 😂",
+     "date": "2026-12-14",
+     "score": 9,
+     "youtube": "FCWA73A1E2U",
+     "publish_at": "2026-12-14T11:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1002.7,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "pXgAPDXyBWk"
+    },
+    {
+     "start": 8920.8,
+     "end": 8952.1,
+     "hook": "Rewi sucht ein Bitcoin-Vermögen im Müll",
+     "caption": "Könnte hier wirklich ein Bitcoin Wallet liegen? 👀",
+     "date": "2026-12-14",
+     "score": 8,
+     "youtube": "0Ob3hTdzQ9c",
+     "publish_at": "2026-12-14T13:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1191.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "pXgAPDXyBWk"
+    },
+    {
+     "start": 6580.3,
+     "end": 6609.5,
+     "hook": "Woher hat Rewinside plötzlich 20000 Cash?",
+     "caption": "Rewinside völlig verwirrt wegen seinem Cash 😳",
+     "date": "2026-12-14",
+     "score": 7,
+     "youtube": "M8G-eti-QlE",
+     "publish_at": "2026-12-14T14:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 922.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "pXgAPDXyBWk"
+    },
+    {
+     "start": 6930.0,
+     "end": 6962.6,
+     "hook": "Warum tweekt Rewis Bildschirm plötzlich so",
+     "caption": "Totaler Rage Moment bei Rewinside 😤",
+     "date": "2026-12-14",
+     "score": 7,
+     "youtube": "n6WnI4C0AWk",
+     "publish_at": "2026-12-14T15:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1276.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "pXgAPDXyBWk"
+    },
+    {
+     "start": 5446.1,
+     "end": 5475.3,
+     "hook": "Wie wird Rewinside das Halsband wieder los",
+     "caption": "Rewinside hat ein ziemliches Problem am Hals 😅",
+     "date": "2026-12-14",
+     "score": 6,
+     "youtube": "US453YQp__A",
+     "publish_at": "2026-12-14T17:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 809.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "pXgAPDXyBWk"
+    },
+    {
+     "start": 11412.0,
+     "end": 11449.0,
+     "hook": "Warte, bis du hörst, wen er findet",
+     "caption": "Nach langem Suchen endlich der Jackpot 🤑",
+     "date": "2026-12-14",
+     "score": 6,
+     "youtube": "CDISsjvtbmw",
+     "publish_at": "2026-12-14T19:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1013.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "pXgAPDXyBWk"
     }
    ],
    "rejected": [
@@ -1671,6 +1767,62 @@
     [
      11812.0,
      11867.0
+    ],
+    [
+     5434.0,
+     5489.0
+    ],
+    [
+     6028.0,
+     6083.0
+    ],
+    [
+     6212.0,
+     6267.0
+    ],
+    [
+     6364.0,
+     6419.0
+    ],
+    [
+     6574.0,
+     6629.0
+    ],
+    [
+     6930.0,
+     6985.0
+    ],
+    [
+     7334.0,
+     7389.0
+    ],
+    [
+     8654.0,
+     8709.0
+    ],
+    [
+     8898.0,
+     8953.0
+    ],
+    [
+     9096.0,
+     9151.0
+    ],
+    [
+     9408.0,
+     9463.0
+    ],
+    [
+     9868.0,
+     9923.0
+    ],
+    [
+     11412.0,
+     11467.0
+    ],
+    [
+     11604.0,
+     11659.0
     ]
    ]
   }
@@ -2118,6 +2270,47 @@
    "id": "o4NidYdhUDI",
    "art": "lang",
    "at": "2026-12-13T09:02:24.897139"
+  },
+  {
+   "id": "FCWA73A1E2U",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-14T11:00:00Z"
+  },
+  {
+   "id": "0Ob3hTdzQ9c",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-14T13:00:00Z"
+  },
+  {
+   "id": "M8G-eti-QlE",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-14T14:00:00Z"
+  },
+  {
+   "id": "n6WnI4C0AWk",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-14T15:00:00Z"
+  },
+  {
+   "id": "US453YQp__A",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-14T17:00:00Z"
+  },
+  {
+   "id": "CDISsjvtbmw",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-14T19:00:00Z"
+  },
+  {
+   "id": "pXgAPDXyBWk",
+   "art": "lang",
+   "at": "2026-12-14T08:57:02.510959"
   }
  ]
 }
