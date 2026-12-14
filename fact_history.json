@@ -1,46 +1,4 @@
 {
- "Warum offene Handflächen dich automatisch sympathischer machen": {
-  "title": "Warum offene Handflächen dich automatisch sympathischer machen",
-  "hook": "Zeigst du beim Reden die Handflächen, wirkst du automatisch glaubwürdiger.",
-  "tags": [
-   "körpersprache",
-   "gestik",
-   "psychologie",
-   "handflächen",
-   "nonverbale kommunikation",
-   "sympathie",
-   "vertrauen",
-   "rhetorik"
-  ]
- },
- "Dein Gehirn spiegelt fremde Gesten, ohne dass du es merkst": {
-  "title": "Dein Gehirn spiegelt fremde Gesten, ohne dass du es merkst",
-  "hook": "Kennst du das? Plötzlich sitzt du genau wie dein Gegenüber.",
-  "tags": [
-   "spiegelneuronen",
-   "körpersprache",
-   "psychologie",
-   "sympathie",
-   "nonverbale kommunikation",
-   "gesprächspsychologie",
-   "soziales verhalten",
-   "mimikry"
-  ]
- },
- "3 Grad Kopfneigung entscheiden, ob du als freundlich giltst": {
-  "title": "3 Grad Kopfneigung entscheiden, ob du als freundlich giltst",
-  "hook": "Ein leicht geneigter Kopf lässt dich sofort sanfter wirken.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "mimik",
-   "kopfhaltung",
-   "nonverbale kommunikation",
-   "sympathie",
-   "sozialpsychologie",
-   "gestik"
-  ]
- },
  "Warum ein Lächeln ansteckender ist als ein Gähnen": {
   "title": "Warum ein Lächeln ansteckender ist als ein Gähnen",
   "hook": "Ein Lächeln breitet sich schneller aus, als du reagieren kannst.",
@@ -6365,6 +6323,58 @@
    "körpersprache",
    "verhalten",
    "beziehungen"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Woran du merkst, dass dein Gegenüber wirklich interessiert zuhört": {
+  "title": "Woran du merkst, dass dein Gegenüber wirklich interessiert zuhört",
+  "hook": "Die Füße deines Gegenübers verraten echtes Interesse sofort.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nonverbale kommunikation",
+   "interesse erkennen",
+   "gesprächspsychologie",
+   "alltagspsychologie",
+   "mimik",
+   "gestik",
+   "soziale signale",
+   "body language"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Flirten öfter deine Haare berührst als sonst": {
+  "title": "Warum du beim Flirten öfter deine Haare berührst als sonst",
+  "hook": "Eine Hand in den Haaren zeigt oft mehr als ein Lächeln.",
+  "tags": [
+   "körpersprache",
+   "flirten",
+   "psychologie",
+   "anziehung",
+   "nonverbale kommunikation",
+   "gestik",
+   "dating",
+   "soziale signale",
+   "attraction body language"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du nach einem Streit lieber durch die Wohnung läufst": {
+  "title": "Warum du nach einem Streit lieber durch die Wohnung läufst",
+  "hook": "Nach einem Streit läuft dein Körper los, bevor dein Kopf beruhigt ist.",
+  "tags": [
+   "psychologie",
+   "stressabbau",
+   "alltagspsychologie",
+   "streit",
+   "emotionen",
+   "cortisol",
+   "konflikt",
+   "körper und geist",
+   "stress relief"
   ],
   "abo_aufruf": false,
   "optik": "papierwelt"
