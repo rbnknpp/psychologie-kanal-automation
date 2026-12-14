@@ -409,6 +409,16 @@ def render(camp, vod, start, end, name, hook):
         print(f"  QA-Pruefung fehlgeschlagen ({problem}) - Clip verworfen", flush=True)
         out.unlink(missing_ok=True)
         return None, "", None
+    # Robin 14.12.2026: TikTok zeigte als Vorschaubild ein schwarzes erstes Bild -> Marken-Titelbild (0,1 s) davor
+    try:
+        from ggcuts.cover import titelbild, mit_titelbild
+        jpg = titelbild(out, hook, camp.get("name", ""), WORK / f"{name}_cover.jpg")
+        tmp = WORK / f"{name}_tb.mp4"
+        mit_titelbild(out, jpg, tmp, EXPORT)
+        tmp.replace(out)
+        jpg.unlink(missing_ok=True)
+    except Exception as e:  # noqa: BLE001 – ohne Titelbild weiter, Clip bleibt gueltig
+        print(f"  Titelbild fehlgeschlagen: {e}", flush=True)
     return out, text, cam_layout
 
 
