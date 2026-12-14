@@ -2,7 +2,7 @@
  "used": {
   "pflegedienst-finden": 1,
   "palliativ": 1,
-  "tagespflege": 1,
+  "tagespflege": 2,
   "fem": 1,
   "pflegestuetzpunkt": 1,
   "sis": 1,
@@ -48,7 +48,8 @@
   "vorsorge": 1,
   "ausbildung-ueberblick": 1,
   "treppenlift": 1,
-  "pneumonie": 1
+  "pneumonie": 1,
+  "behandlungspflege": 1
  },
  "themen": [
   {
@@ -533,6 +534,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-13",
    "folgen": true
+  },
+  {
+   "thema": "Pflegegrad-Antrag: Stichtag 31.12.2026 laut Entwurf",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.t-online.de/finanzen/aktuelles/verbraucher/id_101461726/pflegegrade-bis-zu-diesem-stichtag-profitieren-sie-noch-vom-alten-recht.html",
+   "datum": "2026-12-14",
+   "folgen": false
+  },
+  {
+   "thema": "Tagespflege: Kein Heim, sondern Tagesprogramm",
+   "reihe": "angehoerige",
+   "slug": "tagespflege",
+   "url": "https://pflege-mit-plan.com/lexikon/tagespflege",
+   "datum": "2026-12-14",
+   "folgen": false
+  },
+  {
+   "thema": "Behandlungspflege vs. Grundpflege – einfach erklärt",
+   "reihe": "azubi",
+   "slug": "behandlungspflege",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-14",
+   "folgen": false
   }
  ]
 }
