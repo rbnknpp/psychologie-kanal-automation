@@ -17,7 +17,7 @@
   "md-begutachtung": 1,
   "entlastung": 1,
   "transfer": 1,
-  "badumbau": 1,
+  "badumbau": 2,
   "module": 1,
   "inkontinenz": 1,
   "rente": 1,
@@ -49,7 +49,9 @@
   "ausbildung-ueberblick": 1,
   "treppenlift": 1,
   "pneumonie": 1,
-  "behandlungspflege": 1
+  "behandlungspflege": 1,
+  "sturz": 1,
+  "puls-atmung": 1
  },
  "themen": [
   {
@@ -557,6 +559,30 @@
    "slug": "behandlungspflege",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-14",
+   "folgen": false
+  },
+  {
+   "thema": "Sturzprophylaxe: Das musst du für die Prüfung wissen",
+   "reihe": "azubi",
+   "slug": "sturz",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-15",
+   "folgen": false
+  },
+  {
+   "thema": "Badumbau und Treppenlift: Zuschuss nur einmal?",
+   "reihe": "angehoerige",
+   "slug": "badumbau",
+   "url": "https://pflege-mit-plan.com/badumbau-pflegekasse",
+   "datum": "2026-12-15",
+   "folgen": false
+  },
+  {
+   "thema": "Puls und Atmung richtig zählen und beobachten",
+   "reihe": "azubi",
+   "slug": "puls-atmung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-15",
    "folgen": false
   }
  ]
