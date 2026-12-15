@@ -1825,6 +1825,137 @@
      11659.0
     ]
    ]
+  },
+  "2958571552": {
+   "streamer": "rewinside",
+   "title": "ARK VILLA aus MARBELLA mit Eli, Max, Kevin, Wieland, Max",
+   "clips": [
+    {
+     "start": 5778.7,
+     "end": 5805.1,
+     "hook": "Max pinkelt hier – trotz eigenem Bad",
+     "caption": "Rewi rastet komplett aus wegen Max 😂",
+     "date": "2026-12-15",
+     "score": 9,
+     "youtube": "RZNNkuvJ0Yk",
+     "publish_at": "2026-12-15T11:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 6986.8,
+     "end": 7012.7,
+     "hook": "Heizungsmann sägt Leitung – was jetzt?",
+     "caption": "Mitten im Stream geht plötzlich alles kaputt 😳",
+     "date": "2026-12-15",
+     "score": 8,
+     "youtube": "F91DgmcAlzI",
+     "publish_at": "2026-12-15T13:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 6809.2,
+     "end": 6839.8,
+     "hook": "Rewis Stream hat Verzögerung – was jetzt?",
+     "caption": "Technik-Chaos sorgt für pure Verzweiflung 😅",
+     "date": "2026-12-15",
+     "score": 7,
+     "youtube": "5yjR5Fxa7CM",
+     "publish_at": "2026-12-15T14:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 6267.6,
+     "end": 6303.6,
+     "hook": "Warte, bis du den Übeltäter findest",
+     "caption": "Rewi beschwert sich live über den Gestank 🤢",
+     "date": "2026-12-15",
+     "score": 7,
+     "youtube": "Z7Mc0A-6GnA",
+     "publish_at": "2026-12-15T15:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 4379.0,
+     "end": 4416.0,
+     "hook": "Jeder nennt eine andere Körpergröße",
+     "caption": "Die Jungs streiten über ihre echte Größe 📏",
+     "date": "2026-12-15",
+     "score": 6,
+     "youtube": "HqibAbABNXs",
+     "publish_at": "2026-12-15T17:00:00Z",
+     "tiktok": true
+    },
+    {
+     "start": 8780.0,
+     "end": 8809.0,
+     "hook": "Rewi gegen Level-90-Riesen, wer gewinnt?",
+     "caption": "Zufälliger Spieler sorgt für Lacher im Chat 😂",
+     "date": "2026-12-15",
+     "score": 6,
+     "youtube": "qpQZkwHH2DA",
+     "publish_at": "2026-12-15T19:00:00Z",
+     "tiktok": true
+    }
+   ],
+   "rejected": [
+    [
+     3304.0,
+     3359.0
+    ],
+    [
+     4360.0,
+     4415.0
+    ],
+    [
+     5750.0,
+     5805.0
+    ],
+    [
+     5936.0,
+     5991.0
+    ],
+    [
+     6248.0,
+     6303.0
+    ],
+    [
+     6784.0,
+     6839.0
+    ],
+    [
+     6958.0,
+     7013.0
+    ],
+    [
+     7170.0,
+     7225.0
+    ],
+    [
+     7952.0,
+     8007.0
+    ],
+    [
+     8662.0,
+     8717.0
+    ],
+    [
+     8754.0,
+     8809.0
+    ],
+    [
+     9198.0,
+     9253.0
+    ],
+    [
+     10276.0,
+     10331.0
+    ],
+    [
+     14320.0,
+     14375.0
+    ]
+   ],
+   "scan_pos": 14700.0
   }
  },
  "uploads": [
@@ -2311,6 +2442,42 @@
    "id": "pXgAPDXyBWk",
    "art": "lang",
    "at": "2026-12-14T08:57:02.510959"
+  },
+  {
+   "id": "RZNNkuvJ0Yk",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-15T11:00:00Z"
+  },
+  {
+   "id": "F91DgmcAlzI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-15T13:00:00Z"
+  },
+  {
+   "id": "5yjR5Fxa7CM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-15T14:00:00Z"
+  },
+  {
+   "id": "Z7Mc0A-6GnA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-15T15:00:00Z"
+  },
+  {
+   "id": "HqibAbABNXs",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-15T17:00:00Z"
+  },
+  {
+   "id": "qpQZkwHH2DA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-15T19:00:00Z"
   }
  ]
 }
