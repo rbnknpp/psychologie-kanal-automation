@@ -1,6 +1,6 @@
 {
  "used": {
-  "pflegedienst-finden": 1,
+  "pflegedienst-finden": 2,
   "palliativ": 1,
   "tagespflege": 2,
   "fem": 1,
@@ -51,7 +51,8 @@
   "pneumonie": 1,
   "behandlungspflege": 1,
   "sturz": 1,
-  "puls-atmung": 1
+  "puls-atmung": 1,
+  "schmerz": 1
  },
  "themen": [
   {
@@ -581,6 +582,30 @@
    "thema": "Puls und Atmung richtig zählen und beobachten",
    "reihe": "azubi",
    "slug": "puls-atmung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-15",
+   "folgen": false
+  },
+  {
+   "thema": "Entlastungsbetrag ab 2027: Quartal statt Monat",
+   "reihe": "news",
+   "slug": null,
+   "url": "https://www.dak.de/dak/leistungen/pflege/pflege-aenderungen-2027_234662",
+   "datum": "2026-12-15",
+   "folgen": false
+  },
+  {
+   "thema": "Pflegedienst finden: Die Checkliste für Angehörige",
+   "reihe": "angehoerige",
+   "slug": "pflegedienst-finden",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegedienst-finden",
+   "datum": "2026-12-15",
+   "folgen": false
+  },
+  {
+   "thema": "Schmerz einschätzen: NRS, VRS, VAS und BESD einfach erklärt",
+   "reihe": "azubi",
+   "slug": "schmerz",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-15",
    "folgen": false
