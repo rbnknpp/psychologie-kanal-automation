@@ -1,46 +1,4 @@
 {
- "Warum unsymmetrische Gesten dich unglaubwürdig machen": {
-  "title": "Warum unsymmetrische Gesten dich unglaubwürdig machen",
-  "hook": "Passt deine Geste nicht zu deinen Worten, merkt das jeder sofort.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "inkongruenz",
-   "nonverbale kommunikation",
-   "lügen erkennen",
-   "gestik",
-   "sozialpsychologie",
-   "vertrauen"
-  ]
- },
- "Am Ende zählt nicht die Geste, sondern das Gesamtbild": {
-  "title": "Am Ende zählt nicht die Geste, sondern das Gesamtbild",
-  "hook": "Keine einzelne Geste entscheidet, ob du vertrauenswürdig wirkst.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "thin slicing",
-   "erster eindruck",
-   "nonverbale kommunikation",
-   "sozialpsychologie",
-   "vertrauen",
-   "sympathie"
-  ]
- },
- "Warum du beim Lügen öfter nach oben schaust": {
-  "title": "Warum du beim Lügen öfter nach oben schaust",
-  "hook": "Dein Blick wandert nach oben, wenn du dir etwas ausdenkst.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "lügen erkennen",
-   "blickrichtung",
-   "gehirn fakten",
-   "nonverbale kommunikation",
-   "mimik",
-   "sozialpsychologie"
-  ]
- },
  "Dein Gehirn braucht nur eine Silbe, um Wut zu erkennen": {
   "title": "Dein Gehirn braucht nur eine Silbe, um Wut zu erkennen",
   "hook": "Eine einzige Silbe reicht, damit dein Gehirn Wut erkennt.",
@@ -6387,6 +6345,60 @@
    "emotionen",
    "mimik",
    "verhalten"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Verschränkte Arme heißen nicht automatisch Ablehnung": {
+  "title": "Verschränkte Arme heißen nicht automatisch Ablehnung",
+  "hook": "Verschränkte Arme bedeuten nicht automatisch Ablehnung.",
+  "tags": [
+   "körpersprache",
+   "verschränkte arme",
+   "psychologie",
+   "nonverbale kommunikation",
+   "mimik",
+   "gestik",
+   "alltagspsychologie",
+   "menschliches verhalten",
+   "soziale signale",
+   "body language"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du im Streit lauter wirst, obwohl du leiser werden willst": {
+  "title": "Warum du im Streit lauter wirst, obwohl du leiser werden willst",
+  "hook": "Im Streit willst du ruhig bleiben – und wirst doch lauter.",
+  "tags": [
+   "streit",
+   "stimme",
+   "psychologie",
+   "körpersprache",
+   "konflikt",
+   "stress",
+   "nervensystem",
+   "kommunikation",
+   "beziehung",
+   "verhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Blick verrät, ob du einer Entschuldigung wirklich glaubst": {
+  "title": "Dein Blick verrät, ob du einer Entschuldigung wirklich glaubst",
+  "hook": "Dein Blick entscheidet, ob du eine Entschuldigung wirklich glaubst.",
+  "tags": [
+   "blickkontakt",
+   "psychologie",
+   "entschuldigung",
+   "vertrauen",
+   "körpersprache",
+   "mimik",
+   "beziehung",
+   "ehrlichkeit",
+   "soziale signale",
+   "nonverbale kommunikation"
   ],
   "abo_aufruf": true,
   "optik": "papierwelt"
