@@ -1,32 +1,4 @@
 {
- "Warum ein Lächeln ansteckender ist als ein Gähnen": {
-  "title": "Warum ein Lächeln ansteckender ist als ein Gähnen",
-  "hook": "Ein Lächeln breitet sich schneller aus, als du reagieren kannst.",
-  "tags": [
-   "lächeln",
-   "psychologie",
-   "mimik",
-   "emotionale ansteckung",
-   "körpersprache",
-   "sympathie",
-   "gesichtsausdruck",
-   "sozialpsychologie"
-  ]
- },
- "Dein Gehirn traut einer tieferen Stimme automatisch mehr": {
-  "title": "Dein Gehirn traut einer tieferen Stimme automatisch mehr",
-  "hook": "Eine tiefere Stimme wirkt sofort kompetenter, ganz ohne Grund.",
-  "tags": [
-   "stimme",
-   "psychologie",
-   "tonhöhe",
-   "vertrauen",
-   "kompetenz",
-   "nonverbale kommunikation",
-   "sprachpsychologie",
-   "sozialpsychologie"
-  ]
- },
  "Warum unsymmetrische Gesten dich unglaubwürdig machen": {
   "title": "Warum unsymmetrische Gesten dich unglaubwürdig machen",
   "hook": "Passt deine Geste nicht zu deinen Worten, merkt das jeder sofort.",
@@ -626,17 +598,21 @@
  },
  "Warum du beim Lügen seltener blinzelst als sonst": {
   "title": "Warum du beim Lügen seltener blinzelst als sonst",
-  "hook": "Beim Lügen blinzelst du oft seltener, nicht öfter.",
+  "hook": "Beim Lügen blinzelst du seltener, nicht öfter.",
   "tags": [
    "körpersprache",
    "lügen erkennen",
    "psychologie",
    "blinzeln",
    "mimik",
-   "nonverbale kommunikation",
    "augen",
-   "verhalten"
-  ]
+   "nonverbale kommunikation",
+   "verhalten",
+   "täuschung",
+   "gesichtsausdruck"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
  },
  "Dein Gehirn braucht eine fremde Berührung an der Hand länger zum Einordnen": {
   "title": "Dein Gehirn braucht eine fremde Berührung an der Hand länger zum Einordnen",
@@ -6377,6 +6353,42 @@
    "stress relief"
   ],
   "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum Geschenke aussuchen so viel Stress macht": {
+  "title": "Warum Geschenke aussuchen so viel Stress macht",
+  "hook": "Ein Geschenk aussuchen stresst dein Gehirn mehr als Geld ausgeben.",
+  "tags": [
+   "geschenke",
+   "psychologie",
+   "stress",
+   "weihnachten",
+   "schenken",
+   "alltagspsychologie",
+   "gehirn",
+   "beziehungen",
+   "gefühle",
+   "soziale erwartungen"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum dein Rücken beim Lob sich automatisch streckt": {
+  "title": "Warum dein Rücken beim Lob sich automatisch streckt",
+  "hook": "Ein echtes Lob lässt deinen Rücken sich strecken.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "lob",
+   "stolz",
+   "haltung",
+   "nonverbale kommunikation",
+   "selbstwert",
+   "emotionen",
+   "mimik",
+   "verhalten"
+  ],
+  "abo_aufruf": true,
   "optik": "papierwelt"
  }
 }
