@@ -1,46 +1,4 @@
 {
- "Warum du in einem lauten Raum automatisch lauter sprichst, als nötig": {
-  "title": "Warum du in einem lauten Raum automatisch lauter sprichst, als nötig",
-  "hook": "In einem lauten Raum sprichst du lauter, als dir bewusst ist.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "kommunikation",
-   "lombard effekt",
-   "gehirn fakten",
-   "akustik",
-   "alltagspsychologie",
-   "sprechen"
-  ]
- },
- "3 Sekunden Blickabwendung reichen, um als unsicher zu gelten": {
-  "title": "3 Sekunden Blickabwendung reichen, um als unsicher zu gelten",
-  "hook": "Drei Sekunden Blickabwendung reichen, um unsicher zu wirken.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "blickkontakt",
-   "unsicherheit",
-   "erster eindruck",
-   "sozialpsychologie",
-   "bewerbungsgespräch",
-   "nonverbale kommunikation"
-  ]
- },
- "Warum dir eine fremde Hand auf der Schulter mehr sagt als Worte": {
-  "title": "Warum dir eine fremde Hand auf der Schulter mehr sagt als Worte",
-  "hook": "Eine Hand auf deiner Schulter kann mehr sagen als ein Satz.",
-  "tags": [
-   "psychologie",
-   "berührung",
-   "trost",
-   "emotionen",
-   "körpersprache",
-   "sozialpsychologie",
-   "mitgefühl",
-   "nähe"
-  ]
- },
  "Dein Gehirn braucht länger, um ein ernstes Gesicht zu vergessen": {
   "title": "Dein Gehirn braucht länger, um ein ernstes Gesicht zu vergessen",
   "hook": "Ein ernstes Gesicht bleibt länger im Gedächtnis als ein lächelndes.",
@@ -6411,6 +6369,60 @@
    "konzentration",
    "alltagspsychologie",
    "körpersignale"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum sich jemand an der Familientafel ständig die Serviette faltet": {
+  "title": "Warum sich jemand an der Familientafel ständig die Serviette faltet",
+  "hook": "Jemand faltet am Tisch dieselbe Serviette schon dreimal.",
+  "tags": [
+   "körpersprache",
+   "nervosität",
+   "familientisch",
+   "psychologie",
+   "nonverbale kommunikation",
+   "gestik",
+   "familienfeier",
+   "körpersignale",
+   "stress erkennen",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Lachen beim Streit mit Familie klingt anders als sonst": {
+  "title": "Dein Lachen beim Streit mit Familie klingt anders als sonst",
+  "hook": "Dein Lachen klingt beim Familienstreit plötzlich schriller.",
+  "tags": [
+   "körpersprache",
+   "lachen",
+   "stimme",
+   "familienstreit",
+   "psychologie",
+   "nervosität",
+   "nonverbale kommunikation",
+   "konflikt",
+   "familienfeier",
+   "stress"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Zugfahren lieber am Fenster sitzt als am Gang": {
+  "title": "Warum du beim Zugfahren lieber am Fenster sitzt als am Gang",
+  "hook": "Am Fensterplatz denkst du klarer als am Gang.",
+  "tags": [
+   "psychologie",
+   "alltagspsychologie",
+   "zugfahren",
+   "gehirn",
+   "entspannung",
+   "reizverarbeitung",
+   "stress",
+   "reisen",
+   "gewohnheiten",
+   "fensterplatz"
   ],
   "abo_aufruf": false,
   "optik": "papierwelt"
