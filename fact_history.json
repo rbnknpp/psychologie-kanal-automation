@@ -1,46 +1,4 @@
 {
- "Dein Gehirn braucht nur eine Silbe, um Wut zu erkennen": {
-  "title": "Dein Gehirn braucht nur eine Silbe, um Wut zu erkennen",
-  "hook": "Eine einzige Silbe reicht, damit dein Gehirn Wut erkennt.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "emotionserkennung",
-   "wut",
-   "gehirn fakten",
-   "amygdala",
-   "akustik",
-   "sozialpsychologie"
-  ]
- },
- "Warum du bei einem Fremden zuerst auf die Schuhe schaust": {
-  "title": "Warum du bei einem Fremden zuerst auf die Schuhe schaust",
-  "hook": "Bei einem Fremden wandert dein Blick zuerst zu den Schuhen.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "erster eindruck",
-   "schuhe",
-   "sozialpsychologie",
-   "wahrnehmung",
-   "alltagspsychologie",
-   "beobachtung"
-  ]
- },
- "Dein Gehirn hält Berührung am Rücken für vertrauenswürdiger als am Arm": {
-  "title": "Dein Gehirn hält Berührung am Rücken für vertrauenswürdiger als am Arm",
-  "hook": "Eine Berührung am Rücken wirkt vertrauter als eine am Arm.",
-  "tags": [
-   "psychologie",
-   "berührung",
-   "körpersprache",
-   "vertrauen",
-   "sozialpsychologie",
-   "nonverbale kommunikation",
-   "nähe",
-   "emotionen"
-  ]
- },
  "Warum du in einem lauten Raum automatisch lauter sprichst, als nötig": {
   "title": "Warum du in einem lauten Raum automatisch lauter sprichst, als nötig",
   "hook": "In einem lauten Raum sprichst du lauter, als dir bewusst ist.",
@@ -6401,6 +6359,60 @@
    "nonverbale kommunikation"
   ],
   "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum Schenken dich glücklicher macht als das Geschenk selbst": {
+  "title": "Warum Schenken dich glücklicher macht als das Geschenk selbst",
+  "hook": "Ein Geschenk kaufen fühlt sich besser an als eins auszupacken.",
+  "tags": [
+   "schenken",
+   "psychologie",
+   "geschenke",
+   "glück",
+   "belohnungssystem",
+   "gehirn",
+   "alltagspsychologie",
+   "beziehungen",
+   "geben",
+   "soziales verhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum dein Blick beim Lügen öfter nach unten wandert": {
+  "title": "Warum dein Blick beim Lügen öfter nach unten wandert",
+  "hook": "Ein gesenkter Blick ist nicht immer eine Lüge.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "lügen erkennen",
+   "blickkontakt",
+   "mimik",
+   "nonverbale kommunikation",
+   "gesprächsverhalten",
+   "wahrnehmung",
+   "mythos",
+   "alltagspsychologie"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum zwei Finger auf dem Tisch mehr Nervosität zeigen als zittern": {
+  "title": "Warum zwei Finger auf dem Tisch mehr Nervosität zeigen als zittern",
+  "hook": "Zwei Finger, die auf den Tisch tippen, lügen nie.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nervosität",
+   "gestik",
+   "fingertippen",
+   "stress",
+   "nonverbale kommunikation",
+   "konzentration",
+   "alltagspsychologie",
+   "körpersignale"
+  ],
+  "abo_aufruf": false,
   "optik": "papierwelt"
  }
 }
