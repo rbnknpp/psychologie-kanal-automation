@@ -1839,7 +1839,12 @@
      "score": 9,
      "youtube": "RZNNkuvJ0Yk",
      "publish_at": "2026-12-15T11:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 674.7,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
     },
     {
      "start": 6986.8,
@@ -1850,7 +1855,12 @@
      "score": 8,
      "youtube": "F91DgmcAlzI",
      "publish_at": "2026-12-15T13:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 2410.7,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
     },
     {
      "start": 6809.2,
@@ -1861,7 +1871,12 @@
      "score": 7,
      "youtube": "5yjR5Fxa7CM",
      "publish_at": "2026-12-15T14:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1386.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
     },
     {
      "start": 6267.6,
@@ -1872,7 +1887,12 @@
      "score": 7,
      "youtube": "Z7Mc0A-6GnA",
      "publish_at": "2026-12-15T15:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1635.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
     },
     {
      "start": 4379.0,
@@ -1883,7 +1903,12 @@
      "score": 6,
      "youtube": "HqibAbABNXs",
      "publish_at": "2026-12-15T17:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 3480.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
     },
     {
      "start": 8780.0,
@@ -1894,7 +1919,12 @@
      "score": 6,
      "youtube": "qpQZkwHH2DA",
      "publish_at": "2026-12-15T19:00:00Z",
-     "tiktok": true
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1026.7,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
     }
    ],
    "rejected": [
@@ -1953,6 +1983,167 @@
     [
      14320.0,
      14375.0
+    ]
+   ],
+   "scan_pos": 14700.0
+  },
+  "2959391818": {
+   "streamer": "rewinside",
+   "title": "ARK VILLA TAG 2 mit Trymacs, Eli, Zarbex, PapaP, Hänno, Rumathra",
+   "clips": [
+    {
+     "start": 3868.0,
+     "end": 3905.0,
+     "hook": "Warum wirft Rewi sein Metall weg",
+     "caption": "Rewi dreht wegen Metall komplett durch 😤",
+     "date": "2026-12-16",
+     "score": 9,
+     "youtube": "V8KpZtSertY",
+     "publish_at": "2026-12-16T11:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1082.6,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
+    },
+    {
+     "start": 7264.0,
+     "end": 7309.0,
+     "hook": "Ich bin full iron, kriegt nichts",
+     "caption": "Rewi flext sein Eisen und flippt dann aus 😂",
+     "date": "2026-12-16",
+     "score": 8,
+     "youtube": "PWX8NOcBQAs",
+     "publish_at": "2026-12-16T13:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1130.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
+    },
+    {
+     "start": 2429.9,
+     "end": 2464.9,
+     "hook": "500 Metall aus der Bank – spurlos weg",
+     "caption": "Chaos ums Metall in der Villa 😅",
+     "date": "2026-12-16",
+     "score": 7,
+     "youtube": "SUxanhws_4A",
+     "publish_at": "2026-12-16T14:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1075.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
+    },
+    {
+     "start": 6054.7,
+     "end": 6099.4,
+     "hook": "„Glückwunsch zu deiner Potenz, mein bester“",
+     "caption": "Ofen-Chaos und ein fieser Glückwunsch 😂",
+     "date": "2026-12-16",
+     "score": 7,
+     "youtube": "rJWGCX96GiA",
+     "publish_at": "2026-12-16T15:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1136.4,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
+    },
+    {
+     "start": 6293.1,
+     "end": 6323.0,
+     "hook": "Rewi soll die Sonne wegtauben",
+     "caption": "Rewi rastet wegen der Sonne komplett aus 😤",
+     "date": "2026-12-16",
+     "score": 6,
+     "youtube": "wYe68NY1G8A",
+     "publish_at": "2026-12-16T17:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1082.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
+    },
+    {
+     "start": 5858.0,
+     "end": 5901.5,
+     "hook": "Niemand fragt wo Rewi gerade ist",
+     "caption": "Rewi philosophiert über Chat-Freundschaft 🤔",
+     "date": "2026-12-16",
+     "score": 6,
+     "youtube": "i_XNZYHe7eA",
+     "publish_at": "2026-12-16T19:00:00Z",
+     "tiktok": true,
+     "qualitaet": {
+      "schaerfe_median": 1022.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "uByUQjhcfA8"
+    }
+   ],
+   "rejected": [
+    [
+     2410.0,
+     2465.0
+    ],
+    [
+     3850.0,
+     3905.0
+    ],
+    [
+     5040.0,
+     5095.0
+    ],
+    [
+     5230.0,
+     5285.0
+    ],
+    [
+     5568.0,
+     5623.0
+    ],
+    [
+     5858.0,
+     5913.0
+    ],
+    [
+     6050.0,
+     6105.0
+    ],
+    [
+     6286.0,
+     6341.0
+    ],
+    [
+     6768.0,
+     6823.0
+    ],
+    [
+     6858.0,
+     6913.0
+    ],
+    [
+     7012.0,
+     7067.0
+    ],
+    [
+     7264.0,
+     7319.0
+    ],
+    [
+     11858.0,
+     11913.0
+    ],
+    [
+     13488.0,
+     13543.0
     ]
    ],
    "scan_pos": 14700.0
@@ -2478,6 +2669,47 @@
    "art": "short",
    "streamer": "rewinside",
    "at": "2026-12-15T19:00:00Z"
+  },
+  {
+   "id": "V8KpZtSertY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-16T11:00:00Z"
+  },
+  {
+   "id": "PWX8NOcBQAs",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-16T13:00:00Z"
+  },
+  {
+   "id": "SUxanhws_4A",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-16T14:00:00Z"
+  },
+  {
+   "id": "rJWGCX96GiA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-16T15:00:00Z"
+  },
+  {
+   "id": "wYe68NY1G8A",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-16T17:00:00Z"
+  },
+  {
+   "id": "i_XNZYHe7eA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-16T19:00:00Z"
+  },
+  {
+   "id": "uByUQjhcfA8",
+   "art": "lang",
+   "at": "2026-12-16T09:20:36.543149"
   }
  ]
 }
