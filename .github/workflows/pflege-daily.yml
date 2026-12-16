@@ -52,7 +52,16 @@ jobs:
         run: |
           skip=0
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            n=$(gh run list -R "$GITHUB_REPOSITORY" -w "${{ github.workflow }}" --created ">=$(date -u +%F)" --json event -q '[.[]|select(.event=="workflow_dispatch")]|length')
+            # GitHub startet geplante Läufe teils bis zu 20 h verspätet (z. B. 15.12. 06:05 erst am 16.12. 02:12).
+            # Darum nicht "Dispatch heute?", sondern "Dispatch seit dem eigentlichen Termin (minus 2 h)?" prüfen.
+            SLOT="06:05"; DOWS="0 1 2 3 4 5 6"; now=$(date -u +%s); soll=$now
+            for i in 0 1 2 3 4 5 6 7; do
+              d=$(date -u -d "-$i day" +%F); t=$(date -u -d "$d $SLOT" +%s); w=$(date -u -d "$d" +%w)
+              if [ "$t" -le "$now" ] && [[ " $DOWS " == *" $w "* ]]; then soll=$t; break; fi
+            done
+            seit=$(date -u -d "@$((soll - 7200))" +%Y-%m-%dT%H:%M:%SZ)
+            echo "Termin $(date -u -d "@$soll" +%FT%RZ), Dispatch gesucht seit $seit"
+            n=$(gh run list -R "$GITHUB_REPOSITORY" -w "${{ github.workflow }}" --created ">=$seit" --json event -q '[.[]|select(.event=="workflow_dispatch")]|length')
             [ "${n:-0}" -gt 0 ] && skip=1
           fi
           # Kanal-Schalter im Agent-HQ (Seite „Kanäle & Projekte“): ruhen alle Kanäle dieses Workflows, nichts tun.
