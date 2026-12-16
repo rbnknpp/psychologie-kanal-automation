@@ -24,7 +24,7 @@
   "fachbegriffe": 1,
   "pflegegeld-sachleistung": 1,
   "aspiration": 1,
-  "verhinderungspflege": 1,
+  "verhinderungspflege": 2,
   "haut": 1,
   "pflegebox": 1,
   "pflegeprozess": 1,
@@ -52,7 +52,9 @@
   "behandlungspflege": 1,
   "sturz": 1,
   "puls-atmung": 1,
-  "schmerz": 1
+  "schmerz": 1,
+  "an-auskleiden": 1,
+  "delegation": 1
  },
  "themen": [
   {
@@ -609,6 +611,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-15",
    "folgen": false
+  },
+  {
+   "thema": "An- und Auskleiden bei Halbseitenlähmung: Welche Seite zuerst?",
+   "reihe": "azubi",
+   "slug": "an-auskleiden",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-16",
+   "folgen": true
+  },
+  {
+   "thema": "Verhinderungspflege: Wird mein Pflegegeld gekürzt?",
+   "reihe": "angehoerige",
+   "slug": "verhinderungspflege",
+   "url": "https://pflege-mit-plan.com/verhinderungspflege",
+   "datum": "2026-12-16",
+   "folgen": true
+  },
+  {
+   "thema": "Delegation in der Pflege: Was darf ich als Azubi?",
+   "reihe": "azubi",
+   "slug": "delegation",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-16",
+   "folgen": true
   }
  ]
 }
