@@ -2147,6 +2147,131 @@
     ]
    ],
    "scan_pos": 14700.0
+  },
+  "2960292409": {
+   "streamer": "rewinside",
+   "title": "ARK VILLA TAG 3 mit Trymacs, Eli, Zarbex, PapaP, Hänno, Rumathra",
+   "clips": [
+    {
+     "start": 2949.2,
+     "end": 2980.6,
+     "hook": "Mund auf, Kamera läuft: Entschuldigung",
+     "caption": "Die Jungs machen's sich nicht leicht 😂",
+     "date": "2026-12-17",
+     "score": 8,
+     "youtube": "xYBGnaTRKVo",
+     "publish_at": "2026-12-17T11:00:00Z"
+    },
+    {
+     "start": 12342.0,
+     "end": 12362.0,
+     "hook": "Rewi craftet seit einer Stunde – dann das",
+     "caption": "Zarbex bringt ihn an den Rand 😤",
+     "date": "2026-12-17",
+     "score": 8,
+     "youtube": "dm7TvWMJaJQ",
+     "publish_at": "2026-12-17T13:00:00Z"
+    },
+    {
+     "start": 7564.2,
+     "end": 7606.5,
+     "hook": "Keiner will der Kleinste sein",
+     "caption": "Die Jungs vergleichen sich mal wieder 😂",
+     "date": "2026-12-17",
+     "score": 7,
+     "youtube": "tGDKQl5HLuI",
+     "publish_at": "2026-12-17T14:00:00Z"
+    },
+    {
+     "start": 10678.0,
+     "end": 10710.3,
+     "hook": "Nackt vor der Klimaanlage",
+     "caption": "Rewi hat einfach keine Grenzen mehr 😅",
+     "date": "2026-12-17",
+     "score": 7,
+     "youtube": "HCTOr1BnGvA",
+     "publish_at": "2026-12-17T15:00:00Z"
+    },
+    {
+     "start": 6823.7,
+     "end": 6861.0,
+     "hook": "Warte bis du Rewis Hosen-Regel hörst",
+     "caption": "Die Jungs können's einfach nicht lassen 😂",
+     "date": "2026-12-17",
+     "score": 6,
+     "youtube": "rdtf05r7C18",
+     "publish_at": "2026-12-17T17:00:00Z"
+    },
+    {
+     "start": 8434.6,
+     "end": 8452.0,
+     "hook": "Rewi gegen den Salat – wer gewinnt?",
+     "caption": "Der hat sich einfach alles reingehauen 😂",
+     "date": "2026-12-17",
+     "score": 6,
+     "youtube": "Tzjd4_zbwHA",
+     "publish_at": "2026-12-17T19:00:00Z"
+    }
+   ],
+   "rejected": [
+    [
+     2924.0,
+     2979.0
+    ],
+    [
+     3130.0,
+     3185.0
+    ],
+    [
+     5618.0,
+     5673.0
+    ],
+    [
+     6524.0,
+     6579.0
+    ],
+    [
+     6806.0,
+     6861.0
+    ],
+    [
+     7008.0,
+     7063.0
+    ],
+    [
+     7562.0,
+     7617.0
+    ],
+    [
+     7664.0,
+     7719.0
+    ],
+    [
+     7970.0,
+     8025.0
+    ],
+    [
+     8404.0,
+     8459.0
+    ],
+    [
+     9376.0,
+     9431.0
+    ],
+    [
+     10678.0,
+     10733.0
+    ],
+    [
+     12324.0,
+     12379.0
+    ],
+    [
+     12732.0,
+     12787.0
+    ]
+   ],
+   "scan_pos": 14700.0
   }
  },
  "uploads": [
@@ -2710,6 +2835,42 @@
    "id": "uByUQjhcfA8",
    "art": "lang",
    "at": "2026-12-16T09:20:36.543149"
+  },
+  {
+   "id": "xYBGnaTRKVo",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-17T11:00:00Z"
+  },
+  {
+   "id": "dm7TvWMJaJQ",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-17T13:00:00Z"
+  },
+  {
+   "id": "tGDKQl5HLuI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-17T14:00:00Z"
+  },
+  {
+   "id": "HCTOr1BnGvA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-17T15:00:00Z"
+  },
+  {
+   "id": "rdtf05r7C18",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-17T17:00:00Z"
+  },
+  {
+   "id": "Tzjd4_zbwHA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-17T19:00:00Z"
   }
  ]
 }
