@@ -146,7 +146,7 @@ jobs:
         if: ${{ inputs.dialog != '' || (inputs.test != true && inputs.only == '' && inputs.tiktok_only == '' && inputs.news == '') }}
         continue-on-error: true
         env:
-          DIALOG_PLAN: ${{ inputs.dialog || 'news,angehoerige,azubi' }}
+          DIALOG_PLAN: ${{ inputs.dialog || 'azubi,angehoerige,azubi' }}
           PFLEGE_DIALOG_WEB_ONLY: ${{ inputs.web_only && '1' || '0' }}
         run: |
           if [ "${{ inputs.test }}" = "true" ]; then python -m pflege.tiktok_dialog --test --plan "$DIALOG_PLAN"

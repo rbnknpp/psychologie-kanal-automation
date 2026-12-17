@@ -735,6 +735,11 @@ Regeln für "zeilen" (18-26 Zeilen, zusammen 120-160 Wörter – nicht mehr! –
   {"typ":"balken","zeilen":[{"label":"Pflegesachleistung","wert":1497},{"label":"Pflegegeld","wert":599}]}
   {"typ":"weg"} (Karten ausblenden)
   Insgesamt 5-10 Karten-Wechsel, mindestens 2 verschiedene Typen. Ein Bon nur bei echten Beispielrechnungen.
+- HOOK (Robin 17.12.2026, aus den Instagram-Zahlen): Was am besten läuft, ist eine Gegenüberstellung „X oder Y?“
+  („Behandlungspflege oder Grundpflege?“, „Fachkraft oder Assistenz?“) bzw. „Das fragen Prüfer gern“. Bei Azubi-Videos
+  "titel" wenn möglich genau so als Entweder-oder-Frage formulieren. Bei Angehörigen-Videos zieht eine Frist oder Geld,
+  das verfällt („Rechnung bis 31.12. einreichen“) – aber nur, wenn es im mitgegebenen Seitentext belegt ist.
+  "caption" beginnt mit derselben Frage wie der Hook.
 - Die ersten 2 Zeilen: der Konflikt bzw. die Frage. Keine Begrüßung. Zeile 1 ist eine konkrete Praxisfrage oder ein typischer
   Fehler aus dem Pflegealltag (z. B. „Darf ich das als Assistenz überhaupt?“), kein allgemeines Thema und kein Paragraf.
 - Gib KEINEN Aufruf zum Folgen, Liken oder Abonnieren aus; der wird bei Bedarf automatisch ergänzt."""
@@ -900,7 +905,11 @@ def web_publish(path, data, reihe, topic, wd, secs):
     return r
 
 
-PLAN = ["news", "angehoerige", "azubi"]
+# Robin 17.12.2026: Analyse Instagram (51 Reels, 02.–17.12.): Azubi/Prüfungswissen im Schnitt ~2.000 Aufrufe
+# (Top: „Behandlungspflege oder Grundpflege?“ 10.500, „Pflegefachfrau oder Pflegeassistenz?“ 3.500, Pflegeprozess 3.700),
+# Angehörige ~900 (Ausnahme mit Frist: „Verhinderungspflege über Weihnachten“ 5.300), Politik-/Report-News ~450.
+# Darum täglich 2× Azubi + 1× Angehörige, keine News mehr im Tagesplan (manuell weiter möglich: --plan news).
+PLAN = ["azubi", "angehoerige", "azubi"]
 YT_SLOTS = ["09:30", "12:30", "18:30"]
 WEB_ONLY = os.getenv("PFLEGE_DIALOG_WEB_ONLY", "0") == "1"   # nur für die Website (z. B. zum Befüllen), kein TikTok/YouTube
 
