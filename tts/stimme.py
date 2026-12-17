@@ -6,6 +6,8 @@ Monatslimit). Gemini liefert keine Wortzeiten, darum erkennt faster-whisper die 
 
 AUSGESCHALTET, solange STIMME_AN leer ist. Einschalten je Bereich, z. B. STIMME_AN="psychologie,hypnose,pflege".
 Bei jedem Fehler: StimmeFehler -> der Aufrufer nimmt für das GANZE Video die bisherige Stimme (nie mitten im Video wechseln).
+Ausnahme (Robin 17.12.2026): Ist das Google-Tageslimit des Flash-Modells voll, wird das GANZE Video noch einmal mit dem
+Lite-Modell und denselben Sprechern gesprochen. Die alte Stimme kommt nur, wenn auch Lite scheitert.
 """
 import difflib
 import os
@@ -40,11 +42,32 @@ PROFILE = {
 }
 BEREICH = {k: "pflege" for k in ("hilde", "anja", "jana", "leon", "becker")}
 _gesperrt = False
+_flash_voll = False     # Tageslimit von Flash erreicht -> für den Rest des Laufs Lite mit derselben Stimme
 _whisper = None
 
 
 class StimmeFehler(RuntimeError):
     pass
+
+
+class FlashVoll(StimmeFehler):
+    """Tageslimit des Flash-Modells erreicht; Lite hat ein eigenes Limit."""
+
+
+def _modell(profil):
+    m = PROFILE[profil][1]
+    return LITE if (m == FLASH and _flash_voll) else m
+
+
+def _mit_lite_ersatz(fn):
+    """Führt fn() aus; ist Flash am Tageslimit, wird das ganze Video einmal mit Lite wiederholt."""
+    global _flash_voll
+    try:
+        return fn()
+    except FlashVoll as e:
+        _flash_voll = True
+        print(f"  Flash-Tageslimit erreicht, ab jetzt Lite-Stimme (gleiche Sprecher): {str(e)[:160]}")
+        return fn()
 
 
 def an(profil):
@@ -84,7 +107,8 @@ def teile(text, maxz=MAX_ZEICHEN):
 
 
 def _hole(text, profil, versuche=5):
-    stimme, modell, stil = PROFILE[profil]
+    stimme, _, stil = PROFILE[profil]
+    modell = _modell(profil)
     kopf = {"x-pflege-token": os.environ["PFLEGE_UPLOAD_TOKEN"].strip()}
     daten = {"text": text, "voice": stimme, "model": modell, "style": stil, "quelle": profil}
     fehler = ""
@@ -95,6 +119,8 @@ def _hole(text, profil, versuche=5):
                 return r.content
             fehler = f"{r.status_code}: {r.text[:300]}"
             # Monatslimit, Tageslimit, falscher Zugang oder falsche Anfrage: Warten hilft nicht
+            if r.status_code == 429 and "per day" in r.text and modell == FLASH:
+                raise FlashVoll(fehler)
             if r.status_code in (400, 401, 402, 403) or "per day" in r.text:
                 break
         except requests.RequestException as e:
@@ -217,7 +243,7 @@ def versuche_mit_worten(text, profil, wav_pfad):
     if not an(profil):
         return None
     try:
-        return sprich_mit_worten(text, profil, wav_pfad)
+        return _mit_lite_ersatz(lambda: sprich_mit_worten(text, profil, wav_pfad))
     except Exception as e:  # noqa: BLE001
         ausfall(e)
         return None
@@ -228,8 +254,10 @@ def versuche_alle(auftraege):
     if not auftraege or not all(an(p) for _, p, _ in auftraege):
         return False
     try:
-        for text, profil, pfad in auftraege:
-            sprich(text, profil, pfad)
+        def alle():
+            for text, profil, pfad in auftraege:
+                sprich(text, profil, pfad)
+        _mit_lite_ersatz(alle)
         return True
     except Exception as e:  # noqa: BLE001
         ausfall(e)
