@@ -1,46 +1,4 @@
 {
- "Dein Gehirn braucht länger, um ein ernstes Gesicht zu vergessen": {
-  "title": "Dein Gehirn braucht länger, um ein ernstes Gesicht zu vergessen",
-  "hook": "Ein ernstes Gesicht bleibt länger im Gedächtnis als ein lächelndes.",
-  "tags": [
-   "psychologie",
-   "mimik",
-   "gedächtnis",
-   "gesichtserkennung",
-   "gehirn fakten",
-   "sozialpsychologie",
-   "emotionen",
-   "wahrnehmung"
-  ]
- },
- "Warum du beim Telefonieren öfter im Kreis läufst": {
-  "title": "Warum du beim Telefonieren öfter im Kreis läufst",
-  "hook": "Beim Telefonieren fängst du oft an, im Kreis zu laufen.",
-  "tags": [
-   "psychologie",
-   "alltagspsychologie",
-   "telefonieren",
-   "konzentration",
-   "gehirn fakten",
-   "gewohnheiten",
-   "bewegung",
-   "verhalten"
-  ]
- },
- "Dein Gehirn erkennt Ironie an der Stimme, nicht am Inhalt": {
-  "title": "Dein Gehirn erkennt Ironie an der Stimme, nicht am Inhalt",
-  "hook": "Ironie erkennst du zuerst am Klang der Stimme, nicht am Inhalt.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "ironie",
-   "kommunikation",
-   "sozialpsychologie",
-   "sprachmelodie",
-   "gehirn fakten",
-   "sarkasmus"
-  ]
- },
  "Warum du beim Zuhören öfter die Arme verschränkst, als du denkst": {
   "title": "Warum du beim Zuhören öfter die Arme verschränkst, als du denkst",
   "hook": "Verschränkte Arme bedeuten nicht automatisch Ablehnung.",
@@ -6425,6 +6383,60 @@
    "fensterplatz"
   ],
   "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum nach Weihnachten plötzlich die Stimmung kippt": {
+  "title": "Warum nach Weihnachten plötzlich die Stimmung kippt",
+  "hook": "Nach den Feiertagen fühlen sich viele plötzlich leer.",
+  "tags": [
+   "psychologie",
+   "feiertage",
+   "stimmungstief",
+   "post holiday blues",
+   "gehirn",
+   "dopamin",
+   "alltag",
+   "winterblues",
+   "gefühle",
+   "mentale gesundheit"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Zuhören öfter die Lippen zusammenpresst": {
+  "title": "Warum du beim Zuhören öfter die Lippen zusammenpresst",
+  "hook": "Schmale Lippen sagen oft mehr als ein Nein.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "mimik",
+   "lippen",
+   "nonverbale kommunikation",
+   "gestik",
+   "zuhören",
+   "widerstand",
+   "alltagspsychologie",
+   "gesichtsausdruck"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Wenn dein Gegenüber beim Reden öfter die Handflächen zeigt": {
+  "title": "Wenn dein Gegenüber beim Reden öfter die Handflächen zeigt",
+  "hook": "Offene Handflächen wirken automatisch vertrauenswürdiger.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "handflächen",
+   "vertrauen",
+   "gestik",
+   "nonverbale kommunikation",
+   "kommunikation",
+   "alltagspsychologie",
+   "hände",
+   "gesprächsverhalten"
+  ],
+  "abo_aufruf": true,
   "optik": "papierwelt"
  }
 }

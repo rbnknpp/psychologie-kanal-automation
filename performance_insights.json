@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-16T05:17:59.809366",
+  "generated_at": "2026-12-17T05:18:13.577788",
   "lookback_days": 10,
   "top": [
     {
       "video_id": "CCJ7yePCJ00",
       "title": "Warum sich jemand am Familientisch unter dem Tisch klein macht",
-      "views": 446,
-      "retention": 49.4,
-      "engaged_pct": 57.8
+      "views": 460,
+      "retention": 49.6,
+      "engaged_pct": 58.0
     },
     {
       "video_id": "QavrClH3Ci0",
@@ -15,6 +15,13 @@
       "views": 377,
       "retention": 83.0,
       "engaged_pct": 64.5
+    },
+    {
+      "video_id": "8nW1IFMNuJw",
+      "title": "Dein Lachen wird echter, wenn du zuerst lächelst",
+      "views": 285,
+      "retention": 36.9,
+      "engaged_pct": 50.2
     },
     {
       "video_id": "lRCobT-Zz74",
@@ -26,9 +33,9 @@
     {
       "video_id": "F_XeESRcP9g",
       "title": "Warum du beim Streiten öfter die Arme verschränkst als sonst",
-      "views": 215,
-      "retention": 52.9,
-      "engaged_pct": 39.5
+      "views": 229,
+      "retention": 52.3,
+      "engaged_pct": 39.7
     },
     {
       "video_id": "u52bsCcYILE",
@@ -47,19 +54,26 @@
     {
       "video_id": "3vH3PehQDQc",
       "title": "Warum dein Kopf beim Lob automatisch leicht nickt",
-      "views": 194,
+      "views": 195,
       "retention": 40.4,
-      "engaged_pct": 40.7
-    },
-    {
-      "video_id": "-Hnp7URIoYU",
-      "title": "Dein Gehirn merkt, wenn ein Kompliment zu lange auf sich warten lässt",
-      "views": 190,
-      "retention": 100.2,
-      "engaged_pct": 43.2
+      "engaged_pct": 41.0
     }
   ],
   "flop": [
+    {
+      "video_id": "pirK75W3b6o",
+      "title": "Warum dir ein trauriges Lied trotzdem gute Laune macht",
+      "views": 16,
+      "retention": 43.1,
+      "engaged_pct": 43.8
+    },
+    {
+      "video_id": "8DF4RyDlf2w",
+      "title": "Warum du beim Treppensteigen automatisch den Rhythmus anderer übernimmst",
+      "views": 18,
+      "retention": 26.1,
+      "engaged_pct": 33.3
+    },
     {
       "video_id": "dknxiSAo9Mw",
       "title": "Warum dir ein Ohrwurm nicht aus dem Kopf geht",
@@ -68,33 +82,19 @@
       "engaged_pct": 21.7
     },
     {
-      "video_id": "DVVGW5KW32w",
-      "title": "Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst",
-      "views": 24,
-      "retention": 67.9,
-      "engaged_pct": 45.8
+      "video_id": "uk0ZZjvmv8Q",
+      "title": "Dein Gehirn merkt sich Gesichter besser, wenn du selbst lächelst",
+      "views": 39,
+      "retention": 71.1,
+      "engaged_pct": 43.6
     },
     {
-      "video_id": "cvmg7KsI3Fk",
-      "title": "In 4 Sekunden entscheidet dein Gehirn, ob ein Raum dir gehört",
-      "views": 28,
-      "retention": 48.5,
-      "engaged_pct": 71.4
-    },
-    {
-      "video_id": "iG7PuaApUTM",
-      "title": "3 Grad Kinn höher – so wirkst du sofort überheblich",
-      "views": 41,
-      "retention": 49.5,
-      "engaged_pct": 48.8
-    },
-    {
-      "video_id": "CgYk3CA2Hd8",
-      "title": "Dein Gehirn braucht nur eine Pause, um Spannung in der Stimme zu hören",
-      "views": 45,
-      "retention": 60.3,
-      "engaged_pct": 35.6
+      "video_id": "94no7Sdupu8",
+      "title": "Warum dein Blick beim Zuhören öfter zum linken Gesichtsfeld wandert",
+      "views": 49,
+      "retention": 53.2,
+      "engaged_pct": 46.9
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum sich jemand am Familientisch unter dem Tisch klein macht\" (446 Views, 49.4% Bindung, 57.8% nicht weitergewischt) | Hook: \"Unter dem Tisch zieht sich jemand gerade zurück.\" | Themen: körpersprache, psychologie, familientisch, nonverbale kommunikation\n- \"Warum deine Hand beim Zuhören öfter dein Handgelenk umfasst\" (377 Views, 83.0% Bindung, 64.5% nicht weitergewischt) | Hook: \"Eine Hand am eigenen Handgelenk heißt oft: Ich beruhige mich selbst.\" | Themen: körpersprache, psychologie, selbstberührung, nonverbale kommunikation\n- \"Warum ein Schritt zurück beim Streit mehr zeigt als Worte\" (256 Views, 60.5% Bindung, 48.8% nicht weitergewischt) | Hook: \"Ein einzelner Schritt zurueck sagt oft mehr als ein ganzer Satz.\" | Themen: koerpersprache, streit, konflikt, psychologie\n- \"Warum du beim Streiten öfter die Arme verschränkst als sonst\" (215 Views, 52.9% Bindung, 39.5% nicht weitergewischt) | Hook: \"Deine Arme bauen eine Mauer, bevor du es merkst.\" | Themen: körpersprache, psychologie, streit, konflikt\n- \"Warum deine Hand beim Zuhören am Kinn hängen bleibt\" (208 Views, 60.5% Bindung, 42.8% nicht weitergewischt) | Hook: \"Deine Hand wandert zum Kinn, wenn du wirklich abwägst.\" | Themen: körpersprache, psychologie, gestik, nonverbale kommunikation\n- \"Dein Gehirn erkennt ein geliehenes Lächeln an den Augen\" (206 Views, 52.8% Bindung, 39.8% nicht weitergewischt) | Hook: \"Ein echtes Lächeln lügt nie in den Augenwinkeln.\" | Themen: körpersprache, psychologie, mimik, lächeln\n- \"Warum dein Kopf beim Lob automatisch leicht nickt\" (194 Views, 40.4% Bindung, 40.7% nicht weitergewischt) | Hook: \"Dein Kopf nickt, bevor du überhaupt zustimmst.\" | Themen: körpersprache, psychologie, nicken, zustimmung\n- \"Dein Gehirn merkt, wenn ein Kompliment zu lange auf sich warten lässt\" (190 Views, 100.2% Bindung, 43.2% nicht weitergewischt) | Hook: \"Ein Kompliment nach zwei Sekunden Pause wirkt plötzlich falsch.\" | Themen: psychologie, körpersprache, komplimente, kommunikation\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum dir ein Ohrwurm nicht aus dem Kopf geht\" (23 Views, 49.9% Bindung, 21.7% nicht weitergewischt) | Hook: \"Dein Gehirn spielt dieses Lied ab, weil es nie fertig wurde.\" | Themen: ohrwurm, psychologie, gehirn, musik\n- \"Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst\" (24 Views, 67.9% Bindung, 45.8% nicht weitergewischt) | Hook: \"Ein Kratzen am Hals verrät oft mehr als Worte.\" | Themen: körpersprache, psychologie, lügen erkennen, stress\n- \"In 4 Sekunden entscheidet dein Gehirn, ob ein Raum dir gehört\" (28 Views, 48.5% Bindung, 71.4% nicht weitergewischt) | Hook: \"4 Sekunden reichen, um einen Raum zu bewerten.\" | Themen: psychologie, körpersprache, raumwahrnehmung, territoriales verhalten\n- \"3 Grad Kinn höher – so wirkst du sofort überheblich\" (41 Views, 49.5% Bindung, 48.8% nicht weitergewischt) | Hook: \"Drei Grad mehr Kinnwinkel – und du wirkst arrogant.\" | Themen: körpersprache, psychologie, kinn, dominanz\n- \"Dein Gehirn braucht nur eine Pause, um Spannung in der Stimme zu hören\" (45 Views, 60.3% Bindung, 35.6% nicht weitergewischt) | Hook: \"Eine winzige Pause verrät, ob jemand nervös ist.\" | Themen: psychologie, stimme, sprechpause, nonverbale kommunikation"
+  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum sich jemand am Familientisch unter dem Tisch klein macht\" (460 Views, 49.6% Bindung, 58.0% nicht weitergewischt) | Hook: \"Unter dem Tisch zieht sich jemand gerade zurück.\" | Themen: körpersprache, psychologie, familientisch, nonverbale kommunikation\n- \"Warum deine Hand beim Zuhören öfter dein Handgelenk umfasst\" (377 Views, 83.0% Bindung, 64.5% nicht weitergewischt) | Hook: \"Eine Hand am eigenen Handgelenk heißt oft: Ich beruhige mich selbst.\" | Themen: körpersprache, psychologie, selbstberührung, nonverbale kommunikation\n- \"Dein Lachen wird echter, wenn du zuerst lächelst\" (285 Views, 36.9% Bindung, 50.2% nicht weitergewischt) | Hook: \"Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.\" | Themen: lächeln, psychologie, körpersprache, spiegelneuronen\n- \"Warum ein Schritt zurück beim Streit mehr zeigt als Worte\" (256 Views, 60.5% Bindung, 48.8% nicht weitergewischt) | Hook: \"Ein einzelner Schritt zurueck sagt oft mehr als ein ganzer Satz.\" | Themen: koerpersprache, streit, konflikt, psychologie\n- \"Warum du beim Streiten öfter die Arme verschränkst als sonst\" (229 Views, 52.3% Bindung, 39.7% nicht weitergewischt) | Hook: \"Deine Arme bauen eine Mauer, bevor du es merkst.\" | Themen: körpersprache, psychologie, streit, konflikt\n- \"Warum deine Hand beim Zuhören am Kinn hängen bleibt\" (208 Views, 60.5% Bindung, 42.8% nicht weitergewischt) | Hook: \"Deine Hand wandert zum Kinn, wenn du wirklich abwägst.\" | Themen: körpersprache, psychologie, gestik, nonverbale kommunikation\n- \"Dein Gehirn erkennt ein geliehenes Lächeln an den Augen\" (206 Views, 52.8% Bindung, 39.8% nicht weitergewischt) | Hook: \"Ein echtes Lächeln lügt nie in den Augenwinkeln.\" | Themen: körpersprache, psychologie, mimik, lächeln\n- \"Warum dein Kopf beim Lob automatisch leicht nickt\" (195 Views, 40.4% Bindung, 41.0% nicht weitergewischt) | Hook: \"Dein Kopf nickt, bevor du überhaupt zustimmst.\" | Themen: körpersprache, psychologie, nicken, zustimmung\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum dir ein trauriges Lied trotzdem gute Laune macht\" (16 Views, 43.1% Bindung, 43.8% nicht weitergewischt) | Hook: \"Ein trauriges Lied kann dich glücklich machen.\" | Themen: psychologie, musik, moll, emotionen\n- \"Warum du beim Treppensteigen automatisch den Rhythmus anderer übernimmst\" (18 Views, 26.1% Bindung, 33.3% nicht weitergewischt) | Hook: \"Zwei Fremde laufen Treppen und finden denselben Takt.\" | Themen: psychologie, körpersprache, alltagspsychologie, synchronisation\n- \"Warum dir ein Ohrwurm nicht aus dem Kopf geht\" (23 Views, 49.9% Bindung, 21.7% nicht weitergewischt) | Hook: \"Dein Gehirn spielt dieses Lied ab, weil es nie fertig wurde.\" | Themen: ohrwurm, psychologie, gehirn, musik\n- \"Dein Gehirn merkt sich Gesichter besser, wenn du selbst lächelst\" (39 Views, 71.1% Bindung, 43.6% nicht weitergewischt) | Hook: \"Du vergisst Gesichter seltener, wenn du selbst lächelst.\" | Themen: psychologie, gehirn, gedächtnis, lächeln\n- \"Warum dein Blick beim Zuhören öfter zum linken Gesichtsfeld wandert\" (49 Views, 53.2% Bindung, 46.9% nicht weitergewischt) | Hook: \"Dein Blick sucht automatisch die linke Gesichtshälfte des anderen.\" | Themen: psychologie, gehirn, mimik, körpersprache"
 }
