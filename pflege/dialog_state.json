@@ -10,7 +10,7 @@
   "geld-pro-pflegegrad": 1,
   "aufgaben-assistenz": 1,
   "pflege-und-beruf": 1,
-  "pflegegrad-beantragen": 1,
+  "pflegegrad-beantragen": 2,
   "grundpflege-bett": 1,
   "hoeherstufung": 1,
   "berichte-schreiben": 1,
@@ -55,7 +55,9 @@
   "schmerz": 1,
   "an-auskleiden": 1,
   "delegation": 1,
-  "thrombose": 1
+  "thrombose": 1,
+  "muster12": 1,
+  "dekubitus": 1
  },
  "themen": [
   {
@@ -659,6 +661,30 @@
    "slug": "thrombose",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-16",
+   "folgen": true
+  },
+  {
+   "thema": "Muster 12: Verordnung häuslicher Krankenpflege prüfen",
+   "reihe": "azubi",
+   "slug": "muster12",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-17",
+   "folgen": true
+  },
+  {
+   "thema": "Pflegegrad beantragen in 4 Schritten",
+   "reihe": "angehoerige",
+   "slug": "pflegegrad-beantragen",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegegrad-beantragen",
+   "datum": "2026-12-17",
+   "folgen": true
+  },
+  {
+   "thema": "Dekubitusprophylaxe: Das musst du für die Prüfung wissen",
+   "reihe": "azubi",
+   "slug": "dekubitus",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-17",
    "folgen": true
   }
  ]
