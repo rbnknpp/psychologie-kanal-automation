@@ -6,7 +6,7 @@
   "fem": 1,
   "pflegestuetzpunkt": 1,
   "sis": 1,
-  "beratungsbesuch": 1,
+  "beratungsbesuch": 2,
   "geld-pro-pflegegrad": 1,
   "aufgaben-assistenz": 1,
   "pflege-und-beruf": 1,
@@ -57,7 +57,9 @@
   "delegation": 1,
   "thrombose": 1,
   "muster12": 1,
-  "dekubitus": 1
+  "dekubitus": 1,
+  "schweigepflicht": 1,
+  "wunde-beobachten": 1
  },
  "themen": [
   {
@@ -686,6 +688,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-17",
    "folgen": true
+  },
+  {
+   "thema": "Schweigepflicht und Datenschutz in der Pflege",
+   "reihe": "azubi",
+   "slug": "schweigepflicht",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-18",
+   "folgen": false
+  },
+  {
+   "thema": "Beratungsbesuch nach § 37 Absatz 3: Was Sie wissen müssen",
+   "reihe": "angehoerige",
+   "slug": "beratungsbesuch",
+   "url": "https://pflege-mit-plan.com/ratgeber/beratungsbesuch-37-3",
+   "datum": "2026-12-18",
+   "folgen": false
+  },
+  {
+   "thema": "Wunden beobachten und dokumentieren: Das fragen Prüfer gern",
+   "reihe": "azubi",
+   "slug": "wunde-beobachten",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-18",
+   "folgen": false
   }
  ]
 }
