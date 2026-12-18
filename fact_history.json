@@ -1,48 +1,4 @@
 {
- "Warum du beim Zuhören öfter die Arme verschränkst, als du denkst": {
-  "title": "Warum du beim Zuhören öfter die Arme verschränkst, als du denkst",
-  "hook": "Verschränkte Arme bedeuten nicht automatisch Ablehnung.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "gestik",
-   "nonverbale kommunikation",
-   "alltagspsychologie",
-   "gehirn fakten",
-   "soziale signale",
-   "mimik und gestik"
-  ]
- },
- "Dein Gehirn traut einem Flüstern mehr als einem normalen Satz": {
-  "title": "Dein Gehirn traut einem Flüstern mehr als einem normalen Satz",
-  "hook": "Ein geflüstertes Wort wirkt ehrlicher als ein lautes.",
-  "tags": [
-   "stimme",
-   "psychologie",
-   "vertrauen",
-   "kommunikation",
-   "flüstern",
-   "gehirn fakten",
-   "soziale psychologie",
-   "nonverbale signale"
-  ]
- },
- "Warum du beim Vorstellen deinen eigenen Namen leiser sagst": {
-  "title": "Warum du beim Vorstellen deinen eigenen Namen leiser sagst",
-  "hook": "Achte mal auf deine Stimme beim eigenen Namen.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "körpersprache",
-   "erster eindruck",
-   "vorstellen",
-   "kommunikation",
-   "selbstbewusstsein",
-   "soziale situationen",
-   "namen",
-   "gespräch"
-  ]
- },
  "Warum du bei einer Entschuldigung zuerst auf die Hände schaust": {
   "title": "Warum du bei einer Entschuldigung zuerst auf die Hände schaust",
   "hook": "Dein Blick wandert bei Entschuldigungen zuerst zu den Händen.",
@@ -6437,6 +6393,60 @@
    "gesprächsverhalten"
   ],
   "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Verabschieden schon mit den Füßen zur Tür stehst": {
+  "title": "Warum du beim Verabschieden schon mit den Füßen zur Tür stehst",
+  "hook": "Deine Füße verlassen das Gespräch oft vor dir selbst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "nonverbale kommunikation",
+   "gespräch",
+   "abschied",
+   "alltagspsychologie",
+   "gestik",
+   "soziale signale",
+   "kommunikation",
+   "verhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst": {
+  "title": "Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst",
+  "hook": "Bestimmte Wörter kündigen ein Gesprächsende an, bevor es da ist.",
+  "tags": [
+   "psychologie",
+   "sprache",
+   "kommunikation",
+   "floskeln",
+   "höflichkeit",
+   "gespräch",
+   "alltagspsychologie",
+   "soziale signale",
+   "stimme",
+   "verhalten"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Zögern vor einer Entscheidung öfter die Schultern hebst": {
+  "title": "Warum du beim Zögern vor einer Entscheidung öfter die Schultern hebst",
+  "hook": "Deine Schultern stellen manchmal die Frage, bevor du sie denkst.",
+  "tags": [
+   "körpersprache",
+   "psychologie",
+   "unsicherheit",
+   "entscheidungen",
+   "gestik",
+   "nonverbale kommunikation",
+   "alltagspsychologie",
+   "mimik",
+   "schultern",
+   "verhalten"
+  ],
+  "abo_aufruf": false,
   "optik": "papierwelt"
  }
 }
