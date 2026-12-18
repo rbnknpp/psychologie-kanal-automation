@@ -2160,7 +2160,12 @@
      "date": "2026-12-17",
      "score": 8,
      "youtube": "xYBGnaTRKVo",
-     "publish_at": "2026-12-17T11:00:00Z"
+     "publish_at": "2026-12-17T11:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 737.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
     },
     {
      "start": 12342.0,
@@ -2170,7 +2175,12 @@
      "date": "2026-12-17",
      "score": 8,
      "youtube": "dm7TvWMJaJQ",
-     "publish_at": "2026-12-17T13:00:00Z"
+     "publish_at": "2026-12-17T13:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1476.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
     },
     {
      "start": 7564.2,
@@ -2180,7 +2190,12 @@
      "date": "2026-12-17",
      "score": 7,
      "youtube": "tGDKQl5HLuI",
-     "publish_at": "2026-12-17T14:00:00Z"
+     "publish_at": "2026-12-17T14:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 2056.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
     },
     {
      "start": 10678.0,
@@ -2190,7 +2205,12 @@
      "date": "2026-12-17",
      "score": 7,
      "youtube": "HCTOr1BnGvA",
-     "publish_at": "2026-12-17T15:00:00Z"
+     "publish_at": "2026-12-17T15:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1273.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
     },
     {
      "start": 6823.7,
@@ -2200,7 +2220,12 @@
      "date": "2026-12-17",
      "score": 6,
      "youtube": "rdtf05r7C18",
-     "publish_at": "2026-12-17T17:00:00Z"
+     "publish_at": "2026-12-17T17:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1449.4,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
     },
     {
      "start": 8434.6,
@@ -2210,7 +2235,12 @@
      "date": "2026-12-17",
      "score": 6,
      "youtube": "Tzjd4_zbwHA",
-     "publish_at": "2026-12-17T19:00:00Z"
+     "publish_at": "2026-12-17T19:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1748.7,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
     }
    ],
    "rejected": [
@@ -2269,6 +2299,161 @@
     [
      12732.0,
      12787.0
+    ]
+   ],
+   "scan_pos": 14700.0
+  },
+  "2961215937": {
+   "streamer": "rewinside",
+   "title": "ARK VILLA TAG 4 mit Trymacs, Eli, Zarbex, PapaP, Hänno, Rumathra",
+   "clips": [
+    {
+     "start": 1928.2,
+     "end": 1956.6,
+     "hook": "Rewinside soll für Satteln zahlen",
+     "caption": "Rewinside rastet komplett aus wegen Ark-Bugs 😂",
+     "date": "2026-12-18",
+     "score": 8,
+     "youtube": "JY4AmD2vg-M",
+     "publish_at": "2026-12-18T11:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1264.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
+    },
+    {
+     "start": 13659.9,
+     "end": 13685.0,
+     "hook": "„Wer ist hier die größte Milf?“, fragt Rewi",
+     "caption": "Rewinside beantwortet die wichtigste Frage sofort 😂",
+     "date": "2026-12-18",
+     "score": 7,
+     "youtube": "5ibsVorr-D0",
+     "publish_at": "2026-12-18T13:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1643.3,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
+    },
+    {
+     "start": 13884.0,
+     "end": 13909.0,
+     "hook": "Zweimal abgeprallt und Jello lacht trotzdem",
+     "caption": "Doppelt abgeprallt und trotzdem bester Laune 🤣",
+     "date": "2026-12-18",
+     "score": 7,
+     "youtube": "NqOUGAogOsQ",
+     "publish_at": "2026-12-18T14:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1747.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
+    },
+    {
+     "start": 1562.7,
+     "end": 1586.5,
+     "hook": "Dicke Eier in Senfsoße",
+     "caption": "Ark Villa wird kulinarisch richtig kreativ 😅",
+     "date": "2026-12-18",
+     "score": 6,
+     "youtube": "0jPQR9QoD-k",
+     "publish_at": "2026-12-18T15:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1418.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
+    },
+    {
+     "start": 1737.0,
+     "end": 1775.3,
+     "hook": "Warte, bis du Rewis Ofen siehst",
+     "caption": "Baumodus in Ark bringt ihn zur Verzweiflung 😤",
+     "date": "2026-12-18",
+     "score": 6,
+     "youtube": "oq2xJA8ymHk",
+     "publish_at": "2026-12-18T17:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 834.6,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
+    },
+    {
+     "start": 12472.6,
+     "end": 12513.9,
+     "hook": "Am Ende entschuldigt sich einer dafuer",
+     "caption": "Wer darf den Pyromanen jetzt benennen 🦖",
+     "date": "2026-12-18",
+     "score": 6,
+     "youtube": "QlXG528nrME",
+     "publish_at": "2026-12-18T19:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1840.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "_Nyust51RsQ"
+    }
+   ],
+   "rejected": [
+    [
+     1544.0,
+     1599.0
+    ],
+    [
+     1906.0,
+     1961.0
+    ],
+    [
+     2742.0,
+     2797.0
+    ],
+    [
+     2980.0,
+     3035.0
+    ],
+    [
+     11264.0,
+     11319.0
+    ],
+    [
+     11734.0,
+     11789.0
+    ],
+    [
+     11834.0,
+     11889.0
+    ],
+    [
+     11988.0,
+     12043.0
+    ],
+    [
+     12460.0,
+     12515.0
+    ],
+    [
+     12730.0,
+     12785.0
+    ],
+    [
+     13376.0,
+     13431.0
+    ],
+    [
+     13630.0,
+     13685.0
+    ],
+    [
+     13854.0,
+     13909.0
+    ],
+    [
+     14322.0,
+     14377.0
     ]
    ],
    "scan_pos": 14700.0
@@ -2871,6 +3056,47 @@
    "art": "short",
    "streamer": "rewinside",
    "at": "2026-12-17T19:00:00Z"
+  },
+  {
+   "id": "JY4AmD2vg-M",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-18T11:00:00Z"
+  },
+  {
+   "id": "5ibsVorr-D0",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-18T13:00:00Z"
+  },
+  {
+   "id": "NqOUGAogOsQ",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-18T14:00:00Z"
+  },
+  {
+   "id": "0jPQR9QoD-k",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-18T15:00:00Z"
+  },
+  {
+   "id": "oq2xJA8ymHk",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-18T17:00:00Z"
+  },
+  {
+   "id": "QlXG528nrME",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-18T19:00:00Z"
+  },
+  {
+   "id": "_Nyust51RsQ",
+   "art": "lang",
+   "at": "2026-12-18T09:22:13.198797"
   }
  ]
 }
