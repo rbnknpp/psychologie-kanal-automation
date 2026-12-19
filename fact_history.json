@@ -1,46 +1,4 @@
 {
- "Warum du bei einer Entschuldigung zuerst auf die Hände schaust": {
-  "title": "Warum du bei einer Entschuldigung zuerst auf die Hände schaust",
-  "hook": "Dein Blick wandert bei Entschuldigungen zuerst zu den Händen.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "vertrauen",
-   "gestik",
-   "entschuldigung",
-   "gehirn fakten",
-   "soziale signale",
-   "mimik"
-  ]
- },
- "Kennst du das? Du erkennst schlechte Laune an der Türklinke": {
-  "title": "Kennst du das? Du erkennst schlechte Laune an der Türklinke",
-  "hook": "Wie jemand eine Tür schließt, verrät seine Stimmung.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "stimmung",
-   "alltagspsychologie",
-   "gehirn fakten",
-   "nonverbale kommunikation",
-   "wahrnehmung",
-   "soziales verhalten"
-  ]
- },
- "Warum du im Gespräch automatisch denselben Rhythmus sprichst wie dein Gegenüber": {
-  "title": "Warum du im Gespräch automatisch denselben Rhythmus sprichst wie dein Gegenüber",
-  "hook": "Zwei Fremde beginnen im Gespräch fast gleich zu sprechen.",
-  "tags": [
-   "psychologie",
-   "kommunikation",
-   "körpersprache",
-   "stimme",
-   "gespräch",
-   "sozialpsychologie",
-   "beziehung",
-   "alltagspsychologie"
-  ]
- },
  "Warum du dich im Gespräch unbewusst zu deinem Lieblingsmenschen drehst": {
   "title": "Warum du dich im Gespräch unbewusst zu deinem Lieblingsmenschen drehst",
   "hook": "In einer Gruppe verraten deine Füße, wen du am liebsten magst.",
@@ -6447,6 +6405,60 @@
    "verhalten"
   ],
   "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum die Tage zwischen Weihnachten und Neujahr sich seltsam anfühlen": {
+  "title": "Warum die Tage zwischen Weihnachten und Neujahr sich seltsam anfühlen",
+  "hook": "Zwischen den Jahren verliert dein Gehirn jedes Zeitgefühl.",
+  "tags": [
+   "zwischen den jahren",
+   "zeitgefühl",
+   "psychologie",
+   "gehirn fakten",
+   "neujahr",
+   "silvester",
+   "alltagspsychologie",
+   "zeitwahrnehmung",
+   "feiertage",
+   "gewohnheiten"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Lügen öfter die Handflächen versteckst": {
+  "title": "Warum du beim Lügen öfter die Handflächen versteckst",
+  "hook": "Deine Handflächen verschwinden, sobald du etwas verbirgst.",
+  "tags": [
+   "körpersprache",
+   "lügen erkennen",
+   "handflächen",
+   "psychologie",
+   "nonverbale kommunikation",
+   "gestik",
+   "mimik",
+   "alltagspsychologie",
+   "kommunikation",
+   "menschliches verhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Warum du beim Warten in der Schlange automatisch näher rückst": {
+  "title": "Warum du beim Warten in der Schlange automatisch näher rückst",
+  "hook": "In der Warteschlange verrät dein Abstand mehr als du denkst.",
+  "tags": [
+   "körpersprache",
+   "persönlicher raum",
+   "warteschlange",
+   "psychologie",
+   "distanzzonen",
+   "nonverbale kommunikation",
+   "alltagspsychologie",
+   "gesellschaft",
+   "menschliches verhalten",
+   "soziale distanz"
+  ],
+  "abo_aufruf": true,
   "optik": "papierwelt"
  }
 }

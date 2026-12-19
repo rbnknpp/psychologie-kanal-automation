@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:17:57.794425",
+  "generated_at": "2026-12-19T05:17:58.431254",
   "lookback_days": 10,
   "top": [
     {
@@ -19,9 +19,9 @@
     {
       "video_id": "8nW1IFMNuJw",
       "title": "Dein Lachen wird echter, wenn du zuerst lächelst",
-      "views": 296,
-      "retention": 36.2,
-      "engaged_pct": 50.3
+      "views": 297,
+      "retention": 36.1,
+      "engaged_pct": 50.5
     },
     {
       "video_id": "lRCobT-Zz74",
@@ -40,32 +40,39 @@
     {
       "video_id": "Axl3KXJevUY",
       "title": "Warum deine Stimme am Familientisch automatisch lauter wird",
-      "views": 219,
+      "views": 218,
       "retention": 56.4,
-      "engaged_pct": 37.9
+      "engaged_pct": 38.1
     },
     {
-      "video_id": "u52bsCcYILE",
-      "title": "Warum deine Hand beim Zuhören am Kinn hängen bleibt",
-      "views": 209,
-      "retention": 60.5,
-      "engaged_pct": 42.6
+      "video_id": "3vH3PehQDQc",
+      "title": "Warum dein Kopf beim Lob automatisch leicht nickt",
+      "views": 195,
+      "retention": 40.4,
+      "engaged_pct": 41.0
     },
     {
-      "video_id": "Ky6KA7Nhpn0",
-      "title": "Dein Gehirn erkennt ein geliehenes Lächeln an den Augen",
-      "views": 206,
-      "retention": 52.8,
-      "engaged_pct": 39.8
+      "video_id": "-Hnp7URIoYU",
+      "title": "Dein Gehirn merkt, wenn ein Kompliment zu lange auf sich warten lässt",
+      "views": 190,
+      "retention": 100.2,
+      "engaged_pct": 43.2
     }
   ],
   "flop": [
     {
-      "video_id": "q0sme8kx3N0",
-      "title": "Dein Gehirn glaubt der ersten Zahl, die du hörst",
-      "views": 43,
-      "retention": 295.5,
-      "engaged_pct": 32.6
+      "video_id": "rtb3K0FhPno",
+      "title": "Warum Geschenke aussuchen so viel Stress macht",
+      "views": 24,
+      "retention": 43.2,
+      "engaged_pct": 29.2
+    },
+    {
+      "video_id": "KsjzddUnPCw",
+      "title": "Warum du beim Zugfahren lieber rückwärts guckst wenn du müde bist",
+      "views": 34,
+      "retention": 64.8,
+      "engaged_pct": 44.1
     },
     {
       "video_id": "Hsq53ibHhUk",
@@ -77,9 +84,9 @@
     {
       "video_id": "kzOzLpbcMl8",
       "title": "Warum Smalltalk mit Verwandten mehr Energie kostet als mit Freunden",
-      "views": 63,
+      "views": 64,
       "retention": 66.7,
-      "engaged_pct": 34.9
+      "engaged_pct": 34.4
     },
     {
       "video_id": "FdjNYr2oxlo",
@@ -87,14 +94,7 @@
       "views": 67,
       "retention": 52.6,
       "engaged_pct": 41.8
-    },
-    {
-      "video_id": "C7X0qjFVH_Y",
-      "title": "Dein Gehirn braucht nur den Tonfall, um eine Entschuldigung zu bewerten",
-      "views": 81,
-      "retention": 52.2,
-      "engaged_pct": 44.4
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum sich jemand am Familientisch unter dem Tisch klein macht\" (469 Views, 50.5% Bindung, 57.8% nicht weitergewischt) | Hook: \"Unter dem Tisch zieht sich jemand gerade zurück.\" | Themen: körpersprache, psychologie, familientisch, nonverbale kommunikation\n- \"Warum deine Hand beim Zuhören öfter dein Handgelenk umfasst\" (377 Views, 83.0% Bindung, 64.5% nicht weitergewischt) | Hook: \"Eine Hand am eigenen Handgelenk heißt oft: Ich beruhige mich selbst.\" | Themen: körpersprache, psychologie, selbstberührung, nonverbale kommunikation\n- \"Dein Lachen wird echter, wenn du zuerst lächelst\" (296 Views, 36.2% Bindung, 50.3% nicht weitergewischt) | Hook: \"Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.\" | Themen: lächeln, psychologie, körpersprache, spiegelneuronen\n- \"Warum ein Schritt zurück beim Streit mehr zeigt als Worte\" (256 Views, 60.5% Bindung, 48.8% nicht weitergewischt) | Hook: \"Ein einzelner Schritt zurueck sagt oft mehr als ein ganzer Satz.\" | Themen: koerpersprache, streit, konflikt, psychologie\n- \"Warum du beim Streiten öfter die Arme verschränkst als sonst\" (228 Views, 52.3% Bindung, 39.9% nicht weitergewischt) | Hook: \"Deine Arme bauen eine Mauer, bevor du es merkst.\" | Themen: körpersprache, psychologie, streit, konflikt\n- \"Warum deine Stimme am Familientisch automatisch lauter wird\" (219 Views, 56.4% Bindung, 37.9% nicht weitergewischt) | Hook: \"Neben deinen Eltern klingt deine Stimme plötzlich anders.\" | Themen: psychologie, stimme, familie, kommunikation\n- \"Warum deine Hand beim Zuhören am Kinn hängen bleibt\" (209 Views, 60.5% Bindung, 42.6% nicht weitergewischt) | Hook: \"Deine Hand wandert zum Kinn, wenn du wirklich abwägst.\" | Themen: körpersprache, psychologie, gestik, nonverbale kommunikation\n- \"Dein Gehirn erkennt ein geliehenes Lächeln an den Augen\" (206 Views, 52.8% Bindung, 39.8% nicht weitergewischt) | Hook: \"Ein echtes Lächeln lügt nie in den Augenwinkeln.\" | Themen: körpersprache, psychologie, mimik, lächeln\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Dein Gehirn glaubt der ersten Zahl, die du hörst\" (43 Views, 295.5% Bindung, 32.6% nicht weitergewischt) | Hook: \"Die erste Zahl, die du hörst, verändert jede Entscheidung danach.\" | Themen: ankereffekt, psychologie, gehirn, entscheidungen\n- \"Warum du beim Zuhören öfter an deinem Ring drehst\" (58 Views, 50.7% Bindung, 34.5% nicht weitergewischt) | Hook: \"Deine Finger drehen den Ring, wenn dich etwas innerlich beschäftigt.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, gestik\n- \"Warum Smalltalk mit Verwandten mehr Energie kostet als mit Freunden\" (63 Views, 66.7% Bindung, 34.9% nicht weitergewischt) | Hook: \"Mit Tante und Onkel redest du, aber bist nie ganz du selbst.\" | Themen: smalltalk, familie, psychologie, soziale beziehungen\n- \"Warum dein Blick beim Überlegen nach oben wandert\" (67 Views, 52.6% Bindung, 41.8% nicht weitergewischt) | Hook: \"Dein Blick schnellt nach oben, wenn dir die Antwort fehlt.\" | Themen: psychologie, körpersprache, blick, augenkontakt\n- \"Dein Gehirn braucht nur den Tonfall, um eine Entschuldigung zu bewerten\" (81 Views, 52.2% Bindung, 44.4% nicht weitergewischt) | Hook: \"Nicht das Wort 'Entschuldigung' zählt, sondern wie es klingt.\" | Themen: psychologie, körpersprache, stimme, entschuldigung"
+  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum sich jemand am Familientisch unter dem Tisch klein macht\" (469 Views, 50.5% Bindung, 57.8% nicht weitergewischt) | Hook: \"Unter dem Tisch zieht sich jemand gerade zurück.\" | Themen: körpersprache, psychologie, familientisch, nonverbale kommunikation\n- \"Warum deine Hand beim Zuhören öfter dein Handgelenk umfasst\" (377 Views, 83.0% Bindung, 64.5% nicht weitergewischt) | Hook: \"Eine Hand am eigenen Handgelenk heißt oft: Ich beruhige mich selbst.\" | Themen: körpersprache, psychologie, selbstberührung, nonverbale kommunikation\n- \"Dein Lachen wird echter, wenn du zuerst lächelst\" (297 Views, 36.1% Bindung, 50.5% nicht weitergewischt) | Hook: \"Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.\" | Themen: lächeln, psychologie, körpersprache, spiegelneuronen\n- \"Warum ein Schritt zurück beim Streit mehr zeigt als Worte\" (256 Views, 60.5% Bindung, 48.8% nicht weitergewischt) | Hook: \"Ein einzelner Schritt zurueck sagt oft mehr als ein ganzer Satz.\" | Themen: koerpersprache, streit, konflikt, psychologie\n- \"Warum du beim Streiten öfter die Arme verschränkst als sonst\" (228 Views, 52.3% Bindung, 39.9% nicht weitergewischt) | Hook: \"Deine Arme bauen eine Mauer, bevor du es merkst.\" | Themen: körpersprache, psychologie, streit, konflikt\n- \"Warum deine Stimme am Familientisch automatisch lauter wird\" (218 Views, 56.4% Bindung, 38.1% nicht weitergewischt) | Hook: \"Neben deinen Eltern klingt deine Stimme plötzlich anders.\" | Themen: psychologie, stimme, familie, kommunikation\n- \"Warum dein Kopf beim Lob automatisch leicht nickt\" (195 Views, 40.4% Bindung, 41.0% nicht weitergewischt) | Hook: \"Dein Kopf nickt, bevor du überhaupt zustimmst.\" | Themen: körpersprache, psychologie, nicken, zustimmung\n- \"Dein Gehirn merkt, wenn ein Kompliment zu lange auf sich warten lässt\" (190 Views, 100.2% Bindung, 43.2% nicht weitergewischt) | Hook: \"Ein Kompliment nach zwei Sekunden Pause wirkt plötzlich falsch.\" | Themen: psychologie, körpersprache, komplimente, kommunikation\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum Geschenke aussuchen so viel Stress macht\" (24 Views, 43.2% Bindung, 29.2% nicht weitergewischt) | Hook: \"Ein Geschenk aussuchen stresst dein Gehirn mehr als Geld ausgeben.\" | Themen: geschenke, psychologie, stress, weihnachten\n- \"Warum du beim Zugfahren lieber rückwärts guckst wenn du müde bist\" (34 Views, 64.8% Bindung, 44.1% nicht weitergewischt) | Hook: \"Manche Menschen wählen im Zug immer denselben Sitzplatz.\" | Themen: psychologie, alltagspsychologie, zugfahren, gehirn fakten\n- \"Warum du beim Zuhören öfter an deinem Ring drehst\" (58 Views, 50.7% Bindung, 34.5% nicht weitergewischt) | Hook: \"Deine Finger drehen den Ring, wenn dich etwas innerlich beschäftigt.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, gestik\n- \"Warum Smalltalk mit Verwandten mehr Energie kostet als mit Freunden\" (64 Views, 66.7% Bindung, 34.4% nicht weitergewischt) | Hook: \"Mit Tante und Onkel redest du, aber bist nie ganz du selbst.\" | Themen: smalltalk, familie, psychologie, soziale beziehungen\n- \"Warum dein Blick beim Überlegen nach oben wandert\" (67 Views, 52.6% Bindung, 41.8% nicht weitergewischt) | Hook: \"Dein Blick schnellt nach oben, wenn dir die Antwort fehlt.\" | Themen: psychologie, körpersprache, blick, augenkontakt"
 }
