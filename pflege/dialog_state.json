@@ -7,7 +7,7 @@
   "pflegestuetzpunkt": 1,
   "sis": 1,
   "beratungsbesuch": 2,
-  "geld-pro-pflegegrad": 1,
+  "geld-pro-pflegegrad": 2,
   "aufgaben-assistenz": 1,
   "pflege-und-beruf": 1,
   "pflegegrad-beantragen": 2,
@@ -59,7 +59,9 @@
   "muster12": 1,
   "dekubitus": 1,
   "schweigepflicht": 1,
-  "wunde-beobachten": 1
+  "wunde-beobachten": 1,
+  "pflegeplanung": 1,
+  "uebergabe": 1
  },
  "themen": [
   {
@@ -711,6 +713,30 @@
    "slug": "wunde-beobachten",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-18",
+   "folgen": false
+  },
+  {
+   "thema": "Pflegeplanung schreiben: Die typischen Fehler",
+   "reihe": "azubi",
+   "slug": "pflegeplanung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-19",
+   "folgen": false
+  },
+  {
+   "thema": "Wie viel Geld gibt es bei Pflegegrad 1 bis 5?",
+   "reihe": "angehoerige",
+   "slug": "geld-pro-pflegegrad",
+   "url": "https://pflege-mit-plan.com/ratgeber/wie-viel-geld-pro-pflegegrad",
+   "datum": "2026-12-19",
+   "folgen": false
+  },
+  {
+   "thema": "Übergabe richtig machen: SBAR für Pflege-Azubis",
+   "reihe": "azubi",
+   "slug": "uebergabe",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-19",
    "folgen": false
   }
  ]
