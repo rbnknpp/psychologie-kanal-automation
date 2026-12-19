@@ -2396,6 +2396,96 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "_Nyust51RsQ"
+    },
+    {
+     "start": 16437.2,
+     "end": 16466.7,
+     "hook": "Rewinside haengt zwischen zwei Saeulen fest",
+     "caption": "Rewinside rastet wegen der Grafik komplett aus 😂",
+     "date": "2026-12-19",
+     "score": 8,
+     "youtube": "BN643oqPpVM",
+     "publish_at": "2026-12-19T11:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1127.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "PqWH5nQaZsM"
+    },
+    {
+     "start": 26422.9,
+     "end": 26457.9,
+     "hook": "Eine Glock gegen einen Drachen – wer gewinnt?",
+     "caption": "Satisfying Moment des Tages, aber was ist das für Tofu? 😳",
+     "date": "2026-12-19",
+     "score": 8,
+     "youtube": "XvNobtNzqlk",
+     "publish_at": "2026-12-19T13:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1258.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "PqWH5nQaZsM"
+    },
+    {
+     "start": 26058.0,
+     "end": 26088.9,
+     "hook": "Kann der Endboss ueberhaupt landen?",
+     "caption": "Der Endboss kriegt es einfach nicht hin 😂",
+     "date": "2026-12-19",
+     "score": 7,
+     "youtube": "We8YSVUIBgg",
+     "publish_at": "2026-12-19T14:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1090.7,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "PqWH5nQaZsM"
+    },
+    {
+     "start": 16769.3,
+     "end": 16809.3,
+     "hook": "Schafft Rewi das Finale ohne Abrutschen?",
+     "caption": "Chaos pur beim großen Finale mit den Jungs 😅",
+     "date": "2026-12-19",
+     "score": 7,
+     "youtube": "UXfjiQiOJ-8",
+     "publish_at": "2026-12-19T15:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 998.4,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "PqWH5nQaZsM"
+    },
+    {
+     "start": 21729.6,
+     "end": 21755.0,
+     "hook": "Warte, bis du den Preis hörst",
+     "caption": "Rewinside hypt das geilste Item im Game 🔥",
+     "date": "2026-12-19",
+     "score": 7,
+     "youtube": "SG_sULhBuHw",
+     "publish_at": "2026-12-19T17:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 811.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "PqWH5nQaZsM"
+    },
+    {
+     "start": 16688.9,
+     "end": 16720.9,
+     "hook": "Vier Tage Grind gegen einen einzigen Schuss",
+     "caption": "Vier Tage Arbeit und es passiert einfach nichts 😭",
+     "date": "2026-12-19",
+     "score": 6,
+     "youtube": "y9qHZ4HB_u0",
+     "publish_at": "2026-12-19T19:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 954.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "PqWH5nQaZsM"
     }
    ],
    "rejected": [
@@ -2454,9 +2544,65 @@
     [
      14322.0,
      14377.0
+    ],
+    [
+     16422.0,
+     16477.0
+    ],
+    [
+     16668.0,
+     16723.0
+    ],
+    [
+     16762.0,
+     16817.0
+    ],
+    [
+     18062.0,
+     18117.0
+    ],
+    [
+     18214.0,
+     18269.0
+    ],
+    [
+     19020.0,
+     19075.0
+    ],
+    [
+     20580.0,
+     20635.0
+    ],
+    [
+     20860.0,
+     20915.0
+    ],
+    [
+     21186.0,
+     21241.0
+    ],
+    [
+     21722.0,
+     21777.0
+    ],
+    [
+     26058.0,
+     26113.0
+    ],
+    [
+     26158.0,
+     26213.0
+    ],
+    [
+     26406.0,
+     26461.0
+    ],
+    [
+     27080.0,
+     27135.0
     ]
    ],
-   "scan_pos": 14700.0
+   "scan_pos": 29100.0
   }
  },
  "uploads": [
@@ -3097,6 +3243,47 @@
    "id": "_Nyust51RsQ",
    "art": "lang",
    "at": "2026-12-18T09:22:13.198797"
+  },
+  {
+   "id": "BN643oqPpVM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-19T11:00:00Z"
+  },
+  {
+   "id": "XvNobtNzqlk",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-19T13:00:00Z"
+  },
+  {
+   "id": "We8YSVUIBgg",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-19T14:00:00Z"
+  },
+  {
+   "id": "UXfjiQiOJ-8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-19T15:00:00Z"
+  },
+  {
+   "id": "SG_sULhBuHw",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-19T17:00:00Z"
+  },
+  {
+   "id": "y9qHZ4HB_u0",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-19T19:00:00Z"
+  },
+  {
+   "id": "PqWH5nQaZsM",
+   "art": "lang",
+   "at": "2026-12-19T09:07:42.177546"
   }
  ]
 }
