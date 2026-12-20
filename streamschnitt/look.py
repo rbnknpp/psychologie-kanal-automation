@@ -102,8 +102,10 @@ def trim_cam(work, box, cx, fh):
 def plan(video, dur, work):
     """Waehlt das Layout und die Ausschnitte (feste Werte je Clip, damit nichts wackelt)."""
     probes = probe_faces(video, dur, work)
-    small = [[f for f in p if f[3] < 190 and (f[0] + f[2] / 2 > 1280 or f[0] + f[2] / 2 < 640) and f[1] < 560] for p in probes]
-    big = [[f for f in p if f[3] >= 170] for p in probes]
+    # Facecam = kleines Gesicht in einer oberen Ecke; alles andere ist Teil der Szene (IRL, auch kleine Gesichter)
+    corner = lambda f: f[3] < 190 and (f[0] + f[2] / 2 > 1440 or f[0] + f[2] / 2 < 480) and f[1] + f[3] / 2 < 420
+    small = [[f for f in p if corner(f)] for p in probes]
+    big = [[f for f in p if not corner(f) and f[3] >= 60] for p in probes]
     n_small = sum(1 for s in small if s)
     n_big = sum(1 for b in big if b)
     print(f"  Layout-Probe: Facecam {n_small}/8, Kamera-Szene {n_big}/8", flush=True)
@@ -384,7 +386,7 @@ def render(raw, out, work, hook, streamer, context="", names=()):
     if p["mode"] == "cam":
         x, y, w, h = p["cam"]
         gx, gy, gw, gh = p["game"]
-        fc = (f"[0:v]split=2[a][b];[a]crop={w}:{h}:{x}:{y},scale=1080:620:flags=lanczos{zoomed(1080, 620, spikes, foc)}[cam];"
+        fc = (f"[0:v]fps=30,scale=1920:1080,setsar=1,split=2[a][b];[a]crop={w}:{h}:{x}:{y},scale=1080:620:flags=lanczos{zoomed(1080, 620, spikes, foc)}[cam];"
               f"[b]crop={gw}:{gh}:{gx}:{gy},scale=1080:992:flags=lanczos[game];"
               f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][cam]overlay=0:{HEAD_H}:shortest=1[t1];"
               f"[t1][game]overlay=0:{HEAD_H + 628}[t2]")
@@ -396,7 +398,7 @@ def render(raw, out, work, hook, streamer, context="", names=()):
         vh = min(vh, 1380)
         top = HEAD_H + 8
         zf = zoomed(1080, vh, spikes, foc) if p["mode"] == "irl" else zoomed(1080, vh, spikes, (0.5, 0.5))
-        fc = (f"[0:v]crop={w}:{h}:{x}:{y},scale=1080:{vh}:flags=lanczos{zf}[v0];"
+        fc = (f"[0:v]fps=30,scale=1920:1080,setsar=1,crop={w}:{h}:{x}:{y},scale=1080:{vh}:flags=lanczos{zf}[v0];"
               f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][v0]overlay=0:{top}:shortest=1[t2]")
         bars = [top + vh]
         # Untertitel unter dem Bild auf ruhigem Grund, wenn Platz ist; sonst im unteren Bilddrittel

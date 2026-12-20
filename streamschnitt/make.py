@@ -215,7 +215,7 @@ Waehle die {n} besten, nicht ueberlappenden Clips. Jeder Clip: 12-{MAX_LEN} Seku
 (keine lange Einleitung, das Wichtige passiert in den ersten 3 Sekunden), Ende kurz nach der Reaktion/Pointe.
 Nutze die Zeitstempel. Nur JSON:
 {{"clips":[{{"kandidat":0,"start":float,"end":float,"hook":"max 7 Woerter, deutsch, kein Emoji",
-"caption":"kurze deutsche Beschreibung mit 1 Emoji, max 90 Zeichen, ohne Hashtags","score":1-10}}]}}
+"caption":"kurze deutsche Beschreibung mit 1 Emoji, max 90 Zeichen, ohne Hashtags, ohne Woerter wie Zuschauer-Clip/Kandidat","score":1-10}}]}}
 Schwache Kandidaten weglassen.
 
 {chr(10).join(lines)}"""
