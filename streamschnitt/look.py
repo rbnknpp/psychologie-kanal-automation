@@ -418,11 +418,14 @@ def render(raw, out, work, hook, streamer, context="", names=()):
     (fonts / "Anton-Regular.ttf").write_bytes(ANTON.read_bytes())
     t0 = max(0.0, dur - 1.5)
     lines = "".join(f",drawbox=x=0:y={b}:w=1080:h=8:color=0xFF6A2B:t=fill" for b in bars)
-    fc += (f";[t2][1:v]overlay=0:0[t3];[t3]drawbox=x=0:y=0:w='iw*t/{dur:.2f}':h=10:color=0xFF6A2B:t=fill{lines},"
+    # Grafiken als Einzelbild per movie= (overlay wiederholt das letzte Bild). Mit -loop-Eingaben brach das
+    # Cloud-ffmpeg (master) mit "Error reinitializing filters" ab (20.12.2026).
+    fc += (f";movie={head.name},format=rgba[hd];[t2][hd]overlay=0:0[t3];"
+           f"[t3]drawbox=x=0:y=0:w='iw*t/{dur:.2f}':h=10:color=0xFF6A2B:t=fill{lines},"
            f"ass={ass.name}:fontsdir=fonts[t4];"
-           f"[2:v]format=rgba,fade=in:st={t0:.2f}:d=0.25:alpha=1[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})',format=yuv420p[v]")
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-reinit_filter", "0", "-i", str(Path(raw).resolve()), "-loop", "1", "-i", head.name,
-        "-loop", "1", "-t", f"{dur:.2f}", "-i", end.name, "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
+           f"movie={end.name},format=rgba[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})',format=yuv420p[v]")
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-reinit_filter", "0", "-i", str(Path(raw).resolve()),
+        "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
         "-t", f"{dur:.2f}", *EXPORT, str(Path(out).resolve())], cwd=work)
     norm.unlink(missing_ok=True)
     return text, p["mode"]
