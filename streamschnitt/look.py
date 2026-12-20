@@ -1,0 +1,343 @@
+"""Streamschnitt-Look v2 (Robin 20.12.2026): Bild fuellt das Hochformat, Markenkopf, bessere Untertitel.
+
+Auswertung 20.12. (107 Shorts): Das Spielbild war nur ein 1080x720-Streifen in der Mitte, 60 % des Bildschirms waren leer.
+Untertitel kamen vom kleinen Whisper-Modell mit vielen Hoerfehlern. Neu:
+  * Layout je Clip automatisch (Gesichtserkennung YuNet):
+      cam   = Spiel + kleine Facecam -> Facecam oben gross, Spiel darunter (Split-Screen)
+      irl   = Kamera-Szene (Villa, Just Chatting) -> Ausschnitt um die Gesichter, so gross wie moeglich
+      plain = keine Gesichter -> 16:9 vergroessert, Seiten leicht beschnitten
+  * Markenkopf: Logo + STREAMSCHNITT + Streamer-Schild, Hook gross (wichtigstes Wort orange), oranger Fortschrittsbalken
+  * Untertitel: grosses Whisper-Modell, Namen als Vorgabe, Rechtschreibung per Claude, 1-3 Woerter, aktives Wort orange
+  * Abspann (letzte 1,5 s): "Mehr <Streamer>? Folgen"
+Keine Unschaerfe-Hintergruende (Robin 07.12.2026).
+"""
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).parent
+ASSETS = HERE / "assets"
+ANTON = HERE.parent / "ggcuts" / "fonts" / "Anton-Regular.ttf"
+ORANGE, ORANGE_ASS = (255, 106, 43), "&H002B6AFF"
+BG = (17, 18, 20)
+TEXT = (242, 239, 234)
+HEAD_H = 300            # Markenkopf oben
+SUB_FS = 86
+SAFE_BOTTOM = 1400      # darunter liegen bei YouTube Titel/Kanalname
+
+
+def sh(cmd, **kw):
+    subprocess.run(cmd, check=True, **kw)
+
+
+def duration(p):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
+
+# ---------------------------------------------------------------- Gesichter / Layout
+_det = None
+
+
+def faces(img):
+    """[(x, y, w, h, score)] in 1920x1080-Koordinaten (YuNet, deutlich zuverlaessiger als Haar)."""
+    import cv2
+    global _det
+    if _det is None:
+        _det = cv2.FaceDetectorYN.create(str(ASSETS / "yunet.onnx"), "", (1920, 1080), 0.6)
+    _det.setInputSize((img.shape[1], img.shape[0]))
+    _, r = _det.detect(np.ascontiguousarray(img[:, :, ::-1]))
+    return [tuple(float(v) for v in x[:4]) + (float(x[-1]),) for x in (r if r is not None else [])]
+
+
+def probe_faces(video, dur, work, n=8):
+    res = []
+    for i in range(n):
+        t = 0.4 + i * max(0.1, dur - 0.8) / (n - 1)
+        jpg = work / f"probe_{i}.jpg"
+        sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
+            "-vf", "scale=1920:1080", str(jpg)])
+        res.append(faces(np.asarray(Image.open(jpg).convert("RGB"))))
+    return res
+
+
+def plan(video, dur, work):
+    """Waehlt das Layout und die Ausschnitte (feste Werte je Clip, damit nichts wackelt)."""
+    probes = probe_faces(video, dur, work)
+    small = [[f for f in p if f[3] < 190 and (f[0] + f[2] / 2 > 1280 or f[0] + f[2] / 2 < 640) and f[1] < 560] for p in probes]
+    big = [[f for f in p if f[3] >= 170] for p in probes]
+    n_small = sum(1 for s in small if s)
+    n_big = sum(1 for b in big if b)
+    print(f"  Layout-Probe: Facecam {n_small}/8, Kamera-Szene {n_big}/8", flush=True)
+    if n_big >= 4 and n_big >= n_small:
+        fs = [f for b in big for f in b]
+        lefts = sorted(f[0] for f in fs)
+        rights = sorted(f[0] + f[2] for f in fs)
+        lo, hi = lefts[int(0.1 * (len(lefts) - 1))], rights[int(0.9 * (len(rights) - 1))]
+        fw = float(np.median([f[2] for f in fs]))
+        cw = int(min(1280, max(864, hi - lo + 1.0 * fw)))
+        cx = (lo + hi) / 2
+        x = int(min(max(cx - cw / 2, 0), 1920 - cw))
+        return {"mode": "irl", "crop": (x, 0, cw, 1080)}
+    if n_small >= 4:
+        fs = [max(s, key=lambda f: f[4]) for s in small if s]
+        cx = float(np.median([f[0] + f[2] / 2 for f in fs]))
+        cy = float(np.median([f[1] + f[3] / 2 for f in fs]))
+        fh = float(np.median([f[3] for f in fs]))
+        ch = int(min(520, max(200, fh * 2.7)))
+        cw = int(ch * 1080 / 620)
+        x = int(min(max(cx - cw / 2, 0), 1920 - cw))
+        y = int(min(max(cy + 0.15 * fh - ch / 2, 0), 1080 - ch))
+        # Spielausschnitt: Bildmitte, aber nicht in die Facecam hinein
+        gw = int(1080 * 1080 / 992)
+        gx = 960 - gw / 2
+        if cx > 960:
+            gx = min(gx, x - gw + 40)
+        else:
+            gx = max(gx, x + cw - 40)
+        gx = int(min(max(gx, 0), 1920 - gw))
+        return {"mode": "cam", "cam": (x, y, cw, ch), "game": (gx, 0, gw, 1080)}
+    return {"mode": "plain", "crop": (320, 0, 1280, 1080)}
+
+
+# ---------------------------------------------------------------- Grafiken
+def font(size, wght=None, path=None):
+    f = ImageFont.truetype(str(path or ASSETS / "InterTight.ttf"), size)
+    if wght:
+        try:
+            f.set_variation_by_axes([wght])
+        except Exception:  # noqa: BLE001
+            pass
+    return f
+
+
+def split_hook(hook):
+    """'Rewi gegen den *Salat*' -> [(wort, hervorgehoben)]. Ohne Sternchen: kein Wort hervorgehoben."""
+    out, on = [], False
+    for w in hook.replace("**", "*").split():
+        w2 = w.lstrip("„\"(")
+        if w2.startswith("*"):
+            on = True
+        ends = "*" in w2.lstrip("*")
+        out.append((w.replace("*", ""), on))
+        if ends:
+            on = False
+    return out
+
+
+def header_png(path, hook, streamer):
+    im = Image.new("RGBA", (1080, HEAD_H), BG + (255,))
+    d = ImageDraw.Draw(im)
+    logo = Image.open(ASSETS / "logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
+    im.alpha_composite(logo, (40, 26))
+    fw = font(32, 800)
+    d.text((112, 58), "STREAM", font=fw, fill=TEXT, anchor="lm")
+    d.text((112 + d.textlength("STREAM", font=fw), 58), "SCHNITT", font=fw, fill=ORANGE, anchor="lm")
+    # Streamer-Schild rechts
+    fp = font(28, 800)
+    name = streamer.upper()
+    tw = d.textlength(name, font=fp)
+    x1 = 1040
+    d.rounded_rectangle([x1 - tw - 44, 36, x1, 82], radius=23, fill=ORANGE)
+    d.text((x1 - tw / 2 - 22, 59), name, font=fp, fill=BG, anchor="mm")
+    # Hook: Anton, max. 2 Zeilen, wichtigstes Wort orange
+    words = split_hook(hook.upper())
+    size = 84
+    while True:
+        fa = ImageFont.truetype(str(ANTON), size)
+        lines, cur = [], []
+        for w, h in words:
+            test = " ".join(x for x, _ in cur + [(w, h)])
+            if cur and d.textlength(test, font=fa) > 980:
+                lines.append(cur)
+                cur = [(w, h)]
+            else:
+                cur.append((w, h))
+        lines.append(cur)
+        if len(lines) <= 2 or size <= 52:
+            break
+        size -= 4
+    lh = size * 1.12
+    top = 104 + (HEAD_H - 104 - 14 - lh * len(lines)) / 2
+    for i, ln in enumerate(lines):
+        full = " ".join(w for w, _ in ln)
+        x = 540 - d.textlength(full, font=fa) / 2
+        y = top + i * lh
+        for j, (w, h) in enumerate(ln):
+            t = w + (" " if j < len(ln) - 1 else "")
+            d.text((x, y), t, font=fa, fill=ORANGE if h else TEXT)
+            x += d.textlength(t, font=fa)
+    im.save(path)
+
+
+def endcard_png(path, streamer, y):
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([120, y, 960, y + 150], radius=36, fill=BG + (240,), outline=ORANGE, width=5)
+    logo = Image.open(ASSETS / "logo.png").convert("RGBA").resize((96, 96), Image.LANCZOS)
+    im.alpha_composite(logo, (150, y + 27))
+    d.text((270, y + 50), f"Mehr {streamer}?", font=font(40, 700), fill=TEXT, anchor="lm")
+    d.text((270, y + 100), "FOLGEN FÜR TÄGLICHE CLIPS", font=font(34, 900), fill=ORANGE, anchor="lm")
+    im.save(path)
+
+
+# ---------------------------------------------------------------- Untertitel
+_wm = {}
+
+
+def whisper(name):
+    if name not in _wm:
+        from faster_whisper import WhisperModel
+        _wm[name] = WhisperModel(name, device="cpu", compute_type="int8")
+    return _wm[name]
+
+
+def fix_words(words, context):
+    """Hoerfehler per Claude korrigieren (gleiche Wortanzahl -> Zeitstempel bleiben). Bei Fehlern unveraendert."""
+    if not os.environ.get("ANTHROPIC_API_KEY") or not words:
+        return words
+    try:
+        import anthropic
+        prompt = f"""Das ist ein automatisches Transkript (Wort fuer Wort) aus einem deutschen Twitch-Stream. Kontext: {context}
+Korrigiere nur eindeutige Hoerfehler und Rechtschreibung (Namen der Streamer richtig schreiben, Umlaute, Gross/Klein egal).
+Erfinde nichts dazu, lass nichts weg: GENAU {len(words)} Eintraege, gleiche Reihenfolge, ein Wort pro Eintrag.
+Nur JSON: {{"w": [...]}}
+{json.dumps(words, ensure_ascii=False)}"""
+        msg = anthropic.Anthropic().messages.create(model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
+                                                    max_tokens=4000, messages=[{"role": "user", "content": prompt}])
+        txt = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
+        new = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])["w"]
+        if len(new) == len(words) and all(isinstance(x, str) and x.strip() for x in new):
+            changed = [(a, b) for a, b in zip(words, new) if a.strip(".,!?").lower() != b.strip(".,!?").lower()]
+            if changed:
+                print("  Untertitel korrigiert:", changed[:12], flush=True)
+            return [x.strip() for x in new]
+    except Exception as e:  # noqa: BLE001
+        print("  Untertitel-Korrektur uebersprungen:", e, flush=True)
+    return words
+
+
+def ass_time(t):
+    t = max(0.0, t)
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def text_w(txt, size):
+    f = ImageFont.truetype(str(ANTON), size)
+    return f.getlength(txt) + len(txt) * 1 + 16
+
+
+def subtitles(src, ass, sub_y, context, names, size=SUB_FS):
+    model = os.environ.get("WHISPER_SUB_MODEL", "large-v3-turbo")
+    segs, _ = whisper(model).transcribe(str(src), language="de", word_timestamps=True, vad_filter=True,
+                                        initial_prompt=f"Twitch-Stream. Namen: {', '.join(names)}.", condition_on_previous_text=False)
+    wl = [w for s in segs for w in s.words if w.word.strip()]
+    texts = fix_words([w.word.strip() for w in wl], context)
+    words = [(w.start, w.end, t.upper()) for w, t in zip(wl, texts)]
+    head = f"""[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: W,Anton,{size},&H00EAEFF2,&H00EAEFF2,&H00141211,&H96000000,0,0,0,0,100,100,1,0,1,7,3,5,40,40,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    # Gruppen: max. 3 Woerter / 18 Zeichen, neue Gruppe nach Sprechpause > 0,5 s
+    groups, cur = [], []
+    for w in words:
+        if cur and (len(cur) >= 3 or len(" ".join(x[2] for x in cur + [w])) > 18 or w[0] - cur[-1][1] > 0.5):
+            groups.append(cur)
+            cur = []
+        cur.append(w)
+    if cur:
+        groups.append(cur)
+    ev = []
+    for gi, grp in enumerate(groups):
+        g_end = grp[-1][1] + 0.25
+        if gi + 1 < len(groups):
+            g_end = min(g_end, groups[gi + 1][0][0])
+        plain = " ".join(x[2] for x in grp)
+        fs = size
+        while fs > 56 and text_w(plain, fs) > 900:
+            fs -= 2
+        for k, w in enumerate(grp):
+            ws = w[0] if k else max(0.0, w[0] - 0.05)       # Gruppe minimal frueher zeigen -> wirkt synchron
+            we = grp[k + 1][0] if k + 1 < len(grp) else g_end
+            pop = "\\fscx86\\fscy86\\t(0,90,\\fscx100\\fscy100)" if k == 0 else ""
+            txt = " ".join((f"{{\\c{ORANGE_ASS}}}" + x[2] + "{\\c&H00EAEFF2&}") if x is w else x[2] for x in grp)
+            ev.append(f"Dialogue: 0,{ass_time(ws)},{ass_time(max(we, ws + 0.06))},W,,0,0,0,,"
+                      f"{{\\pos(540,{sub_y})\\fs{fs}{pop}}}{txt}")
+    ass.write_text(head + "\n".join(ev), encoding="utf-8")
+    return " ".join(t for _, _, t in words)
+
+
+# ---------------------------------------------------------------- Rendern
+EXPORT = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p",
+          "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart"]
+
+
+def render(raw, out, work, hook, streamer, context="", names=()):
+    """raw (16:9 Ausschnitt vom VOD) -> out (1080x1920). Gibt den Untertiteltext zurueck."""
+    work = Path(work)
+    dur = duration(raw)
+    p = plan(raw, dur, work)
+    print("  Layout:", p, flush=True)
+    stem = Path(out).stem
+    head, end, ass = work / f"{stem}_head.png", work / f"{stem}_end.png", work / f"{stem}.ass"
+    header_png(head, hook, streamer)
+    bars = []
+    if p["mode"] == "cam":
+        x, y, w, h = p["cam"]
+        gx, gy, gw, gh = p["game"]
+        fc = (f"[0:v]split=2[a][b];[a]crop={w}:{h}:{x}:{y},scale=1080:620:flags=lanczos[cam];"
+              f"[b]crop={gw}:{gh}:{gx}:{gy},scale=1080:992:flags=lanczos[game];"
+              f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][cam]overlay=0:{HEAD_H}:shortest=1[t1];"
+              f"[t1][game]overlay=0:{HEAD_H + 628}[t2]")
+        bars = [HEAD_H + 620]
+        sub_y = HEAD_H + 624
+    else:
+        x, y, w, h = p["crop"]
+        vh = int(round(1080 * h / w / 2) * 2)
+        vh = min(vh, 1380)
+        top = HEAD_H + 8
+        fc = (f"[0:v]crop={w}:{h}:{x}:{y},scale=1080:{vh}:flags=lanczos[v0];"
+              f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][v0]overlay=0:{top}:shortest=1[t2]")
+        bars = [top + vh]
+        # Untertitel unter dem Bild auf ruhigem Grund, wenn Platz ist; sonst im unteren Bilddrittel
+        sub_y = top + vh + 100 if top + vh + 100 <= SAFE_BOTTOM - 40 else min(top + vh - 150, SAFE_BOTTOM - 60)
+    below = p["mode"] != "cam" and sub_y > top + vh
+    endcard_png(end, streamer, 1250 if p["mode"] == "cam" else (min(top + vh + 40, 1250) if below else max(HEAD_H + 200, top + vh - 210)))
+    text = subtitles(raw, ass, sub_y, context, [streamer, *names], size=104 if below else SUB_FS)
+    fonts = work / "fonts"
+    fonts.mkdir(exist_ok=True)
+    (fonts / "Anton-Regular.ttf").write_bytes(ANTON.read_bytes())
+    t0 = max(0.0, dur - 1.5)
+    lines = "".join(f",drawbox=x=0:y={b}:w=1080:h=8:color=0xFF6A2B:t=fill" for b in bars)
+    fc += (f";[t2][1:v]overlay=0:0[t3];[t3]drawbox=x=0:y=0:w='iw*t/{dur:.2f}':h=10:color=0xFF6A2B:t=fill{lines},"
+           f"ass={ass.name}:fontsdir=fonts[t4];"
+           f"[2:v]format=rgba,fade=in:st={t0:.2f}:d=0.25:alpha=1[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})',format=yuv420p[v]")
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(Path(raw).resolve()), "-loop", "1", "-i", head.name,
+        "-loop", "1", "-t", f"{dur:.2f}", "-i", end.name, "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
+        "-t", f"{dur:.2f}", *EXPORT, str(Path(out).resolve())], cwd=work)
+    return text, p["mode"]
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("raw")
+    ap.add_argument("out")
+    ap.add_argument("--hook", default="Rewi gegen den *Salat* – wer gewinnt?")
+    ap.add_argument("--streamer", default="Rewinside")
+    a = ap.parse_args()
+    w = Path(a.out).resolve().parent / "work"
+    w.mkdir(exist_ok=True)
+    print(render(a.raw, a.out, w, a.hook, a.streamer, names=["Rewi", "Trymacs", "Eli", "Zarbex", "Max", "Kevin"]))
