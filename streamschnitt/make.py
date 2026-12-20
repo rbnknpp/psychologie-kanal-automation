@@ -97,6 +97,7 @@ Muster (abwandeln, nicht kopieren):
 
 Markiere im Hook das eine wichtigste Wort (oder 2 zusammengehoerige) mit *Sternchen*, z. B. "Rewi gegen den *Salat* – wer gewinnt?".
 Es wird orange hervorgehoben. Genau eine Markierung.
+Schreib IMMER echte Umlaute und ß (ä, ö, ü, ß) - nie ae/oe/ue/ss als Ersatz, auch wenn dieser Text sie so schreibt.
 """
 
 

@@ -27,7 +27,7 @@ ORANGE, ORANGE_ASS = (255, 106, 43), "&H002B6AFF"
 BG = (17, 18, 20)
 TEXT = (242, 239, 234)
 HEAD_H = 300            # Markenkopf oben
-SUB_FS = 86
+SUB_FS = 92
 SAFE_BOTTOM = 1400      # darunter liegen bei YouTube Titel/Kanalname
 
 
@@ -169,7 +169,14 @@ def split_hook(hook):
     return out
 
 
+UMLAUT_FIX = [("GERAEUSCH", "GERÄUSCH"), ("SAEGE", "SÄGE"), ("FUER", "FÜR"), ("UEBER", "ÜBER"), ("MUESS", "MÜSS"),
+              ("WAEHR", "WÄHR"), ("KOENN", "KÖNN"), ("HOER", "HÖR"), ("SCHOEN", "SCHÖN"), ("GROESS", "GRÖSS"), ("AERGER", "ÄRGER"),
+              ("FAELL", "FÄLL"), ("LAEUFT", "LÄUFT"), ("DRUECK", "DRÜCK"), ("ZURUECK", "ZURÜCK"), ("WUET", "WÜT"), ("RAEUM", "RÄUM")]
+
+
 def header_png(path, hook, streamer):
+    for a_, b_ in UMLAUT_FIX:
+        hook = hook.upper().replace(a_, b_)            # Kopfzeile ist ohnehin in Grossbuchstaben
     im = Image.new("RGBA", (1080, HEAD_H), BG + (255,))
     d = ImageDraw.Draw(im)
     logo = Image.open(ASSETS / "logo.png").convert("RGBA").resize((64, 64), Image.LANCZOS)
@@ -392,7 +399,7 @@ def build_graph(p, spikes, foc, head, end, ass, dur, use_zoom=True, use_bar=True
         bars = [HEAD_H + 8 + vh]
     t0 = max(0.0, dur - 1.5)
     lines = "".join(f",drawbox=x=0:y={b}:w=1080:h=8:color=0xFF6A2B:t=fill" for b in bars)
-    bar = f"drawbox=x=0:y=0:w='iw*t/{dur:.2f}':h=10:color=0xFF6A2B:t=fill" if use_bar else "drawbox=x=0:y=0:w=1080:h=10:color=0xFF6A2B:t=fill"
+    bar = f"drawbox=x=0:y=0:w='max(4\\,iw*t/{dur:.2f})':h=10:color=0xFF6A2B:t=fill" if use_bar else "drawbox=x=0:y=0:w=1080:h=10:color=0xFF6A2B:t=fill"
     if use_movie:
         # Grafiken als Einzelbild per movie= (overlay wiederholt das letzte Bild)
         fc += (f";movie={head.name},format=rgba[hd];[t2][hd]overlay=0:0[t3];[t3]{bar}{lines},ass={ass.name}:fontsdir=fonts[t4];"
