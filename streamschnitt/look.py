@@ -67,6 +67,38 @@ def probe_faces(video, dur, work, n=8):
     return res
 
 
+def trim_cam(work, box, cx, fh):
+    """Rand der Facecam-Box suchen (senkrechte Kante zwischen Ausschnitt-Rand und Gesicht) und Spielbild-Streifen abschneiden."""
+    x, y, cw, ch = box
+    try:
+        g = np.mean([np.asarray(Image.open(work / f"probe_{i}.jpg").convert("L"), dtype=np.float32) for i in range(8)], axis=0)
+        band = g[y:y + ch]
+        if cx > 960:                                   # Facecam rechts -> linke Kante suchen
+            lo, hi = x, int(cx - 1.3 * fh)
+        else:
+            lo, hi = int(cx + 1.3 * fh), x + cw
+        if hi - lo < 8:
+            return box
+        col = np.abs(np.diff(band[:, lo:hi], axis=1)).mean(axis=0)
+        i = int(np.argmax(col))
+        if col[i] < 3 * (np.median(col) + 1e-3):
+            return box
+        edge = lo + i + 1
+        if cx > 960:
+            nx, nw = edge + 3, x + cw - edge - 3
+        else:
+            nx, nw = x, edge - x - 3
+        if nw < 0.7 * cw:
+            return box
+        nh = int(nw * 620 / 1080)
+        ny = int(min(max(y + (ch - nh) / 2, 0), 1080 - nh))
+        print(f"  Facecam-Rand bei x={edge}: Ausschnitt {nw}x{nh}", flush=True)
+        return nx, ny, nw, nh
+    except Exception as e:  # noqa: BLE001
+        print("  Facecam-Rand nicht bestimmt:", e, flush=True)
+        return box
+
+
 def plan(video, dur, work):
     """Waehlt das Layout und die Ausschnitte (feste Werte je Clip, damit nichts wackelt)."""
     probes = probe_faces(video, dur, work)
@@ -84,7 +116,9 @@ def plan(video, dur, work):
         cw = int(min(1280, max(864, hi - lo + 1.0 * fw)))
         cx = (lo + hi) / 2
         x = int(min(max(cx - cw / 2, 0), 1920 - cw))
-        return {"mode": "irl", "crop": (x, 0, cw, 1080)}
+        main = max(fs, key=lambda f: f[2] * f[3])          # groesstes Gesicht = meist der Streamer
+        foc = ((main[0] + main[2] / 2 - x) / cw, (main[1] + main[3] / 2) / 1080)
+        return {"mode": "irl", "crop": (x, 0, cw, 1080), "focus": foc}
     if n_small >= 4:
         fs = [max(s, key=lambda f: f[4]) for s in small if s]
         cx = float(np.median([f[0] + f[2] / 2 for f in fs]))
@@ -94,6 +128,7 @@ def plan(video, dur, work):
         cw = int(ch * 1080 / 620)
         x = int(min(max(cx - cw / 2, 0), 1920 - cw))
         y = int(min(max(cy + 0.15 * fh - ch / 2, 0), 1080 - ch))
+        x, y, cw, ch = trim_cam(work, (x, y, cw, ch), cx, fh)
         # Spielausschnitt: Bildmitte, aber nicht in die Facecam hinein
         gw = int(1080 * 1080 / 992)
         gx = 960 - gw / 2
@@ -102,7 +137,8 @@ def plan(video, dur, work):
         else:
             gx = max(gx, x + cw - 40)
         gx = int(min(max(gx, 0), 1920 - gw))
-        return {"mode": "cam", "cam": (x, y, cw, ch), "game": (gx, 0, gw, 1080)}
+        return {"mode": "cam", "cam": (x, y, cw, ch), "game": (gx, 0, gw, 1080),
+                "focus": ((cx - x) / cw, (cy - y) / ch)}
     return {"mode": "plain", "crop": (320, 0, 1280, 1080)}
 
 
@@ -233,7 +269,7 @@ def text_w(txt, size):
     return f.getlength(txt) + len(txt) * 1 + 16
 
 
-def subtitles(src, ass, sub_y, context, names, size=SUB_FS):
+def subtitles(src, ass, sub_y, context, names, size=SUB_FS, spikes=()):
     model = os.environ.get("WHISPER_SUB_MODEL", "large-v3-turbo")
     segs, _ = whisper(model).transcribe(str(src), language="de", word_timestamps=True, vad_filter=True,
                                         initial_prompt=f"Twitch-Stream. Namen: {', '.join(names)}.", condition_on_previous_text=False)
@@ -268,6 +304,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         fs = size
         while fs > 56 and text_w(plain, fs) > 900:
             fs -= 2
+        loud = any(sp - 0.3 <= grp[0][0] <= sp + 1.0 or grp[0][0] <= sp <= grp[-1][1] for sp in spikes)
+        if loud:                                         # laute Stelle: Untertitel groesser
+            fs = min(int(fs * 1.25), fs + 26)
+            while fs > 60 and text_w(plain, fs) > 960:
+                fs -= 2
         for k, w in enumerate(grp):
             ws = w[0] if k else max(0.0, w[0] - 0.05)       # Gruppe minimal frueher zeigen -> wirkt synchron
             we = grp[k + 1][0] if k + 1 < len(grp) else g_end
@@ -277,6 +318,49 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                       f"{{\\pos(540,{sub_y})\\fs{fs}{pop}}}{txt}")
     ass.write_text(head + "\n".join(ev), encoding="utf-8")
     return " ".join(t for _, _, t in words)
+
+
+# ---------------------------------------------------------------- Laute Momente -> Zoom (Robin 20.12.2026)
+def loud_spikes(raw, dur, max_n=4, gap=2.5):
+    """Zeitpunkte, an denen es ploetzlich laut wird (Schrei, Lachen, Ausraster)."""
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(raw), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768
+    n = 800                                    # 0,1 s
+    if len(a) < n * 20:
+        return []
+    rms = np.sqrt(np.add.reduceat(a * a, np.arange(0, len(a) - n, n)) / n)
+    med = float(np.median(rms)) + 1e-4
+    before = np.array([rms[max(0, i - 15):max(1, i - 3)].mean() for i in range(len(rms))])
+    score = rms / (before + 1e-4)              # Sprung gegenueber der Sekunde davor
+    picks = []
+    for i in np.argsort(-score):
+        t = i * 0.1
+        if rms[i] < 2.2 * med or score[i] < 2.0 or t < 0.8 or t > dur - 2.0:
+            continue
+        if all(abs(t - q) >= gap for q in picks):
+            picks.append(round(t, 2))
+        if len(picks) >= max_n:
+            break
+    return sorted(picks)
+
+
+def zoom_expr(spikes, amount=0.22, hold=0.9):
+    """Faktor ueber die Zeit: schnell rein (0,08 s), kurz halten, weich raus (0,2 s)."""
+    if not spikes:
+        return "1"
+    parts = [f"clip((t-{a - 0.05:.2f})/0.08\\,0\\,1)*clip(({a + hold:.2f}-t)/0.2\\,0\\,1)" for a in spikes]
+    return f"1+{amount}*min(1\\,{'+'.join(parts)})"
+
+
+def zoomed(ow, oh, spikes, focus):
+    """Filterkette: Panel (ow x oh) bei lauten Momenten auf den Fokus (Gesicht) heranzoomen."""
+    if not spikes:
+        return ""
+    z = zoom_expr(spikes)
+    fx, fy = (min(max(v, 0.0), 1.0) for v in focus)
+    return (f",scale=w='trunc({ow}*({z})/2)*2':h='trunc({oh}*({z})/2)*2':eval=frame:flags=bicubic,"
+            f"crop={ow}:{oh}:x='(iw-ow)*{fx:.3f}':y='(ih-oh)*{fy:.3f}'")
 
 
 # ---------------------------------------------------------------- Rendern
@@ -293,11 +377,14 @@ def render(raw, out, work, hook, streamer, context="", names=()):
     stem = Path(out).stem
     head, end, ass = work / f"{stem}_head.png", work / f"{stem}_end.png", work / f"{stem}.ass"
     header_png(head, hook, streamer)
+    spikes = loud_spikes(raw, dur)
+    print("  Zoom bei lauten Momenten:", spikes, flush=True)
+    foc = p.get("focus", (0.5, 0.45))
     bars = []
     if p["mode"] == "cam":
         x, y, w, h = p["cam"]
         gx, gy, gw, gh = p["game"]
-        fc = (f"[0:v]split=2[a][b];[a]crop={w}:{h}:{x}:{y},scale=1080:620:flags=lanczos[cam];"
+        fc = (f"[0:v]split=2[a][b];[a]crop={w}:{h}:{x}:{y},scale=1080:620:flags=lanczos{zoomed(1080, 620, spikes, foc)}[cam];"
               f"[b]crop={gw}:{gh}:{gx}:{gy},scale=1080:992:flags=lanczos[game];"
               f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][cam]overlay=0:{HEAD_H}:shortest=1[t1];"
               f"[t1][game]overlay=0:{HEAD_H + 628}[t2]")
@@ -308,14 +395,15 @@ def render(raw, out, work, hook, streamer, context="", names=()):
         vh = int(round(1080 * h / w / 2) * 2)
         vh = min(vh, 1380)
         top = HEAD_H + 8
-        fc = (f"[0:v]crop={w}:{h}:{x}:{y},scale=1080:{vh}:flags=lanczos[v0];"
+        zf = zoomed(1080, vh, spikes, foc) if p["mode"] == "irl" else zoomed(1080, vh, spikes, (0.5, 0.5))
+        fc = (f"[0:v]crop={w}:{h}:{x}:{y},scale=1080:{vh}:flags=lanczos{zf}[v0];"
               f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][v0]overlay=0:{top}:shortest=1[t2]")
         bars = [top + vh]
         # Untertitel unter dem Bild auf ruhigem Grund, wenn Platz ist; sonst im unteren Bilddrittel
         sub_y = top + vh + 100 if top + vh + 100 <= SAFE_BOTTOM - 40 else min(top + vh - 150, SAFE_BOTTOM - 60)
     below = p["mode"] != "cam" and sub_y > top + vh
     endcard_png(end, streamer, 1250 if p["mode"] == "cam" else (min(top + vh + 40, 1250) if below else max(HEAD_H + 200, top + vh - 210)))
-    text = subtitles(raw, ass, sub_y, context, [streamer, *names], size=104 if below else SUB_FS)
+    text = subtitles(raw, ass, sub_y, context, [streamer, *names], size=104 if below else SUB_FS, spikes=spikes)
     fonts = work / "fonts"
     fonts.mkdir(exist_ok=True)
     (fonts / "Anton-Regular.ttf").write_bytes(ANTON.read_bytes())
