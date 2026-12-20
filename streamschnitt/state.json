@@ -2486,6 +2486,96 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "PqWH5nQaZsM"
+    },
+    {
+     "start": 33514.3,
+     "end": 33548.8,
+     "hook": "Rewinside steckt fest – wie kommt er raus?",
+     "caption": "ARK bringt ihn an den Rand des Wahnsinns 😂",
+     "date": "2026-12-20",
+     "score": 9,
+     "youtube": "InbBAjZSA_o",
+     "publish_at": "2026-12-20T11:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 984.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "HZtBR0ct-pM"
+    },
+    {
+     "start": 30644.0,
+     "end": 30683.1,
+     "hook": "Chat, ich ballere alle weg",
+     "caption": "Rewinside flext seine OP Waffe vor dem Chat 😎",
+     "date": "2026-12-20",
+     "score": 7,
+     "youtube": "lm3qartME_8",
+     "publish_at": "2026-12-20T13:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1128.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "HZtBR0ct-pM"
+    },
+    {
+     "start": 31313.9,
+     "end": 31351.5,
+     "hook": "Scheiß Loot Drop macht ihn wütend",
+     "caption": "Als der Loot komplett nutzlos ist 💀",
+     "date": "2026-12-20",
+     "score": 7,
+     "youtube": "fEsgiprvP2I",
+     "publish_at": "2026-12-20T14:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1544.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "HZtBR0ct-pM"
+    },
+    {
+     "start": 30434.4,
+     "end": 30453.5,
+     "hook": "Rewis Drache gegen eine Manta – wer gewinnt",
+     "caption": "Krasser Moment mit Trymacs und Co 🔥",
+     "date": "2026-12-20",
+     "score": 6,
+     "youtube": "CKEERawGT4Y",
+     "publish_at": "2026-12-20T15:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1005.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "HZtBR0ct-pM"
+    },
+    {
+     "start": 35594.0,
+     "end": 35633.0,
+     "hook": "„Wenn du stirbst, hörst du Balui“",
+     "caption": "Rewinside spinnt neue Ideen für Collabs 🤯",
+     "date": "2026-12-20",
+     "score": 6,
+     "youtube": "ftQneiWGduk",
+     "publish_at": "2026-12-20T17:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1715.4,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "HZtBR0ct-pM"
+    },
+    {
+     "start": 33096.3,
+     "end": 33134.8,
+     "hook": "Was nimmt Rewi mit, was bleibt?",
+     "caption": "Zu viel Loot, zu wenig Platz 😅",
+     "date": "2026-12-20",
+     "score": 5,
+     "youtube": "2hPJoRWy2AY",
+     "publish_at": "2026-12-20T19:00:00Z",
+     "qualitaet": {
+      "schaerfe_median": 1150.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "HZtBR0ct-pM"
     }
    ],
    "rejected": [
@@ -2600,9 +2690,65 @@
     [
      27080.0,
      27135.0
+    ],
+    [
+     30296.0,
+     30351.0
+    ],
+    [
+     30398.0,
+     30453.0
+    ],
+    [
+     30628.0,
+     30683.0
+    ],
+    [
+     30868.0,
+     30923.0
+    ],
+    [
+     31298.0,
+     31353.0
+    ],
+    [
+     32024.0,
+     32079.0
+    ],
+    [
+     32892.0,
+     32947.0
+    ],
+    [
+     33080.0,
+     33135.0
+    ],
+    [
+     33260.0,
+     33315.0
+    ],
+    [
+     33496.0,
+     33551.0
+    ],
+    [
+     33674.0,
+     33729.0
+    ],
+    [
+     34352.0,
+     34407.0
+    ],
+    [
+     35584.0,
+     35639.0
+    ],
+    [
+     36362.0,
+     36417.0
     ]
    ],
-   "scan_pos": 29100.0
+   "scan_pos": 36521.0
   }
  },
  "uploads": [
@@ -3284,6 +3430,47 @@
    "id": "PqWH5nQaZsM",
    "art": "lang",
    "at": "2026-12-19T09:07:42.177546"
+  },
+  {
+   "id": "InbBAjZSA_o",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-20T11:00:00Z"
+  },
+  {
+   "id": "lm3qartME_8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-20T13:00:00Z"
+  },
+  {
+   "id": "fEsgiprvP2I",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-20T14:00:00Z"
+  },
+  {
+   "id": "CKEERawGT4Y",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-20T15:00:00Z"
+  },
+  {
+   "id": "ftQneiWGduk",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-20T17:00:00Z"
+  },
+  {
+   "id": "2hPJoRWy2AY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-20T19:00:00Z"
+  },
+  {
+   "id": "HZtBR0ct-pM",
+   "art": "lang",
+   "at": "2026-12-20T09:03:38.437803"
   }
  ]
 }
