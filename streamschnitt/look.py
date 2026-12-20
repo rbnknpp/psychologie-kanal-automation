@@ -372,11 +372,42 @@ EXPORT = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "h
           "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart"]
 
 
+def build_graph(p, spikes, foc, head, end, ass, dur, use_zoom=True, use_bar=True, use_movie=True):
+    """Filtergraph fuer das fertige Hochformat. Schalter fuer die Rueckfall-Varianten (siehe render)."""
+    sp = spikes if use_zoom else []
+    if p["mode"] == "cam":
+        x, y, w, h = p["cam"]
+        gx, gy, gw, gh = p["game"]
+        fc = (f"[0:v]fps=30,scale=1920:1080,setsar=1,split=2[a][b];[a]crop={w}:{h}:{x}:{y},scale=1080:620:flags=lanczos{zoomed(1080, 620, sp, foc)}[cam];"
+              f"[b]crop={gw}:{gh}:{gx}:{gy},scale=1080:992:flags=lanczos[game];"
+              f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][cam]overlay=0:{HEAD_H}:shortest=1[t1];"
+              f"[t1][game]overlay=0:{HEAD_H + 628}[t2]")
+        bars = [HEAD_H + 620]
+    else:
+        x, y, w, h = p["crop"]
+        vh = p["vh"]
+        zf = zoomed(1080, vh, sp, foc if p["mode"] == "irl" else (0.5, 0.5))
+        fc = (f"[0:v]fps=30,scale=1920:1080,setsar=1,crop={w}:{h}:{x}:{y},scale=1080:{vh}:flags=lanczos{zf}[v0];"
+              f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][v0]overlay=0:{HEAD_H + 8}:shortest=1[t2]")
+        bars = [HEAD_H + 8 + vh]
+    t0 = max(0.0, dur - 1.5)
+    lines = "".join(f",drawbox=x=0:y={b}:w=1080:h=8:color=0xFF6A2B:t=fill" for b in bars)
+    bar = f"drawbox=x=0:y=0:w='iw*t/{dur:.2f}':h=10:color=0xFF6A2B:t=fill" if use_bar else "drawbox=x=0:y=0:w=1080:h=10:color=0xFF6A2B:t=fill"
+    if use_movie:
+        # Grafiken als Einzelbild per movie= (overlay wiederholt das letzte Bild)
+        fc += (f";movie={head.name},format=rgba[hd];[t2][hd]overlay=0:0[t3];[t3]{bar}{lines},ass={ass.name}:fontsdir=fonts[t4];"
+               f"movie={end.name},format=rgba[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})',format=yuv420p[v]")
+        return fc, []
+    # einfachste Variante: Grafiken als normale Eingaben
+    fc += (f";[1:v]format=rgba[hd];[t2][hd]overlay=0:0:eof_action=repeat[t3];[t3]{bar}{lines},ass={ass.name}:fontsdir=fonts,"
+           f"format=yuv420p[v]")
+    return fc, ["-i", head.name]
+
+
 def render(raw, out, work, hook, streamer, context="", names=()):
-    """raw (16:9 Ausschnitt vom VOD) -> out (1080x1920). Gibt den Untertiteltext zurueck."""
+    """raw (16:9 Ausschnitt vom VOD) -> out (1080x1920). Gibt (Untertiteltext, Layout) zurueck."""
     work = Path(work)
-    # Vorstufe: Rohclip vereinheitlichen (1920x1080, 30 fps, yuv420p). Twitch-Abschnitte wechseln am Schnitt manchmal
-    # Farbraum/Format; im zusammengesetzten Filtergraph fuehrt das zu "Error reinitializing filters" (Cloud, 20.12.2026).
+    # Vorstufe: Rohclip vereinheitlichen (1920x1080, 30 fps, yuv420p)
     norm = work / f"{Path(out).stem}_norm.mp4"
     sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(Path(raw).resolve()), "-vf",
         "fps=30,scale=1920:1080:flags=lanczos,setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
@@ -388,47 +419,42 @@ def render(raw, out, work, hook, streamer, context="", names=()):
     stem = Path(out).stem
     head, end, ass = work / f"{stem}_head.png", work / f"{stem}_end.png", work / f"{stem}.ass"
     header_png(head, hook, streamer)
-    spikes = loud_spikes(raw, dur)
+    spikes = [float(t) for t in loud_spikes(raw, dur)]
     print("  Zoom bei lauten Momenten:", spikes, flush=True)
     foc = p.get("focus", (0.5, 0.45))
-    bars = []
     if p["mode"] == "cam":
-        x, y, w, h = p["cam"]
-        gx, gy, gw, gh = p["game"]
-        fc = (f"[0:v]fps=30,scale=1920:1080,setsar=1,split=2[a][b];[a]crop={w}:{h}:{x}:{y},scale=1080:620:flags=lanczos{zoomed(1080, 620, spikes, foc)}[cam];"
-              f"[b]crop={gw}:{gh}:{gx}:{gy},scale=1080:992:flags=lanczos[game];"
-              f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][cam]overlay=0:{HEAD_H}:shortest=1[t1];"
-              f"[t1][game]overlay=0:{HEAD_H + 628}[t2]")
-        bars = [HEAD_H + 620]
-        sub_y = HEAD_H + 624
+        sub_y, below, top, vh = HEAD_H + 624, False, 0, 0
     else:
         x, y, w, h = p["crop"]
-        vh = int(round(1080 * h / w / 2) * 2)
-        vh = min(vh, 1380)
+        vh = min(int(round(1080 * h / w / 2) * 2), 1380)
+        p["vh"] = vh
         top = HEAD_H + 8
-        zf = zoomed(1080, vh, spikes, foc) if p["mode"] == "irl" else zoomed(1080, vh, spikes, (0.5, 0.5))
-        fc = (f"[0:v]fps=30,scale=1920:1080,setsar=1,crop={w}:{h}:{x}:{y},scale=1080:{vh}:flags=lanczos{zf}[v0];"
-              f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][v0]overlay=0:{top}:shortest=1[t2]")
-        bars = [top + vh]
         # Untertitel unter dem Bild auf ruhigem Grund, wenn Platz ist; sonst im unteren Bilddrittel
         sub_y = top + vh + 100 if top + vh + 100 <= SAFE_BOTTOM - 40 else min(top + vh - 150, SAFE_BOTTOM - 60)
-    below = p["mode"] != "cam" and sub_y > top + vh
+        below = sub_y > top + vh
     endcard_png(end, streamer, 1250 if p["mode"] == "cam" else (min(top + vh + 40, 1250) if below else max(HEAD_H + 200, top + vh - 210)))
     text = subtitles(raw, ass, sub_y, context, [streamer, *names], size=104 if below else SUB_FS, spikes=spikes)
     fonts = work / "fonts"
     fonts.mkdir(exist_ok=True)
     (fonts / "Anton-Regular.ttf").write_bytes(ANTON.read_bytes())
-    t0 = max(0.0, dur - 1.5)
-    lines = "".join(f",drawbox=x=0:y={b}:w=1080:h=8:color=0xFF6A2B:t=fill" for b in bars)
-    # Grafiken als Einzelbild per movie= (overlay wiederholt das letzte Bild). Mit -loop-Eingaben brach das
-    # Cloud-ffmpeg (master) mit "Error reinitializing filters" ab (20.12.2026).
-    fc += (f";movie={head.name},format=rgba[hd];[t2][hd]overlay=0:0[t3];"
-           f"[t3]drawbox=x=0:y=0:w='iw*t/{dur:.2f}':h=10:color=0xFF6A2B:t=fill{lines},"
-           f"ass={ass.name}:fontsdir=fonts[t4];"
-           f"movie={end.name},format=rgba[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})',format=yuv420p[v]")
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-reinit_filter", "0", "-i", str(Path(raw).resolve()),
-        "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
-        "-t", f"{dur:.2f}", *EXPORT, str(Path(out).resolve())], cwd=work)
+    # Cloud-ffmpeg (master) brach am 20.12. mehrfach mit "Error reinitializing filters" ab. Darum Varianten von voll bis
+    # einfach; die genaue Meldung landet im Log, damit sich die Ursache finden laesst.
+    variants = [dict(), dict(use_zoom=False), dict(use_zoom=False, use_bar=False),
+                dict(use_zoom=False, use_bar=False, use_movie=False)]
+    last = None
+    for i, v in enumerate(variants):
+        fc, extra = build_graph(p, spikes, foc, head, end, ass, dur, **v)
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "warning", "-i", str(Path(raw).resolve()), *extra,
+                            "-filter_complex", fc, "-map", "[v]", "-map", "0:a", "-t", f"{dur:.2f}", *EXPORT,
+                            str(Path(out).resolve())], cwd=work, capture_output=True, text=True)
+        if r.returncode == 0:
+            if i:
+                print(f"  Rendern klappte erst mit Variante {i} ({v})", flush=True)
+            break
+        last = r.stderr
+        print(f"  Rendern Variante {i} ({v}) fehlgeschlagen:\n    " + "\n    ".join(r.stderr.strip().splitlines()[-12:]), flush=True)
+    else:
+        raise RuntimeError("Rendern fehlgeschlagen: " + (last or "")[-400:])
     norm.unlink(missing_ok=True)
     return text, p["mode"]
 
