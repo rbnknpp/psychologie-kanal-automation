@@ -1,0 +1,465 @@
+{
+ "titel": "Was wäre, wenn wir Winterschlaf halten könnten?",
+ "thumb_text": "MENSCH SCHLÄFT?!",
+ "thumb_bild": "Leo, a 10 year old cartoon boy with messy brown hair, big curious eyes, orange hoodie and blue jeans, wrapped in a cozy blanket curled up in a giant tree hollow like a hibernating animal, snow falling outside, shocked excited expression, Pixar style, dramatic lighting",
+ "beschreibung": "Bären, Igel und Fledermäuse machen es jeden Winter – aber könnten auch wir Menschen einfach monatelang schlafen? Leo findet heraus, was mit unserem Körper passieren würde und warum die NASA genau daran forscht. Welches Szenario sollen wir als Nächstes durchspielen? Schreib es in die Kommentare! #waswärewenn #winterschlaf #wissenschaft #weltraum #biologie",
+ "tags": [
+  "was wäre wenn",
+  "winterschlaf",
+  "hibernation",
+  "mensch",
+  "weltraumreise",
+  "nasa",
+  "biologie für kinder",
+  "körpertemperatur",
+  "stoffwechsel",
+  "mars mission"
+ ],
+ "figur": "Leo, a 10 year old cartoon boy with messy brown hair, big curious eyes, orange hoodie and blue jeans",
+ "szenen": [
+  {
+   "say": "Es ist Sonntagmorgen, draußen schneit es, und Leo will einfach nicht aus dem Bett.",
+   "bild": "Leo lying in bed under a thick blanket, snow falling outside the window, cozy bedroom, morning light",
+   "titel": "Ein Wintermorgen"
+  },
+  {
+   "say": "Fünf Minuten noch, denkt er – und dann noch fünf. Und plötzlich fragt er sich: Was, wenn ich einfach den ganzen Winter verschlafen könnte, so wie ein Bär?",
+   "bild": "Leo pulling blanket over his head, dreamy thought bubble showing a sleeping bear in a cave"
+  },
+  {
+   "say": "In diesem Video schauen wir uns an, was wirklich passiert, wenn Lebewesen Winterschlaf halten – und ob das auch bei uns Menschen klappen könnte.",
+   "bild": "Leo sitting up in bed excitedly, pointing at a chalkboard with a bear and a question mark drawn on it"
+  },
+  {
+   "say": "Spoiler: Forscher arbeiten tatsächlich daran, und zwar nicht nur für neugierige Jungs wie Leo, sondern für Astronauten.",
+   "bild": "A rocket on a launchpad at sunrise, snow-covered ground nearby, dramatic sky"
+  },
+  {
+   "say": "Fangen wir ganz am Anfang an: Was ist Winterschlaf eigentlich genau?",
+   "bild": "gleich",
+   "titel": "Was ist Winterschlaf?"
+  },
+  {
+   "say": "Winterschlaf heißt, dass ein Tier seinen Stoffwechsel stark herunterfährt, um Energie zu sparen, wenn es draußen kalt ist und kaum Futter gibt.",
+   "bild": "A brown bear curled up asleep in a dark cave, snow piled outside the entrance"
+  },
+  {
+   "say": "Der Herzschlag wird langsamer, die Körpertemperatur sinkt, und die Atmung verlangsamt sich extrem.",
+   "bild": "Close-up illustration style of a sleeping ground squirrel in a burrow, icy background"
+  },
+  {
+   "say": "Ein Murmeltier zum Beispiel senkt seine Körpertemperatur von sechsunddreißig Grad auf nur noch etwa vier Grad.",
+   "bild": "A marmot curled into a tight ball inside an underground burrow, frost visible on the walls"
+  },
+  {
+   "say": "Sein Herz schlägt dann nicht mehr hundert Mal pro Minute, sondern nur noch drei bis vier Mal.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo findet das ziemlich gruselig – ein Herz, das fast stehen bleibt, aber trotzdem weiterlebt.",
+   "bild": "Leo looking at a picture book about hibernating animals, eyes wide with amazement"
+  },
+  {
+   "say": "Auch Igel, Fledermäuse und sogar manche Lemuren auf Madagaskar halten Winterschlaf oder zumindest etwas Ähnliches.",
+   "bild": "A small hedgehog curled up under fallen leaves, soft autumn light"
+  },
+  {
+   "say": "Der Fettschwanzmaki ist sogar das einzige bekannte Primaten-Tier, das das macht – und Primaten sind die Tiergruppe, zu der auch wir Menschen gehören.",
+   "bild": "A fat-tailed dwarf lemur sleeping in a tree hollow, tropical forest background"
+  },
+  {
+   "say": "Das bringt Forscher auf eine spannende Idee: Wenn ein naher Verwandter von uns das kann, warum dann nicht auch wir?",
+   "bild": "Leo looking thoughtfully up at a tree, scientific diagram overlay faintly visible"
+  },
+  {
+   "say": "Schauen wir uns an, was in deinem Körper passieren müsste, damit du Winterschlaf halten könntest.",
+   "bild": "gleich",
+   "titel": "Dein Körper im Winterschlaf"
+  },
+  {
+   "say": "Zuerst müsste deine Körpertemperatur sinken, vielleicht von siebenunddreißig Grad auf etwa zwanzig bis zweiundzwanzig Grad.",
+   "bild": "Leo wrapped in a blanket with a thermometer nearby showing a dropping temperature, cozy indoor scene"
+  },
+  {
+   "say": "Das klingt nach wenig, aber bei uns Menschen ist schon ein Unterschied von zwei Grad richtig gefährlich.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Dein Herzschlag müsste sich extrem verlangsamen, vielleicht von siebzig Schlägen pro Minute auf gerade mal zehn.",
+   "bild": "Illustration of a heartbeat line slowing down dramatically on a monitor, cozy bedroom in background"
+  },
+  {
+   "say": "Dein Gehirn müsste in einen Art Energiesparmodus wechseln, ähnlich wie ein Handy, das fast leer ist.",
+   "bild": "Leo asleep with a soft glowing outline around his head, dreamlike atmosphere"
+  },
+  {
+   "say": "Und dein Körper müsste sein eigenes Fett als Treibstoff nutzen, monatelang, ohne dass du isst oder trinkst.",
+   "bild": "A bear sleeping peacefully in its den, layer of fat visible in a simple diagram overlay"
+  },
+  {
+   "say": "Bären zum Beispiel verlieren im Winterschlaf bis zu dreißig Prozent ihres Körpergewichts, einfach durch das Verbrennen von Fett.",
+   "bild": "A bear curled up in its den, snow falling outside, peaceful winter scene"
+  },
+  {
+   "say": "Das Verrückte: Sie verlieren dabei kaum Muskeln, obwohl sie monatelang nicht aufstehen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Wenn du drei Monate im Bett liegen würdest, ohne dich zu bewegen, wären deine Muskeln danach ziemlich schwach.",
+   "bild": "Leo trying to stand up wobbly after a long nap, cartoonish wobbling legs"
+  },
+  {
+   "say": "Bären haben also einen Trick, den die Wissenschaft noch nicht vollständig verstanden hat.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Genau deshalb ist die Bären-Hibernation für Forscher so spannend – sie wollen herausfinden, wie man Muskelschwund verhindert.",
+   "bild": "Leo looking through a microscope in a bright science lab, curious expression"
+  },
+  {
+   "say": "Denn wenn man das knackt, hilft das nicht nur möglichen Winterschlaf-Menschen, sondern auch Patienten, die lange im Krankenhaus liegen müssen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Kommen wir zu einem Grund, warum Menschen sich überhaupt für künstlichen Winterschlaf interessieren: Weltraumreisen.",
+   "bild": "gleich",
+   "titel": "Winterschlaf im All"
+  },
+  {
+   "say": "Ein Flug zum Mars dauert ungefähr sieben Monate, nur für den Hinflug.",
+   "bild": "A spacecraft traveling through space toward a reddish planet, stars in background"
+  },
+  {
+   "say": "Sieben Monate lang müssten Astronauten essen, trinken, sich bewegen und Luft verbrauchen – das braucht enorm viel Platz und Vorräte.",
+   "bild": "Interior of a spacecraft showing stacked supply boxes and a small living area"
+  },
+  {
+   "say": "Die europäische Weltraumagentur ESA und auch die NASA haben deshalb schon Konzepte für künstlichen Winterschlaf bei Astronauten untersucht.",
+   "bild": "Leo looking at a poster of an astronaut in a space capsule, excited expression"
+  },
+  {
+   "say": "Die Idee: Wenn die Crew schläft, braucht sie viel weniger Nahrung, weniger Wasser und weniger Platz.",
+   "bild": "A simple spacecraft cabin with sleeping pods instead of seats, soft blue lighting"
+  },
+  {
+   "say": "Außerdem, so vermuten manche Forscher, könnte verlangsamter Stoffwechsel sogar vor einem Teil der gefährlichen Weltraumstrahlung schützen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das ist allerdings noch nicht bewiesen, sondern eine Annahme, die aktuell erforscht wird.",
+   "bild": "Leo scratching his head, question marks floating around him"
+  },
+  {
+   "say": "Im Jahr zweitausendneunzehn hat ein europäisches Forschungsteam im Auftrag der ESA ein Konzeptpapier dazu veröffentlicht.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Bisher hat aber noch kein Mensch jemals echten Winterschlaf gehalten – wir reden hier über Zukunftsmusik.",
+   "bild": "Leo looking at a calendar with a far-off date circled, thoughtful expression"
+  },
+  {
+   "say": "Schauen wir uns an, was die Medizin heute schon kann, denn ganz so weit weg ist die Idee nicht.",
+   "bild": "gleich",
+   "titel": "Medizin kennt das schon"
+  },
+  {
+   "say": "In Krankenhäusern wird bei manchen Operationen am Herzen die Körpertemperatur von Patienten gezielt gesenkt.",
+   "bild": "A simple hospital operating room, cool blue lighting, monitors showing vital signs"
+  },
+  {
+   "say": "Das nennt man therapeutische Hypothermie, und es schützt das Gehirn, wenn zum Beispiel nach einem Herzstillstand weniger Sauerstoff ankommt.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Die Körpertemperatur wird dabei auf etwa dreiunddreißig bis sechsunddreißig Grad gesenkt, für ein paar Stunden bis Tage.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das ist schon ziemlich nah dran an einem kleinen, kurzen Winterschlaf – nur eben medizinisch kontrolliert und viel kürzer.",
+   "bild": "Leo looking amazed at a diagram comparing body temperatures, hospital and bear side by side"
+  },
+  {
+   "say": "Richtige Hibernation über Monate ist aber etwas komplett anderes und beim Menschen bisher nicht möglich.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Warum eigentlich nicht? Schauen wir uns die größten Hürden an.",
+   "bild": "gleich",
+   "titel": "Die großen Hürden"
+  },
+  {
+   "say": "Erstens: Unser Gehirn braucht ständig Sauerstoff und Energie, viel mehr im Verhältnis als das Gehirn eines Bären.",
+   "bild": "Leo looking at a glowing brain diagram on a screen, lab background"
+  },
+  {
+   "say": "Wenn wir unseren Stoffwechsel zu stark absenken, drohen Schäden am Gehirn, die nicht mehr rückgängig zu machen sind.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Zweitens: Unser Immunsystem müsste während des Winterschlafs trotzdem funktionieren, sonst wären wir Monate lang ungeschützt gegen Krankheiten.",
+   "bild": "Simple animated immune cells floating, Leo observing through a microscope"
+  },
+  {
+   "say": "Drittens: Bären und Murmeltiere bereiten sich wochenlang vor, indem sie extrem viel essen und Fettreserven aufbauen.",
+   "bild": "A bear eating berries and fish by a river in autumn, preparing for winter"
+  },
+  {
+   "say": "Ein Mensch müsste vorher vermutlich ähnlich viele Fettreserven anlegen – das würde Monate dauern und wäre nicht gerade gesund.",
+   "bild": "Leo looking at a plate of food, thoughtful expression, cozy kitchen"
+  },
+  {
+   "say": "Und viertens: Unser Herz-Kreislauf-System ist nicht darauf ausgelegt, wochenlang mit nur zehn Schlägen pro Minute zu laufen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das Risiko für gefährliche Blutgerinnsel würde stark steigen, wenn sich dein Blut kaum noch bewegt.",
+   "bild": "Leo looking worried, simple diagram of blood flow on a screen beside him"
+  },
+  {
+   "say": "Das heißt aber nicht, dass Forscher aufgeben – ganz im Gegenteil.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Es gibt spannende Entdeckungen, die zeigen, dass unser Körper vielleicht mehr kann, als wir denken.",
+   "bild": "gleich",
+   "titel": "Überraschende Entdeckung"
+  },
+  {
+   "say": "Forscher haben zum Beispiel einen Bereich im Gehirn von Mäusen gefunden, der einen hibernationsähnlichen Zustand auslösen kann, wenn man ihn gezielt aktiviert.",
+   "bild": "A laboratory mouse in a small enclosure, scientific equipment nearby, soft lighting"
+  },
+  {
+   "say": "Das nennt man Torpor, einen kurzen, leichten Kälteschlaf, den sogar manche Vögel und kleine Säugetiere jede Nacht nutzen, um Energie zu sparen.",
+   "bild": "A small hummingbird perched on a branch at dusk, cozy warm lighting"
+  },
+  {
+   "say": "Kolibris zum Beispiel senken nachts ihre Körpertemperatur und ihren Herzschlag drastisch, weil sie tagsüber so viel Energie verbrauchen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Im Jahr zweitausendzwanzig zeigte eine Studie im Fachjournal Nature, dass Forscher bei Mäusen künstlich einen torporähnlichen Zustand auslösen konnten.",
+   "bild": "Leo looking at a science magazine cover with excitement"
+  },
+  {
+   "say": "Das war ein großer Schritt, auch wenn Mäuse biologisch ziemlich weit von uns Menschen entfernt sind.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Manche Forscher vermuten, dass tief in unseren Genen noch Reste von einem alten Hibernations-Mechanismus schlummern könnten, von unseren Vorfahren vor Millionen Jahren.",
+   "bild": "Leo looking at an evolutionary chart with early mammals, curious expression"
+  },
+  {
+   "say": "Das ist aber bisher nur eine Theorie, keine bewiesene Tatsache.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Stell dir trotzdem mal vor, es würde wirklich funktionieren. Wie würde dein Leben aussehen?",
+   "bild": "gleich",
+   "titel": "Leos Winterschlaf-Alltag"
+  },
+  {
+   "say": "Im Oktober würdest du dich auf den Winterschlaf vorbereiten, mehr essen, mehr schlafen, deinen Körper langsam runterfahren.",
+   "bild": "Leo eating a big warm meal at a table, autumn leaves visible through the window"
+  },
+  {
+   "say": "Dann würdest du dich in ein warmes, geschütztes Bett kuscheln – vielleicht eine spezielle Kapsel, die deine Werte überwacht.",
+   "bild": "Leo lying in a futuristic cozy sleeping pod with soft blue monitoring lights"
+  },
+  {
+   "say": "Draußen würde es schneien, Weihnachten würde kommen und gehen, und du würdest einfach nichts davon mitbekommen.",
+   "bild": "Snowy town outside a window at night, Christmas lights, Leo sleeping peacefully inside"
+  },
+  {
+   "say": "Kein Geburtstag im Winter, kein Silvesterfeuerwerk, keine Schneeballschlacht – einfach eine große Pause.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Im März, wenn die ersten Blumen blühen, würdest du langsam aufwachen, ziemlich hungrig und ziemlich steif.",
+   "bild": "Leo stretching and yawning as sunlight comes through the window, spring flowers outside"
+  },
+  {
+   "say": "Du hättest vier Monate übersprungen – aber auch vier Monate verpasst.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das klingt erstmal nach einer super Idee, besonders wenn draußen Matsch und Kälte warten.",
+   "bild": "Leo grinning at the thought, imagining himself skipping winter"
+  },
+  {
+   "say": "Aber es gibt auch Dinge, die du verpassen würdest, und die sind vielleicht wichtiger, als du denkst.",
+   "bild": "gleich",
+   "titel": "Was du verpassen würdest"
+  },
+  {
+   "say": "Du würdest keine Weihnachtsplätzchen backen, keine Schneemänner bauen und keinen einzigen verschneiten Schultag erleben.",
+   "bild": "Children playing in snow in a park, laughing, winter scene"
+  },
+  {
+   "say": "Auch soziale Momente mit Familie und Freunden würden einfach wegfallen – und die sind für unser Gehirn total wichtig.",
+   "bild": "A family gathered around a table with warm food, laughing together"
+  },
+  {
+   "say": "Studien zeigen, dass soziale Kontakte unser Gehirn aktiv halten und sogar unsere Lebenserwartung beeinflussen können.",
+   "bild": "Leo playing board games with friends, cozy living room"
+  },
+  {
+   "say": "Vier Monate Stille und Dunkelheit könnten außerdem deine innere Uhr durcheinanderbringen.",
+   "bild": "Leo looking confused at a clock that shows strange, mixed-up numbers"
+  },
+  {
+   "say": "Dein Körper misst Tag und Nacht über Licht, und ganz ohne Licht könnte dein Schlafrhythmus komplett verrückt spielen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Es gibt also nicht nur Vorteile – die Idee hat auch ihren Preis.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Lass uns noch einen Blick auf ein Tier werfen, das uns zeigt, wie extrem Winterschlaf wirklich sein kann.",
+   "bild": "gleich",
+   "titel": "Rekordhalter der Natur"
+  },
+  {
+   "say": "Der arktische Grundeichhörnchen hält den Rekord: Seine Körpertemperatur sinkt auf minus drei Grad Celsius.",
+   "bild": "An arctic ground squirrel curled up in a snowy burrow, frost visible around it"
+  },
+  {
+   "say": "Das Blut in seinem Körper wird dabei nicht fest, weil spezielle Proteine das Gefrieren verhindern.",
+   "bild": "gleich"
+  },
+  {
+   "say": "So etwas nennt man unterkühltes Überleben, und Forscher untersuchen diese Proteine ganz genau.",
+   "bild": "Leo looking at a glowing protein model on a screen, lab coat on"
+  },
+  {
+   "say": "Vielleicht könnten ähnliche Proteine eines Tages Organe für Transplantationen länger haltbar machen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Aktuell hält eine Spenderniere außerhalb des Körpers nur etwa vierundzwanzig bis sechsunddreißig Stunden.",
+   "bild": "A medical cooler box being carried quickly by a doctor, hospital background"
+  },
+  {
+   "say": "Wenn man das auf Wochen verlängern könnte, würden viel mehr Menschen rechtzeitig die passende Organspende bekommen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Winterschlaf-Forschung ist also nicht nur spannend für Weltraumfans wie Leo, sondern könnte echte Leben retten.",
+   "bild": "Leo smiling, looking hopeful, hospital in the background blurred"
+  },
+  {
+   "say": "Jetzt kommt die Wendung, die viele überrascht: Ein Mensch im Winterschlaf wäre vermutlich sogar gefährdeter als ein wacher Mensch im Winter.",
+   "bild": "gleich",
+   "titel": "Die Überraschung"
+  },
+  {
+   "say": "Denn unser Körper hat sich über Millionen Jahre daran gewöhnt, aktiv zu bleiben, auch wenn es kalt ist.",
+   "bild": "Leo wearing a warm winter jacket, walking through snow, smiling"
+  },
+  {
+   "say": "Wir zittern, wir bewegen uns, wir produzieren Wärme über Muskelarbeit – das ist unsere Überlebensstrategie, nicht das Stillliegen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Ein Mensch, der künstlich in einen hibernationsähnlichen Zustand versetzt wird, bräuchte deshalb ständige medizinische Überwachung.",
+   "bild": "A futuristic medical pod with monitors and screens, soft glowing lights"
+  },
+  {
+   "say": "Es wäre also kein gemütliches Einschlafen wie bei einem Bären, sondern eher wie eine Mini-Operation, die Wochen dauert.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Genau deshalb sagen Wissenschaftler: Bis ein Mensch wirklich sicher Winterschlaf halten kann, vergehen wahrscheinlich noch Jahrzehnte.",
+   "bild": "Leo looking at a timeline on a chalkboard showing the years 2030, 2050, 2080"
+  },
+  {
+   "say": "Manche Forscher glauben sogar, dass wir komplett neue Technologien brauchen, die es heute noch gar nicht gibt.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Trotzdem: Die Idee ist nicht verrückt, sie steckt einfach noch in den Kinderschuhen der Forschung.",
+   "bild": "Leo looking determined, standing next to a model rocket on his desk"
+  },
+  {
+   "say": "Zurück zu Leo, der immer noch unter seiner Decke liegt und über all das nachdenkt.",
+   "bild": "Leo back in bed, blanket pulled up, thoughtful expression, snow outside"
+  },
+  {
+   "say": "Er lächelt und denkt: Vielleicht ist es doch ganz schön, dass ich jeden Wintermorgen selbst erlebe, auch wenn er kalt ist.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Denn jeder Schneeballwurf, jede heiße Schokolade und jeder gemütliche Filmabend wäre weg, wenn er einfach schlafen würde.",
+   "bild": "Leo drinking hot chocolate by a window, snow falling outside, cozy atmosphere"
+  },
+  {
+   "say": "Und mit diesem Gedanken springt er doch aus dem Bett – bereit für einen neuen Wintertag.",
+   "bild": "Leo jumping out of bed energetically, morning light streaming in"
+  },
+  {
+   "say": "Vielleicht werden deine Enkelkinder eines Tages wirklich Winterschlaf halten können, auf dem Weg zum Mars oder sogar weiter.",
+   "bild": "A spacecraft flying past a reddish planet, stars in the background"
+  },
+  {
+   "say": "Bis dahin bleibt uns nur, von Bären, Murmeltieren und Grundeichhörnchen zu lernen, wie krass die Natur wirklich ist.",
+   "bild": "A bear, a marmot and an arctic ground squirrel shown together in a snowy landscape, illustrative style"
+  },
+  {
+   "say": "Was denkst du: Würdest du vier Monate Winterschlaf halten, wenn du könntest, oder lieber jeden Tag wach erleben?",
+   "bild": "Leo looking directly at the camera, curious smile, snowy window behind him"
+  },
+  {
+   "say": "Schreib deine Antwort in die Kommentare – ich bin gespannt, was du denkst.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und wenn du mehr verrückte Gedankenexperimente sehen willst, dann abonniere Was wäre wenn und schalte beim nächsten Mal wieder ein.",
+   "bild": "Leo waving at the camera, subscribe button animation style icon nearby",
+   "titel": "Bis zum nächsten Mal!"
+  }
+ ],
+ "shorts": [
+  {
+   "von": 5,
+   "bis": 13,
+   "titel": "Ein Murmeltier senkt sein Herz auf 3 Schläge pro Minute",
+   "bis_wort": ""
+  },
+  {
+   "von": 26,
+   "bis": 33,
+   "titel": "7 Monate zum Mars – deshalb will die NASA Astronauten einfrieren",
+   "bis_wort": ""
+  },
+  {
+   "von": 34,
+   "bis": 39,
+   "titel": "Dieser Trick aus dem OP ist fast echter Winterschlaf",
+   "bis_wort": ""
+  },
+  {
+   "von": 40,
+   "bis": 48,
+   "titel": "4 Gründe, warum Menschen (noch) keinen Winterschlaf können",
+   "bis_wort": ""
+  },
+  {
+   "von": 49,
+   "bis": 56,
+   "titel": "Forscher lösten bei Mäusen künstlichen Kälteschlaf aus",
+   "bis_wort": ""
+  },
+  {
+   "von": 73,
+   "bis": 79,
+   "titel": "Dieses Eichhörnchen friert fast ein – und überlebt",
+   "bis_wort": ""
+  },
+  {
+   "von": 80,
+   "bis": 87,
+   "titel": "Warum Winterschlaf für Menschen lebensgefährlich wäre",
+   "bis_wort": ""
+  }
+ ]
+}
