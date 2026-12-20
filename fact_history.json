@@ -1,46 +1,4 @@
 {
- "Warum du dich im Gespräch unbewusst zu deinem Lieblingsmenschen drehst": {
-  "title": "Warum du dich im Gespräch unbewusst zu deinem Lieblingsmenschen drehst",
-  "hook": "In einer Gruppe verraten deine Füße, wen du am liebsten magst.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "füße körpersprache",
-   "sympathie",
-   "gruppendynamik",
-   "nonverbale kommunikation",
-   "alltagspsychologie",
-   "soziale situationen",
-   "body language",
-   "fakten"
-  ]
- },
- "3 Sekunden Verspätung beim Lachen verraten, ob ein Witz wirklich ankam": {
-  "title": "3 Sekunden Verspätung beim Lachen verraten, ob ein Witz wirklich ankam",
-  "hook": "Ein Lachen mit Verzögerung bedeutet meistens: es war nicht lustig.",
-  "tags": [
-   "psychologie",
-   "humor",
-   "lachen",
-   "mimik",
-   "körpersprache",
-   "soziale signale",
-   "kommunikation"
-  ]
- },
- "Warum du bei einem Vortrag automatisch die Person anschaust, die am meisten nickt": {
-  "title": "Warum du bei einem Vortrag automatisch die Person anschaust, die am meisten nickt",
-  "hook": "Vor einer Gruppe suchst du dir unbewusst ein freundliches Gesicht aus.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "vortrag",
-   "blickkontakt",
-   "nervosität",
-   "kommunikation",
-   "soziale situationen"
-  ]
- },
  "Dein Gehirn erkennt eine erzwungene Berührung sofort - noch bevor du sie spürst": {
   "title": "Dein Gehirn erkennt eine erzwungene Berührung sofort - noch bevor du sie spürst",
   "hook": "Manche Berührungen fühlen sich falsch an, bevor sie überhaupt enden.",
@@ -6459,6 +6417,60 @@
    "soziale distanz"
   ],
   "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Warum gute Vorsätze meist schon in Woche zwei scheitern": {
+  "title": "Warum gute Vorsätze meist schon in Woche zwei scheitern",
+  "hook": "Dein Vorsatz stirbt nicht am Willen, sondern am Timing.",
+  "tags": [
+   "gute vorsätze",
+   "neujahrsvorsätze",
+   "psychologie",
+   "gewohnheiten",
+   "motivation",
+   "willenskraft",
+   "selbstdisziplin",
+   "alltagspsychologie",
+   "neues jahr",
+   "ziele erreichen"
+  ],
+  "abo_aufruf": false,
+  "optik": "papierwelt"
+ },
+ "Dein Fuß verrät, wen du wirklich sympathisch findest": {
+  "title": "Dein Fuß verrät, wen du wirklich sympathisch findest",
+  "hook": "Dein Fuß zeigt immer dorthin, wo dein Interesse wirklich ist.",
+  "tags": [
+   "körpersprache",
+   "nonverbale kommunikation",
+   "fußsignale",
+   "psychologie",
+   "interesse erkennen",
+   "gesprächsverhalten",
+   "bodylanguage",
+   "alltagspsychologie",
+   "mimik und gestik",
+   "soziale signale"
+  ],
+  "abo_aufruf": true,
+  "optik": "papierwelt"
+ },
+ "Leise Stimme wirkt stärker als laute im Streit": {
+  "title": "Leise Stimme wirkt stärker als laute im Streit",
+  "hook": "Wer im Streit lauter wird, verliert oft zuerst die Kontrolle.",
+  "tags": [
+   "streit psychologie",
+   "körpersprache",
+   "stimme",
+   "konfliktgespräch",
+   "kommunikation",
+   "nonverbale signale",
+   "gesprächsführung",
+   "emotionen kontrollieren",
+   "psychologie alltag",
+   "beziehung streit"
+  ],
+  "abo_aufruf": false,
   "optik": "papierwelt"
  }
 }
