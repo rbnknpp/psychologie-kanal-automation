@@ -61,7 +61,10 @@
   "schweigepflicht": 1,
   "wunde-beobachten": 1,
   "pflegeplanung": 1,
-  "uebergabe": 1
+  "uebergabe": 1,
+  "biografiearbeit": 1,
+  "mangelernaehrung": 1,
+  "expertenstandards": 1
  },
  "themen": [
   {
@@ -738,6 +741,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-19",
    "folgen": false
+  },
+  {
+   "thema": "Biografiearbeit in der Pflege: Das fragen Prüfer gern",
+   "reihe": "azubi",
+   "slug": "biografiearbeit",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-20",
+   "folgen": true
+  },
+  {
+   "thema": "Mangelernährung erkennen: Das fragen Prüfer gern",
+   "reihe": "azubi",
+   "slug": "mangelernaehrung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-20",
+   "folgen": true
+  },
+  {
+   "thema": "Expertenstandards im Überblick",
+   "reihe": "azubi",
+   "slug": "expertenstandards",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-20",
+   "folgen": true
   }
  ]
 }
