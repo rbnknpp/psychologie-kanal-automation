@@ -909,14 +909,21 @@ def web_publish(path, data, reihe, topic, wd, secs):
 # (Top: „Behandlungspflege oder Grundpflege?“ 10.500, „Pflegefachfrau oder Pflegeassistenz?“ 3.500, Pflegeprozess 3.700),
 # Angehörige ~900 (Ausnahme mit Frist: „Verhinderungspflege über Weihnachten“ 5.300), Politik-/Report-News ~450.
 # Darum täglich 2× Azubi + 1× Angehörige, keine News mehr im Tagesplan (manuell weiter möglich: --plan news).
-PLAN = ["azubi", "angehoerige", "azubi"]
+# Robin 20.12.2026: noch mehr Prüfungswissen. Ein Tag 3× Azubi, der nächste 2× Azubi + 1× Angehörige (5 von 6 Videos), keine News.
+PLAENE = (["azubi", "azubi", "azubi"], ["azubi", "angehoerige", "azubi"])
+
+
+def tagesplan(day):
+    return list(PLAENE[day.toordinal() % 2])
+
+
 YT_SLOTS = ["09:30", "12:30", "18:30"]
 WEB_ONLY = os.getenv("PFLEGE_DIALOG_WEB_ONLY", "0") == "1"   # nur für die Website (z. B. zum Befüllen), kein TikTok/YouTube
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--plan", default=",".join(PLAN), help="Reihen in dieser Reihenfolge, z. B. news,angehoerige,azubi")
+    ap.add_argument("--plan", default="", help="leer = Tagesplan, sonst Reihen in dieser Reihenfolge, z. B. news,angehoerige,azubi")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--script", default="")
     ap.add_argument("--topic", default="")
@@ -930,7 +937,7 @@ def main():
     st.setdefault("used", {})
     st.setdefault("themen", [])
     day = dt.datetime.now(TZ).date().isoformat()
-    plan = [p for p in a.plan.split(",") if p in REIHEN]
+    plan = [p for p in a.plan.split(",") if p in REIHEN] or tagesplan(dt.date.fromisoformat(day))
     if a.script:
         plan = plan[:1] or ["angehoerige"]
     ok = 0
