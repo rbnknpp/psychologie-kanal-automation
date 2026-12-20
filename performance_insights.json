@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-20T05:18:25.032550",
-  "lookback_days": 10,
+  "generated_at": "2026-12-20T21:20:42.195472",
+  "lookback_days": 14,
   "top": [
-    {
-      "video_id": "CCJ7yePCJ00",
-      "title": "Warum sich jemand am Familientisch unter dem Tisch klein macht",
-      "views": 469,
-      "retention": 50.5,
-      "engaged_pct": 57.8
-    },
     {
       "video_id": "QgutgbcnNFU",
       "title": "Warum nach Weihnachten plötzlich die Stimmung kippt",
-      "views": 442,
-      "retention": 40.2,
-      "engaged_pct": 41.2
+      "views": 525,
+      "retention": 39.5,
+      "engaged_pct": 42.7
+    },
+    {
+      "video_id": "CCJ7yePCJ00",
+      "title": "Warum sich jemand am Familientisch unter dem Tisch klein macht",
+      "views": 470,
+      "retention": 50.4,
+      "engaged_pct": 57.9
     },
     {
       "video_id": "QavrClH3Ci0",
@@ -26,16 +26,16 @@
     {
       "video_id": "8nW1IFMNuJw",
       "title": "Dein Lachen wird echter, wenn du zuerst lächelst",
-      "views": 298,
-      "retention": 36.5,
-      "engaged_pct": 50.7
+      "views": 301,
+      "retention": 36.6,
+      "engaged_pct": 50.8
     },
     {
       "video_id": "lRCobT-Zz74",
       "title": "Warum ein Schritt zurück beim Streit mehr zeigt als Worte",
-      "views": 256,
-      "retention": 60.5,
-      "engaged_pct": 48.8
+      "views": 257,
+      "retention": 60.1,
+      "engaged_pct": 49.0
     },
     {
       "video_id": "F_XeESRcP9g",
@@ -47,25 +47,25 @@
     {
       "video_id": "Axl3KXJevUY",
       "title": "Warum deine Stimme am Familientisch automatisch lauter wird",
-      "views": 218,
+      "views": 217,
       "retention": 56.4,
-      "engaged_pct": 38.1
+      "engaged_pct": 38.2
     },
     {
-      "video_id": "3vH3PehQDQc",
-      "title": "Warum dein Kopf beim Lob automatisch leicht nickt",
-      "views": 195,
-      "retention": 40.4,
-      "engaged_pct": 41.0
+      "video_id": "u52bsCcYILE",
+      "title": "Warum deine Hand beim Zuhören am Kinn hängen bleibt",
+      "views": 209,
+      "retention": 60.5,
+      "engaged_pct": 42.6
     }
   ],
   "flop": [
     {
-      "video_id": "-pdI-s7PcxI",
-      "title": "Warum deine Stimme beim Lob leiser statt lauter wird",
-      "views": 19,
-      "retention": 582.4,
-      "engaged_pct": 21.1
+      "video_id": "dknxiSAo9Mw",
+      "title": "Warum dir ein Ohrwurm nicht aus dem Kopf geht",
+      "views": 23,
+      "retention": 49.9,
+      "engaged_pct": 21.7
     },
     {
       "video_id": "rtb3K0FhPno",
@@ -75,26 +75,26 @@
       "engaged_pct": 29.2
     },
     {
-      "video_id": "Ky6KA7Nhpn0",
-      "title": "Dein Gehirn erkennt ein geliehenes Lächeln an den Augen",
-      "views": 39,
-      "retention": 48.8,
-      "engaged_pct": 46.2
+      "video_id": "DVVGW5KW32w",
+      "title": "Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst",
+      "views": 24,
+      "retention": 67.9,
+      "engaged_pct": 45.8
     },
     {
-      "video_id": "FdjNYr2oxlo",
-      "title": "Warum dein Blick beim Überlegen nach oben wandert",
-      "views": 41,
-      "retention": 62.1,
-      "engaged_pct": 43.9
+      "video_id": "cvmg7KsI3Fk",
+      "title": "In 4 Sekunden entscheidet dein Gehirn, ob ein Raum dir gehört",
+      "views": 28,
+      "retention": 48.5,
+      "engaged_pct": 71.4
     },
     {
-      "video_id": "C7X0qjFVH_Y",
-      "title": "Dein Gehirn braucht nur den Tonfall, um eine Entschuldigung zu bewerten",
-      "views": 45,
-      "retention": 77.5,
-      "engaged_pct": 44.4
+      "video_id": "iG7PuaApUTM",
+      "title": "3 Grad Kinn höher – so wirkst du sofort überheblich",
+      "views": 42,
+      "retention": 49.5,
+      "engaged_pct": 47.6
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum sich jemand am Familientisch unter dem Tisch klein macht\" (469 Views, 50.5% Bindung, 57.8% nicht weitergewischt) | Hook: \"Unter dem Tisch zieht sich jemand gerade zurück.\" | Themen: körpersprache, psychologie, familientisch, nonverbale kommunikation\n- \"Warum nach Weihnachten plötzlich die Stimmung kippt\" (442 Views, 40.2% Bindung, 41.2% nicht weitergewischt) | Hook: \"Nach den Feiertagen fühlen sich viele plötzlich leer.\" | Themen: psychologie, feiertage, stimmungstief, post holiday blues\n- \"Warum deine Hand beim Zuhören öfter dein Handgelenk umfasst\" (377 Views, 83.0% Bindung, 64.5% nicht weitergewischt) | Hook: \"Eine Hand am eigenen Handgelenk heißt oft: Ich beruhige mich selbst.\" | Themen: körpersprache, psychologie, selbstberührung, nonverbale kommunikation\n- \"Dein Lachen wird echter, wenn du zuerst lächelst\" (298 Views, 36.5% Bindung, 50.7% nicht weitergewischt) | Hook: \"Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.\" | Themen: lächeln, psychologie, körpersprache, spiegelneuronen\n- \"Warum ein Schritt zurück beim Streit mehr zeigt als Worte\" (256 Views, 60.5% Bindung, 48.8% nicht weitergewischt) | Hook: \"Ein einzelner Schritt zurueck sagt oft mehr als ein ganzer Satz.\" | Themen: koerpersprache, streit, konflikt, psychologie\n- \"Warum du beim Streiten öfter die Arme verschränkst als sonst\" (228 Views, 52.3% Bindung, 39.9% nicht weitergewischt) | Hook: \"Deine Arme bauen eine Mauer, bevor du es merkst.\" | Themen: körpersprache, psychologie, streit, konflikt\n- \"Warum deine Stimme am Familientisch automatisch lauter wird\" (218 Views, 56.4% Bindung, 38.1% nicht weitergewischt) | Hook: \"Neben deinen Eltern klingt deine Stimme plötzlich anders.\" | Themen: psychologie, stimme, familie, kommunikation\n- \"Warum dein Kopf beim Lob automatisch leicht nickt\" (195 Views, 40.4% Bindung, 41.0% nicht weitergewischt) | Hook: \"Dein Kopf nickt, bevor du überhaupt zustimmst.\" | Themen: körpersprache, psychologie, nicken, zustimmung\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum deine Stimme beim Lob leiser statt lauter wird\" (19 Views, 582.4% Bindung, 21.1% nicht weitergewischt) | Hook: \"Ein echtes Kompliment klingt oft leiser als erwartet.\" | Themen: psychologie, körpersprache, stimme, kompliment\n- \"Warum Geschenke aussuchen so viel Stress macht\" (24 Views, 43.2% Bindung, 29.2% nicht weitergewischt) | Hook: \"Ein Geschenk aussuchen stresst dein Gehirn mehr als Geld ausgeben.\" | Themen: geschenke, psychologie, stress, weihnachten\n- \"Dein Gehirn erkennt ein geliehenes Lächeln an den Augen\" (39 Views, 48.8% Bindung, 46.2% nicht weitergewischt) | Hook: \"Ein echtes Lächeln lügt nie in den Augenwinkeln.\" | Themen: körpersprache, psychologie, mimik, lächeln\n- \"Warum dein Blick beim Überlegen nach oben wandert\" (41 Views, 62.1% Bindung, 43.9% nicht weitergewischt) | Hook: \"Dein Blick schnellt nach oben, wenn dir die Antwort fehlt.\" | Themen: psychologie, körpersprache, blick, augenkontakt\n- \"Dein Gehirn braucht nur den Tonfall, um eine Entschuldigung zu bewerten\" (45 Views, 77.5% Bindung, 44.4% nicht weitergewischt) | Hook: \"Nicht das Wort 'Entschuldigung' zählt, sondern wie es klingt.\" | Themen: psychologie, körpersprache, stimme, entschuldigung"
+  "digest_text": "Diese Videos kamen in den letzten 14 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum nach Weihnachten plötzlich die Stimmung kippt\" (525 Views, 39.5% Bindung, 42.7% nicht weitergewischt) | Hook: \"Nach den Feiertagen fühlen sich viele plötzlich leer.\" | Themen: psychologie, feiertage, stimmungstief, post holiday blues\n- \"Warum sich jemand am Familientisch unter dem Tisch klein macht\" (470 Views, 50.4% Bindung, 57.9% nicht weitergewischt) | Hook: \"Unter dem Tisch zieht sich jemand gerade zurück.\" | Themen: körpersprache, psychologie, familientisch, nonverbale kommunikation\n- \"Warum deine Hand beim Zuhören öfter dein Handgelenk umfasst\" (377 Views, 83.0% Bindung, 64.5% nicht weitergewischt) | Hook: \"Eine Hand am eigenen Handgelenk heißt oft: Ich beruhige mich selbst.\" | Themen: körpersprache, psychologie, selbstberührung, nonverbale kommunikation\n- \"Dein Lachen wird echter, wenn du zuerst lächelst\" (301 Views, 36.6% Bindung, 50.8% nicht weitergewischt) | Hook: \"Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.\" | Themen: lächeln, psychologie, körpersprache, spiegelneuronen\n- \"Warum ein Schritt zurück beim Streit mehr zeigt als Worte\" (257 Views, 60.1% Bindung, 49.0% nicht weitergewischt) | Hook: \"Ein einzelner Schritt zurueck sagt oft mehr als ein ganzer Satz.\" | Themen: koerpersprache, streit, konflikt, psychologie\n- \"Warum du beim Streiten öfter die Arme verschränkst als sonst\" (228 Views, 52.3% Bindung, 39.9% nicht weitergewischt) | Hook: \"Deine Arme bauen eine Mauer, bevor du es merkst.\" | Themen: körpersprache, psychologie, streit, konflikt\n- \"Warum deine Stimme am Familientisch automatisch lauter wird\" (217 Views, 56.4% Bindung, 38.2% nicht weitergewischt) | Hook: \"Neben deinen Eltern klingt deine Stimme plötzlich anders.\" | Themen: psychologie, stimme, familie, kommunikation\n- \"Warum deine Hand beim Zuhören am Kinn hängen bleibt\" (209 Views, 60.5% Bindung, 42.6% nicht weitergewischt) | Hook: \"Deine Hand wandert zum Kinn, wenn du wirklich abwägst.\" | Themen: körpersprache, psychologie, gestik, nonverbale kommunikation\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum dir ein Ohrwurm nicht aus dem Kopf geht\" (23 Views, 49.9% Bindung, 21.7% nicht weitergewischt) | Hook: \"Dein Gehirn spielt dieses Lied ab, weil es nie fertig wurde.\" | Themen: ohrwurm, psychologie, gehirn, musik\n- \"Warum Geschenke aussuchen so viel Stress macht\" (24 Views, 43.2% Bindung, 29.2% nicht weitergewischt) | Hook: \"Ein Geschenk aussuchen stresst dein Gehirn mehr als Geld ausgeben.\" | Themen: geschenke, psychologie, stress, weihnachten\n- \"Dein Gehirn merkt an deinem Kratzen, wann du wirklich lügst\" (24 Views, 67.9% Bindung, 45.8% nicht weitergewischt) | Hook: \"Ein Kratzen am Hals verrät oft mehr als Worte.\" | Themen: körpersprache, psychologie, lügen erkennen, stress\n- \"In 4 Sekunden entscheidet dein Gehirn, ob ein Raum dir gehört\" (28 Views, 48.5% Bindung, 71.4% nicht weitergewischt) | Hook: \"4 Sekunden reichen, um einen Raum zu bewerten.\" | Themen: psychologie, körpersprache, raumwahrnehmung, territoriales verhalten\n- \"3 Grad Kinn höher – so wirkst du sofort überheblich\" (42 Views, 49.5% Bindung, 47.6% nicht weitergewischt) | Hook: \"Drei Grad mehr Kinnwinkel – und du wirkst arrogant.\" | Themen: körpersprache, psychologie, kinn, dominanz"
 }
