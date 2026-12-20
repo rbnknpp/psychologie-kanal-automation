@@ -373,6 +373,13 @@ EXPORT = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "h
 def render(raw, out, work, hook, streamer, context="", names=()):
     """raw (16:9 Ausschnitt vom VOD) -> out (1080x1920). Gibt den Untertiteltext zurueck."""
     work = Path(work)
+    # Vorstufe: Rohclip vereinheitlichen (1920x1080, 30 fps, yuv420p). Twitch-Abschnitte wechseln am Schnitt manchmal
+    # Farbraum/Format; im zusammengesetzten Filtergraph fuehrt das zu "Error reinitializing filters" (Cloud, 20.12.2026).
+    norm = work / f"{Path(out).stem}_norm.mp4"
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(Path(raw).resolve()), "-vf",
+        "fps=30,scale=1920:1080:flags=lanczos,setsar=1,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(norm)])
+    raw = norm
     dur = duration(raw)
     p = plan(raw, dur, work)
     print("  Layout:", p, flush=True)
@@ -414,9 +421,10 @@ def render(raw, out, work, hook, streamer, context="", names=()):
     fc += (f";[t2][1:v]overlay=0:0[t3];[t3]drawbox=x=0:y=0:w='iw*t/{dur:.2f}':h=10:color=0xFF6A2B:t=fill{lines},"
            f"ass={ass.name}:fontsdir=fonts[t4];"
            f"[2:v]format=rgba,fade=in:st={t0:.2f}:d=0.25:alpha=1[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})',format=yuv420p[v]")
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", str(Path(raw).resolve()), "-loop", "1", "-i", head.name,
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-reinit_filter", "0", "-i", str(Path(raw).resolve()), "-loop", "1", "-i", head.name,
         "-loop", "1", "-t", f"{dur:.2f}", "-i", end.name, "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
         "-t", f"{dur:.2f}", *EXPORT, str(Path(out).resolve())], cwd=work)
+    norm.unlink(missing_ok=True)
     return text, p["mode"]
 
 
