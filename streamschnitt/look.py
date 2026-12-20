@@ -348,21 +348,23 @@ def loud_spikes(raw, dur, max_n=4, gap=2.5):
 
 
 def zoom_expr(spikes, amount=0.22, hold=0.9):
-    """Faktor ueber die Zeit: schnell rein (0,08 s), kurz halten, weich raus (0,2 s)."""
+    """Faktor ueber die Zeit (Variable it = Zeit im Clip): schnell rein (0,08 s), kurz halten, weich raus (0,2 s)."""
     if not spikes:
         return "1"
-    parts = [f"clip((t-{a - 0.05:.2f})/0.08\\,0\\,1)*clip(({a + hold:.2f}-t)/0.2\\,0\\,1)" for a in spikes]
+    parts = [f"clip((it-{a - 0.05:.2f})/0.08\\,0\\,1)*clip(({a + hold:.2f}-it)/0.2\\,0\\,1)" for a in spikes]
     return f"1+{amount}*min(1\\,{'+'.join(parts)})"
 
 
 def zoomed(ow, oh, spikes, focus):
-    """Filterkette: Panel (ow x oh) bei lauten Momenten auf den Fokus (Gesicht) heranzoomen."""
+    """Panel (ow x oh) bei lauten Momenten auf den Fokus (Gesicht) heranzoomen. zoompan haelt die Bildgroesse fest
+    (scale mit eval=frame aenderte sie -> Cloud-ffmpeg brach mit "Error reinitializing filters" ab). Doppelte
+    Aufloesung vorher, damit der Zoom nicht ruckelt."""
     if not spikes:
         return ""
     z = zoom_expr(spikes)
     fx, fy = (min(max(v, 0.0), 1.0) for v in focus)
-    return (f",scale=w='trunc({ow}*({z})/2)*2':h='trunc({oh}*({z})/2)*2':eval=frame:flags=bicubic,"
-            f"crop={ow}:{oh}:x='(iw-ow)*{fx:.3f}':y='(ih-oh)*{fy:.3f}'")
+    return (f",scale={ow * 2}:{oh * 2}:flags=bicubic,"
+            f"zoompan=z='{z}':x='(iw-iw/zoom)*{fx:.3f}':y='(ih-ih/zoom)*{fy:.3f}':d=1:s={ow}x{oh}:fps=30")
 
 
 # ---------------------------------------------------------------- Rendern
