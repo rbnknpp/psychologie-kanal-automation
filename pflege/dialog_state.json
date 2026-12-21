@@ -20,7 +20,7 @@
   "badumbau": 2,
   "module": 2,
   "inkontinenz": 1,
-  "rente": 1,
+  "rente": 2,
   "fachbegriffe": 1,
   "pflegegeld-sachleistung": 1,
   "aspiration": 1,
@@ -64,7 +64,9 @@
   "uebergabe": 1,
   "biografiearbeit": 1,
   "mangelernaehrung": 1,
-  "expertenstandards": 1
+  "expertenstandards": 1,
+  "kontraktur": 1,
+  "lagerung": 1
  },
  "themen": [
   {
@@ -764,6 +766,30 @@
    "slug": "expertenstandards",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-20",
+   "folgen": true
+  },
+  {
+   "thema": "Kontrakturenprophylaxe: aktiv oder passiv bewegen?",
+   "reihe": "azubi",
+   "slug": "kontraktur",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-21",
+   "folgen": true
+  },
+  {
+   "thema": "Pflegegeld oder Rente? Rentenbeiträge für pflegende Angehörige",
+   "reihe": "angehoerige",
+   "slug": "rente",
+   "url": "https://pflege-mit-plan.com/ratgeber/rente-fuer-pflegende-angehoerige",
+   "datum": "2026-12-21",
+   "folgen": true
+  },
+  {
+   "thema": "Lagerung und Mobilisation: Grundprinzipien für die Prüfung",
+   "reihe": "azubi",
+   "slug": "lagerung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-21",
    "folgen": true
   }
  ]
