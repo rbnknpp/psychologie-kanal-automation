@@ -3,6 +3,7 @@
 Feste Regeln (nicht von Claude abhängig): Zahlen nur, wenn sie genau in diesem Abschnitt gesprochen werden, kurze Schilder,
 keine zweimal gleiche Szenenart hintereinander, genug Abwechslung. Geht der Plan auch im zweiten Versuch nicht, gibt es None.
 """
+import os
 import re
 
 import config
@@ -302,9 +303,29 @@ def pruefe(roh, satz, dauer):
         fehler.append("Viel zu wenig verschiedene Szenenarten")
     if len(set(arten)) < min(5, len(arten)):
         weich.append("Zu wenig verschiedene Szenenarten")
-    if sum(map(mensch, szenen)) * 2 < len(szenen):
+    if ohne_menschen():
+        if any(map(mensch, szenen)):
+            fehler.append("Es sind KEINE Menschen erlaubt (haltung, gesicht, begegnung, gruppe, tisch, vergleich mit mimik): ersetze diese Szenen durch Grafiken")
+    elif sum(map(mensch, szenen)) * 2 < len(szenen):
         weich.append("Weniger als die Hälfte der Szenen zeigt Menschen")
     return szenen, fehler, weich
+
+
+def _system(von, bis):
+    t = _PROMPT.format(von=von, bis=bis, schild=MAX_SCHILD, punkt=MAX_PUNKT, kern=MAX_KERN)
+    if ohne_menschen():
+        a = t.index("- Mindestens die Hälfte der Szenen zeigt Menschen")
+        b = t.index("- Nie zweimal dieselbe Szenenart")
+        t = t[:a] + OHNE_MENSCHEN_REGEL + "\n" + t[b:]
+    return t
+
+
+OHNE_MENSCHEN_REGEL = """- KEINE Menschen (Robin 21.12.2026): haltung, gesicht, begegnung, gruppe, tisch und vergleich mit art "mimik" sind VERBOTEN.
+  Arbeite nur mit Grafiken: vergleich (art "symbol"), zahl, uhr, skala, liste, kopf, herz, kernaussage. Szene 1 ist das stärkste Motiv und passt genau zum ersten Satz."""
+
+
+def ohne_menschen():
+    return bool(os.getenv("MOTION_OHNE_MENSCHEN"))
 
 
 def _frage(client, satz, dauer, hinweis):
@@ -313,7 +334,7 @@ def _frage(client, satz, dauer, hinweis):
     von = max(4, round(dauer / 8.5))
     r = client.messages.create(
         model=config.ANTHROPIC_MODEL, max_tokens=6000,
-        system=_PROMPT.format(von=von, bis=max(von + 1, round(dauer / 5.5)), schild=MAX_SCHILD, punkt=MAX_PUNKT, kern=MAX_KERN),
+        system=_system(von, max(von + 1, round(dauer / 5.5))),
         tools=[_TOOL], tool_choice={"type": "tool", "name": "submit_plan"},
         messages=[{"role": "user", "content": f"Der Text ({dauer:.0f} Sekunden):\n{text}{hinweis}"}])
     print(f"  Regie: {r.usage.input_tokens} Token hinein, {r.usage.output_tokens} heraus")

@@ -4,6 +4,7 @@ Jede Szene ist eine Funktion f(Bild, t, Dauer, p). p kommt aus dem Szenenplan (v
 Alles wird gezeichnet: keine KI-Bilder, keine Bildkosten. Noch NICHT in der täglichen Pipeline, Test: python -m video.test_motion
 """
 import math
+import os
 import random
 import subprocess
 from functools import lru_cache
@@ -728,6 +729,33 @@ def _wechsel(fr, u, nr):
         setze(fr, P.vorhang(farbe), W / 2 + richtung * (u - .5 + v * math.sin(math.pi * u)) * 2840, H / 2)
 
 
+UEBERGAENGE = ["schieben", "zoom", "wisch", "kippen"]   # nur mit MOTION_UEBERGAENGE (Robin 21.12.2026: schönere, abwechselnde Übergänge)
+
+
+def _uebergang(art, a, b, k, i):
+    """a = alte Szene, b = neue Szene (RGBA, Bildschirmgröße), k = 0..1 (geglättet)."""
+    if art == "schieben":                      # neue Szene schiebt die alte seitlich hinaus, abwechselnd links/rechts
+        r = 1 if i % 2 else -1
+        fr = Image.new("RGBA", (W, H))
+        fr.alpha_composite(a, (int(-r * k * W), 0))
+        fr.alpha_composite(b, (int(r * (1 - k) * W), 0))
+        return fr
+    if art == "zoom":                          # alte Szene zoomt weg und blendet aus, neue kommt leicht vergrößert herein
+        za = a.resize((int(W * (1 + .18 * k)), int(H * (1 + .18 * k))), Image.BILINEAR)
+        za = za.crop(((za.width - W) // 2, (za.height - H) // 2, (za.width - W) // 2 + W, (za.height - H) // 2 + H))
+        s = 1.12 - .12 * k
+        zb = b.resize((int(W * s), int(H * s)), Image.BILINEAR)
+        zb = zb.crop(((zb.width - W) // 2, (zb.height - H) // 2, (zb.width - W) // 2 + W, (zb.height - H) // 2 + H))
+        return Image.blend(za, zb, k)
+    # kippen: wie ein Blatt, das umgelegt wird (alte Szene dreht und fällt, neue liegt darunter)
+    fr = b.copy()
+    if k < 1:
+        g = a.rotate(-14 * k * (1 if i % 2 else -1), resample=Image.BICUBIC, center=(W // 2, H + 200))
+        g = Image.merge("RGBA", (*g.split()[:3], g.split()[3].point(lambda v: int(v * (1 - k)))))
+        fr.alpha_composite(g, (0, int(k * k * 500)))
+    return fr
+
+
 def rendere(szenen, worte, dauer, audio, titel, out):
     """szenen: geprüfter Plan mit „start“ je Szene, worte: [(start, ende, wort)]."""
     look = L.LOOKS["papierwelt"]
@@ -756,7 +784,13 @@ def _bild(t, szenen, grenzen, tit, subs):
     for i, g in enumerate(grenzen[1:-1], 1):
         u = (t - g) / .56 + .5
         if 0 < u < 1:
-            _wechsel(fr, u, szenen[i]["nr"])
+            art = UEBERGAENGE[i % len(UEBERGAENGE)] if os.getenv("MOTION_UEBERGAENGE") else "wisch"
+            if art == "wisch":
+                _wechsel(fr, u, szenen[i]["nr"])
+            else:
+                a = szenenbild(szenen[i - 1], t - grenzen[i - 1], grenzen[i] - grenzen[i - 1], tiefer)
+                b = szenenbild(szenen[i], max(0.0, t - grenzen[i]), grenzen[i + 1] - grenzen[i], tiefer)
+                fr = _uebergang(art, a, b, weich(u), i)
     if t < L.TITEL_SEK:
         k = L._weich((L.TITEL_SEK - t) / .4)
         fr.alpha_composite(tit if k >= 1 else Image.merge("RGBA", (*tit.split()[:3], tit.split()[3].point(lambda v: int(v * k)))))

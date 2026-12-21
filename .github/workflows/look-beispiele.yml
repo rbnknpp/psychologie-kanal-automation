@@ -30,7 +30,8 @@ jobs:
       STIMME_AN: ${{ (inputs.art == 'short' || inputs.art == 'kapitel' || startsWith(inputs.art, 'baukasten') || inputs.art == 'mix') && 'psychologie' || '' }}
       TTS_ENGINE: piper
       NR: ${{ matrix.look }}
-      MIX: ${{ inputs.art == 'mix' && '1' || '' }}
+      MOTION_OHNE_MENSCHEN: ${{ inputs.art == 'mix' && '1' || '' }}
+      MOTION_UEBERGAENGE: ${{ inputs.art == 'mix' && '1' || '' }}
       ANTHROPIC_MODEL: ${{ inputs.art == 'mix' && 'claude-haiku-5-5' || 'claude-sonnet-5' }}
     steps:
       - uses: actions/checkout@v4
