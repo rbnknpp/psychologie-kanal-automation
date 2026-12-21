@@ -399,10 +399,14 @@ def build_graph(p, spikes, foc, head, end, ass, dur, use_zoom=True, use_bar=True
         bars = [HEAD_H + 8 + vh]
     t0 = max(0.0, dur - 1.5)
     lines = "".join(f",drawbox=x=0:y={b}:w=1080:h=8:color=0xFF6A2B:t=fill" for b in bars)
-    bar = f"drawbox=x=0:y=0:w='max(4\\,iw*t/{dur:.2f})':h=10:color=0xFF6A2B:t=fill" if use_bar else "drawbox=x=0:y=0:w=1080:h=10:color=0xFF6A2B:t=fill"
+    # Fortschrittsbalken: orange Leiste gleitet von links herein. (drawbox mit w=f(t) brach im Cloud-ffmpeg ab,
+    # weil t beim Einrichten unbekannt ist.)
+    bar = "null"
     if use_movie:
         # Grafiken als Einzelbild per movie= (overlay wiederholt das letzte Bild)
-        fc += (f";movie={head.name},format=rgba[hd];[t2][hd]overlay=0:0[t3];[t3]{bar}{lines},ass={ass.name}:fontsdir=fonts[t4];"
+        pb = (f";color=c=0xFF6A2B:s=1080x10:r=30[pb];[t3][pb]overlay=x='if(isnan(t)\\,-1080\\,-1080+1080*min(1\\,t/{dur:.2f}))':y=0:"
+              f"shortest=1[t3b]") if use_bar else ";[t3]null[t3b]"
+        fc += (f";movie={head.name},format=rgba[hd];[t2][hd]overlay=0:0[t3]{pb};[t3b]{bar}{lines},ass={ass.name}:fontsdir=fonts[t4];"
                f"movie={end.name},format=rgba[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})',format=yuv420p[v]")
         return fc, []
     # einfachste Variante: Grafiken als normale Eingaben
