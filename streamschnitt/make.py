@@ -101,13 +101,13 @@ Schreib IMMER echte Umlaute und ß (ä, ö, ü, ß) - nie ae/oe/ue/ss als Ersatz
 """
 
 
-def better_hook(s, clip, segs):
+def better_hook(s, clip, segs, title=""):
     """Zweiter Claude-Schritt: 6 Hook-Ideen + YouTube-Titel, beste auswaehlen. Faellt bei Fehlern auf den alten Hook zurueck."""
     import anthropic
     a, b = float(clip["start"]), float(clip["end"])
     text = " ".join(t for x, y, t in segs if y >= a - 1 and x <= b + 1) or "(kaum Sprache)"
     prompt = f"""{HOOK_REGELN}
-Streamer: {s['name']}. Bisheriger Hook (zu schwach): {clip.get('hook')!r}. Beschreibung: {clip.get('caption')!r}
+Streamer: {s['name']}. Streamtitel (Namen der Mitspieler genau so schreiben): {title!r}. Bisheriger Hook (zu schwach): {clip.get('hook')!r}. Beschreibung: {clip.get('caption')!r}
 Transkript des Clips ({b - a:.0f} s):
 {text}
 
@@ -387,7 +387,7 @@ def shorts(count, test, sofort=False):
                     a, b = float(c["start"]), float(c["end"])
                     if any(not (b <= us or a >= ue) for us, ue in used):
                         continue
-                    better_hook(s, c, [seg for _, sg, _ in cands for seg in sg])
+                    better_hook(s, c, [seg for _, sg, _ in cands for seg in sg], title)
                     out, text = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""), title)
                     if out is None:
                         info["rejected"].append([a, b])
