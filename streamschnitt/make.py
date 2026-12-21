@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 
 import requests
@@ -20,11 +21,12 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ggcuts import make as gg  # noqa: E402
+from streamschnitt import look  # noqa: E402
 
 HERE = Path(__file__).parent
 STATE = HERE / "state.json"
 BERLIN = ZoneInfo("Europe/Berlin")
-SLOTS = [12, 15, 18, 20, 10, 14, 16, 17, 19, 21, 13, 11]   # Veroeffentlichungs-Uhrzeiten (Berlin), in dieser Reihenfolge belegt
+SLOTS = [18, 20, 17, 19, 12, 15, 21, 14, 16, 13, 11, 10]   # Berlin. Auswertung 20.12.: 18 + 20 Uhr laufen am besten
 LONG_WEEKDAYS = {0, 2, 4, 5, 6}   # Mo, Mi, Fr, Sa, So
 gg.WORK = HERE / "work"
 
@@ -92,16 +94,20 @@ Muster (abwandeln, nicht kopieren):
 - Zitat-Anriss aus dem Transkript: "„Digger, das kann nicht sein“"
 - Direkte Ansprache: "Warte, bis du sein Gesicht siehst"
 - Konflikt: "Der Chat gegen Rewi – wer gewinnt?"
+
+Markiere im Hook das eine wichtigste Wort (oder 2 zusammengehoerige) mit *Sternchen*, z. B. "Rewi gegen den *Salat* – wer gewinnt?".
+Es wird orange hervorgehoben. Genau eine Markierung.
+Schreib IMMER echte Umlaute und ß (ä, ö, ü, ß) - nie ae/oe/ue/ss als Ersatz, auch wenn dieser Text sie so schreibt.
 """
 
 
-def better_hook(s, clip, segs):
+def better_hook(s, clip, segs, title=""):
     """Zweiter Claude-Schritt: 6 Hook-Ideen + YouTube-Titel, beste auswaehlen. Faellt bei Fehlern auf den alten Hook zurueck."""
     import anthropic
     a, b = float(clip["start"]), float(clip["end"])
     text = " ".join(t for x, y, t in segs if y >= a - 1 and x <= b + 1) or "(kaum Sprache)"
     prompt = f"""{HOOK_REGELN}
-Streamer: {s['name']}. Bisheriger Hook (zu schwach): {clip.get('hook')!r}. Beschreibung: {clip.get('caption')!r}
+Streamer: {s['name']}. Streamtitel (Namen der Mitspieler genau so schreiben): {title!r}. Bisheriger Hook (zu schwach): {clip.get('hook')!r}. Beschreibung: {clip.get('caption')!r}
 Transkript des Clips ({b - a:.0f} s):
 {text}
 
@@ -129,25 +135,152 @@ def hook_ganze_zeit(ass):
     t = ass.read_text(encoding="utf-8").replace("Dialogue: 1,0:00:00.00,0:00:03.20,H,", "Dialogue: 1,0:00:00.00,9:00:00.00,H,")
     ass.write_text(t, encoding="utf-8")
 
+# ---------------------------------------------------------------- Auswahl (Robin 20.12.2026)
+# Auswertung 20.12. (107 Shorts): Claude-Bewertung sagte NICHTS ueber den Erfolg voraus (Score 6 lief besser als 8/9),
+# Laenge sehr wohl: bis 29 s Median ~780 Aufrufe, 30-39 s ~340, ab 40 s ~110. Der meistgeklickte Zuschauer-Clip des
+# Streams ("Der arme", 12.000 Aufrufe) war gar nicht dabei, weil nur nach Lautstaerke gesucht wurde. Neu: zuerst die
+# Momente, die Twitch-Zuschauer selbst geclippt haben, dann Chat-Ausschlaege, Lautstaerke nur noch als Ergaenzung.
+TW_CID = "kd1unb4b3q4t58fwlpcbzcbnm76a8fp"   # oeffentliche Client-ID der Twitch-Webseite (nur Lesen)
+MAX_LEN = 30
+
+
+def twitch_gql(body):
+    r = requests.post("https://gql.twitch.tv/gql", json=body, headers={"Client-ID": TW_CID}, timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+def community_clips(s, vod):
+    """Von Zuschauern erstellte Twitch-Clips dieses Streams: [(start_s, dauer_s, aufrufe, titel)], meistgesehene zuerst."""
+    if s.get("platform", "twitch") != "twitch":
+        return []
+    try:
+        q = ('query{user(login:"%s"){clips(first:100,criteria:{period:LAST_WEEK,sort:VIEWS_DESC})'
+             '{edges{node{title viewCount durationSeconds videoOffsetSeconds video{id}}}}}}' % s["channel"])
+        edges = (((twitch_gql({"query": q}).get("data") or {}).get("user") or {}).get("clips") or {}).get("edges") or []
+        res = [(float(n["videoOffsetSeconds"]), float(n["durationSeconds"]), int(n["viewCount"]), n.get("title") or "")
+               for n in (e["node"] for e in edges)
+               if (n.get("video") or {}).get("id") == str(vod) and n.get("videoOffsetSeconds") is not None and n["viewCount"] >= 30]
+        print(f"  Zuschauer-Clips in diesem Stream: {len(res)} (Top: {[(int(a), v, t) for a, _, v, t in res[:5]]})", flush=True)
+        return res
+    except Exception as e:  # noqa: BLE001
+        print("  Zuschauer-Clips nicht lesbar:", e, flush=True)
+        return []
+
+
+def chat_rate(vod, t, span=40, pages=15):
+    """Chat-Nachrichten pro Sekunde im Fenster [t-10, t+span-10] (Twitch-Chatwiederholung)."""
+    a, b = t - 10, t + span - 10
+    n, cursor = 0, None
+    try:
+        for _ in range(pages):
+            var = {"videoID": str(vod)}
+            var.update({"cursor": cursor} if cursor else {"contentOffsetSeconds": int(max(0, a))})
+            d = twitch_gql({"operationName": "VideoCommentsByOffsetOrCursor", "variables": var, "extensions": {
+                "persistedQuery": {"version": 1, "sha256Hash": "b70a3591ff0f4e0313d126c6a1502d79a1c02baebb288227c582044aa76adf6a"}}})
+            c = ((d.get("data") or {}).get("video") or {}).get("comments") or {}
+            edges = c.get("edges") or []
+            if not edges:
+                break
+            last = 0
+            for e in edges:
+                o = e["node"]["contentOffsetSeconds"]
+                last = o
+                if a <= o <= b:
+                    n += 1
+            if last > b or not (c.get("pageInfo") or {}).get("hasNextPage"):
+                break
+            cursor = edges[-1]["cursor"]
+    except Exception as e:  # noqa: BLE001
+        print("  Chat nicht lesbar:", e, flush=True)
+        return None
+    return n / span
+
+
+def choose(cands, n, title, s):
+    """cands: [(t, segs, info)]. Claude schneidet; Reihenfolge danach nach echten Signalen (Zuschauer-Clips, Chat)."""
+    import anthropic
+    lines = []
+    for i, (t, segs, info) in enumerate(cands):
+        lines.append(f"### Kandidat {i} ({info['label']})")
+        lines += [f"[{a:.1f}-{b:.1f}] {txt}" for a, b, txt in segs] or ["(kaum Sprache)"]
+    prompt = f"""Du schneidest YouTube-Shorts aus einem Twitch-Stream von {s['name']} (Titel: {title!r}).
+Was funktioniert: {s.get('formats', 'lustige Momente, echte Reaktionen, Chat-Interaktionen')}.
+Unsere Zahlen: Clips bis 30 s laufen 2-7x besser als laengere. Ein Fremder muss die Situation in 2 Sekunden verstehen.
+Kandidaten mit "Zuschauer-Clip" wurden von Twitch-Zuschauern selbst geclippt (Aufrufe in Klammern) - das sind fast immer
+die besten Momente, nimm sie bevorzugt. "Chat x2.5" = Chat war 2,5-mal so aktiv wie sonst.
+Meiden: Werbung/Sponsoren, Glücksspiel, Gewalt-Hooks, Toilettenpausen, Menues/Ladebildschirme, leises Gerede, alles was
+langen Kontext braucht oder den Streamer schlecht dastehen laesst.
+
+Waehle die {n} besten, nicht ueberlappenden Clips. Jeder Clip: 12-{MAX_LEN} Sekunden. Start direkt vor dem Ausloeser
+(keine lange Einleitung, das Wichtige passiert in den ersten 3 Sekunden), Ende kurz nach der Reaktion/Pointe.
+Nutze die Zeitstempel. Nur JSON:
+{{"clips":[{{"kandidat":0,"start":float,"end":float,"hook":"max 7 Woerter, deutsch, kein Emoji",
+"caption":"kurze deutsche Beschreibung mit 1 Emoji, max 90 Zeichen, ohne Hashtags, ohne Woerter wie Zuschauer-Clip/Kandidat","score":1-10}}]}}
+Schwache Kandidaten weglassen.
+
+{chr(10).join(lines)}"""
+    msg = anthropic.Anthropic().messages.create(model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
+                                                max_tokens=8000, messages=[{"role": "user", "content": prompt}])
+    txt = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
+    print("Claude:", txt[:600], flush=True)
+    data = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])
+    out = []
+    for c in data.get("clips", []):
+        a, b = float(c["start"]), float(c["end"])
+        if b - a > MAX_LEN + 2:          # zu lang -> auf MAX_LEN kuerzen (Anfang behalten, da steht der Ausloeser)
+            b = a + MAX_LEN
+        if b - a < 8:
+            continue
+        k = int(c.get("kandidat", -1))
+        info = cands[k][2] if 0 <= k < len(cands) else {}
+        c.update(start=a, end=b, views=info.get("views", 0), chat=info.get("chat") or 0, quelle=info.get("label", ""))
+        out.append(c)
+    out.sort(key=lambda c: (-min(c["views"], 5000) / 1000 - c["chat"] - float(c.get("score", 0)) / 10))
+    return out[:n]
+
+
+def candidates(s, vod, audio, off, used):
+    """Zuschauer-Clips + Lautstaerke-Spitzen, transkribiert, mit Chat-Aktivitaet."""
+    import subprocess
+    alen = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(audio)],
+                                capture_output=True, text=True).stdout.strip() or 0)
+    raw = []
+    for o, d, v, ti in community_clips(s, vod)[:10]:
+        mid = o + d / 2 - off
+        if 40 < mid < alen - 40 and not any(us - 5 <= o + d / 2 <= ue + 5 for us, ue in used):
+            if all(abs(mid - r[0]) > 45 for r in raw):
+                raw.append((mid, d / 2 + 12, d / 2 + 12, {"views": v, "label": f"Zuschauer-Clip ({v} Aufrufe): {ti}"}))
+    for t in gg.peaks(audio, skip=[(a - off, b - off) for a, b in used]):
+        if len(raw) >= 14:
+            break
+        if all(abs(t - r[0]) > 45 for r in raw):
+            raw.append((t, 30, 25, {"views": 0, "label": f"Lautstaerke-Spitze bei {t + off:.0f}s"}))
+    rates = []
+    for r in raw:
+        r[3]["chat"] = chat_rate(vod, r[0] + off) if s.get("platform", "twitch") == "twitch" else None
+        if r[3]["chat"] is not None:
+            rates.append(r[3]["chat"])
+    base = sorted(rates)[len(rates) // 2] if rates else 0
+    out = []
+    for t, pre, post, info in raw:
+        if base and info.get("chat") is not None:
+            info["chat"] = round(info["chat"] / base, 1)
+            info["label"] += f", Chat x{info['chat']}"
+        segs = [(a + off, b + off, x) for a, b, x in gg.transcribe_window(audio, t, pre=pre, post=post)]
+        out.append((t + off, segs, info))
+    return out
+
+
 # ---------------------------------------------------------------- Rendern (9:16, streamer-unabhaengig)
-def render_short(s, vod, start, end, name, hook):
+def render_short(s, vod, start, end, name, hook, title=""):
+    """Look v2 (streamschnitt/look.py): Layout je Szene, Markenkopf, grosse Untertitel, Abspann."""
     W = gg.WORK
-    raw, out, ass = W / f"{name}_raw.mp4", W / f"{name}.mp4", W / f"{name}.ass"
+    raw, out = W / f"{name}_raw.mp4", W / f"{name}.mp4"
     gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=none][height<=1080]/b[vcodec!=none]", "-S", "res:1080,fps",
            "--download-sections", f"*{start:.1f}-{end:.1f}", "--force-keyframes-at-cuts", "-o", str(raw), vod_url(s, vod)])
-    # Robin 07.12.2026: kein verschwommener Hintergrund mehr. Spielbild groesser (1080x720, Seiten leicht beschnitten)
-    # auf Graphit mit orangen Akzentlinien; Hook darueber (y 470), Untertitel darunter (y 1460)
-    text = gg.subtitles(raw, ass, hook, 1460, 470)
-    hook_ganze_zeit(ass)
-    fc = ("[0:v]scale=1280:720,crop=1080:720[fg];"
-          "color=c=0x16171A:s=1080x1920:r=30[bg0];[bg0][fg]overlay=0:600:shortest=1,"
-          "drawbox=x=0:y=588:w=1080:h=10:color=0xFF6A1A:t=fill,drawbox=x=0:y=1322:w=1080:h=10:color=0xFF6A1A:t=fill,"
-          f"format=yuv420p[st];[st]ass={ass.name}:fontsdir=fonts[v]")
-    fonts = W / "fonts"
-    fonts.mkdir(exist_ok=True)
-    (fonts / "Anton-Regular.ttf").write_bytes((gg.HERE / "fonts" / "Anton-Regular.ttf").read_bytes())
-    gg.sh(["ffmpeg", "-y", "-loglevel", "error", "-filter_threads", "1", "-i", raw.name, "-filter_complex", fc,
-           "-map", "[v]", "-map", "0:a", *gg.EXPORT, out.name], cwd=W)
+    names = [w.strip(",.!") for w in re.split(r"[ ,&]+", title) if w[:1].isupper() and len(w) > 2][:12]
+    text, mode = look.render(raw, out, W, hook or "", s["name"], context=f"Stream: {title}", names=names)
     raw.unlink(missing_ok=True)
     problem = gg.qa_check(out)
     if problem:
@@ -205,10 +338,11 @@ def yt_upload(path, title, desc, tags, publish_at=None):
 
 
 def desc_for(s, caption):
-    return (f"{caption}\n\n🎥 Streamer: {s['name']} – {credit(s)}\nSchaut live vorbei und lasst einen Follow da!\n\n"
+    return (f"{caption}\n\n🎥 Streamer: {s['name']} – {credit(s)}\nSchaut live vorbei und lasst einen Follow da!\n"
+            "🔔 Jeden Tag die besten Momente: https://www.youtube.com/@streamschnitt?sub_confirmation=1\n\n"
             f"Clip mit Erlaubnis von {s['name']} ({s['erlaubnis'].get('quelle')}).\n"
             "Du bist der Streamer und willst den Clip entfernt haben? Kurz schreiben – wird sofort erledigt.\n\n"
-            f"#{s['key']} #streamer #twitchclips #deutsch #shorts")
+            f"#{s['key']} #streamschnitt #twitchclips #deutsch #shorts")
 
 
 def shorts(count, test, sofort=False):
@@ -244,24 +378,25 @@ def shorts(count, test, sofort=False):
                 if not audio.exists():
                     gg.sh(["yt-dlp", "-q", "-f", "Audio_Only/worstaudio/ba", "-N", "8", *sect, "-o", str(audio), vod_url(s, vod)])
                 used = [(c["start"], c["end"]) for c in info["clips"]] + [tuple(x) for x in info["rejected"]]
-                ts = gg.peaks(audio, skip=[(a - off, b - off) for a, b in used])
-                cands = [(t + off, [(a + off, b + off, x) for a, b, x in gg.transcribe_window(audio, t)]) for t in ts]
-                picks = gg.choose(cands, need + 2, title, s)
+                cands = candidates(s, vid, audio, off, used)
+                ts = [t - off for t, _, _ in cands]
+                picks = choose(cands, need + 2, title, s)
                 for c in picks:
                     if done >= count or need <= 0:
                         break
                     a, b = float(c["start"]), float(c["end"])
                     if any(not (b <= us or a >= ue) for us, ue in used):
                         continue
-                    better_hook(s, c, [seg for _, sg in cands for seg in sg])
-                    out, text = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""))
+                    better_hook(s, c, [seg for _, sg, _ in cands for seg in sg], title)
+                    out, text = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""), title)
                     if out is None:
                         info["rejected"].append([a, b])
                         continue
-                    hook = (c.get("hook") or c.get("caption", "")[:60]).strip()
-                    ytitle = f"{c.get('titel') or hook} #shorts"
+                    hook = (c.get("hook") or c.get("caption", "")[:60]).replace("*", "").strip()
+                    ytitle = f"{(c.get('titel') or hook).replace('*', '')} #shorts"
                     clip = {"start": a, "end": b, "hook": hook, "caption": c.get("caption", ""), "date": dt.date.today().isoformat(),
-                            "score": c.get("score")}
+                            "score": c.get("score"), "views_twitch": c.get("views", 0), "chat": c.get("chat", 0),
+                            "quelle": c.get("quelle", ""), "look": "v2"}
                     if not test:
                         when = slots[done].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                         if sofort and done == 0:
