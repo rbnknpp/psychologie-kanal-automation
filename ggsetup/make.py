@@ -123,8 +123,43 @@ def load(p, default):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
 
 
+SAISON_KAT = "Setup-Upgrades"
+
+
+def saison(heute=None):
+    """Robin 21.12.2026: nach Weihnachten Anlass-Format wie die erfolgreichen Geschenk-Shorts (bis 1.224 Aufrufe).
+    25.12.–15.01.: Weihnachtsgeld/Gutschein-Upgrades, danach feste Reihe „günstige Setup-Upgrades“. Jedes 2. Video."""
+    h = heute or dt.datetime.now(TZ).date()
+    if (h.month == 12 and h.day >= 25) or (h.month == 1 and h.day <= 15):
+        return ("Weihnachtsgeld oder Gutschein übrig? Thema: Diese Setup-Upgrades lohnen sich jetzt. "
+                "Hook mit Weihnachtsgeld/Gutschein, z. B. „Weihnachtsgeld übrig? Diese 3 Upgrades lohnen sich“.")
+    if h >= dt.date(2027, 1, 16):
+        return ("Reihe „Günstige Setup-Upgrades“: kleine Käufe mit spürbarem Effekt fürs Setup. "
+                "Hook z. B. „3 Setup-Upgrades, die du sofort merkst“.")
+    return None
+
+
+def saison_waehlen(st):
+    """Upgrade-Video: 3 Produkte aus VERSCHIEDENEN Kategorien in derselben Preisklasse (günstig/Mittelklasse im Wechsel)."""
+    kats = [k for k in load(PRODUKTE, []) if k["kategorie"] not in OHNE]
+    zuletzt = [x.get("budget") for x in st["videos"] if x.get("kategorie") == SAISON_KAT]
+    b = "€€" if zuletzt and zuletzt[-1] == "€" else "€"
+    benutzt = {n for x in st["videos"][-40:] for n in x.get("produkte", [])}
+    random.shuffle(kats)
+    ps = []
+    for k in kats:
+        c = sorted([p for p in k["produkte"] if p["budget"] == b], key=lambda p: (p["name"] in benutzt, random.random()))
+        if c:
+            ps.append(dict(c[0], kategorie=k["kategorie"]))
+        if len(ps) == 4:   # 4 recherchieren, mind. 2-3 bleiben
+            break
+    return SAISON_KAT, b, ps
+
+
 def thema_waehlen(st):
     """Nächste Kombination Kategorie + Preisklasse, die am längsten nicht dran war (mind. 2 Produkte)."""
+    if saison() and (not st["videos"] or st["videos"][-1].get("kategorie") != SAISON_KAT):
+        return saison_waehlen(st)
     kats = [k for k in load(PRODUKTE, []) if k["kategorie"] not in OHNE]
     kombis = []
     for k in kats:
@@ -196,7 +231,7 @@ def script(kat, budget, ps, avoid):
     # danach fehlten 2 von 3 Produkten). Produkte ohne belegte Daten fliegen raus, es bleiben mind. 2.
     blaetter = []
     for p in ps:
-        frage = (f"Heute ist der {heute}. Produkt: {p['name']} ({p['notiz']}), Kategorie {kat}.\n"
+        frage = (f"Heute ist der {heute}. Produkt: {p['name']} ({p['notiz']}), Kategorie {p.get('kategorie', kat)}.\n"
                  "Recherchiere 4-6 belegte technische Daten und eine echte Schwäche aus Tests, plus (nur wenn belegbar) "
                  "UVP oder aktuellen Preisbereich mit Monat. Gib ein kurzes Faktenblatt mit Quellen-URLs aus. Noch kein Skript. "
                  "Findest du keine belegten Daten, schreib nur: KEINE DATEN.")
@@ -221,11 +256,17 @@ def script(kat, budget, ps, avoid):
     if len(blaetter) < 2:
         raise RuntimeError("weniger als 2 Produkte mit belegten Daten")
     facts = "\n\n".join(blaetter)
+    fmt = FORMAT % kat
+    if kat == SAISON_KAT:
+        fmt = fmt.replace("- Alle Produkte sind dieselbe Produktart – vergleiche sie direkt miteinander.",
+                          f"- SONDERFORMAT: {saison()} Die Produkte sind VERSCHIEDENE Upgrades ({PREIS.get(budget, budget)}), "
+                          "je Produkt: was es im Setup verbessert, für wen es sich lohnt. Tabelle = Produkt + größter Vorteil. "
+                          "Keine erfundenen Preise, nichts über Rabatte.")
     last = ""
     for _ in range(2):
         resp = client.messages.create(model=MODEL, max_tokens=12000, system=SYSTEM, messages=[{
             "role": "user", "content": f"Faktenblatt (nur diese Fakten verwenden):\n{facts}\n\nDiese Titel gab es schon: {avoid or 'keine'}\n\n"
-                                       f"{FORMAT % kat}\n\nAntworte nur mit dem JSON-Objekt."}])
+                                       f"{fmt}\n\nAntworte nur mit dem JSON-Objekt."}])
         last = "".join(b.text for b in resp.content if b.type == "text")
         i, j = last.find("{"), last.rfind("}")
         try:

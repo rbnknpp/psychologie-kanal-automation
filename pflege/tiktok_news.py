@@ -980,13 +980,40 @@ YT_SLOTS = ["12:30", "18:30"]   # wie bisher die Pflege-Shorts auf YouTube
 SITE = "https://pflege-mit-plan.com"
 
 
+FLOSKELN = re.compile(r"\s*[:–-]?\s*(das musst du (für die|in der) prüfung wissen|prüfungsnah erklärt|was du (für die prüfung )?wissen musst|"
+                      r"das musst du wissen|\(azubi-wissen\)|für (pflege-)?azubis|einfach erklärt)\s*", re.I)
+
+
+def yt_titel(data):
+    """Nur YouTube (Robin 21.12.2026): konkrete Handlungs-Titel statt Prüfungsfloskeln. Analyse: „So klappt der Transfer
+    sicher“ ~80 Aufrufe, „… Das musst du für die Prüfung wissen“ 17–47. Instagram/TikTok/Facebook bleiben unverändert."""
+    thema = re.sub(r"\s+", " ", data.get("thema", "Pflege-News")).strip()
+    if not FLOSKELN.search(thema):
+        return thema
+    try:
+        import anthropic
+        tafeln = "; ".join(str(sz.get("tafel") or sz.get("text") or "") for sz in (data.get("szenen") or [])[:6])
+        r = anthropic.Anthropic().messages.create(model=NEWS_MODEL, max_tokens=60, messages=[{"role": "user", "content":
+            "Schreibe EINEN deutschen YouTube-Shorts-Titel (max. 70 Zeichen) für dieses Pflege-Video. Konkret und handlungsnah "
+            "(z. B. „Transfer Bett–Rollstuhl: So klappt's sicher“, „Haut beobachten: Rötung, Fingertest, Dekubitus erkennen“). "
+            "Verboten: „Prüfung“, „das musst du wissen“, „einfach erklärt“, Emojis, Hashtags, Anführungszeichen. Nur der Titel.\n"
+            f"Thema: {thema}\nInhalt: {tafeln[:600]}"}])
+        t = r.content[0].text.strip().strip('"„“').splitlines()[0][:80]
+        if 15 <= len(t) and not FLOSKELN.search(t) and "prüfung" not in t.lower():
+            return t
+    except Exception as e:  # noqa: BLE001
+        print("  YouTube-Titel unverändert:", str(e)[:120])
+    t = FLOSKELN.sub(" ", thema).strip(" :–-")
+    return t if len(t) >= 15 else thema
+
+
 def youtube_short(path, data, slot):
     """Dasselbe Video wie auf TikTok als YouTube-Short auf „Pflege mit Plan“ (Robin 23.11.2026)."""
     if not Path(ROOT / "token.json").exists() and not Path("token.json").exists():
         print("  kein YouTube-Token (token.json) – kein YouTube-Upload")
         return None
     from upload.upload_video import upload as yt_upload
-    title = re.sub(r"\s+", " ", data.get("thema", "Pflege-News")).strip()[:85] + " #Shorts"
+    title = yt_titel(data)[:85] + " #Shorts"
     tags = [t.lstrip("#") for t in (data.get("hashtags") or [])][:10] + ["Pflege", "Pflege mit Plan", "Pflegenews"]
     # Robin 09.12.2026: die passende Seite direkt oben verlinken (Klicks auf pflege-mit-plan.com)
     seite = data.get("seite_url") or ""
