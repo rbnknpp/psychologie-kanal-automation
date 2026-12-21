@@ -53,11 +53,14 @@ def header(titel, frage=""):
             d.text((W / 2, y), ln, font=fs, fill=WHITE, anchor="mt", stroke_width=5, stroke_fill=BLACK)
             y += 54
         y += 26
-    f = font(82, "ExtraBold")
-    lines = wrap(d, titel.upper(), f, 960)[:3]
-    for ln in lines:
+    for fs in (82, 72, 64, 56):  # Hook nie abschneiden (21.12.2026: „... KOMPLETT“ ohne „verschwinden“)
+        f = font(fs, "ExtraBold")
+        lines = wrap(d, titel.upper(), f, 960)
+        if len(lines) <= 3:
+            break
+    for ln in lines[:4]:
         d.text((W / 2, y), ln, font=f, fill=YELLOW, anchor="mt", stroke_width=9, stroke_fill=BLACK)
-        y += 96
+        y += int(fs * 1.17)
     return lay
 
 
