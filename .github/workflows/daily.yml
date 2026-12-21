@@ -34,6 +34,12 @@ jobs:
     env:
       # Robin 30.11.2026: neue Stimmen (tts/stimme.py). Leer = bisherige Stimmen.
       STIMME_AN: "psychologie,hypnose"
+      # Robin 21.12.2026: Neustart im Grafik-Look, höchstens 5 € im Monat (Haiku-Texte, Gratis-Stimme M5, keine KI-Bilder)
+      ANTHROPIC_MODEL: claude-haiku-5-5
+      PSY_GRAFIK: "1"
+      MOTION_OHNE_MENSCHEN: "1"
+      MOTION_UEBERGAENGE: "1"
+      PSY_LIMIT_USD: "5.40"
       TTS_ENGINE: piper
       # Stimmen-Test ab 26.10.2026: hochwertigere Stimme, etwas langsamer und lebendiger (Vorher: thorsten-medium, 1.0/0.667/0.8)
       PIPER_MODEL: de_DE-thorsten-high
@@ -60,6 +66,12 @@ jobs:
           on=$(echo "$st" | jq -r '[.["yt-psychologie"]] | map(. // "aktiv") | any(. == "aktiv")' 2>/dev/null || echo true)
           echo "Kanal aktiv: $on"
           if [ "$on" = "false" ] && [ "${{ inputs.test }}" != "true" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Kostendeckel (Robin 21.12.2026: max. 5 € im Monat): Claude-Kosten dieses Monats aus api_usage
+          usd=$(curl -s -m 15 -X POST https://kfiiaqjzzwwacthzrcut.supabase.co/rest/v1/rpc/psy_kosten_monat -H "apikey: $K" -H "Authorization: Bearer $K" -H "Content-Type: application/json" -d '{}' || echo 0)
+          echo "Claude-Kosten diesen Monat: ${usd} USD (Deckel ${PSY_LIMIT_USD})"
+          if python3 -c "import sys; sys.exit(0 if float('${usd}'.strip('\"') or 0) >= float('${PSY_LIMIT_USD:-5.40}') else 1)" 2>/dev/null; then
+            echo "::warning::Monatsdeckel erreicht, heute keine Psychologie-Videos"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           today=$(date -u +%F)
           n=$(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?created=%3E%3D${today}&per_page=50"             --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.display_title != \"TEST\") | select(.status != \"completed\" or .conclusion == \"success\")] | length")

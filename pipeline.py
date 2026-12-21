@@ -7,6 +7,7 @@ Erzeugt pro Lauf ZWEI unabhaengige Inhalte (keine gemeinsamen Fakten):
 
 Aufruf:  python pipeline.py
 """
+import os
 import datetime
 import json
 import re
@@ -67,6 +68,23 @@ def _render_short(fact, item_dir):
     audio_path = item_dir / "audio.mp3"
     alignment = synthesize(fact["script"], str(audio_path))
     duration = alignment["duration"]
+
+    # Robin 21.12.2026: Grafik-Look ohne Menschen und ohne KI-Bilder (Papier-Animation, 0 € Bildkosten)
+    if os.getenv("PSY_GRAFIK"):
+        from video import motion_kit
+        try:
+            fertig = motion_kit.baue_short(alignment["words"], duration, audio_path, fact["thumbnail_text"], item_dir)
+        except Exception as e:  # noqa: BLE001
+            print(f"  Grafik-Look fehlgeschlagen: {str(e)[:200]}")
+            fertig = None
+        if fertig:
+            fact["optik"] = "grafik"
+            print("  Optik: grafik")
+            srt_path = item_dir / "captions.srt"
+            build_srt(alignment["words"], str(srt_path))
+            return fertig[0], fertig[1], srt_path, duration
+        print("  ACHTUNG: Grafik-Look nicht möglich, Ersatz mit kostenlosen Stockvideos")
+        fact["optik_plan"] = "stock"
 
     # Robin 30.11.2026: alle neuen Shorts im Look "Papierwelt" (Bilder, Titel, Untertitel, Vorschaubild aus video/looks.py)
     if fact.get("optik_plan") in looks.LOOKS:
