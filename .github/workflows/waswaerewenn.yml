@@ -104,7 +104,7 @@ jobs:
         with:
           path: ~/.cache/waswaerewenn
           key: depth-anything-v2-small-onnx
-      - name: Bild-Bibliothek laden (Robin 21.12.2026: Bilder wiederverwenden)
+      - name: Bild-Bibliothek laden (Bilder wiederverwenden)
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/waswaerewenn/bilder
