@@ -330,11 +330,16 @@ def publish_slots(n, st=None):
     return sorted(res)
 
 
-def yt_upload(path, title, desc, tags, publish_at=None):
+def yt_upload(path, title, desc, tags, publish_at=None, art="short"):
     from upload.upload_video import upload
+    from streamschnitt.kanal import in_playlist
     if publish_at is None:  # sofort öffentlich (Robin 04.12.2026: "1 Short jetzt direkt hoch")
-        return upload(str(path), title, desc, tags, privacy_status="public")
-    return upload(str(path), title, desc, tags, publish_at=publish_at)
+        vid = upload(str(path), title, desc, tags, privacy_status="public")
+    else:
+        vid = upload(str(path), title, desc, tags, publish_at=publish_at)
+    if vid:
+        in_playlist(vid if isinstance(vid, str) else vid.get("id", ""), art)
+    return vid
 
 
 def desc_for(s, caption):
@@ -519,7 +524,7 @@ def lang(test, tage=7, max_clips=12):
     print("Titel:", title)
     print(desc)
     if not test:
-        vid = yt_upload(final, title[:100], desc, namen + ["stream highlights", "twitch clips deutsch"])
+        vid = yt_upload(final, title[:100], desc, namen + ["stream highlights", "twitch clips deutsch"], art="lang")
         st["uploads"].append({"id": vid, "art": "lang", "at": dt.datetime.utcnow().isoformat()})
         for _, _, _, c, _ in good:
             c["im_langvideo"] = vid

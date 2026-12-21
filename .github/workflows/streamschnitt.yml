@@ -9,7 +9,7 @@ on:
     inputs:
       art:
         type: choice
-        options: [auto, shorts, lang, beides]
+        options: [auto, shorts, lang, beides, kanal]
         default: shorts
       count:
         description: "Anzahl Shorts (leer = SHORTS_PRO_TAG)"
@@ -85,8 +85,11 @@ jobs:
           printf '%s' "$YT_CLIENT_SECRET" > client_secret.json
           printf '%s' "$YT_TOKEN" > token.json
       - name: Shorts
-        if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || inputs.art != 'lang')
+        if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || (inputs.art != 'lang' && inputs.art != 'kanal'))
         run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }} ${{ inputs.sofort && '--sofort' || '' }}
+      - name: Kanal pflegen (Banner, Beschreibung, Playlists)
+        if: steps.chk.outputs.n != '0' && inputs.art == 'kanal'
+        run: python -m streamschnitt.kanal pflegen ${{ inputs.test && '--trocken' || '' }}
       - name: Langvideo
         if: steps.chk.outputs.n != '0' && (((github.event_name == 'schedule' || inputs.art == 'auto') && env.LANGVIDEO == 'true') || inputs.art == 'lang' || inputs.art == 'beides')
         env:
