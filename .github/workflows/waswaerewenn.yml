@@ -104,6 +104,12 @@ jobs:
         with:
           path: ~/.cache/waswaerewenn
           key: depth-anything-v2-small-onnx
+      - name: Bild-Bibliothek laden (Robin 21.12.2026: Bilder wiederverwenden)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/waswaerewenn/bilder
+          key: www-bilder-${{ github.run_id }}
+          restore-keys: www-bilder-
       - name: YouTube-Zugang (Kanal Was waere wenn)
         env:
           YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -122,6 +128,12 @@ jobs:
           ARGS="$ARGS --no-long"  # Robin 03.12.2026: Langfolgen pausiert, nur Shorts
           if [ -n "$FOLGE" ]; then python -m waswaerewenn.make "$FOLGE" $ARGS
           else python -m waswaerewenn.make --auto $ARGS; fi
+      - name: Bild-Bibliothek sichern
+        if: ${{ always() }}
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/waswaerewenn/bilder
+          key: www-bilder-${{ github.run_id }}
       - name: Videos als Artefakt (3 Tage)
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

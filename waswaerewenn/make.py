@@ -56,11 +56,60 @@ def prompt_for(scene_bild, figur):
     return f"{p}, {STYLE_WELTRAUM if WELTRAUM.search(scene_bild) else STYLE}"
 
 
+# Bild-Bibliothek (Robin 21.12.2026: Bilder wiederverwenden statt immer neu bezahlen). Liegt im GitHub-Actions-Cache
+# (Workflow „Bild-Bibliothek“) und wächst mit jedem Lauf. index.json: Datei -> Prompt.
+LIB = Path(os.getenv("WWW_BILDLIB", str(Path.home() / ".cache" / "waswaerewenn" / "bilder")))
+AEHNLICH = float(os.getenv("WWW_AEHNLICH", "0.6"))
+_STOP = set("a an the and or of in on at to with from into over under by for is are his her their its very no not unless "
+            "3d pixar style animation still vibrant colors cinematic lighting highly detailed text letters watermark "
+            "planets without rings saturn human character animal scene".split())
+STATS = {"neu": 0, "bibliothek": 0}
+
+
+def _woerter(prompt):
+    return {w for w in re.findall(r"[a-z]{3,}", prompt.lower()) if w not in _STOP}
+
+
+def _lib_index():
+    f = LIB / "index.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _lib_suchen(prompt, w, h):
+    idx, ww = _lib_index(), _woerter(prompt)
+    best, score = None, 0.0
+    for name, info in idx.items():
+        if info.get("size") != f"{w}x{h}" or not (LIB / name).exists():
+            continue
+        o = set(info.get("w", []))
+        j = len(ww & o) / max(1, len(ww | o))
+        if j > score:
+            best, score = name, j
+    return (best, score) if best and score >= AEHNLICH else (None, score)
+
+
+def _lib_ablegen(prompt, w, h, im):
+    LIB.mkdir(parents=True, exist_ok=True)
+    name = hashlib.sha1(f"{prompt}|{w}x{h}".encode()).hexdigest()[:16] + ".jpg"
+    im.save(LIB / name, quality=92)
+    idx = _lib_index()
+    idx[name] = {"prompt": prompt[:400], "w": sorted(_woerter(prompt)), "size": f"{w}x{h}"}
+    (LIB / "index.json").write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
+
+
 def fetch(prompt, cache, w=1536, h=864):
     cache.mkdir(parents=True, exist_ok=True)
     p = cache / (hashlib.sha1(f"{prompt}|{w}x{h}".encode()).hexdigest()[:16] + ".jpg")
     if p.exists():
         return Image.open(p).convert("RGB")
+    name, score = _lib_suchen(prompt, w, h)
+    if name:
+        print(f"  Bild aus der Bibliothek ({score:.2f}): {name}")
+        STATS["bibliothek"] += 1
+        return Image.open(LIB / name).convert("RGB")
     tok = os.environ.get("PFLEGE_UPLOAD_TOKEN", "").strip()
     for attempt in range(4):
         try:
@@ -69,6 +118,11 @@ def fetch(prompt, cache, w=1536, h=864):
             if "b64" in r:
                 im = Image.open(io.BytesIO(base64.b64decode(r["b64"]))).convert("RGB")
                 im.save(p, quality=94)
+                STATS["neu"] += 1
+                try:
+                    _lib_ablegen(prompt, w, h, im)
+                except Exception as e:  # noqa: BLE001
+                    print("  Bibliothek nicht gespeichert:", e)
                 return im
             print("  Bild-Fehler:", str(r)[:200])
         except Exception as e:  # noqa: BLE001
@@ -120,6 +174,57 @@ def frame_from(big, z, cx, cy):
     x0 = (bw - cw) * cx
     y0 = (bh - ch) * cy
     return big.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+
+
+MAX_BILDER_SHORT = int(os.getenv("WWW_MAX_BILDER_SHORT", "4"))
+
+
+def render_nur_shorts(ep, wd, n_shorts):
+    """Robin 21.12.2026 (Kosten): Langfolgen sind pausiert. Früher wurden trotzdem alle 50-67 Bilder der Folge erzeugt,
+    um daraus 3-4 Shorts zu schneiden. Jetzt: Stimme + Zeiten für die ganze Folge (kostenlos), Abschnitte wählen und nur
+    deren Bilder holen (höchstens MAX_BILDER_SHORT je Short, aus Bibliothek wenn möglich). Kein langes Video."""
+    from waswaerewenn.shorts import auto_segments
+    wd.mkdir(parents=True, exist_ok=True)
+    scenes = ep["szenen"]
+    words = tts(" ".join(s["say"].strip() for s in scenes), wd / "voice.mp3", "waswaerewenn")
+    align(scenes, words)
+    total = scenes[-1]["t1"] + 1.2
+    # Gruppe je Szene (gleich = Bild der vorigen Szene)
+    grp, start = [], []
+    for i, sc in enumerate(scenes):
+        b = (sc.get("bild") or "gleich").strip()
+        if b != "gleich" or not start:
+            start.append(i)
+        grp.append(len(start) - 1)
+    tl0 = {"scenes": [{"t0": sc["t0"], "t1": sc["t1"], "titel": sc.get("titel", "")} for sc in scenes]}
+    segs = ep.get("shorts") or auto_segments(tl0, n=n_shorts)
+    segs = segs[:n_shorts]
+    bild_von = {}  # Szene -> Gruppe, deren Bild sie zeigt
+    for seg in segs:
+        gs = sorted({grp[i] for i in range(seg["von"], seg["bis"] + 1)})
+        if len(gs) > MAX_BILDER_SHORT:  # gleichmäßig ausdünnen, Szenen zeigen das letzte behaltene Bild
+            keep = [gs[round(k * (len(gs) - 1) / (MAX_BILDER_SHORT - 1))] for k in range(MAX_BILDER_SHORT)]
+        else:
+            keep = gs
+        for i in range(seg["von"], seg["bis"] + 1):
+            bild_von[i] = max([g for g in keep if g <= grp[i]] or [keep[0]])
+    (wd / "bilder").mkdir(exist_ok=True)
+    for g in sorted(set(bild_von.values())):
+        b = scenes[start[g]]["bild"].strip()
+        im = fetch(prompt_for(b, ep["figur"]), wd / "img")
+        if im is None:
+            raise RuntimeError(f"Bild fehlt (Szene {start[g] + 1}): {b[:60]}")
+        im.save(wd / "bilder" / f"{g:03d}.jpg", quality=92)
+    try:
+        from video.ambient_music import build_music_loop
+        build_music_loop(wd / "music.wav", seed=ep["titel"], minutes=total / 60 + 0.3)
+    except Exception as e:  # noqa: BLE001
+        print("  Musik übersprungen:", e)
+    (wd / "timeline.json").write_text(json.dumps({"total": total, "segs": segs, "scenes": [
+        {"t0": sc["t0"], "t1": sc["t1"], "bild": f"bilder/{bild_von.get(i, grp[i]):03d}.jpg", "titel": sc.get("titel", ""),
+         "words": [list(w) for w in sc["words"]]} for i, sc in enumerate(scenes)]}, ensure_ascii=False), encoding="utf-8")
+    print(f"Bilder: {STATS['neu']} neu erzeugt, {STATS['bibliothek']} aus der Bibliothek (Szenen gesamt: {len(scenes)})")
+    return total
 
 
 def render(ep, wd):
@@ -270,6 +375,15 @@ def main():
         a.folge = str(next_episode())
     ep = json.loads(Path(a.folge).read_text(encoding="utf-8"))
     wd = OUT / Path(a.folge).stem
+    if a.no_long and a.shorts_from:
+        from waswaerewenn.shorts import TIMES, make_shorts
+        render_nur_shorts(ep, wd, len(TIMES) * a.shorts_days)
+        start = a.shorts_from
+        if start == "today":
+            import datetime as dt
+            start = dt.date.today().isoformat()
+        make_shorts(ep, wd, start, a.shorts_days, upload=bool(a.publish), main_video=None, no_long=True)
+        return
     if a.render_only_upload and (wd / "video.mp4").exists() and (wd / "thumb.jpg").exists():
         path, secs, thumb = wd / "video.mp4", json.loads((wd / "timeline.json").read_text(encoding="utf-8"))["total"], wd / "thumb.jpg"
     else:

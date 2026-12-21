@@ -67,15 +67,15 @@ def caption(text):
     return lay
 
 
-def endcard():
+def endcard(text="GANZE FOLGE AUF DEM KANAL ▶"):
     lay = Image.new("RGBA", (W, 200), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     d.rounded_rectangle((140, 30, W - 140, 170), radius=40, fill=(220, 30, 40))
-    d.text((W / 2, 100), "GANZE FOLGE AUF DEM KANAL ▶", font=font(48, "ExtraBold"), fill=WHITE, anchor="mm")
+    d.text((W / 2, 100), text, font=font(48, "ExtraBold"), fill=WHITE, anchor="mm")
     return lay
 
 
-def render_short(wd, tl, seg, titel, out, frage=""):
+def render_short(wd, tl, seg, titel, out, frage="", ende="GANZE FOLGE AUF DEM KANAL ▶"):
     sc = tl["scenes"][seg["von"]:seg["bis"] + 1]
     t0, t1 = sc[0]["t0"], sc[-1]["t1"]
     dur = t1 - t0 + 0.4
@@ -87,7 +87,7 @@ def render_short(wd, tl, seg, titel, out, frage=""):
             imgs[s["bild"]] = (bg.convert("RGBA"), im.resize((int(W * 1.1), int(W * 1.1 * 9 / 16)), Image.LANCZOS))
     head = header(titel, frage)
     caps = [(a - t0, z - t0, caption(t)) for s in sc for a, z, t in chunks([tuple(w) for w in s["words"]], maxw=3, maxc=22)]
-    end = endcard()
+    end = endcard(ende)
     vid = out.with_suffix(".silent.mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", str(vid)],
@@ -143,7 +143,7 @@ def slots(start, days):
 
 def make_shorts(ep, wd, start, days, upload=False, main_video=None, no_long=False):
     tl = json.loads((wd / "timeline.json").read_text(encoding="utf-8"))
-    segs = ep.get("shorts") or auto_segments(tl, n=len(TIMES) * days)
+    segs = tl.get("segs") or ep.get("shorts") or auto_segments(tl, n=len(TIMES) * days)
     plan = slots(start, days)
     sd = wd / "shorts"
     sd.mkdir(exist_ok=True)
@@ -151,13 +151,16 @@ def make_shorts(ep, wd, start, days, upload=False, main_video=None, no_long=Fals
     for k, (seg, (day, hh)) in enumerate(zip(segs, plan)):
         frage = ep["titel"].strip()
         titel = seg.get("titel") or ep.get("short_titel") or frage
-        path, dur = render_short(wd, tl, seg, titel, sd / f"short_{k + 1}.mp4", frage)
+        # Langfolgen pausiert (03.12.): kein Verweis auf eine ganze Folge, die es nicht gibt
+        path, dur = render_short(wd, tl, seg, titel, sd / f"short_{k + 1}.mp4", frage,
+                                 "FÜR MEHR: ABONNIEREN ▶" if no_long else "GANZE FOLGE AUF DEM KANAL ▶")
         print(f"  Short {k + 1}: {titel} ({dur:.0f} s) -> {day} {hh}")
         if upload:
             from upload.upload_video import upload as yt_upload
             from waswaerewenn.make import publish_at
             link = f"\n\n▶ Ganze Folge: https://youtu.be/{main_video}" if main_video else ("" if no_long else "\n\n▶ Die ganze Folge findest du auf dem Kanal.")
-            desc = (f"{titel}\n\n{frage}{link}\n\nNeue Folgen jeden Mo, Mi und Fr um 17 Uhr.\n\n"
+            plan_txt = "Jeden Tag neue Gedankenexperimente." if no_long else "Neue Folgen jeden Mo, Mi und Fr um 17 Uhr."
+            desc = (f"{titel}\n\n{frage}{link}\n\n{plan_txt}\n\n"
                     "#shorts #waswärewenn #wissen #gedankenexperiment")
             title = titel[:90] + " #shorts"
             vid = yt_upload(str(path), title, desc, ep.get("tags", []) + ["shorts"], publish_at=publish_at(day, hh))
