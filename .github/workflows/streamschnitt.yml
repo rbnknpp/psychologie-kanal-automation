@@ -89,7 +89,7 @@ jobs:
         run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }} ${{ inputs.sofort && '--sofort' || '' }}
       - name: Kanal pflegen (Banner, Beschreibung, Playlists)
         if: steps.chk.outputs.n != '0' && inputs.art == 'kanal'
-        run: python -m streamschnitt.kanal pflegen ${{ inputs.test && '--trocken' || '' }}
+        run: python -m streamschnitt.kanal pflegen --ohne-banner ${{ inputs.test && '--trocken' || '' }}
       - name: Langvideo
         if: steps.chk.outputs.n != '0' && (((github.event_name == 'schedule' || inputs.art == 'auto') && env.LANGVIDEO == 'true') || inputs.art == 'lang' || inputs.art == 'beides')
         env:

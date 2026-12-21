@@ -94,7 +94,9 @@ def pflegen(trocken=False):
     bs["channel"]["country"] = "DE"
     # 2) Banner
     b = banner(HERE / "work_banner.jpg")
-    if trocken:
+    if "--ohne-banner" in sys.argv:
+        print("Banner/Beschreibung uebersprungen")
+    elif trocken:
         print("[trocken] Beschreibung/Banner wuerden gesetzt")
     else:
         from googleapiclient.http import MediaFileUpload
@@ -105,8 +107,17 @@ def pflegen(trocken=False):
         print("Beschreibung + Banner gesetzt")
     # 3) Playlists anlegen und fuellen
     pls = st.setdefault("playlists", {})
+    vorhanden = {}
+    tok = None
+    while True:  # schon angelegte Playlists ueber den Titel wiederfinden (kein Doppel)
+        r = y.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=tok).execute()
+        vorhanden.update({i["snippet"]["title"]: i["id"] for i in r.get("items", [])})
+        tok = r.get("nextPageToken")
+        if not tok:
+            break
     for key, (titel, beschr, flt) in PLAYLISTS.items():
-        pid = pls.get(key)
+        pid = pls.get(key) or vorhanden.get(titel)
+        pls[key] = pid
         if not pid:
             if trocken:
                 print("[trocken] Playlist anlegen:", titel)
@@ -116,10 +127,15 @@ def pflegen(trocken=False):
                 "status": {"privacyStatus": "public"}}).execute()["id"]
             pls[key] = pid
             print("Playlist angelegt:", titel, pid)
+            STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf8")
         drin = set()
         tok = None
         while True:
-            r = y.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50, pageToken=tok).execute()
+            try:
+                r = y.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50, pageToken=tok).execute()
+            except Exception as e:  # frisch angelegte Playlist ist kurz noch nicht abrufbar -> gilt als leer
+                print("  Playlist noch leer/nicht abrufbar:", str(e)[:80])
+                break
             drin |= {i["contentDetails"]["videoId"] for i in r.get("items", [])}
             tok = r.get("nextPageToken")
             if not tok:
