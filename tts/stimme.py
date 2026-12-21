@@ -41,6 +41,48 @@ PROFILE = {
     "pflege-erklaerung": ("Sulafat", LITE, "Freundlich, ruhig und verständlich erklärt, natürliche Betonung, angenehmes Tempo."),
 }
 BEREICH = {k: "pflege" for k in ("hilde", "anja", "jana", "leon", "becker")}
+# Gratis-Stimme (Robin 21.12.2026): Supertonic 3 läuft lokal im Runner, kostet nichts. Robin wählte M5 und F4.
+# Pflege bleibt bewusst bei Gemini (Instagram-Qualität). Abschalten: STIMME_GRATIS="" -> wieder Gemini.
+GRATIS_STANDARD = "waswaerewenn:M5,ggsetup:M5,psychologie:M5,schnaeppchen:F4"
+PROFILE["schnaeppchen"] = ("F4", LITE, "")   # Schnäppchen-Radar (Affiliate), nur Gratis-Stimme
+_supertonic = None
+
+
+def _gratis(profil):
+    roh = os.getenv("STIMME_GRATIS", GRATIS_STANDARD)
+    return dict(x.strip().split(":", 1) for x in roh.split(",") if ":" in x).get(profil)
+
+
+def _hole_gratis(text, stimme):
+    """Supertonic 3 lokal -> WAV-Bytes (24 kHz, mono, 16 bit) wie von der Funktion "stimme"."""
+    global _supertonic
+    import io
+    try:
+        if _supertonic is None:
+            from supertonic import TTS
+            _supertonic = TTS()
+        wav, _ = _supertonic.synthesize(text, voice_style=_supertonic.get_voice_style(stimme), lang="de")
+    except Exception as e:  # noqa: BLE001
+        raise StimmeFehler(f"Gratis-Stimme: {type(e).__name__}: {str(e)[:200]}")
+    x = np.asarray(wav, np.float32).squeeze()
+    sr = int(getattr(_supertonic, "sample_rate", 44100))
+    if sr != RATE:
+        try:
+            from math import gcd
+            from scipy.signal import resample_poly
+            g = gcd(RATE, sr)
+            x = resample_poly(x, RATE // g, sr // g)
+        except ImportError:
+            n = int(len(x) * RATE / sr)
+            x = np.interp(np.arange(n) * sr / RATE, np.arange(len(x)), x)
+    pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(pcm.tobytes())
+    return buf.getvalue()
 _gesperrt = False
 _flash_voll = False     # Tageslimit von Flash erreicht -> für den Rest des Laufs Lite mit derselben Stimme
 _whisper = None
@@ -73,7 +115,9 @@ def _mit_lite_ersatz(fn):
 def an(profil):
     """Ist die neue Stimme für dieses Profil eingeschaltet (und in diesem Lauf noch nicht ausgefallen)?"""
     erlaubt = {x.strip() for x in os.getenv("STIMME_AN", "").split(",") if x.strip()}
-    return not _gesperrt and BEREICH.get(profil, profil) in erlaubt and bool(os.getenv("PFLEGE_UPLOAD_TOKEN", "").strip())
+    if _gesperrt or BEREICH.get(profil, profil) not in erlaubt:
+        return False
+    return bool(_gratis(profil)) or bool(os.getenv("PFLEGE_UPLOAD_TOKEN", "").strip())
 
 
 def ausfall(grund):
@@ -107,6 +151,8 @@ def teile(text, maxz=MAX_ZEICHEN):
 
 
 def _hole(text, profil, versuche=5):
+    if _gratis(profil):
+        return _hole_gratis(text, _gratis(profil))
     stimme, _, stil = PROFILE[profil]
     modell = _modell(profil)
     kopf = {"x-pflege-token": os.environ["PFLEGE_UPLOAD_TOKEN"].strip()}
