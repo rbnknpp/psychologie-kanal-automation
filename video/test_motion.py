@@ -32,7 +32,11 @@ def main():
 
     motion_plan.plane = merke
     t = time.time()
-    fertig = motion_kit.baue_short(a["words"], a["duration"], ton, fact["thumbnail_text"], wd)
+    if os.getenv("MIX"):
+        from video import mix_short
+        fertig = mix_short.baue_short(fact.get("image_prompts"), a["words"], a["duration"], ton, fact["thumbnail_text"], wd)
+    else:
+        fertig = motion_kit.baue_short(a["words"], a["duration"], ton, fact["thumbnail_text"], wd)
     if not fertig:
         raise SystemExit("Kein brauchbarer Szenenplan")
     print(f"Fertig: {a['duration']:.1f} s Video in {time.time() - t:.0f} s")
