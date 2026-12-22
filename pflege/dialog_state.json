@@ -66,7 +66,10 @@
   "mangelernaehrung": 1,
   "expertenstandards": 1,
   "kontraktur": 1,
-  "lagerung": 1
+  "lagerung": 1,
+  "dokumentation": 1,
+  "kompression": 1,
+  "pruefung-lernen": 1
  },
  "themen": [
   {
@@ -791,6 +794,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-21",
    "folgen": true
+  },
+  {
+   "thema": "Pflegedokumentation: Was muss rein?",
+   "reihe": "azubi",
+   "slug": "dokumentation",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-22",
+   "folgen": false
+  },
+  {
+   "thema": "Kompressionsstrümpfe anziehen – so geht es leichter",
+   "reihe": "azubi",
+   "slug": "kompression",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-22",
+   "folgen": false
+  },
+  {
+   "thema": "Prüfungsvorbereitung Pflege: so lernst du effektiv",
+   "reihe": "azubi",
+   "slug": "pruefung-lernen",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-22",
+   "folgen": false
   }
  ]
 }
