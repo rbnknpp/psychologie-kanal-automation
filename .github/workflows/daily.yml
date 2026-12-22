@@ -145,9 +145,14 @@ jobs:
       - name: Videos erzeugen
         if: steps.guard.outputs.skip != 'true'
         run: |
-          if [ "${{ inputs.test }}" = "true" ]; then python pipeline.py --test
-          elif [ "${{ inputs.only_shorts }}" = "true" ]; then python pipeline.py --no-longform
-          else python pipeline.py; fi
+          set -o pipefail
+          if [ "${{ inputs.test }}" = "true" ]; then A="--test"
+          elif [ "${{ inputs.only_shorts }}" = "true" ]; then A="--no-longform"
+          else A=""; fi
+          # Fehlerursache als Hinweis am Lauf sichtbar machen (ohne Login lesbar)
+          if ! python pipeline.py $A 2>&1 | tee run.log; then
+            echo "::error::$(grep -v '^\s*$' run.log | tail -12 | tr '\n' '|' | cut -c1-1800)"; exit 1
+          fi
 
       - name: Hochladen (bis zu 3 Versuche, bereits Hochgeladenes wird uebersprungen)
         if: steps.guard.outputs.skip != 'true'
