@@ -1,49 +1,4 @@
 {
- "Dein Gehirn erkennt eine erzwungene Berührung sofort - noch bevor du sie spürst": {
-  "title": "Dein Gehirn erkennt eine erzwungene Berührung sofort - noch bevor du sie spürst",
-  "hook": "Manche Berührungen fühlen sich falsch an, bevor sie überhaupt enden.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "berührung",
-   "umarmung",
-   "nähe",
-   "soziale signale",
-   "gehirn fakten"
-  ]
- },
- "Warum du bei einer Lüge die Pupillen nicht kontrollieren kannst": {
-  "title": "Warum du bei einer Lüge die Pupillen nicht kontrollieren kannst",
-  "hook": "Beim Lügen weiten sich deine Pupillen - ganz ohne dein Zutun.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "lügen erkennen",
-   "pupillen",
-   "augen",
-   "mimik",
-   "body language",
-   "fakten",
-   "gehirn",
-   "nonverbal"
-  ]
- },
- "Warum du beim Zuhören im Gespräch öfter unterbrichst als du denkst": {
-  "title": "Warum du beim Zuhören im Gespräch öfter unterbrichst als du denkst",
-  "hook": "Im Schnitt unterbrichst du andere alle 17 Sekunden.",
-  "tags": [
-   "psychologie",
-   "kommunikation",
-   "gespräch",
-   "zuhören",
-   "körpersprache",
-   "soziales verhalten",
-   "alltagspsychologie",
-   "gehirn fakten",
-   "beziehungen",
-   "unterbrechen"
-  ]
- },
  "Dein Gehirn erkennt eine Gruppe als Bedrohung schneller als eine Einzelperson": {
   "title": "Dein Gehirn erkennt eine Gruppe als Bedrohung schneller als eine Einzelperson",
   "hook": "Drei fremde Blicke reichen, damit dein Gehirn Alarm schlägt.",
@@ -6472,5 +6427,56 @@
   ],
   "abo_aufruf": false,
   "optik": "papierwelt"
+ },
+ "Warum du beim Zuhören den Kopf schräg legst, wenn dich etwas berührt": {
+  "title": "Warum du beim Zuhören den Kopf schräg legst, wenn dich etwas berührt",
+  "hook": "Dein Kopf neigt sich, bevor du es selbst merkst.",
+  "tags": [
+   "Körpersprache",
+   "Psychologie",
+   "Kopfneigung",
+   "Gespräch",
+   "Mitgefühl",
+   "nonverbale Kommunikation",
+   "Zuhören",
+   "Alltagspsychologie",
+   "Gefühle zeigen"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Mach den Test: Dein Fuß verrät, ob du beim Gespräch wirklich bleibst": {
+  "title": "Mach den Test: Dein Fuß verrät, ob du beim Gespräch wirklich bleibst",
+  "hook": "Schau kurz auf deine Füße, während jemand mit dir redet.",
+  "tags": [
+   "Körpersprache",
+   "Füße",
+   "Psychologie",
+   "Gespräch",
+   "Selbstbeobachtung",
+   "Mini Test",
+   "nonverbale Kommunikation",
+   "Interesse zeigen",
+   "Alltagspsychologie"
+  ],
+  "abo_aufruf": true,
+  "optik": "stock"
+ },
+ "Warum du beim Zuhören Blickkontakt eher abbrichst, als du denkst": {
+  "title": "Warum du beim Zuhören Blickkontakt eher abbrichst, als du denkst",
+  "hook": "Wer ständig Blickkontakt hält, wirkt oft nicht aufmerksamer.",
+  "tags": [
+   "Blickkontakt",
+   "Körpersprache",
+   "Psychologie",
+   "Gespräch",
+   "Zuhören",
+   "nonverbale Kommunikation",
+   "Blick",
+   "Alltagspsychologie",
+   "Denken"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
  }
 }
