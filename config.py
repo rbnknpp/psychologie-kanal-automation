@@ -140,7 +140,7 @@ SHORTS_OPTIK_TEST = False
 # Lange Themen-Videos: "papierwelt" (video/looks_quer.py, Bilder mit Flux Schnell) oder None = bisheriger Stil mit Stockvideos
 LONGFORM_LOOK = "papierwelt"      # Robin 30.11.2026 „Ja, für lange Videos einbauen“, Kapiteltest bestanden
 OPTIK_TAGS = {"papierwelt": "papierkunst psychologie", "figurenkino": "figurenkino psychologie", "kopfkino": "kopfkino psychologie",
-              "animiert": "animierte fakten", "stock": "fakten im video"}
+              "animiert": "animierte fakten", "stock": "fakten im video", "grafik": "psychologie animation"}
 LONGFORM_SKIP_ON_HYPNOSIS_DAYS = True
 RAIN_TOTAL_SECONDS = 3 * 60 * 60
 # Einmal pro Woche eine 8-Std-Version (Robin 23.10.2026): laeuft die ganze Nacht durch und bringt
