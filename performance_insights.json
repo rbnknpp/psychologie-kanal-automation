@@ -1,20 +1,27 @@
 {
-  "generated_at": "2026-12-22T07:44:25.348269",
+  "generated_at": "2026-12-23T05:18:34.440383",
   "lookback_days": 10,
   "top": [
     {
       "video_id": "QgutgbcnNFU",
       "title": "Warum nach Weihnachten plötzlich die Stimmung kippt",
-      "views": 535,
+      "views": 536,
       "retention": 39.5,
-      "engaged_pct": 43.4
+      "engaged_pct": 43.3
     },
     {
-      "video_id": "CCJ7yePCJ00",
-      "title": "Warum sich jemand am Familientisch unter dem Tisch klein macht",
-      "views": 470,
-      "retention": 50.4,
-      "engaged_pct": 57.9
+      "video_id": "-vEJUxFxVS8",
+      "title": "Warum du beim Lügen öfter die Handflächen versteckst",
+      "views": 377,
+      "retention": 79.3,
+      "engaged_pct": 46.4
+    },
+    {
+      "video_id": "g-t2AeQufqQ",
+      "title": "Dein Fuß verrät, wen du wirklich sympathisch findest",
+      "views": 352,
+      "retention": 55.6,
+      "engaged_pct": 62.5
     },
     {
       "video_id": "8nW1IFMNuJw",
@@ -26,16 +33,16 @@
     {
       "video_id": "FJQ1bcnfqwU",
       "title": "Warum du beim Verabschieden schon mit den Füßen zur Tür stehst",
-      "views": 285,
-      "retention": 51.8,
-      "engaged_pct": 44.6
+      "views": 295,
+      "retention": 54.8,
+      "engaged_pct": 44.1
     },
     {
-      "video_id": "F_XeESRcP9g",
-      "title": "Warum du beim Streiten öfter die Arme verschränkst als sonst",
-      "views": 228,
-      "retention": 52.3,
-      "engaged_pct": 39.9
+      "video_id": "5GHtPwhv2qY",
+      "title": "Leise Stimme wirkt stärker als laute im Streit",
+      "views": 219,
+      "retention": 73.7,
+      "engaged_pct": 48.9
     },
     {
       "video_id": "Axl3KXJevUY",
@@ -43,13 +50,6 @@
       "views": 217,
       "retention": 56.4,
       "engaged_pct": 38.2
-    },
-    {
-      "video_id": "-vEJUxFxVS8",
-      "title": "Warum du beim Lügen öfter die Handflächen versteckst",
-      "views": 208,
-      "retention": 80.2,
-      "engaged_pct": 43.8
     },
     {
       "video_id": "iFDYe3yE7vs",
@@ -61,18 +61,11 @@
   ],
   "flop": [
     {
-      "video_id": "tg-ijZaW3Og",
-      "title": "Warum dein Blick beim Auspacken verrät, ob dir ein Geschenk gefällt",
-      "views": 17,
-      "retention": 45.9,
-      "engaged_pct": 52.9
-    },
-    {
-      "video_id": "lRCobT-Zz74",
-      "title": "Warum ein Schritt zurück beim Streit mehr zeigt als Worte",
-      "views": 23,
-      "retention": 47.4,
-      "engaged_pct": 56.5
+      "video_id": "RY8QTEPw4bk",
+      "title": "Warum die Dauer einer Umarmung mehr verrät als jedes Wort",
+      "views": 22,
+      "retention": 41.0,
+      "engaged_pct": 27.3
     },
     {
       "video_id": "rtb3K0FhPno",
@@ -82,19 +75,26 @@
       "engaged_pct": 29.2
     },
     {
-      "video_id": "3i0b0NtqR5k",
-      "title": "Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst",
-      "views": 41,
-      "retention": 40.9,
-      "engaged_pct": 51.2
+      "video_id": "3vH3PehQDQc",
+      "title": "Warum dein Kopf beim Lob automatisch leicht nickt",
+      "views": 25,
+      "retention": 39.5,
+      "engaged_pct": 32.0
     },
     {
-      "video_id": "-Hnp7URIoYU",
-      "title": "Dein Gehirn merkt, wenn ein Kompliment zu lange auf sich warten lässt",
-      "views": 43,
-      "retention": 63.1,
-      "engaged_pct": 46.5
+      "video_id": "3i0b0NtqR5k",
+      "title": "Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst",
+      "views": 51,
+      "retention": 38.8,
+      "engaged_pct": 49.0
+    },
+    {
+      "video_id": "Hsq53ibHhUk",
+      "title": "Warum du beim Zuhören öfter an deinem Ring drehst",
+      "views": 58,
+      "retention": 50.7,
+      "engaged_pct": 34.5
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum nach Weihnachten plötzlich die Stimmung kippt\" (535 Views, 39.5% Bindung, 43.4% nicht weitergewischt) | Hook: \"Nach den Feiertagen fühlen sich viele plötzlich leer.\" | Themen: psychologie, feiertage, stimmungstief, post holiday blues\n- \"Warum sich jemand am Familientisch unter dem Tisch klein macht\" (470 Views, 50.4% Bindung, 57.9% nicht weitergewischt) | Hook: \"Unter dem Tisch zieht sich jemand gerade zurück.\" | Themen: körpersprache, psychologie, familientisch, nonverbale kommunikation\n- \"Dein Lachen wird echter, wenn du zuerst lächelst\" (301 Views, 36.6% Bindung, 50.8% nicht weitergewischt) | Hook: \"Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.\" | Themen: lächeln, psychologie, körpersprache, spiegelneuronen\n- \"Warum du beim Verabschieden schon mit den Füßen zur Tür stehst\" (285 Views, 51.8% Bindung, 44.6% nicht weitergewischt) | Hook: \"Deine Füße verlassen das Gespräch oft vor dir selbst.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, gespräch\n- \"Warum du beim Streiten öfter die Arme verschränkst als sonst\" (228 Views, 52.3% Bindung, 39.9% nicht weitergewischt) | Hook: \"Deine Arme bauen eine Mauer, bevor du es merkst.\" | Themen: körpersprache, psychologie, streit, konflikt\n- \"Warum deine Stimme am Familientisch automatisch lauter wird\" (217 Views, 56.4% Bindung, 38.2% nicht weitergewischt) | Hook: \"Neben deinen Eltern klingt deine Stimme plötzlich anders.\" | Themen: psychologie, stimme, familie, kommunikation\n- \"Warum du beim Lügen öfter die Handflächen versteckst\" (208 Views, 80.2% Bindung, 43.8% nicht weitergewischt) | Hook: \"Deine Handflächen verschwinden, sobald du etwas verbirgst.\" | Themen: körpersprache, lügen erkennen, handflächen, psychologie\n- \"Warum zwei Finger auf dem Tisch mehr Nervosität zeigen als zittern\" (198 Views, 35.6% Bindung, 41.4% nicht weitergewischt) | Hook: \"Zwei Finger, die auf den Tisch tippen, lügen nie.\" | Themen: körpersprache, psychologie, nervosität, gestik\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum dein Blick beim Auspacken verrät, ob dir ein Geschenk gefällt\" (17 Views, 45.9% Bindung, 52.9% nicht weitergewischt) | Hook: \"Dein Mund lächelt, dein Blick entscheidet erst Sekunden später.\" | Themen: körpersprache, psychologie, mimik, geschenke auspacken\n- \"Warum ein Schritt zurück beim Streit mehr zeigt als Worte\" (23 Views, 47.4% Bindung, 56.5% nicht weitergewischt) | Hook: \"Ein einzelner Schritt zurueck sagt oft mehr als ein ganzer Satz.\" | Themen: koerpersprache, streit, konflikt, psychologie\n- \"Warum Geschenke aussuchen so viel Stress macht\" (24 Views, 43.2% Bindung, 29.2% nicht weitergewischt) | Hook: \"Ein Geschenk aussuchen stresst dein Gehirn mehr als Geld ausgeben.\" | Themen: geschenke, psychologie, stress, weihnachten\n- \"Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst\" (41 Views, 40.9% Bindung, 51.2% nicht weitergewischt) | Hook: \"Bestimmte Wörter kündigen ein Gesprächsende an, bevor es da ist.\" | Themen: psychologie, sprache, kommunikation, floskeln\n- \"Dein Gehirn merkt, wenn ein Kompliment zu lange auf sich warten lässt\" (43 Views, 63.1% Bindung, 46.5% nicht weitergewischt) | Hook: \"Ein Kompliment nach zwei Sekunden Pause wirkt plötzlich falsch.\" | Themen: psychologie, körpersprache, komplimente, kommunikation"
+  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Warum nach Weihnachten plötzlich die Stimmung kippt\" (536 Views, 39.5% Bindung, 43.3% nicht weitergewischt) | Hook: \"Nach den Feiertagen fühlen sich viele plötzlich leer.\" | Themen: psychologie, feiertage, stimmungstief, post holiday blues\n- \"Warum du beim Lügen öfter die Handflächen versteckst\" (377 Views, 79.3% Bindung, 46.4% nicht weitergewischt) | Hook: \"Deine Handflächen verschwinden, sobald du etwas verbirgst.\" | Themen: körpersprache, lügen erkennen, handflächen, psychologie\n- \"Dein Fuß verrät, wen du wirklich sympathisch findest\" (352 Views, 55.6% Bindung, 62.5% nicht weitergewischt) | Hook: \"Dein Fuß zeigt immer dorthin, wo dein Interesse wirklich ist.\" | Themen: körpersprache, nonverbale kommunikation, fußsignale, psychologie\n- \"Dein Lachen wird echter, wenn du zuerst lächelst\" (301 Views, 36.6% Bindung, 50.8% nicht weitergewischt) | Hook: \"Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.\" | Themen: lächeln, psychologie, körpersprache, spiegelneuronen\n- \"Warum du beim Verabschieden schon mit den Füßen zur Tür stehst\" (295 Views, 54.8% Bindung, 44.1% nicht weitergewischt) | Hook: \"Deine Füße verlassen das Gespräch oft vor dir selbst.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, gespräch\n- \"Leise Stimme wirkt stärker als laute im Streit\" (219 Views, 73.7% Bindung, 48.9% nicht weitergewischt) | Hook: \"Wer im Streit lauter wird, verliert oft zuerst die Kontrolle.\" | Themen: streit psychologie, körpersprache, stimme, konfliktgespräch\n- \"Warum deine Stimme am Familientisch automatisch lauter wird\" (217 Views, 56.4% Bindung, 38.2% nicht weitergewischt) | Hook: \"Neben deinen Eltern klingt deine Stimme plötzlich anders.\" | Themen: psychologie, stimme, familie, kommunikation\n- \"Warum zwei Finger auf dem Tisch mehr Nervosität zeigen als zittern\" (198 Views, 35.6% Bindung, 41.4% nicht weitergewischt) | Hook: \"Zwei Finger, die auf den Tisch tippen, lügen nie.\" | Themen: körpersprache, psychologie, nervosität, gestik\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum die Dauer einer Umarmung mehr verrät als jedes Wort\" (22 Views, 41.0% Bindung, 27.3% nicht weitergewischt)\n- \"Warum Geschenke aussuchen so viel Stress macht\" (24 Views, 43.2% Bindung, 29.2% nicht weitergewischt) | Hook: \"Ein Geschenk aussuchen stresst dein Gehirn mehr als Geld ausgeben.\" | Themen: geschenke, psychologie, stress, weihnachten\n- \"Warum dein Kopf beim Lob automatisch leicht nickt\" (25 Views, 39.5% Bindung, 32.0% nicht weitergewischt) | Hook: \"Dein Kopf nickt, bevor du überhaupt zustimmst.\" | Themen: körpersprache, psychologie, nicken, zustimmung\n- \"Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst\" (51 Views, 38.8% Bindung, 49.0% nicht weitergewischt) | Hook: \"Bestimmte Wörter kündigen ein Gesprächsende an, bevor es da ist.\" | Themen: psychologie, sprache, kommunikation, floskeln\n- \"Warum du beim Zuhören öfter an deinem Ring drehst\" (58 Views, 50.7% Bindung, 34.5% nicht weitergewischt) | Hook: \"Deine Finger drehen den Ring, wenn dich etwas innerlich beschäftigt.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, gestik"
 }

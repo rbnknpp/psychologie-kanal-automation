@@ -1,52 +1,4 @@
 {
- "Dein Gehirn erkennt eine Gruppe als Bedrohung schneller als eine Einzelperson": {
-  "title": "Dein Gehirn erkennt eine Gruppe als Bedrohung schneller als eine Einzelperson",
-  "hook": "Drei fremde Blicke reichen, damit dein Gehirn Alarm schlägt.",
-  "tags": [
-   "psychologie",
-   "gruppenverhalten",
-   "körpersprache",
-   "angst",
-   "soziale situationen",
-   "gehirn fakten",
-   "evolution",
-   "blickkontakt",
-   "stress",
-   "alltagspsychologie"
-  ]
- },
- "Warum du bei einem Vorstellungsgespräch schneller blinzelst": {
-  "title": "Warum du bei einem Vorstellungsgespräch schneller blinzelst",
-  "hook": "In stressigen Momenten blinzelst du doppelt so oft wie sonst.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "blinzeln",
-   "stress",
-   "bewerbungsgespräch",
-   "nonverbal",
-   "mimik",
-   "nervosität",
-   "gehirn fakten",
-   "alltag"
-  ]
- },
- "3 Sekunden Verzögerung verraten, ob jemand wirklich zuhört": {
-  "title": "3 Sekunden Verzögerung verraten, ob jemand wirklich zuhört",
-  "hook": "Drei Sekunden Reaktionszeit verraten, ob dir wirklich zugehört wird.",
-  "tags": [
-   "psychologie",
-   "kommunikation",
-   "zuhören",
-   "gespräch",
-   "beziehungen",
-   "körpersprache",
-   "soziales verhalten",
-   "alltagspsychologie",
-   "emotionen",
-   "aufmerksamkeit"
-  ]
- },
  "Warum du im Gespräch öfter an der Augenbraue deines Gegenübers hängenbleibst": {
   "title": "Warum du im Gespräch öfter an der Augenbraue deines Gegenübers hängenbleibst",
   "hook": "Im Gespräch wandert dein Blick ständig zur Augenbraue.",
@@ -6478,5 +6430,56 @@
   ],
   "abo_aufruf": false,
   "optik": "grafik"
+ },
+ "Warum du beim Anstoßen mit Gläsern den Blick senkst": {
+  "title": "Warum du beim Anstoßen mit Gläsern den Blick senkst",
+  "hook": "Beim Anstoßen schaut fast jeder kurz auf sein Glas.",
+  "tags": [
+   "Psychologie",
+   "Körpersprache",
+   "Anstoßen",
+   "Blickkontakt",
+   "Alltagspsychologie",
+   "Gehirn fakten",
+   "nonverbale Kommunikation",
+   "Feier",
+   "Toast"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Alle glauben, Lautstärke zeigt Macht - stimmt nicht ganz": {
+  "title": "Alle glauben, Lautstärke zeigt Macht - stimmt nicht ganz",
+  "hook": "Alle glauben, wer lauter spricht, hat die Macht. Stimmt nicht.",
+  "tags": [
+   "Psychologie",
+   "Kommunikation",
+   "Lautstärke",
+   "Wirkung",
+   "Macht",
+   "Besprechung",
+   "Alltagspsychologie",
+   "Gehirn fakten",
+   "Sprechen"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Warum du beim Sprechen am Telefon lächelst, obwohl niemand dich sieht": {
+  "title": "Warum du beim Sprechen am Telefon lächelst, obwohl niemand dich sieht",
+  "hook": "Am Telefon lächelst du, obwohl dich niemand sieht.",
+  "tags": [
+   "Psychologie",
+   "Telefon",
+   "Stimme",
+   "Lächeln",
+   "Kommunikation",
+   "Alltagspsychologie",
+   "Gehirn fakten",
+   "Anruf",
+   "Wirkung"
+  ],
+  "abo_aufruf": true,
+  "optik": "stock"
  }
 }
