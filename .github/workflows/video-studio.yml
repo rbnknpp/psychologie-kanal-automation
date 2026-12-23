@@ -1,0 +1,32 @@
+# Video-Studio (Agent-HQ): Skript/Startbilder vorbereiten und fertige Videos schneiden.
+# Gestartet vom HQ (Edge-Funktion studio) mit job_id + einmaligem job_token. Dieses Repo ist ÖFFENTLICH:
+# nie Produktdaten, Links oder Schlüssel ins Protokoll schreiben. Der Token kommt aus der Event-Datei,
+# weil „env: ${{ inputs.… }}" ihn vor dem Maskieren ins Protokoll drucken würde.
+name: video-studio
+run-name: "Video-Studio ${{ inputs.job_id }}"
+on:
+  workflow_dispatch:
+    inputs:
+      job_id: { description: "studio_jobs.id", required: true }
+      job_token: { description: "einmaliger Schlüssel des Laufs", required: true }
+permissions:
+  contents: read
+concurrency:
+  group: video-studio-${{ inputs.job_id }}
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Schlüssel verbergen
+        run: echo "::add-mask::$(jq -r .inputs.job_token "$GITHUB_EVENT_PATH")"
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            video-studio
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install -y -q ffmpeg fonts-liberation fonts-noto-color-emoji python3-pil > /dev/null
+      - name: Studio-Lauf
+        run: python3 video-studio/studio.py
