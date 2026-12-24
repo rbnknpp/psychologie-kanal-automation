@@ -71,7 +71,10 @@
   "kompression": 1,
   "pruefung-lernen": 1,
   "vitalzeichen": 1,
-  "blutdruck-messen": 1
+  "blutdruck-messen": 1,
+  "ausscheidung": 1,
+  "soor-parotitis": 1,
+  "bewusstsein": 1
  },
  "themen": [
   {
@@ -844,6 +847,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-23",
    "folgen": false
+  },
+  {
+   "thema": "Urin und Stuhl beobachten: Das gehört zu deiner Aufgabe",
+   "reihe": "azubi",
+   "slug": "ausscheidung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-24",
+   "folgen": true
+  },
+  {
+   "thema": "Soor- und Parotitisprophylaxe einfach erklärt",
+   "reihe": "azubi",
+   "slug": "soor-parotitis",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-24",
+   "folgen": true
+  },
+  {
+   "thema": "Bewusstsein beobachten: Wach oder somnolent?",
+   "reihe": "azubi",
+   "slug": "bewusstsein",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-24",
+   "folgen": true
   }
  ]
 }
