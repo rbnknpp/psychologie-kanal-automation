@@ -1,50 +1,4 @@
 {
- "Warum du im Gespräch öfter an der Augenbraue deines Gegenübers hängenbleibst": {
-  "title": "Warum du im Gespräch öfter an der Augenbraue deines Gegenübers hängenbleibst",
-  "hook": "Im Gespräch wandert dein Blick ständig zur Augenbraue.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "mimik",
-   "augenbraue",
-   "mikroexpression",
-   "gesichtsausdruck",
-   "gehirn fakten",
-   "nonverbale kommunikation",
-   "soziale psychologie",
-   "alltagspsychologie"
-  ]
- },
- "Dein Gehirn braucht einen fremden Akzent, um misstrauischer zu werden": {
-  "title": "Dein Gehirn braucht einen fremden Akzent, um misstrauischer zu werden",
-  "hook": "Ein fremder Akzent lässt dein Gehirn automatisch misstrauischer werden.",
-  "tags": [
-   "psychologie",
-   "akzent",
-   "stimme",
-   "vertrauen",
-   "vorurteile",
-   "sprache",
-   "kognitive verzerrung",
-   "gehirn fakten",
-   "soziale psychologie",
-   "kommunikation"
-  ]
- },
- "Warum du beim Zuhören öfter die Stirn in Falten legst": {
-  "title": "Warum du beim Zuhören öfter die Stirn in Falten legst",
-  "hook": "Diese Stirnfalte zeigt nicht Ärger, sondern Konzentration.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "mimik",
-   "stirnfalte",
-   "konzentration",
-   "gesichtsausdruck",
-   "kommunikation",
-   "gehirn fakten"
-  ]
- },
  "Warum du im Wartezimmer automatisch leiser atmest": {
   "title": "Warum du im Wartezimmer automatisch leiser atmest",
   "hook": "In einem stillen Raum fängst du an, flacher zu atmen.",
@@ -6480,6 +6434,60 @@
    "Wirkung"
   ],
   "abo_aufruf": true,
+  "optik": "stock"
+ },
+ "Warum du beim Schlangestehen unbewusst auf andere Abstand hältst": {
+  "title": "Warum du beim Schlangestehen unbewusst auf andere Abstand hältst",
+  "hook": "Dein Körper hat eine Komfortzone, die du nie bemerkst.",
+  "tags": [
+   "persönlicher Raum",
+   "Körpersprache",
+   "Psychologie",
+   "Abstand",
+   "Alltagspsychologie",
+   "Gehirn",
+   "Fakten",
+   "Schlange",
+   "Nähe",
+   "Komfortzone"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Mythos oder Fakt: Ein lautes Lachen zeigt immer gute Laune": {
+  "title": "Mythos oder Fakt: Ein lautes Lachen zeigt immer gute Laune",
+  "hook": "Glaubst du auch, lautes Lachen zeigt immer echte Freude?",
+  "tags": [
+   "Lachen",
+   "Mimik",
+   "Körpersprache",
+   "Psychologie",
+   "Mythos",
+   "Fakt",
+   "Augen",
+   "Gefühle",
+   "Alltagspsychologie",
+   "Gehirn"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Wer den Blick zuerst senkt, wirkt im Gespräch unsicherer?": {
+  "title": "Wer den Blick zuerst senkt, wirkt im Gespräch unsicherer?",
+  "hook": "Einer von euch hält den Blick zuerst nicht mehr.",
+  "tags": [
+   "Blickkontakt",
+   "Körpersprache",
+   "Gespräch",
+   "Psychologie",
+   "Unsicherheit",
+   "Top 3",
+   "nonverbale Kommunikation",
+   "Signale",
+   "Gehirn",
+   "Alltag"
+  ],
+  "abo_aufruf": false,
   "optik": "stock"
  }
 }
