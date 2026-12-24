@@ -28,7 +28,8 @@ STATE = HERE / "state.json"
 BERLIN = ZoneInfo("Europe/Berlin")
 SLOTS = [18, 20, 17, 19, 12, 15, 21, 14, 16, 13, 11, 10]   # Berlin. Auswertung 20.12.: 18 + 20 Uhr laufen am besten
 LONG_WEEKDAYS = {2, 6}   # Mi + So. 24.12.: 12er-Folgen (7 min) Median 422 Aufrufe, 6er-Folgen (3 min) nur ~200 -> seltener, dafuer voll
-HITS_JE_LAUF = 3         # so viele Shorts je Lauf duerfen aus den meistgesehenen Zuschauer-Clips des Monats kommen
+ARCHIV_JE_LAUF = 2       # Shorts aus den besten Rewi-Clips aller Jahre (Streampause bis Februar 2027); fuellt auch Luecken
+HITS_JE_LAUF = 2         # so viele Shorts je Lauf duerfen aus den meistgesehenen Zuschauer-Clips des Monats kommen
 HIT_MIN = 300            # ab so vielen Twitch-Aufrufen
 MAX_JE_STREAM = 3        # hoechstens so viele Shorts je Stream und Lauf (Abwechslung)
 gg.WORK = HERE / "work"
@@ -59,6 +60,8 @@ def credit(s):
 
 
 def vod_url(s, vod):
+    if str(vod).startswith("clip:"):                     # Archiv-Clip (bleibt auf Twitch, auch wenn der Stream geloescht ist)
+        return f"https://clips.twitch.tv/{vod[5:]}"
     if s.get("platform") == "youtube":
         return f"https://www.youtube.com/watch?v={vod}"
     if s.get("platform") == "kick":
@@ -221,7 +224,8 @@ die besten Momente, nimm sie bevorzugt. "Chat x2.5" = Chat war 2,5-mal so aktiv 
 (laeuft schwach, nur nehmen, wenn der Moment wirklich herausragt), "Bild: spiel" = normales Spielbild.
 {lernblock}
 Meiden: Werbung/Sponsoren, Glücksspiel, Gewalt-Hooks, Toilettenpausen, Menues/Ladebildschirme, leises Gerede, alles was
-langen Kontext braucht oder den Streamer schlecht dastehen laesst.
+langen Kontext braucht oder den Streamer schlecht dastehen laesst. Niemals: Rassismus/Schimpfwoerter gegen Gruppen, Sexuelles,
+Kinder oder Jugendliche, geleakte Daten (Codes, Adressen, Nummern), Krankheit/Verletzung, Streit um echte Personen, laufende Musik.
 
 Waehle die {n} besten, nicht ueberlappenden Clips. Jeder Clip: 12-{MAX_LEN} Sekunden. Start direkt vor dem Ausloeser
 (keine lange Einleitung, das Wichtige passiert in den ersten 3 Sekunden), Ende kurz nach der Reaktion/Pointe.
@@ -283,6 +287,74 @@ def hit_kandidat(s, vod, o, d, v, ti):
     return o + d / 2, segs, info
 
 
+ARCHIV_NEIN = re.compile(r"n-?word|nigg|sex|nackt|porn|leak|hitler|nazi|dildo|kiss|goon|trennung|geständnis|drama|psychose|wichs|fick|penis|adresse|sachlage|statement|unge\b|krebs|tot\b|suizid|kind(er)?\b|"
+                         r"schüler|song|musik|dj\b", re.I)
+
+
+def archiv_clips(s, st, seiten=8):
+    """Die meistgesehenen Zuschauer-Clips aller Jahre, noch nicht genutzt (24.12.2026: rund 800 Clips, 2021-2026)."""
+    if s.get("platform", "twitch") != "twitch":
+        return []
+    weg, res, cur = set(st.get("archiv", [])), [], ""
+    try:
+        for _ in range(seiten):
+            q = ('query{user(login:"%s"){clips(first:100,%scriteria:{period:ALL_TIME,sort:VIEWS_DESC}){edges{cursor node{slug title '
+                 'viewCount durationSeconds createdAt game{name} video{id}}} pageInfo{hasNextPage}}}}'
+                 % (s["channel"], f'after:"{cur}",' if cur else ""))
+            d = (((twitch_gql({"query": q}).get("data") or {}).get("user") or {}).get("clips") or {})
+            edges = d.get("edges") or []
+            res += [e["node"] for e in edges]
+            if not edges or not (d.get("pageInfo") or {}).get("hasNextPage"):
+                break
+            cur = edges[-1]["cursor"]
+    except Exception as e:  # noqa: BLE001
+        print("  Archiv nicht lesbar:", str(e)[:150], flush=True)
+    alt = (dt.date.today() - dt.timedelta(days=31)).isoformat()      # juengere laufen ueber zuschauer_hits
+    return [n for n in res if n["slug"] not in weg and 9 <= n["durationSeconds"] <= 45 and n["createdAt"][:10] < alt
+            and not ARCHIV_NEIN.search(n.get("title") or "")]
+
+
+def archiv_shorts(s, st, liste, n, lernblock, test, slots, done, sofort):
+    """Bis zu n Shorts aus dem Archiv. Nie zweimal dasselbe Spiel direkt hintereinander, solange es Auswahl gibt."""
+    fertig, letztes = 0, st.get("archiv_spiel", "")
+    for _ in range(n * 3 + 2):
+        if fertig >= n or not liste:
+            break
+        k = next((i for i, x in enumerate(liste[:40]) if (x.get("game") or {}).get("name") != letztes), 0)
+        x = liste.pop(k)
+        spiel, datum = (x.get("game") or {}).get("name") or "Stream", x["createdAt"][:10]
+        vid, dauer = f"clip:{x['slug']}", float(x["durationSeconds"])
+        st.setdefault("archiv", []).append(x["slug"])                # nur einmal versuchen
+        roh = gg.WORK / "archiv.mp4"
+        try:
+            gg.sh(["yt-dlp", "-q", "--force-overwrites", "-f", "b", "-S", "res:720", "-o", str(roh), vod_url(s, vid)])
+            segs = gg.transcribe_window(roh, dauer / 2, pre=dauer / 2, post=dauer / 2)
+            info = {"views": x["viewCount"], "chat": None, "bild": lernen.szene(str(roh), dauer / 3, gg.WORK),
+                    "label": f"Zuschauer-Clip ({x['viewCount']} Aufrufe) von 0 bis {dauer:.0f}: {x['title']}"}
+            info["label"] += f", Bild: {info['bild']}"
+            kand = (dauer / 2, segs, info)
+            titel = f"{spiel} (Stream von {datum[:4]})"
+            c = (choose([kand], 1, titel, s, lernblock) or [None])[0]
+            if not c:
+                print(f"  Archiv-Clip {x['title']!r} abgelehnt", flush=True)
+                continue
+            if dauer <= MAX_LEN:                                     # Zuschauer haben ihn schon passend geschnitten
+                c.update(start=0.0, end=dauer)
+            else:
+                c.update(start=max(0.0, c["start"]), end=min(dauer, c["end"]))
+            c.update(datum=datum, quelle="Archiv: " + c["quelle"])
+            eintrag = st["vods"].setdefault(vid, {"streamer": s["key"], "title": titel, "clips": [], "rejected": []})
+            if short_fertig(s, st, vid, vid, titel, eintrag, c, [kand], lernblock, test, slots, done + fertig, sofort):
+                fertig, letztes = fertig + 1, spiel
+                st["archiv_spiel"] = spiel
+                save_state(st)
+        except Exception as e:  # noqa: BLE001
+            print(f"  Archiv-Clip {x['title']!r} fehlgeschlagen: {str(e)[:200]}", flush=True)
+        finally:
+            roh.unlink(missing_ok=True)
+    return fertig
+
+
 def candidates(s, vod, audio, off, used):
     """Zuschauer-Clips + Lautstaerke-Spitzen, transkribiert, mit Chat-Aktivitaet."""
     import subprocess
@@ -332,7 +404,7 @@ def render_short(s, vod, start, end, name, hook, title=""):
     W = gg.WORK
     raw, out = W / f"{name}_raw.mp4", W / f"{name}.mp4"
     gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=none][height<=1080]/b[vcodec!=none]", "-S", "res:1080,fps",
-           "--download-sections", f"*{start:.1f}-{end:.1f}", "--force-keyframes-at-cuts", "-o", str(raw), vod_url(s, vod)])
+           "--download-sections", f"*{max(0, start):.1f}-{end:.1f}", "--force-keyframes-at-cuts", "-o", str(raw), vod_url(s, vod)])
     names = [w.strip(",.!") for w in re.split(r"[ ,&]+", title) if w[:1].isupper() and len(w) > 2][:12]
     text, mode = look.render(raw, out, W, hook or "", s["name"], context=f"Stream: {title}", names=names)
     raw.unlink(missing_ok=True)
@@ -412,6 +484,8 @@ def short_fertig(s, st, vod, vid, title, info, c, cands, lernblock, test, slots,
     if out is None:
         info["rejected"].append([a, b])
         return False
+    if c.get("datum"):                       # ehrlich kennzeichnen: kein neuer Stream
+        c["caption"] = f"{c.get('caption', '')} (aus dem Archiv, Stream vom {'.'.join(reversed(c['datum'].split('-')))})"
     hook = (c.get("hook") or c.get("caption", "")[:60]).replace("*", "").strip()
     ytitle = f"{(c.get('titel') or hook).replace('*', '')} #shorts"
     clip = {"start": a, "end": b, "hook": hook, "caption": c.get("caption", ""), "date": dt.date.today().isoformat(),
@@ -471,6 +545,10 @@ def shorts(count, test, sofort=False):
                     continue
                 hits, done, need = hits + 1, done + 1, need - 1
                 save_state(st)
+            archiv = archiv_clips(s, st)
+            print(f"  Archiv: {len(archiv)} Clips uebrig", flush=True)
+            k = archiv_shorts(s, st, archiv, min(ARCHIV_JE_LAUF, need, count - done), lernblock, test, slots, done, sofort)
+            done, need = done + k, need - k
             # 24.12.: nicht mehr nur die 3 neuesten Streams. Starke Streams (z. B. ARK-Villa, erst zu einem Drittel
             # durchsucht) kommen zuerst; das haelt den Kanal auch in Streampausen am Laufen.
             for vod, title, dur in lernen.vods_sortieren(st, liste):
@@ -511,6 +589,9 @@ def shorts(count, test, sofort=False):
                 info["rejected"].extend([[t + off - 30, t + off + 25] for t in ts])
                 audio.unlink(missing_ok=True)
                 save_state(st)
+            if need > 0 and done < count:                            # Vorrat an Streams leer -> Rest aus dem Archiv
+                k = archiv_shorts(s, st, archiv, min(need, count - done), lernblock, test, slots, done, sofort)
+                done += k
         except Exception as e:  # noqa: BLE001  ein Streamer darf die anderen nicht blockieren
             print(f"[{s['key']}] Fehler: {e}", flush=True)
     print(f"fertig: {done} Shorts")
@@ -554,7 +635,7 @@ def lang(test, tage=7, max_clips=12):
         raw = W / f"lang_{k}_raw.mp4"
         try:
             gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=none][height<=1080]/b[vcodec!=none]", "-S", "res:1080,fps",
-                   "--download-sections", f"*{c['start'] - 1:.1f}-{c['end'] + 1:.1f}", "--force-keyframes-at-cuts",
+                   "--download-sections", f"*{max(0, c['start'] - 1):.1f}-{c['end'] + 1:.1f}", "--force-keyframes-at-cuts",
                    "-o", str(raw), vod_url(s, vid)])
         except Exception as e:  # noqa: BLE001
             print(f"  Download fehlgeschlagen: {e}", flush=True)
