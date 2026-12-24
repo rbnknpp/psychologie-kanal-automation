@@ -3045,6 +3045,90 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "7wQIA_7Nuyg"
+    },
+    {
+     "start": 8898.9,
+     "end": 8928.5,
+     "hook": "Warte, bis Rewi seinen Fehler merkt",
+     "caption": "Rewinside merkt seinen Fehler viel zu spät 😅",
+     "date": "2026-12-24",
+     "score": 7,
+     "views_twitch": 0,
+     "chat": 1.3,
+     "quelle": "Lautstaerke-Spitze bei 8904s, Chat x1.3",
+     "look": "v2",
+     "youtube": "uXa1SbT4FXM",
+     "publish_at": "2026-12-24T11:00:00Z"
+    },
+    {
+     "start": 9270.0,
+     "end": 9290.0,
+     "hook": "Rewi tippt bei der Beethoven-Frage falsch",
+     "caption": "Rewinside tippt falsch und ist komplett geschockt 😱",
+     "date": "2026-12-24",
+     "score": 8,
+     "views_twitch": 0,
+     "chat": 1.1,
+     "quelle": "Lautstaerke-Spitze bei 9274s, Chat x1.1",
+     "look": "v2",
+     "youtube": "w-b48NCFPCI",
+     "publish_at": "2026-12-24T14:00:00Z"
+    },
+    {
+     "start": 10646.0,
+     "end": 10671.9,
+     "hook": "GTA kommt eigentlich aus Deutschland",
+     "caption": "Überraschende Fakten über deutsche Videospiele 🎮",
+     "date": "2026-12-24",
+     "score": 6,
+     "views_twitch": 0,
+     "chat": 1.3,
+     "quelle": "Lautstaerke-Spitze bei 10668s, Chat x1.3",
+     "look": "v2",
+     "youtube": "_22V6YYdxCk",
+     "publish_at": "2026-12-24T16:00:00Z"
+    },
+    {
+     "start": 11563.7,
+     "end": 11590.8,
+     "hook": "Rewi erkennt die Schanze aus der Luft",
+     "caption": "Running Gag mit Drachenlords Schanze eskaliert 😂",
+     "date": "2026-12-24",
+     "score": 7,
+     "views_twitch": 0,
+     "chat": 1.2,
+     "quelle": "Lautstaerke-Spitze bei 11566s, Chat x1.2",
+     "look": "v2",
+     "youtube": "g1IpKCRtJok",
+     "publish_at": "2026-12-24T17:00:00Z"
+    },
+    {
+     "start": 9711.2,
+     "end": 9741.2,
+     "hook": "„Ich weiß aber nicht mehr was“ – Rewi",
+     "caption": "Cäsars Warnung sorgt für großen Aha Moment 📜",
+     "date": "2026-12-24",
+     "score": 7,
+     "views_twitch": 0,
+     "chat": 0.8,
+     "quelle": "Lautstaerke-Spitze bei 9716s, Chat x0.8",
+     "look": "v2",
+     "youtube": "xPaUfd0hG-0",
+     "publish_at": "2026-12-24T18:00:00Z"
+    },
+    {
+     "start": 9146.5,
+     "end": 9170.4,
+     "hook": "Rewi hat nur sieben Sekunden für diese Antwort",
+     "caption": "Chaotisches Rätselraten sorgt für Lacher 🐸",
+     "date": "2026-12-24",
+     "score": 6,
+     "views_twitch": 0,
+     "chat": 0.8,
+     "quelle": "Lautstaerke-Spitze bei 9176s, Chat x0.8",
+     "look": "v2",
+     "youtube": "BHJYW3Fon2o",
+     "publish_at": "2026-12-24T19:00:00Z"
     }
    ],
    "rejected": [
@@ -3103,6 +3187,62 @@
     [
      10132.0,
      10187.0
+    ],
+    [
+     1994.0,
+     2049.0
+    ],
+    [
+     3492.0,
+     3547.0
+    ],
+    [
+     6106.0,
+     6161.0
+    ],
+    [
+     6744.0,
+     6799.0
+    ],
+    [
+     7382.0,
+     7437.0
+    ],
+    [
+     7548.0,
+     7603.0
+    ],
+    [
+     8062.0,
+     8117.0
+    ],
+    [
+     8874.0,
+     8929.0
+    ],
+    [
+     9146.0,
+     9201.0
+    ],
+    [
+     9244.0,
+     9299.0
+    ],
+    [
+     9686.0,
+     9741.0
+    ],
+    [
+     10054.0,
+     10109.0
+    ],
+    [
+     10638.0,
+     10693.0
+    ],
+    [
+     11536.0,
+     11591.0
     ]
    ]
   }
@@ -3909,6 +4049,42 @@
    "id": "7wQIA_7Nuyg",
    "art": "lang",
    "at": "2026-12-23T08:50:54.193672"
+  },
+  {
+   "id": "uXa1SbT4FXM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-24T11:00:00Z"
+  },
+  {
+   "id": "w-b48NCFPCI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-24T14:00:00Z"
+  },
+  {
+   "id": "_22V6YYdxCk",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-24T16:00:00Z"
+  },
+  {
+   "id": "g1IpKCRtJok",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-24T17:00:00Z"
+  },
+  {
+   "id": "xPaUfd0hG-0",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-24T18:00:00Z"
+  },
+  {
+   "id": "BHJYW3Fon2o",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-24T19:00:00Z"
   }
  ],
  "playlists": {
