@@ -476,6 +476,49 @@ def desc_for(s, caption):
             f"#{s['key']} #streamschnitt #twitchclips #deutsch #shorts")
 
 
+SPERRWORTE = re.compile(r"wichs|porn|titte|brüste|nackt|ejakul|kuliert|onanier|masturb|muschi|pussy|dildo|penis|blowjob|orgas|\bsex|"
+                        r"\bgeil auf|vergewalt|pädo|minderjähr|loli\b|nigg|n-wort|hitler|\bnazi|suizid|umgebracht", re.I)
+
+
+def sperre(video, c, cands):
+    """Schutz vor JEDEM Upload (25.12.2026): 1. Wortsperre auf das Gesprochene, 2. Bildpruefung am fertigen Short.
+    Gibt den Ablehnungsgrund zurueck, sonst None. Im Zweifel und bei Fehlern wird abgelehnt."""
+    import base64
+    import anthropic
+    a, b = float(c["start"]), float(c["end"])
+    text = " ".join(t for _, segs, _ in cands for x, y, t in segs if y >= a - 3 and x <= b + 3)
+    m = SPERRWORTE.search(f"{text} {c.get('hook', '')} {c.get('caption', '')} {c.get('quelle', '')}")
+    if m:
+        return f"Sperrwort {m.group(0)!r}"
+    try:
+        dauer, inhalt = look.duration(video), []
+        for i, f in enumerate((0.1, 0.35, 0.6, 0.85)):
+            jpg = gg.WORK / f"sperre_{i}.jpg"
+            gg.sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{dauer * f:.2f}", "-i", str(video), "-frames:v", "1",
+                   "-vf", "scale=540:-2", str(jpg)])
+            inhalt.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                       "data": base64.b64encode(jpg.read_bytes()).decode()}})
+            jpg.unlink(missing_ok=True)
+        inhalt.append({"type": "text", "text": f"""Jugendschutz-Pruefung eines Streamer-Shorts vor dem Hochladen. Bilder = 4 Momente daraus.
+Gesprochen: {text[:3000]!r}
+Hook: {c.get('hook', '')!r}
+Lehne ab (ok=false), wenn EINER der Punkte zutrifft oder du unsicher bist:
+- etwas Sexuelles im Bild oder Gesagten, erst recht, wenn eine Person jung wirkt oder unter 18 sein koennte (auch Anime/Spielfigur)
+- Kinder oder Jugendliche als echte Personen im Mittelpunkt
+- das Hauptbild ist ein fremdes Video, ein Film, eine Serie oder ein fremder Kanal, auf den der Streamer nur reagiert
+- Beleidigung von Gruppen, extremistische Zeichen, Selbstverletzung, lesbare private Daten (Adresse, Telefonnummer, Passwort)
+Normale Videospiel-Szenen, Fluchen und Quatsch unter Erwachsenen sind in Ordnung.
+Nur JSON: {{"ok": true, "grund": "kurz"}}"""})
+        msg = anthropic.Anthropic().messages.create(model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"),
+                                                    max_tokens=2000, messages=[{"role": "user", "content": inhalt}])
+        txt = "".join(getattr(x, "text", "") for x in msg.content if getattr(x, "type", "") == "text")
+        d = json.loads(txt[txt.find("{"):txt.rfind("}") + 1])
+        print("  Schutzpruefung:", d, flush=True)
+        return None if d.get("ok") is True else f"Bildpruefung: {d.get('grund', 'abgelehnt')}"
+    except Exception as e:  # noqa: BLE001
+        return f"Schutzpruefung nicht moeglich: {str(e)[:150]}"
+
+
 def short_fertig(s, st, vod, vid, title, info, c, cands, lernblock, test, slots, done, sofort):
     """Hook, Rendern, Hochladen, Merken. True, wenn der Short fertig ist."""
     a, b = float(c["start"]), float(c["end"])
@@ -483,6 +526,12 @@ def short_fertig(s, st, vod, vid, title, info, c, cands, lernblock, test, slots,
     out, text, mode = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""), title)
     if out is None:
         info["rejected"].append([a, b])
+        return False
+    grund = sperre(out, c, cands)
+    if grund:
+        print(f"  GESPERRT: {grund}", flush=True)
+        info["rejected"].append([a, b])
+        Path(out).unlink(missing_ok=True)
         return False
     if c.get("datum"):                       # ehrlich kennzeichnen: kein neuer Stream
         c["caption"] = f"{c.get('caption', '')} (aus dem Archiv, Stream vom {'.'.join(reversed(c['datum'].split('-')))})"
