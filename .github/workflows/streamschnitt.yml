@@ -33,7 +33,7 @@ permissions:
 
 env:
   SHORTS_PRO_TAG: "6"      # Robin 03.12.2026: hochgedreht (gratis, Upload-Kontingent 100/Tag reicht). Mehr erst mit weiteren Streamern
-  LANGVIDEO: "true"        # Mo/Mi/Fr/Sa/So ein Zusammenschnitt der besten Clips
+  LANGVIDEO: "true"        # Mi + So ein Zusammenschnitt der besten Clips (24.12.2026)
   TIKTOK_MIT: "true"       # Robin 07.12.2026: dieselben Shorts auch als Entwurf ins TikTok-Postfach (@gg.cuts.tv)
 
 jobs:
@@ -102,6 +102,7 @@ jobs:
           name: streamschnitt-test
           path: |
             streamschnitt/work/langvideo.mp4
+            streamschnitt/work/langvideo_thumb.jpg
             streamschnitt/work/*_[0-9]*.mp4
           retention-days: 3
       - name: Stand speichern

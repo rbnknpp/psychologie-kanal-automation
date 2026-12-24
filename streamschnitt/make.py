@@ -21,13 +21,14 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ggcuts import make as gg  # noqa: E402
-from streamschnitt import look  # noqa: E402
+from streamschnitt import lernen, look  # noqa: E402
 
 HERE = Path(__file__).parent
 STATE = HERE / "state.json"
 BERLIN = ZoneInfo("Europe/Berlin")
 SLOTS = [18, 20, 17, 19, 12, 15, 21, 14, 16, 13, 11, 10]   # Berlin. Auswertung 20.12.: 18 + 20 Uhr laufen am besten
-LONG_WEEKDAYS = {0, 2, 4, 5, 6}   # Mo, Mi, Fr, Sa, So
+LONG_WEEKDAYS = {2, 6}   # Mi + So. 24.12.: 12er-Folgen (7 min) Median 422 Aufrufe, 6er-Folgen (3 min) nur ~200 -> seltener, dafuer voll
+MAX_JE_STREAM = 3        # hoechstens so viele Shorts je Stream und Lauf (Abwechslung)
 gg.WORK = HERE / "work"
 
 
@@ -91,9 +92,13 @@ Gute Hooks:
 Muster (abwandeln, nicht kopieren):
 - Spannung/Einsatz: "Er hatte 3 Sekunden fuer diese Entscheidung"
 - Erwartungsbruch: "Niemand im Chat hat damit gerechnet"
-- Zitat-Anriss aus dem Transkript: "„Digger, das kann nicht sein“"
+- Wer gegen wen: "Rewis Drache gegen eine Manta – wer gewinnt?"
 - Direkte Ansprache: "Warte, bis du sein Gesicht siehst"
 - Konflikt: "Der Chat gegen Rewi – wer gewinnt?"
+- Absurde Situation mit Namen: "Trymacs liegt im Bett mit Kettensäge" (4.900 Aufrufe)
+
+Verboten: ein reines Zitat als Hook (lief bei uns 5x schlechter), Quizfragen nacherzaehlen.
+Ist ein bekannter Mitspieler im Clip zu hoeren oder gemeint, nenne ihn beim Namen (nur wenn es im Transkript eindeutig ist).
 
 Markiere im Hook das eine wichtigste Wort (oder 2 zusammengehoerige) mit *Sternchen*, z. B. "Rewi gegen den *Salat* – wer gewinnt?".
 Es wird orange hervorgehoben. Genau eine Markierung.
@@ -101,12 +106,13 @@ Schreib IMMER echte Umlaute und ß (ä, ö, ü, ß) - nie ae/oe/ue/ss als Ersatz
 """
 
 
-def better_hook(s, clip, segs, title=""):
+def better_hook(s, clip, segs, title="", lernblock=""):
     """Zweiter Claude-Schritt: 6 Hook-Ideen + YouTube-Titel, beste auswaehlen. Faellt bei Fehlern auf den alten Hook zurueck."""
     import anthropic
     a, b = float(clip["start"]), float(clip["end"])
     text = " ".join(t for x, y, t in segs if y >= a - 1 and x <= b + 1) or "(kaum Sprache)"
     prompt = f"""{HOOK_REGELN}
+{lernblock}
 Streamer: {s['name']}. Streamtitel (Namen der Mitspieler genau so schreiben): {title!r}. Bisheriger Hook (zu schwach): {clip.get('hook')!r}. Beschreibung: {clip.get('caption')!r}
 Transkript des Clips ({b - a:.0f} s):
 {text}
@@ -197,7 +203,7 @@ def chat_rate(vod, t, span=40, pages=15):
     return n / span
 
 
-def choose(cands, n, title, s):
+def choose(cands, n, title, s, lernblock=""):
     """cands: [(t, segs, info)]. Claude schneidet; Reihenfolge danach nach echten Signalen (Zuschauer-Clips, Chat)."""
     import anthropic
     lines = []
@@ -209,6 +215,9 @@ Was funktioniert: {s.get('formats', 'lustige Momente, echte Reaktionen, Chat-Int
 Unsere Zahlen: Clips bis 30 s laufen 2-7x besser als laengere. Ein Fremder muss die Situation in 2 Sekunden verstehen.
 Kandidaten mit "Zuschauer-Clip" wurden von Twitch-Zuschauern selbst geclippt (Aufrufe in Klammern) - das sind fast immer
 die besten Momente, nimm sie bevorzugt. "Chat x2.5" = Chat war 2,5-mal so aktiv wie sonst.
+"Bild: kamera" = Gesichter gross im Bild (laeuft mit Abstand am besten), "Bild: tafel" = Quiz/Call mit kleinen Gesichtern
+(laeuft schwach, nur nehmen, wenn der Moment wirklich herausragt), "Bild: spiel" = normales Spielbild.
+{lernblock}
 Meiden: Werbung/Sponsoren, Glücksspiel, Gewalt-Hooks, Toilettenpausen, Menues/Ladebildschirme, leises Gerede, alles was
 langen Kontext braucht oder den Streamer schlecht dastehen laesst.
 
@@ -234,9 +243,10 @@ Schwache Kandidaten weglassen.
             continue
         k = int(c.get("kandidat", -1))
         info = cands[k][2] if 0 <= k < len(cands) else {}
-        c.update(start=a, end=b, views=info.get("views", 0), chat=info.get("chat") or 0, quelle=info.get("label", ""))
+        c.update(start=a, end=b, views=info.get("views", 0), chat=info.get("chat") or 0, bild=info.get("bild", ""), quelle=info.get("label", ""))
         out.append(c)
-    out.sort(key=lambda c: (-min(c["views"], 5000) / 1000 - c["chat"] - float(c.get("score", 0)) / 10))
+    out.sort(key=lambda c: (-min(c["views"], 5000) / 1000 - c["chat"] - float(c.get("score", 0)) / 10
+                            - {"kamera": 1.5, "tafel": -1.5}.get(c["bild"], 0)))
     return out[:n]
 
 
@@ -262,11 +272,22 @@ def candidates(s, vod, audio, off, used):
         if r[3]["chat"] is not None:
             rates.append(r[3]["chat"])
     base = sorted(rates)[len(rates) // 2] if rates else 0
+    try:                                      # kurzer Blick ins Bild je Kandidat (Kamera-Szene, Spiel oder Quiz-Tafel)
+        url = lernen.stream_url(vod_url(s, vod))
+    except Exception as e:  # noqa: BLE001
+        print("  Bild-Pruefung uebersprungen:", e, flush=True)
+        url = ""
     out = []
     for t, pre, post, info in raw:
         if base and info.get("chat") is not None:
             info["chat"] = round(info["chat"] / base, 1)
             info["label"] += f", Chat x{info['chat']}"
+        if url:
+            try:
+                info["bild"] = lernen.szene(url, t + off, gg.WORK)
+                info["label"] += f", Bild: {info['bild']}"
+            except Exception as e:  # noqa: BLE001
+                print("  Bild nicht lesbar:", str(e)[:120], flush=True)
         segs = [(a + off, b + off, x) for a, b, x in gg.transcribe_window(audio, t, pre=pre, post=post)]
         out.append((t + off, segs, info))
     return out
@@ -286,8 +307,8 @@ def render_short(s, vod, start, end, name, hook, title=""):
     if problem:
         print(f"  QA-Pruefung fehlgeschlagen ({problem}) - verworfen", flush=True)
         out.unlink(missing_ok=True)
-        return None, ""
-    return out, text
+        return None, "", ""
+    return out, text, mode
 
 
 def tiktok_aktiv():
@@ -330,11 +351,11 @@ def publish_slots(n, st=None):
     return sorted(res)
 
 
-def yt_upload(path, title, desc, tags, publish_at=None, art="short"):
+def yt_upload(path, title, desc, tags, publish_at=None, art="short", vorschau=None):
     from upload.upload_video import upload
     from streamschnitt.kanal import in_playlist
     if publish_at is None:  # sofort öffentlich (Robin 04.12.2026: "1 Short jetzt direkt hoch")
-        vid = upload(str(path), title, desc, tags, privacy_status="public")
+        vid = upload(str(path), title, desc, tags, privacy_status="public", thumbnail_path=str(vorschau) if vorschau else None)
     else:
         vid = upload(str(path), title, desc, tags, publish_at=publish_at)
     if vid:
@@ -359,15 +380,20 @@ def shorts(count, test, sofort=False):
         print("Keine Streamer mit belegter Erlaubnis in streamers.json – nichts zu tun.")
         return 0
     slots = publish_slots(count, st)
+    lernen.zahlen_holen(st)
     done = 0
     for i, s in enumerate(sl):
         need = count // len(sl) + (1 if i < count % len(sl) else 0)
         if need <= 0:
             continue
+        lernblock = lernen.beispiele(st, s["key"])
         try:
-            for vod, title, dur in vods(s)[:3]:
+            # 24.12.: nicht mehr nur die 3 neuesten Streams. Starke Streams (z. B. ARK-Villa, erst zu einem Drittel
+            # durchsucht) kommen zuerst; das haelt den Kanal auch in Streampausen am Laufen.
+            for vod, title, dur in lernen.vods_sortieren(st, vods(s)[:8]):
                 if done >= count or need <= 0:
                     break
+                rest = MAX_JE_STREAM
                 vid = str(vod)
                 info = st["vods"].setdefault(vid, {"streamer": s["key"], "title": title, "clips": [], "rejected": []})
                 if dur and dur < 1200:
@@ -385,15 +411,15 @@ def shorts(count, test, sofort=False):
                 used = [(c["start"], c["end"]) for c in info["clips"]] + [tuple(x) for x in info["rejected"]]
                 cands = candidates(s, vid, audio, off, used)
                 ts = [t - off for t, _, _ in cands]
-                picks = choose(cands, need + 2, title, s)
+                picks = choose(cands, min(need, rest) + 2, title, s, lernblock)
                 for c in picks:
-                    if done >= count or need <= 0:
+                    if done >= count or need <= 0 or rest <= 0:
                         break
                     a, b = float(c["start"]), float(c["end"])
                     if any(not (b <= us or a >= ue) for us, ue in used):
                         continue
-                    better_hook(s, c, [seg for _, sg, _ in cands for seg in sg], title)
-                    out, text = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""), title)
+                    better_hook(s, c, [seg for _, sg, _ in cands for seg in sg], title, lernblock)
+                    out, text, mode = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""), title)
                     if out is None:
                         info["rejected"].append([a, b])
                         continue
@@ -401,7 +427,7 @@ def shorts(count, test, sofort=False):
                     ytitle = f"{(c.get('titel') or hook).replace('*', '')} #shorts"
                     clip = {"start": a, "end": b, "hook": hook, "caption": c.get("caption", ""), "date": dt.date.today().isoformat(),
                             "score": c.get("score"), "views_twitch": c.get("views", 0), "chat": c.get("chat", 0),
-                            "quelle": c.get("quelle", ""), "look": "v2"}
+                            "quelle": c.get("quelle", ""), "bild": c.get("bild", ""), "layout": mode, "look": "v2"}
                     if not test:
                         when = slots[done].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                         if sofort and done == 0:
@@ -421,6 +447,7 @@ def shorts(count, test, sofort=False):
                     used.append((a, b))
                     done += 1
                     need -= 1
+                    rest -= 1
                     save_state(st)
                 info["rejected"].extend([[t + off - 30, t + off + 25] for t in ts])
                 audio.unlink(missing_ok=True)
@@ -435,8 +462,9 @@ def lang(test, tage=7, max_clips=12):
     """Zusammenschnitt (16:9) der besten Clips der letzten Tage als Countdown: Intro, je Clip eine Karte (#N),
     Bauchbinde, Untertitel, Zoom + Popup am lautesten Moment, Outro. Jeder Clip wird vorher geprueft
     (Schwarzbild/Standbild/unscharf) und sonst weggelassen. Robin 07.12.2026."""
-    from streamschnitt import fx
+    from streamschnitt import fx, thumb
     st = load_state()
+    lernen.zahlen_holen(st)
     W = gg.WORK
     W.mkdir(exist_ok=True)
     gg.LANG = "de"
@@ -453,10 +481,11 @@ def lang(test, tage=7, max_clips=12):
             continue
         for c in info["clips"]:
             if c.get("date", "") >= seit and (alle or not c.get("im_langvideo")):
-                pool.append((float(c.get("score") or 5), vid, s, c))
-    pool.sort(key=lambda x: -x[0])
+                pool.append((c.get("aufrufe") or 0, float(c.get("score") or 5), vid, s, c))
+    pool.sort(key=lambda x: (-x[0], -x[1]))     # echte Aufrufe zaehlen, Claude-Bewertung nur bei Gleichstand
+    pool = [(v + sc / 100, vid, s, c) for v, sc, vid, s, c in pool]
     pool = pool[:max_clips + 4]          # Reserve fuer Clips, die die Pruefung nicht bestehen
-    if len(pool) < 5:
+    if len(pool) < 5:                    # (12er-Folgen liefen am besten; darunter nur, wenn es nicht mehr gibt)
         print(f"nur {len(pool)} Clips – kein Langvideo")
         return 0
     fertig = []                          # (score, vid, s, c, pfad)
@@ -480,6 +509,11 @@ def lang(test, tage=7, max_clips=12):
     for k, (score, vid, s, c, raw) in enumerate(fertig):
         out = W / f"lang_{k}.mp4"
         name_line = f"{s['name'].upper()}  ·  {credit(s).replace('https://', '')}"
+        try:
+            tb = W / f"thumb_{k}.jpg"
+            c["_thumb"] = (tb, *thumb.bestes_bild(raw, tb, fx.duration(raw)))
+        except Exception as e:  # noqa: BLE001
+            print(f"  Vorschaubild-Suche fehlgeschlagen: {e}", flush=True)
         try:
             fx.polish(raw, out, W, name_line, popups[k])
         except Exception as e:  # noqa: BLE001
@@ -517,14 +551,25 @@ def lang(test, tage=7, max_clips=12):
     if chapters and not chapters[0].startswith("0:00"):
         chapters.insert(0, "0:00 Intro")
     namen = sorted({s["name"] for _, _, s, _, _ in good})
-    title = f"Top {n} Stream-Momente der Woche: {good[-1][3]['hook']}"
+    # Titel + Vorschaubild gehoeren zum selben Clip: der meistgesehene mit gut sichtbarem Gesicht
+    bilder = {id(x[3]): x[3].pop("_thumb", None) for x in fertig}
+    mit = [x for x in reversed(good) if (bilder[id(x[3])] or (0, None, 0))[2] > 100]
+    held = (mit or [good[-1]])[0]
+    vorschau = None
+    if mit:
+        try:
+            tb, face, _ = bilder[id(held[3])]
+            vorschau = thumb.bauen(tb, face, held[3]["hook"], held[2]["name"], W / "langvideo_thumb.jpg")
+        except Exception as e:  # noqa: BLE001
+            print(f"  Vorschaubild fehlgeschlagen: {e}", flush=True)
+    title = f"{held[3]['hook']} | {held[2]['name']} – Top {n} Stream-Momente"
     desc = ("Die stärksten Clips deutscher Streamer der letzten Tage – als Countdown.\n\nKapitel:\n" + "\n".join(chapters) +
             "\n\nStreamer:\n" + "\n".join(f"{s['name']}: {credit(s)}" for s in {x[2]['key']: x[2] for x in good}.values()) +
             "\n\nAlle Clips mit Erlaubnis der Streamer.")
     print("Titel:", title)
     print(desc)
     if not test:
-        vid = yt_upload(final, title[:100], desc, namen + ["stream highlights", "twitch clips deutsch"], art="lang")
+        vid = yt_upload(final, title[:100], desc, namen + ["stream highlights", "twitch clips deutsch"], art="lang", vorschau=vorschau)
         st["uploads"].append({"id": vid, "art": "lang", "at": dt.datetime.utcnow().isoformat()})
         for _, _, _, c, _ in good:
             c["im_langvideo"] = vid
