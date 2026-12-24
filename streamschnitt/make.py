@@ -28,6 +28,8 @@ STATE = HERE / "state.json"
 BERLIN = ZoneInfo("Europe/Berlin")
 SLOTS = [18, 20, 17, 19, 12, 15, 21, 14, 16, 13, 11, 10]   # Berlin. Auswertung 20.12.: 18 + 20 Uhr laufen am besten
 LONG_WEEKDAYS = {2, 6}   # Mi + So. 24.12.: 12er-Folgen (7 min) Median 422 Aufrufe, 6er-Folgen (3 min) nur ~200 -> seltener, dafuer voll
+HITS_JE_LAUF = 3         # so viele Shorts je Lauf duerfen aus den meistgesehenen Zuschauer-Clips des Monats kommen
+HIT_MIN = 300            # ab so vielen Twitch-Aufrufen
 MAX_JE_STREAM = 3        # hoechstens so viele Shorts je Stream und Lauf (Abwechslung)
 gg.WORK = HERE / "work"
 
@@ -161,7 +163,7 @@ def community_clips(s, vod):
     if s.get("platform", "twitch") != "twitch":
         return []
     try:
-        q = ('query{user(login:"%s"){clips(first:100,criteria:{period:LAST_WEEK,sort:VIEWS_DESC})'
+        q = ('query{user(login:"%s"){clips(first:100,criteria:{period:LAST_MONTH,sort:VIEWS_DESC})'
              '{edges{node{title viewCount durationSeconds videoOffsetSeconds video{id}}}}}}' % s["channel"])
         edges = (((twitch_gql({"query": q}).get("data") or {}).get("user") or {}).get("clips") or {}).get("edges") or []
         res = [(float(n["videoOffsetSeconds"]), float(n["durationSeconds"]), int(n["viewCount"]), n.get("title") or "")
@@ -248,6 +250,37 @@ Schwache Kandidaten weglassen.
     out.sort(key=lambda c: (-min(c["views"], 5000) / 1000 - c["chat"] - float(c.get("score", 0)) / 10
                             - {"kamera": 1.5, "tafel": -1.5}.get(c["bild"], 0)))
     return out[:n]
+
+
+def zuschauer_hits(s, st, liste):
+    """Meistgesehene, noch nicht genutzte Zuschauer-Clips des Monats ueber ALLE Streams (24.12.2026). Vorher sah die Suche nur
+    die letzten 7 Tage und nur den gerade geladenen Abschnitt: Clips mit 5.000-26.000 Twitch-Aufrufen blieben liegen."""
+    res = []
+    if s.get("platform", "twitch") != "twitch":
+        return res
+    for vod, title, dur in liste:
+        info = st["vods"].get(str(vod), {})
+        weg = [(c["start"], c["end"]) for c in info.get("clips", [])] + [tuple(x) for x in info.get("hits", [])]
+        for o, d, v, ti in community_clips(s, vod):
+            if v >= HIT_MIN and not any(a - 5 <= o + d / 2 <= b + 5 for a, b in weg):
+                res.append((v, str(vod), title, o, d, ti))
+    return sorted(res, key=lambda x: -x[0])
+
+
+def hit_kandidat(s, vod, o, d, v, ti):
+    """Nur den kurzen Abschnitt um den Zuschauer-Clip laden und als Kandidat aufbereiten."""
+    a, b = max(0, o - 25), o + d + 20
+    audio = gg.WORK / f"hit_{vod}_{int(o)}.m4a"
+    gg.sh(["yt-dlp", "-q", "-f", "Audio_Only/worstaudio/ba", "--download-sections", f"*{a:.0f}-{b:.0f}", "-o", str(audio), vod_url(s, vod)])
+    segs = [(x + a, y + a, t) for x, y, t in gg.transcribe_window(audio, (b - a) / 2, pre=(b - a) / 2, post=(b - a) / 2)]
+    audio.unlink(missing_ok=True)
+    info = {"views": v, "chat": None, "label": f"Zuschauer-Clip ({v} Aufrufe) von {o:.0f} bis {o + d:.0f}: {ti}"}
+    try:
+        info["bild"] = lernen.szene(lernen.stream_url(vod_url(s, vod)), o + d / 2, gg.WORK)
+        info["label"] += f", Bild: {info['bild']}"
+    except Exception as e:  # noqa: BLE001
+        print("  Bild nicht lesbar:", str(e)[:120], flush=True)
+    return o + d / 2, segs, info
 
 
 def candidates(s, vod, audio, off, used):
@@ -371,6 +404,38 @@ def desc_for(s, caption):
             f"#{s['key']} #streamschnitt #twitchclips #deutsch #shorts")
 
 
+def short_fertig(s, st, vod, vid, title, info, c, cands, lernblock, test, slots, done, sofort):
+    """Hook, Rendern, Hochladen, Merken. True, wenn der Short fertig ist."""
+    a, b = float(c["start"]), float(c["end"])
+    better_hook(s, c, [seg for _, sg, _ in cands for seg in sg], title, lernblock)
+    out, text, mode = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""), title)
+    if out is None:
+        info["rejected"].append([a, b])
+        return False
+    hook = (c.get("hook") or c.get("caption", "")[:60]).replace("*", "").strip()
+    ytitle = f"{(c.get('titel') or hook).replace('*', '')} #shorts"
+    clip = {"start": a, "end": b, "hook": hook, "caption": c.get("caption", ""), "date": dt.date.today().isoformat(),
+            "score": c.get("score"), "views_twitch": c.get("views", 0), "chat": c.get("chat", 0),
+            "quelle": c.get("quelle", ""), "bild": c.get("bild", ""), "layout": mode, "look": "v2"}
+    if not test:
+        when = slots[done].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if sofort and done == 0:
+            when = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        clip["youtube"] = yt_upload(out, ytitle, desc_for(s, c.get("caption", "")),
+                                    [s["name"], "streamer", "twitch clips", "deutsch", "shorts"],
+                                    None if (sofort and done == 0) else when)
+        clip["publish_at"] = when
+        st["uploads"].append({"id": clip["youtube"], "art": "short", "streamer": s["key"], "at": when})
+        if tiktok_aktiv():
+            try:
+                gg.queue(out, f"{s['name']}: {hook}"[:90], tiktok_caption(s, c.get("caption", "")), round(b - a, 1))
+                clip["tiktok"] = True
+            except Exception as e:  # noqa: BLE001  YouTube-Upload ist schon durch
+                print("  TikTok-Entwurf fehlgeschlagen:", e, flush=True)
+    info["clips"].append(clip)
+    return True
+
+
 def shorts(count, test, sofort=False):
     st = load_state()
     gg.WORK.mkdir(exist_ok=True)
@@ -388,9 +453,27 @@ def shorts(count, test, sofort=False):
             continue
         lernblock = lernen.beispiele(st, s["key"])
         try:
+            liste = vods(s)[:20]
+            hits = 0
+            for v, vid, title, o, d, ti in zuschauer_hits(s, st, liste)[:10]:
+                if done >= count or need <= 0 or hits >= HITS_JE_LAUF:
+                    break
+                info = st["vods"].setdefault(vid, {"streamer": s["key"], "title": title, "clips": [], "rejected": []})
+                info.setdefault("hits", []).append([o, o + d])          # nur einmal versuchen
+                try:
+                    k = hit_kandidat(s, vid, o, d, v, ti)
+                    c = (choose([k], 1, title, s, lernblock) or [None])[0]
+                    if not c or not short_fertig(s, st, vid, vid, title, info, c, [k], lernblock, test, slots, done, sofort):
+                        print(f"  Zuschauer-Clip {ti!r} nicht genutzt", flush=True)
+                        continue
+                except Exception as e:  # noqa: BLE001
+                    print(f"  Zuschauer-Clip {ti!r} fehlgeschlagen: {str(e)[:200]}", flush=True)
+                    continue
+                hits, done, need = hits + 1, done + 1, need - 1
+                save_state(st)
             # 24.12.: nicht mehr nur die 3 neuesten Streams. Starke Streams (z. B. ARK-Villa, erst zu einem Drittel
             # durchsucht) kommen zuerst; das haelt den Kanal auch in Streampausen am Laufen.
-            for vod, title, dur in lernen.vods_sortieren(st, vods(s)[:8]):
+            for vod, title, dur in lernen.vods_sortieren(st, liste):
                 if done >= count or need <= 0:
                     break
                 rest = MAX_JE_STREAM
@@ -418,32 +501,8 @@ def shorts(count, test, sofort=False):
                     a, b = float(c["start"]), float(c["end"])
                     if any(not (b <= us or a >= ue) for us, ue in used):
                         continue
-                    better_hook(s, c, [seg for _, sg, _ in cands for seg in sg], title, lernblock)
-                    out, text, mode = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""), title)
-                    if out is None:
-                        info["rejected"].append([a, b])
+                    if not short_fertig(s, st, vod, vid, title, info, c, cands, lernblock, test, slots, done, sofort):
                         continue
-                    hook = (c.get("hook") or c.get("caption", "")[:60]).replace("*", "").strip()
-                    ytitle = f"{(c.get('titel') or hook).replace('*', '')} #shorts"
-                    clip = {"start": a, "end": b, "hook": hook, "caption": c.get("caption", ""), "date": dt.date.today().isoformat(),
-                            "score": c.get("score"), "views_twitch": c.get("views", 0), "chat": c.get("chat", 0),
-                            "quelle": c.get("quelle", ""), "bild": c.get("bild", ""), "layout": mode, "look": "v2"}
-                    if not test:
-                        when = slots[done].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                        if sofort and done == 0:
-                            when = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                        clip["youtube"] = yt_upload(out, ytitle, desc_for(s, c.get("caption", "")),
-                                                    [s["name"], "streamer", "twitch clips", "deutsch", "shorts"],
-                                                    None if (sofort and done == 0) else when)
-                        clip["publish_at"] = when
-                        st["uploads"].append({"id": clip["youtube"], "art": "short", "streamer": s["key"], "at": when})
-                        if tiktok_aktiv():
-                            try:
-                                gg.queue(out, f"{s['name']}: {hook}"[:90], tiktok_caption(s, c.get("caption", "")), round(b - a, 1))
-                                clip["tiktok"] = True
-                            except Exception as e:  # noqa: BLE001  YouTube-Upload ist schon durch
-                                print("  TikTok-Entwurf fehlgeschlagen:", e, flush=True)
-                    info["clips"].append(clip)
                     used.append((a, b))
                     done += 1
                     need -= 1
@@ -535,7 +594,7 @@ def lang(test, tage=7, max_clips=12):
     good.sort(key=lambda x: x[0])        # Countdown: bester Clip zum Schluss
     n = len(good)
     parts = [fx.card(W / "intro.mp4", W, "STREAMSCHNITT", f"Top {n} Stream-Momente der Woche",
-                     " · ".join(sorted({x[2]["name"] for x in good})), dur=2.6)]
+                     " · ".join(sorted({x[2]["name"] for x in good})), dur=1.6)]
     chapters, t = [], fx.duration(parts[0])
     for i, (score, vid, s, c, out) in enumerate(good):
         platz = n - i
