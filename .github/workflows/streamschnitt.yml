@@ -9,7 +9,7 @@ on:
     inputs:
       art:
         type: choice
-        options: [auto, shorts, lang, beides, kanal]
+        options: [auto, shorts, lang, beides, kanal, datei]
         default: shorts
       count:
         description: "Anzahl Shorts (leer = SHORTS_PRO_TAG)"
@@ -23,9 +23,13 @@ on:
         description: "Testlauf: rendern, nicht hochladen"
         type: boolean
         default: false
+      links:
+        description: "Nur fuer art=datei: Einmal-Links (Video, Bild)"
+        type: string
+        default: ""
 
 concurrency:
-  group: streamschnitt
+  group: streamschnitt${{ inputs.art == 'datei' && '-datei' || '' }}
   cancel-in-progress: false
 
 permissions:
@@ -50,6 +54,9 @@ jobs:
       - name: Neuesten Stand holen (Läufe kurz nacheinander)
         # Testlaeufe auf einem Branch nutzen dessen Code (sonst main)
         run: git fetch --depth 1 origin ${{ github.ref_name }} && git reset --hard FETCH_HEAD
+      - name: Fertiges Video holen
+        if: inputs.art == 'datei'
+        run: python3 streamschnitt/datei.py laden
       - name: Erlaubte Streamer vorhanden?
         id: chk
         run: |
@@ -85,8 +92,11 @@ jobs:
           printf '%s' "$YT_CLIENT_SECRET" > client_secret.json
           printf '%s' "$YT_TOKEN" > token.json
       - name: Shorts
-        if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || (inputs.art != 'lang' && inputs.art != 'kanal'))
+        if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || (inputs.art != 'lang' && inputs.art != 'kanal' && inputs.art != 'datei'))
         run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }} ${{ inputs.sofort && '--sofort' || '' }}
+      - name: Fertiges Video hochladen
+        if: inputs.art == 'datei'
+        run: python -m streamschnitt.datei hoch
       - name: Kanal pflegen (Banner, Beschreibung, Playlists)
         if: steps.chk.outputs.n != '0' && inputs.art == 'kanal'
         run: python -m streamschnitt.kanal pflegen --ohne-banner ${{ inputs.test && '--trocken' || '' }}
