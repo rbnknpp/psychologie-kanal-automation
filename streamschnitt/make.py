@@ -476,7 +476,7 @@ def desc_for(s, caption):
             f"#{s['key']} #streamschnitt #twitchclips #deutsch #shorts")
 
 
-SPERRWORTE = re.compile(r"wichs|porn|titte|brüste|nackt|ejakul|kuliert|onanier|masturb|muschi|pussy|dildo|penis|blowjob|orgas|\bsex(?!ta|t\b)|epilep|behindert|israel|palästin|"
+SPERRWORTE = re.compile(r"wichs|porn|titte|brüste|nackt|ejakul|kuliert|onanier|masturb|muschi|pussy|dildo|penis|blowjob|orgas|\bsex(?!ta|t\b)|epilep|behindert|fotze|hurensohn|spast|israel|palästin|"
                         r"\bgeil auf|vergewalt|pädo|minderjähr|loli\b|nigg|n-wort|hitler|\bnazi|suizid|umgebracht", re.I)
 
 
@@ -524,7 +524,7 @@ def short_fertig(s, st, vod, vid, title, info, c, cands, lernblock, test, slots,
     """Hook, Rendern, Hochladen, Merken. True, wenn der Short fertig ist."""
     a, b = float(c["start"]), float(c["end"])
     better_hook(s, c, [seg for _, sg, _ in cands for seg in sg], title, lernblock)
-    out, text, mode = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{int(a)}", c.get("hook", ""), title)
+    out, text, mode = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{re.sub(r'[^A-Za-z0-9]', '', str(vid))[-10:]}_{int(a)}", c.get("hook", ""), title)
     if out is None:
         info["rejected"].append([a, b])
         return False
