@@ -22,7 +22,7 @@
   "inkontinenz": 1,
   "rente": 2,
   "fachbegriffe": 1,
-  "pflegegeld-sachleistung": 1,
+  "pflegegeld-sachleistung": 2,
   "aspiration": 1,
   "verhinderungspflege": 2,
   "haut": 1,
@@ -74,7 +74,9 @@
   "blutdruck-messen": 1,
   "ausscheidung": 1,
   "soor-parotitis": 1,
-  "bewusstsein": 1
+  "bewusstsein": 1,
+  "notfall-sturz": 1,
+  "kommunikation-angehoerige": 1
  },
  "themen": [
   {
@@ -870,6 +872,30 @@
    "slug": "bewusstsein",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-24",
+   "folgen": true
+  },
+  {
+   "thema": "Sturz im Dienst – was tun? Aufheben oder liegen lassen?",
+   "reihe": "azubi",
+   "slug": "notfall-sturz",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-25",
+   "folgen": true
+  },
+  {
+   "thema": "Pflegegeld, Pflegedienst oder beides kombinieren?",
+   "reihe": "angehoerige",
+   "slug": "pflegegeld-sachleistung",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegegeld-oder-pflegedienst",
+   "datum": "2026-12-25",
+   "folgen": true
+  },
+  {
+   "thema": "Angehörigengespräche in der Pflege: zuhören oder rechtfertigen?",
+   "reihe": "azubi",
+   "slug": "kommunikation-angehoerige",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-25",
    "folgen": true
   }
  ]
