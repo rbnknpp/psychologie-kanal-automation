@@ -403,7 +403,7 @@ def render_short(s, vod, start, end, name, hook, title=""):
     """Look v2 (streamschnitt/look.py): Layout je Szene, Markenkopf, grosse Untertitel, Abspann."""
     W = gg.WORK
     raw, out = W / f"{name}_raw.mp4", W / f"{name}.mp4"
-    gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=none][height<=1080]/b[vcodec!=none]", "-S", "res:1080,fps",
+    gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=?none][height<=?1080][format_id!*=portrait]/b[vcodec!=?none]", "-S", "res:1080,fps",
            "--download-sections", f"*{max(0, start):.1f}-{end:.1f}", "--force-keyframes-at-cuts", "-o", str(raw), vod_url(s, vod)])
     names = [w.strip(",.!") for w in re.split(r"[ ,&]+", title) if w[:1].isupper() and len(w) > 2][:12]
     text, mode = look.render(raw, out, W, hook or "", s["name"], context=f"Stream: {title}", names=names)
@@ -476,7 +476,7 @@ def desc_for(s, caption):
             f"#{s['key']} #streamschnitt #twitchclips #deutsch #shorts")
 
 
-SPERRWORTE = re.compile(r"wichs|porn|titte|brüste|nackt|ejakul|kuliert|onanier|masturb|muschi|pussy|dildo|penis|blowjob|orgas|\bsex|"
+SPERRWORTE = re.compile(r"wichs|porn|titte|brüste|nackt|ejakul|kuliert|onanier|masturb|muschi|pussy|dildo|penis|blowjob|orgas|\bsex(?!ta|t\b)|epilep|behindert|israel|palästin|"
                         r"\bgeil auf|vergewalt|pädo|minderjähr|loli\b|nigg|n-wort|hitler|\bnazi|suizid|umgebracht", re.I)
 
 
@@ -506,6 +506,7 @@ Lehne ab (ok=false), wenn EINER der Punkte zutrifft oder du unsicher bist:
 - etwas Sexuelles im Bild oder Gesagten, erst recht, wenn eine Person jung wirkt oder unter 18 sein koennte (auch Anime/Spielfigur)
 - Kinder oder Jugendliche als echte Personen im Mittelpunkt
 - das Hauptbild ist ein fremdes Video, ein Film, eine Serie oder ein fremder Kanal, auf den der Streamer nur reagiert
+- Witze oder Aussagen über Krieg, Israel/Palästina, Parteien, Religion, Krankheiten oder Behinderungen
 - Beleidigung von Gruppen, extremistische Zeichen, Selbstverletzung, lesbare private Daten (Adresse, Telefonnummer, Passwort)
 Normale Videospiel-Szenen, Fluchen und Quatsch unter Erwachsenen sind in Ordnung.
 Nur JSON: {{"ok": true, "grund": "kurz"}}"""})
