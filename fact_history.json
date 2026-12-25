@@ -1,52 +1,4 @@
 {
- "Warum du im Wartezimmer automatisch leiser atmest": {
-  "title": "Warum du im Wartezimmer automatisch leiser atmest",
-  "hook": "In einem stillen Raum fängst du an, flacher zu atmen.",
-  "tags": [
-   "psychologie",
-   "stille",
-   "atmung",
-   "verhalten",
-   "alltagspsychologie",
-   "wachsamkeit",
-   "soziales verhalten",
-   "gehirn fakten",
-   "wartezimmer",
-   "körperreaktion"
-  ]
- },
- "Dein Gehirn hält eine tiefere Stimme für größer, nicht nur männlicher": {
-  "title": "Dein Gehirn hält eine tiefere Stimme für größer, nicht nur männlicher",
-  "hook": "Eine tiefe Stimme lässt dich automatisch an einen großen Menschen denken.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "wahrnehmung",
-   "körpersprache",
-   "soziale psychologie",
-   "tonlage",
-   "gehirn fakten",
-   "stimme am telefon",
-   "dominanz",
-   "alltagspsychologie"
-  ]
- },
- "Warum du beim Zuhören öfter die Füße in Richtung Tür drehst": {
-  "title": "Warum du beim Zuhören öfter die Füße in Richtung Tür drehst",
-  "hook": "Deine Füße verraten, ob du ein Gespräch beenden willst.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "nonverbale kommunikation",
-   "gestik",
-   "soziale situationen",
-   "alltagspsychologie",
-   "fakten",
-   "gehirn",
-   "menschliches verhalten",
-   "kommunikation"
-  ]
- },
  "3 Sekunden Pause verraten, ob ein Kompliment ehrlich gemeint ist": {
   "title": "3 Sekunden Pause verraten, ob ein Kompliment ehrlich gemeint ist",
   "hook": "Ein echtes Kompliment kommt fast ohne Zögern aus dem Mund.",
@@ -6489,5 +6441,53 @@
   ],
   "abo_aufruf": false,
   "optik": "stock"
+ },
+ "Warum du beim Kaffeetrinken die Tasse vor dem Gesicht hältst, wenn dich jemand überrascht": {
+  "title": "Warum du beim Kaffeetrinken die Tasse vor dem Gesicht hältst, wenn dich jemand überrascht",
+  "hook": "Wer überrascht wird, hebt oft als Erstes die Tasse.",
+  "tags": [
+   "Körpersprache",
+   "Psychologie",
+   "Überraschung",
+   "Selbstberuhigung",
+   "Nonverbale Kommunikation",
+   "Café",
+   "Alltagspsychologie",
+   "Gesten"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Mythos oder Fakt: Wer schneller spricht, wirkt automatisch kompetenter": {
+  "title": "Mythos oder Fakt: Wer schneller spricht, wirkt automatisch kompetenter",
+  "hook": "Schnelles Reden wirkt klug, sagt man. Stimmt das?",
+  "tags": [
+   "Kommunikation",
+   "Sprechtempo",
+   "Psychologie",
+   "Stimme",
+   "Wirkung",
+   "Gespräch",
+   "Pausen",
+   "Mythos"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Mach den Test: Dein Daumen verrät, wie sicher du gerade bist": {
+  "title": "Mach den Test: Dein Daumen verrät, wie sicher du gerade bist",
+  "hook": "Halte kurz eine Hand locker vor dich. Jetzt die Daumen.",
+  "tags": [
+   "Körpersprache",
+   "Mini-Test",
+   "Daumen",
+   "Anspannung",
+   "Nonverbale Kommunikation",
+   "Psychologie",
+   "Gesten",
+   "Alltag"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
  }
 }
