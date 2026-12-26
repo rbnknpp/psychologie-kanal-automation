@@ -36,7 +36,7 @@
   "entlastungsbetrag": 1,
   "zwischenpruefung": 1,
   "pflegekurs": 1,
-  "kinaesthetik": 1,
+  "kinaesthetik": 2,
   "krankenhaus-entlassung": 1,
   "mundpflege": 1,
   "praxisanleitung": 1,
@@ -48,7 +48,7 @@
   "vorsorge": 1,
   "ausbildung-ueberblick": 1,
   "treppenlift": 1,
-  "pneumonie": 1,
+  "pneumonie": 2,
   "behandlungspflege": 1,
   "sturz": 1,
   "puls-atmung": 1,
@@ -76,7 +76,8 @@
   "soor-parotitis": 1,
   "bewusstsein": 1,
   "notfall-sturz": 1,
-  "kommunikation-angehoerige": 1
+  "kommunikation-angehoerige": 1,
+  "haendedesinfektion": 1
  },
  "themen": [
   {
@@ -897,6 +898,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-25",
    "folgen": true
+  },
+  {
+   "thema": "Händedesinfektion: Die 5 Momente für die Prüfung",
+   "reihe": "azubi",
+   "slug": "haendedesinfektion",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-26",
+   "folgen": false
+  },
+  {
+   "thema": "Kinästhetik: Ziehen oder Drehen im Bett?",
+   "reihe": "azubi",
+   "slug": "kinaesthetik",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-26",
+   "folgen": false
+  },
+  {
+   "thema": "Pneumonieprophylaxe: Fachkraft oder Assistenz?",
+   "reihe": "azubi",
+   "slug": "pneumonie",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-26",
+   "folgen": false
   }
  ]
 }
