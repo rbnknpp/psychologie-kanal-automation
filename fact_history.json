@@ -1,46 +1,4 @@
 {
- "3 Sekunden Pause verraten, ob ein Kompliment ehrlich gemeint ist": {
-  "title": "3 Sekunden Pause verraten, ob ein Kompliment ehrlich gemeint ist",
-  "hook": "Ein echtes Kompliment kommt fast ohne Zögern aus dem Mund.",
-  "tags": [
-   "psychologie",
-   "komplimente",
-   "körpersprache",
-   "ehrlichkeit",
-   "kommunikation",
-   "soziale situationen",
-   "lügen erkennen",
-   "alltagspsychologie"
-  ]
- },
- "Dein Gehirn hält ein gespiegeltes Gesicht für vertrauenswürdiger": {
-  "title": "Dein Gehirn hält ein gespiegeltes Gesicht für vertrauenswürdiger",
-  "hook": "Übernimmst du unbewusst die Mimik deines Gegenübers, mag er dich mehr.",
-  "tags": [
-   "mimik",
-   "psychologie",
-   "körpersprache",
-   "sympathie",
-   "erster eindruck",
-   "soziale situationen",
-   "nonverbale kommunikation",
-   "emotionen"
-  ]
- },
- "Warum dir ein fremdes Zimmer unbewusst Angst einflößen kann": {
-  "title": "Warum dir ein fremdes Zimmer unbewusst Angst einflößen kann",
-  "hook": "Betrittst du einen Raum, scannt dein Gehirn zuerst die Ecken.",
-  "tags": [
-   "psychologie",
-   "gehirn",
-   "wahrnehmung",
-   "alltagspsychologie",
-   "sicherheit",
-   "raumgefühl",
-   "unterbewusstsein",
-   "verhalten"
-  ]
- },
  "Dein Gehirn erkennt Unsicherheit an der Art, wie du nickst": {
   "title": "Dein Gehirn erkennt Unsicherheit an der Art, wie du nickst",
   "hook": "Nickst du zu schnell, wirkt das weniger überzeugend als du denkst.",
@@ -6488,6 +6446,54 @@
    "Alltag"
   ],
   "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Warum du beim Schlucken von Wasser deinen Gesprächspartner anschaust": {
+  "title": "Warum du beim Schlucken von Wasser deinen Gesprächspartner anschaust",
+  "hook": "Wer beim Trinken den anderen ansieht, will oft etwas prüfen.",
+  "tags": [
+   "Körpersprache",
+   "Psychologie",
+   "Gespräch",
+   "Trinken",
+   "Blickkontakt",
+   "Alltagspsychologie",
+   "nonverbale Kommunikation",
+   "Psychologie Fakten"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Warum du beim Vorstellen eines Namens dein Gegenüber kurz nicht ansiehst": {
+  "title": "Warum du beim Vorstellen eines Namens dein Gegenüber kurz nicht ansiehst",
+  "hook": "Im Moment des Namens wandert dein Blick fast immer weg.",
+  "tags": [
+   "Körpersprache",
+   "Psychologie",
+   "Blickkontakt",
+   "Namen merken",
+   "Gedächtnis",
+   "Gespräch",
+   "Alltagspsychologie",
+   "Psychologie Fakten"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Mach den Test: Wie deine Schultern zeigen, ob du dich gerade eingeengt fühlst": {
+  "title": "Mach den Test: Wie deine Schultern zeigen, ob du dich gerade eingeengt fühlst",
+  "hook": "Zieh deine Schultern kurz hoch und lass sie wieder fallen.",
+  "tags": [
+   "Körpersprache",
+   "Schultern",
+   "Psychologie",
+   "Persönlicher Raum",
+   "Nähe",
+   "Alltagspsychologie",
+   "Körpersignale",
+   "Psychologie Fakten"
+  ],
+  "abo_aufruf": false,
   "optik": "grafik"
  }
 }

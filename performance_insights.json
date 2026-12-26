@@ -1,62 +1,62 @@
 {
-  "generated_at": "2026-12-25T05:18:12.385078",
+  "generated_at": "2026-12-26T05:18:06.664440",
   "lookback_days": 10,
   "top": [
     {
       "video_id": "g-t2AeQufqQ",
       "title": "Dein Fuß verrät, wen du wirklich sympathisch findest",
-      "views": 1041,
-      "retention": 57.4,
-      "engaged_pct": 63.6
+      "views": 1054,
+      "retention": 57.5,
+      "engaged_pct": 63.4
     },
     {
       "video_id": "5GHtPwhv2qY",
       "title": "Leise Stimme wirkt stärker als laute im Streit",
-      "views": 984,
-      "retention": 57.8,
+      "views": 996,
+      "retention": 57.7,
       "engaged_pct": 55.0
     },
     {
       "video_id": "mxvNOExQVN8",
       "title": "Warum du beim Zuhören Blickkontakt eher abbrichst, als du denkst",
-      "views": 686,
-      "retention": 39.3,
-      "engaged_pct": 56.1
-    },
-    {
-      "video_id": "QgutgbcnNFU",
-      "title": "Warum nach Weihnachten plötzlich die Stimmung kippt",
-      "views": 537,
+      "views": 969,
       "retention": 39.5,
-      "engaged_pct": 43.2
+      "engaged_pct": 57.7
     },
     {
       "video_id": "AZNMca7QI94",
       "title": "Warum du beim Zuhören den Kopf schräg legst, wenn dich etwas berührt",
-      "views": 521,
-      "retention": 47.3,
-      "engaged_pct": 40.7
+      "views": 604,
+      "retention": 45.4,
+      "engaged_pct": 41.4
+    },
+    {
+      "video_id": "QgutgbcnNFU",
+      "title": "Warum nach Weihnachten plötzlich die Stimmung kippt",
+      "views": 538,
+      "retention": 39.5,
+      "engaged_pct": 43.1
+    },
+    {
+      "video_id": "_6nI0b9iYSQ",
+      "title": "Warum du beim Anstoßen mit Gläsern den Blick senkst",
+      "views": 522,
+      "retention": 32.0,
+      "engaged_pct": 49.2
     },
     {
       "video_id": "3GO4uNuJJDk",
       "title": "Mach den Test: Dein Fuß verrät, ob du beim Gespräch wirklich bleibst",
-      "views": 510,
-      "retention": 30.9,
+      "views": 517,
+      "retention": 30.7,
       "engaged_pct": 39.8
     },
     {
-      "video_id": "-vEJUxFxVS8",
-      "title": "Warum du beim Lügen öfter die Handflächen versteckst",
-      "views": 414,
-      "retention": 76.4,
-      "engaged_pct": 47.8
-    },
-    {
-      "video_id": "FJQ1bcnfqwU",
-      "title": "Warum du beim Verabschieden schon mit den Füßen zur Tür stehst",
-      "views": 297,
-      "retention": 54.7,
-      "engaged_pct": 44.4
+      "video_id": "7RwaKcp7hxk",
+      "title": "Alle glauben, Lautstärke zeigt Macht - stimmt nicht ganz",
+      "views": 435,
+      "retention": 47.0,
+      "engaged_pct": 26.4
     }
   ],
   "flop": [
@@ -64,37 +64,37 @@
       "video_id": "UoBKb8c0JOI",
       "title": "Dein Gehirn braucht ein Ziel, um Zeit schneller vergehen zu lassen",
       "views": 15,
-      "retention": 28.4,
+      "retention": 29.0,
       "engaged_pct": 73.3
-    },
-    {
-      "video_id": "8nW1IFMNuJw",
-      "title": "Dein Lachen wird echter, wenn du zuerst lächelst",
-      "views": 18,
-      "retention": 33.1,
-      "engaged_pct": 55.6
-    },
-    {
-      "video_id": "-seRh8qYYLE",
-      "title": "Warum du an Weihnachten plötzlich wieder das kleine Kind bist",
-      "views": 19,
-      "retention": 82.4,
-      "engaged_pct": 36.8
     },
     {
       "video_id": "RY8QTEPw4bk",
       "title": "Warum die Dauer einer Umarmung mehr verrät als jedes Wort",
-      "views": 23,
+      "views": 21,
       "retention": 41.0,
-      "engaged_pct": 26.1
+      "engaged_pct": 28.6
     },
     {
-      "video_id": "rtb3K0FhPno",
-      "title": "Warum Geschenke aussuchen so viel Stress macht",
-      "views": 24,
-      "retention": 43.2,
-      "engaged_pct": 29.2
+      "video_id": "3i0b0NtqR5k",
+      "title": "Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst",
+      "views": 59,
+      "retention": 41.4,
+      "engaged_pct": 47.5
+    },
+    {
+      "video_id": "MtEVcxj2cZ8",
+      "title": "Wenn dein Gegenüber beim Reden öfter die Handflächen zeigt",
+      "views": 67,
+      "retention": 53.8,
+      "engaged_pct": 46.3
+    },
+    {
+      "video_id": "1FOiWGpuEF8",
+      "title": "Warum die Tage zwischen Weihnachten und Neujahr sich seltsam anfühlen",
+      "views": 72,
+      "retention": 39.4,
+      "engaged_pct": 36.1
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Dein Fuß verrät, wen du wirklich sympathisch findest\" (1041 Views, 57.4% Bindung, 63.6% nicht weitergewischt) | Hook: \"Dein Fuß zeigt immer dorthin, wo dein Interesse wirklich ist.\" | Themen: körpersprache, nonverbale kommunikation, fußsignale, psychologie\n- \"Leise Stimme wirkt stärker als laute im Streit\" (984 Views, 57.8% Bindung, 55.0% nicht weitergewischt) | Hook: \"Wer im Streit lauter wird, verliert oft zuerst die Kontrolle.\" | Themen: streit psychologie, körpersprache, stimme, konfliktgespräch\n- \"Warum du beim Zuhören Blickkontakt eher abbrichst, als du denkst\" (686 Views, 39.3% Bindung, 56.1% nicht weitergewischt) | Hook: \"Wer ständig Blickkontakt hält, wirkt oft nicht aufmerksamer.\" | Themen: Blickkontakt, Körpersprache, Psychologie, Gespräch\n- \"Warum nach Weihnachten plötzlich die Stimmung kippt\" (537 Views, 39.5% Bindung, 43.2% nicht weitergewischt) | Hook: \"Nach den Feiertagen fühlen sich viele plötzlich leer.\" | Themen: psychologie, feiertage, stimmungstief, post holiday blues\n- \"Warum du beim Zuhören den Kopf schräg legst, wenn dich etwas berührt\" (521 Views, 47.3% Bindung, 40.7% nicht weitergewischt) | Hook: \"Dein Kopf neigt sich, bevor du es selbst merkst.\" | Themen: Körpersprache, Psychologie, Kopfneigung, Gespräch\n- \"Mach den Test: Dein Fuß verrät, ob du beim Gespräch wirklich bleibst\" (510 Views, 30.9% Bindung, 39.8% nicht weitergewischt) | Hook: \"Schau kurz auf deine Füße, während jemand mit dir redet.\" | Themen: Körpersprache, Füße, Psychologie, Gespräch\n- \"Warum du beim Lügen öfter die Handflächen versteckst\" (414 Views, 76.4% Bindung, 47.8% nicht weitergewischt) | Hook: \"Deine Handflächen verschwinden, sobald du etwas verbirgst.\" | Themen: körpersprache, lügen erkennen, handflächen, psychologie\n- \"Warum du beim Verabschieden schon mit den Füßen zur Tür stehst\" (297 Views, 54.7% Bindung, 44.4% nicht weitergewischt) | Hook: \"Deine Füße verlassen das Gespräch oft vor dir selbst.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, gespräch\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Dein Gehirn braucht ein Ziel, um Zeit schneller vergehen zu lassen\" (15 Views, 28.4% Bindung, 73.3% nicht weitergewischt)\n- \"Dein Lachen wird echter, wenn du zuerst lächelst\" (18 Views, 33.1% Bindung, 55.6% nicht weitergewischt) | Hook: \"Wer zuerst lächelt, bekommt oft das echtere Lächeln zurück.\" | Themen: lächeln, psychologie, körpersprache, spiegelneuronen\n- \"Warum du an Weihnachten plötzlich wieder das kleine Kind bist\" (19 Views, 82.4% Bindung, 36.8% nicht weitergewischt) | Hook: \"Am Familientisch wirst du in Sekunden wieder vierzehn.\" | Themen: familie, psychologie, feiertage, weihnachten\n- \"Warum die Dauer einer Umarmung mehr verrät als jedes Wort\" (23 Views, 41.0% Bindung, 26.1% nicht weitergewischt)\n- \"Warum Geschenke aussuchen so viel Stress macht\" (24 Views, 43.2% Bindung, 29.2% nicht weitergewischt) | Hook: \"Ein Geschenk aussuchen stresst dein Gehirn mehr als Geld ausgeben.\" | Themen: geschenke, psychologie, stress, weihnachten"
+  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Dein Fuß verrät, wen du wirklich sympathisch findest\" (1054 Views, 57.5% Bindung, 63.4% nicht weitergewischt) | Hook: \"Dein Fuß zeigt immer dorthin, wo dein Interesse wirklich ist.\" | Themen: körpersprache, nonverbale kommunikation, fußsignale, psychologie\n- \"Leise Stimme wirkt stärker als laute im Streit\" (996 Views, 57.7% Bindung, 55.0% nicht weitergewischt) | Hook: \"Wer im Streit lauter wird, verliert oft zuerst die Kontrolle.\" | Themen: streit psychologie, körpersprache, stimme, konfliktgespräch\n- \"Warum du beim Zuhören Blickkontakt eher abbrichst, als du denkst\" (969 Views, 39.5% Bindung, 57.7% nicht weitergewischt) | Hook: \"Wer ständig Blickkontakt hält, wirkt oft nicht aufmerksamer.\" | Themen: Blickkontakt, Körpersprache, Psychologie, Gespräch\n- \"Warum du beim Zuhören den Kopf schräg legst, wenn dich etwas berührt\" (604 Views, 45.4% Bindung, 41.4% nicht weitergewischt) | Hook: \"Dein Kopf neigt sich, bevor du es selbst merkst.\" | Themen: Körpersprache, Psychologie, Kopfneigung, Gespräch\n- \"Warum nach Weihnachten plötzlich die Stimmung kippt\" (538 Views, 39.5% Bindung, 43.1% nicht weitergewischt) | Hook: \"Nach den Feiertagen fühlen sich viele plötzlich leer.\" | Themen: psychologie, feiertage, stimmungstief, post holiday blues\n- \"Warum du beim Anstoßen mit Gläsern den Blick senkst\" (522 Views, 32.0% Bindung, 49.2% nicht weitergewischt) | Hook: \"Beim Anstoßen schaut fast jeder kurz auf sein Glas.\" | Themen: Psychologie, Körpersprache, Anstoßen, Blickkontakt\n- \"Mach den Test: Dein Fuß verrät, ob du beim Gespräch wirklich bleibst\" (517 Views, 30.7% Bindung, 39.8% nicht weitergewischt) | Hook: \"Schau kurz auf deine Füße, während jemand mit dir redet.\" | Themen: Körpersprache, Füße, Psychologie, Gespräch\n- \"Alle glauben, Lautstärke zeigt Macht - stimmt nicht ganz\" (435 Views, 47.0% Bindung, 26.4% nicht weitergewischt) | Hook: \"Alle glauben, wer lauter spricht, hat die Macht. Stimmt nicht.\" | Themen: Psychologie, Kommunikation, Lautstärke, Wirkung\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Dein Gehirn braucht ein Ziel, um Zeit schneller vergehen zu lassen\" (15 Views, 29.0% Bindung, 73.3% nicht weitergewischt)\n- \"Warum die Dauer einer Umarmung mehr verrät als jedes Wort\" (21 Views, 41.0% Bindung, 28.6% nicht weitergewischt)\n- \"Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst\" (59 Views, 41.4% Bindung, 47.5% nicht weitergewischt) | Hook: \"Bestimmte Wörter kündigen ein Gesprächsende an, bevor es da ist.\" | Themen: psychologie, sprache, kommunikation, floskeln\n- \"Wenn dein Gegenüber beim Reden öfter die Handflächen zeigt\" (67 Views, 53.8% Bindung, 46.3% nicht weitergewischt) | Hook: \"Offene Handflächen wirken automatisch vertrauenswürdiger.\" | Themen: körpersprache, psychologie, handflächen, vertrauen\n- \"Warum die Tage zwischen Weihnachten und Neujahr sich seltsam anfühlen\" (72 Views, 39.4% Bindung, 36.1% nicht weitergewischt) | Hook: \"Zwischen den Jahren verliert dein Gehirn jedes Zeitgefühl.\" | Themen: zwischen den jahren, zeitgefühl, psychologie, gehirn fakten"
 }
