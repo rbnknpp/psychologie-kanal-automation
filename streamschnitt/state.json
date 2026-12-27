@@ -1044,7 +1044,13 @@
      "layout": "irl",
      "look": "v2",
      "youtube": "nmoP8Lnilkk",
-     "publish_at": "2026-12-26T14:00:00Z"
+     "publish_at": "2026-12-26T14:00:00Z",
+     "aufrufe": 858,
+     "qualitaet": {
+      "schaerfe_median": 1000.4,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     }
    ],
    "rejected": [
@@ -1166,7 +1172,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "qhcBwspPgtk",
-     "aufrufe": 116
+     "aufrufe": 117
     },
     {
      "start": 3223.6,
@@ -1712,7 +1718,12 @@
      "look": "v2",
      "youtube": "3NCHa7YwHrA",
      "publish_at": "2026-12-25T11:00:00Z",
-     "aufrufe": 877
+     "aufrufe": 993,
+     "qualitaet": {
+      "schaerfe_median": 1346.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     }
    ],
    "rejected": [
@@ -1967,7 +1978,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "uByUQjhcfA8",
-     "aufrufe": 1404
+     "aufrufe": 1406
     },
     {
      "start": 6986.8,
@@ -2069,7 +2080,12 @@
      "look": "v2",
      "youtube": "HPMWzDdfyso",
      "publish_at": "2026-12-25T18:00:00Z",
-     "aufrufe": 311
+     "aufrufe": 607,
+     "qualitaet": {
+      "schaerfe_median": 839.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     },
     {
      "start": 22076.8,
@@ -2086,7 +2102,7 @@
      "look": "v2",
      "youtube": "uSwR-xhbE1g",
      "publish_at": "2026-12-25T19:00:00Z",
-     "aufrufe": 74
+     "aufrufe": 72
     },
     {
      "start": 7536.2,
@@ -2102,7 +2118,13 @@
      "layout": "irl",
      "look": "v2",
      "youtube": "jyB4uA2zwWM",
-     "publish_at": "2026-12-26T11:00:00Z"
+     "publish_at": "2026-12-26T11:00:00Z",
+     "aufrufe": 360,
+     "qualitaet": {
+      "schaerfe_median": 1417.7,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     },
     {
      "start": 29846.0,
@@ -2118,7 +2140,13 @@
      "layout": "irl",
      "look": "v2",
      "youtube": "QjPIjjic7eI",
-     "publish_at": "2026-12-26T18:00:00Z"
+     "publish_at": "2026-12-26T18:00:00Z",
+     "aufrufe": 561,
+     "qualitaet": {
+      "schaerfe_median": 1241.1,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     },
     {
      "start": 30628.0,
@@ -2134,7 +2162,13 @@
      "layout": "irl",
      "look": "v2",
      "youtube": "CXrKRUAsG8k",
-     "publish_at": "2026-12-26T19:00:00Z"
+     "publish_at": "2026-12-26T19:00:00Z",
+     "aufrufe": 763,
+     "qualitaet": {
+      "schaerfe_median": 1471.8,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     }
    ],
    "rejected": [
@@ -2440,7 +2474,29 @@
      "look": "v2",
      "youtube": "jGj7_A6Mb1I",
      "publish_at": "2026-12-25T14:00:00Z",
-     "aufrufe": 795
+     "aufrufe": 909,
+     "qualitaet": {
+      "schaerfe_median": 1485.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
+    },
+    {
+     "start": 36413.2,
+     "end": 36442.7,
+     "hook": "Rewi filmt die ganze Zeit, zockt nicht",
+     "caption": "Rewi läuft mit Kamera rum und sagt nicht was er will 📹",
+     "date": "2026-12-27",
+     "score": 8,
+     "views_twitch": 9088,
+     "chat": 0,
+     "quelle": "Zuschauer-Clip (9088 Aufrufe) von 36409 bis 36447: OH MAN, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "uH45v4jwC04",
+     "publish_at": "2026-12-27T11:00:00Z",
+     "aufrufe": 0
     }
    ],
    "rejected": [
@@ -2506,6 +2562,10 @@
     [
      4438.0,
      4460.0
+    ],
+    [
+     36409.0,
+     36447.0
     ]
    ]
   },
@@ -2608,6 +2668,23 @@
      },
      "im_langvideo": "_Nyust51RsQ",
      "aufrufe": 1625
+    },
+    {
+     "start": 15858.0,
+     "end": 15887.0,
+     "hook": "Ist der Terzi jetzt tot oder nicht?",
+     "caption": "Chaos pur: alles läuft schief auf einmal 😳",
+     "date": "2026-12-27",
+     "score": 8,
+     "views_twitch": 6641,
+     "chat": 0,
+     "quelle": "Zuschauer-Clip (6641 Aufrufe) von 15865 bis 15918: trymacs crashout, Bild: spiel",
+     "bild": "spiel",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "I-MtHwVTr-M",
+     "publish_at": "2026-12-27T14:00:00Z",
+     "aufrufe": 0
     }
    ],
    "rejected": [
@@ -2668,7 +2745,13 @@
      12787.0
     ]
    ],
-   "scan_pos": 14700.0
+   "scan_pos": 14700.0,
+   "hits": [
+    [
+     15865.0,
+     15918.0
+    ]
+   ]
   },
   "2961215937": {
    "streamer": "rewinside",
@@ -3157,7 +3240,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "lqpUuXLmwD0",
-     "aufrufe": 5011
+     "aufrufe": 5015
     },
     {
      "start": 1606.1,
@@ -3177,7 +3260,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "lqpUuXLmwD0",
-     "aufrufe": 7237
+     "aufrufe": 6533
     },
     {
      "start": 3900.0,
@@ -3258,6 +3341,40 @@
      },
      "im_langvideo": "lqpUuXLmwD0",
      "aufrufe": 1082
+    },
+    {
+     "start": 3614.5,
+     "end": 3642.2,
+     "hook": "Zarbex gegen Mikes Kettensäge – wer gewinnt?",
+     "caption": "Zarbex rastet aus wegen Kettensägengeräuschen 😤",
+     "date": "2026-12-27",
+     "score": 9,
+     "views_twitch": 48,
+     "chat": 2.2,
+     "quelle": "Zuschauer-Clip (48 Aufrufe): ARK VILLA TAG 4 mit Trymacs, Eli, Zarbex, PapaP, Hänno, Rumathra, Chat x2.2, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "jKo9RaDXSYM",
+     "publish_at": "2026-12-27T18:00:00Z",
+     "aufrufe": 0
+    },
+    {
+     "start": 2211.1,
+     "end": 2240.5,
+     "hook": "Rewi gegen den grünen Rex – Alpha?",
+     "caption": "Seltener grüner T-Rex sorgt für Verwirrung 🦖",
+     "date": "2026-12-27",
+     "score": 7,
+     "views_twitch": 0,
+     "chat": 2.3,
+     "quelle": "Lautstaerke-Spitze bei 2238s, Chat x2.3, Bild: spiel",
+     "bild": "spiel",
+     "layout": "cam",
+     "look": "v2",
+     "youtube": "el8nDcmC8nI",
+     "publish_at": "2026-12-27T19:00:00Z",
+     "aufrufe": 0
     }
    ],
    "rejected": [
@@ -3316,6 +3433,66 @@
     [
      4510.0,
      4565.0
+    ],
+    [
+     3408.9,
+     3434.2
+    ],
+    [
+     3594.0,
+     3649.0
+    ],
+    [
+     1675.0,
+     1730.0
+    ],
+    [
+     488.0,
+     543.0
+    ],
+    [
+     1214.0,
+     1269.0
+    ],
+    [
+     1990.0,
+     2045.0
+    ],
+    [
+     2208.0,
+     2263.0
+    ],
+    [
+     2340.0,
+     2395.0
+    ],
+    [
+     2652.0,
+     2707.0
+    ],
+    [
+     2868.0,
+     2923.0
+    ],
+    [
+     3038.0,
+     3093.0
+    ],
+    [
+     3132.0,
+     3187.0
+    ],
+    [
+     3274.0,
+     3329.0
+    ],
+    [
+     3380.0,
+     3435.0
+    ],
+    [
+     4098.0,
+     4153.0
     ]
    ]
   },
@@ -3341,7 +3518,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "7wQIA_7Nuyg",
-     "aufrufe": 964
+     "aufrufe": 965
     },
     {
      "start": 2506.6,
@@ -3361,7 +3538,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "7wQIA_7Nuyg",
-     "aufrufe": 978
+     "aufrufe": 979
     },
     {
      "start": 9345.0,
@@ -3381,7 +3558,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "7wQIA_7Nuyg",
-     "aufrufe": 717
+     "aufrufe": 796
     },
     {
      "start": 10132.0,
@@ -3401,7 +3578,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "7wQIA_7Nuyg",
-     "aufrufe": 975
+     "aufrufe": 988
     },
     {
      "start": 9896.3,
@@ -3421,7 +3598,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "7wQIA_7Nuyg",
-     "aufrufe": 313
+     "aufrufe": 316
     },
     {
      "start": 4941.8,
@@ -3441,7 +3618,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "7wQIA_7Nuyg",
-     "aufrufe": 1602
+     "aufrufe": 1702
     },
     {
      "start": 8898.9,
@@ -3456,7 +3633,7 @@
      "look": "v2",
      "youtube": "uXa1SbT4FXM",
      "publish_at": "2026-12-24T11:00:00Z",
-     "aufrufe": 304
+     "aufrufe": 306
     },
     {
      "start": 9270.0,
@@ -3471,7 +3648,12 @@
      "look": "v2",
      "youtube": "w-b48NCFPCI",
      "publish_at": "2026-12-24T14:00:00Z",
-     "aufrufe": 433
+     "aufrufe": 467,
+     "qualitaet": {
+      "schaerfe_median": 2044.5,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     },
     {
      "start": 10646.0,
@@ -3486,7 +3668,12 @@
      "look": "v2",
      "youtube": "_22V6YYdxCk",
      "publish_at": "2026-12-24T16:00:00Z",
-     "aufrufe": 1008
+     "aufrufe": 1009,
+     "qualitaet": {
+      "schaerfe_median": 2341.2,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     },
     {
      "start": 11563.7,
@@ -3501,7 +3688,12 @@
      "look": "v2",
      "youtube": "g1IpKCRtJok",
      "publish_at": "2026-12-24T17:00:00Z",
-     "aufrufe": 2183
+     "aufrufe": 2487,
+     "qualitaet": {
+      "schaerfe_median": 1294.4,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     },
     {
      "start": 9711.2,
@@ -3516,7 +3708,12 @@
      "look": "v2",
      "youtube": "xPaUfd0hG-0",
      "publish_at": "2026-12-24T18:00:00Z",
-     "aufrufe": 556
+     "aufrufe": 577,
+     "qualitaet": {
+      "schaerfe_median": 2133.0,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     },
     {
      "start": 9146.5,
@@ -3531,7 +3728,12 @@
      "look": "v2",
      "youtube": "BHJYW3Fon2o",
      "publish_at": "2026-12-24T19:00:00Z",
-     "aufrufe": 230
+     "aufrufe": 425,
+     "qualitaet": {
+      "schaerfe_median": 2086.9,
+      "unscharf_anteil": 0.0
+     },
+     "im_langvideo": "t8AjNdhqN3Q"
     }
    ],
    "rejected": [
@@ -3668,7 +3870,7 @@
      "look": "v2",
      "youtube": "Aj2kGIeoqBU",
      "publish_at": "2026-12-25T16:00:00Z",
-     "aufrufe": 933
+     "aufrufe": 999
     }
    ],
    "rejected": []
@@ -3703,7 +3905,7 @@
      "look": "v2",
      "youtube": "Whp8WNVAykg",
      "publish_at": "2026-12-25T17:00:00Z",
-     "aufrufe": 342
+     "aufrufe": 566
     }
    ],
    "rejected": []
@@ -3726,7 +3928,8 @@
      "layout": "irl",
      "look": "v2",
      "youtube": "9KTrCteFfX8",
-     "publish_at": "2026-12-26T16:00:00Z"
+     "publish_at": "2026-12-26T16:00:00Z",
+     "aufrufe": 0
     }
    ],
    "rejected": []
@@ -3749,7 +3952,56 @@
      "layout": "cam",
      "look": "v2",
      "youtube": "kHTgEtxNkg8",
-     "publish_at": "2026-12-26T17:00:00Z"
+     "publish_at": "2026-12-26T17:00:00Z",
+     "aufrufe": 379
+    }
+   ],
+   "rejected": []
+  },
+  "clip:SavageElegantTaroSSSsss-n-dfvp3hDU5nxSkw": {
+   "streamer": "rewinside",
+   "title": "Stream (Stream von 2022)",
+   "clips": [
+    {
+     "start": 0.0,
+     "end": 15.0,
+     "hook": "AYO platzt einfach so rein",
+     "caption": "Unerwarteter Moment mit AYO im Stream 😂 (aus dem Archiv, Stream vom 13.08.2022)",
+     "date": "2026-12-27",
+     "score": 8,
+     "views_twitch": 5008,
+     "chat": 0,
+     "quelle": "Archiv: Zuschauer-Clip (5008 Aufrufe) von 0 bis 15: Da kommt AYO, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "5s9NTQ8GGUY",
+     "publish_at": "2026-12-27T16:00:00Z",
+     "aufrufe": 0
+    }
+   ],
+   "rejected": []
+  },
+  "clip:AstuteFaintAsparagusBrainSlug-HYl3cuYKK-WepHBk": {
+   "streamer": "rewinside",
+   "title": "Minecraft (Stream von 2025)",
+   "clips": [
+    {
+     "start": 0.0,
+     "end": 21.0,
+     "hook": "Jemand verarscht Rewi – aber wer?",
+     "caption": "Rewi kann nicht fassen was gerade passiert ist 😳 (aus dem Archiv, Stream vom 09.09.2025)",
+     "date": "2026-12-27",
+     "score": 9,
+     "views_twitch": 8582,
+     "chat": 0,
+     "quelle": "Archiv: Zuschauer-Clip (8582 Aufrufe) von 0 bis 21: Rewi Tod, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "7Ry6ZPaqi1s",
+     "publish_at": "2026-12-27T17:00:00Z",
+     "aufrufe": 0
     }
    ],
    "rejected": []
@@ -4665,6 +4917,47 @@
    "art": "short",
    "streamer": "rewinside",
    "at": "2026-12-26T19:00:00Z"
+  },
+  {
+   "id": "uH45v4jwC04",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-27T11:00:00Z"
+  },
+  {
+   "id": "I-MtHwVTr-M",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-27T14:00:00Z"
+  },
+  {
+   "id": "5s9NTQ8GGUY",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-27T16:00:00Z"
+  },
+  {
+   "id": "7Ry6ZPaqi1s",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-27T17:00:00Z"
+  },
+  {
+   "id": "jKo9RaDXSYM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-27T18:00:00Z"
+  },
+  {
+   "id": "el8nDcmC8nI",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-27T19:00:00Z"
+  },
+  {
+   "id": "t8AjNdhqN3Q",
+   "art": "lang",
+   "at": "2026-12-27T09:19:43.490611"
   }
  ],
  "playlists": {
@@ -4676,7 +4969,10 @@
   "ShakingPhilanthropicEagleCmonBruh-N0tzpT0WB7XTHnUC",
   "GiftedHeartlessGoshawkMrDestructoid-P_F5zWaRB3P5tT45",
   "PolishedBeautifulDinosaurM4xHeh-JKhEVvmf_SB20dP0",
-  "OpenStormyKleePMSTwin-liKh7GwUIZpfLpPM"
+  "OpenStormyKleePMSTwin-liKh7GwUIZpfLpPM",
+  "LachrymoseKathishInternRickroll-f4xTjR3YemsEpApW",
+  "SavageElegantTaroSSSsss-n-dfvp3hDU5nxSkw",
+  "AstuteFaintAsparagusBrainSlug-HYl3cuYKK-WepHBk"
  ],
  "archiv_spiel": "Minecraft"
 }
