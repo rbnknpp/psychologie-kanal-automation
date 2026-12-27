@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ggcuts import make as gg  # noqa: E402
-from streamschnitt import lernen, look  # noqa: E402
+from streamschnitt import lernen, look, serien  # noqa: E402
 
 HERE = Path(__file__).parent
 STATE = HERE / "state.json"
@@ -402,14 +402,14 @@ def candidates(s, vod, audio, off, used):
 
 
 # ---------------------------------------------------------------- Rendern (9:16, streamer-unabhaengig)
-def render_short(s, vod, start, end, name, hook, title=""):
+def render_short(s, vod, start, end, name, hook, title="", serie=None):
     """Look v2 (streamschnitt/look.py): Layout je Szene, Markenkopf, grosse Untertitel, Abspann."""
     W = gg.WORK
     raw, out = W / f"{name}_raw.mp4", W / f"{name}.mp4"
     gg.sh(["yt-dlp", "--no-progress", "-f", "b[vcodec!=?none][height<=?1080][format_id!*=portrait]/b[vcodec!=?none]", "-S", "res:1080,fps",
            "--download-sections", f"*{max(0, start):.1f}-{end:.1f}", "--force-keyframes-at-cuts", "-o", str(raw), vod_url(s, vod)])
     names = [w.strip(",.!") for w in re.split(r"[ ,&]+", title) if w[:1].isupper() and len(w) > 2][:12]
-    text, mode = look.render(raw, out, W, hook or "", s["name"], context=f"Stream: {title}", names=names)
+    text, mode = look.render(raw, out, W, hook or "", s["name"], context=f"Stream: {title}", names=names, serie=serie)
     raw.unlink(missing_ok=True)
     problem = gg.qa_check(out)
     if problem:
@@ -459,7 +459,7 @@ def publish_slots(n, st=None):
     return sorted(res)
 
 
-def yt_upload(path, title, desc, tags, publish_at=None, art="short", vorschau=None):
+def yt_upload(path, title, desc, tags, publish_at=None, art="short", vorschau=None, serie=None):
     from upload.upload_video import upload
     from streamschnitt.kanal import in_playlist
     if publish_at is None:  # sofort öffentlich (Robin 04.12.2026: "1 Short jetzt direkt hoch")
@@ -467,12 +467,12 @@ def yt_upload(path, title, desc, tags, publish_at=None, art="short", vorschau=No
     else:
         vid = upload(str(path), title, desc, tags, publish_at=publish_at)
     if vid:
-        in_playlist(vid if isinstance(vid, str) else vid.get("id", ""), art)
+        in_playlist(vid if isinstance(vid, str) else vid.get("id", ""), art, serie)
     return vid
 
 
-def desc_for(s, caption):
-    return (f"{caption}\n\n🎥 Streamer: {s['name']} – {credit(s)}\nSchaut live vorbei und lasst einen Follow da!\n"
+def desc_for(s, caption, serie=""):
+    return (f"{caption}\n\n{serie}🎥 Streamer: {s['name']} – {credit(s)}\nSchaut live vorbei und lasst einen Follow da!\n"
             "🔔 Jeden Tag die besten Momente: https://www.youtube.com/@streamschnitt?sub_confirmation=1\n\n"
             f"Clip mit Erlaubnis von {s['name']} ({s['erlaubnis'].get('quelle')}).\n"
             "Du bist der Streamer und willst den Clip entfernt haben? Kurz schreiben – wird sofort erledigt.\n\n"
@@ -535,7 +535,8 @@ def short_fertig(s, st, vod, vid, title, info, c, cands, lernblock, test, slots,
     """Hook, Rendern, Hochladen, Merken. True, wenn der Short fertig ist."""
     a, b = float(c["start"]), float(c["end"])
     better_hook(s, c, [seg for _, sg, _ in cands for seg in sg], title, lernblock)
-    out, text, mode = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{re.sub(r'[^A-Za-z0-9]', '', str(vid))[-10:]}_{int(a)}", c.get("hook", ""), title)
+    serie = serien.naechste(st, vid, title)
+    out, text, mode = render_short(s, vod, a - 0.3, b + 0.4, f"{s['key']}_{re.sub(r'[^A-Za-z0-9]', '', str(vid))[-10:]}_{int(a)}", c.get("hook", ""), title, serie)
     if out is None:
         info["rejected"].append([a, b])
         return False
@@ -548,17 +549,20 @@ def short_fertig(s, st, vod, vid, title, info, c, cands, lernblock, test, slots,
     if c.get("datum"):                       # ehrlich kennzeichnen: kein neuer Stream
         c["caption"] = f"{c.get('caption', '')} (aus dem Archiv, Stream vom {'.'.join(reversed(c['datum'].split('-')))})"
     hook = (c.get("hook") or c.get("caption", "")[:60]).replace("*", "").strip()
-    ytitle = f"{(c.get('titel') or hook).replace('*', '')} #shorts"
+    ytitle = serien.titel(c.get("titel") or hook, serie)
     clip = {"start": a, "end": b, "hook": hook, "caption": c.get("caption", ""), "date": dt.date.today().isoformat(),
             "score": c.get("score"), "views_twitch": c.get("views", 0), "chat": c.get("chat", 0),
             "quelle": c.get("quelle", ""), "bild": c.get("bild", ""), "layout": mode, "look": "v2"}
+    if serie:
+        clip["serie"], clip["folge"] = serie[0], serie[2]
+        print(f"  Serie: {serie[1]} Folge {serie[2]}", flush=True)
     if not test:
         when = slots[done].astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         if sofort and done == 0:
             when = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        clip["youtube"] = yt_upload(out, ytitle, desc_for(s, c.get("caption", "")),
+        clip["youtube"] = yt_upload(out, ytitle, desc_for(s, c.get("caption", ""), serien.zeile(st, serie)),
                                     [s["name"], "streamer", "twitch clips", "deutsch", "shorts"],
-                                    None if (sofort and done == 0) else when)
+                                    None if (sofort and done == 0) else when, serie=serie[0] if serie else None)
         clip["publish_at"] = when
         st["uploads"].append({"id": clip["youtube"], "art": "short", "streamer": s["key"], "at": when})
         if tiktok_aktiv():

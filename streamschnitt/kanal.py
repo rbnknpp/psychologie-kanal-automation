@@ -10,6 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from streamschnitt import serien
 from streamschnitt.look import BG, ORANGE, TEXT, ANTON, font
 
 HERE = Path(__file__).parent
@@ -38,6 +39,7 @@ PLAYLISTS = {
     "lang": ("Top-Momente der Woche",
              "Jede Woche die stärksten Stream-Momente als Zusammenschnitt.",
              lambda u: u.get("art") == "lang"),
+    **{k: (v[2], v[3], lambda u, k=k: u.get("serie") == k) for k, v in serien.SERIEN.items()},   # 27.12.2026
 }
 
 
@@ -79,7 +81,8 @@ def yt():
 
 def pflegen(trocken=False):
     st = json.loads(STATE.read_text(encoding="utf8"))
-    ups = [u for u in st.get("uploads", []) if u.get("id")]
+    zu = serien.zuordnung(st)
+    ups = [{**u, "serie": zu.get(u["id"])} for u in st.get("uploads", []) if u.get("id")]
     y = yt()
     ch = y.channels().list(part="snippet,brandingSettings", mine=True).execute()["items"][0]
     print("Kanal:", ch["snippet"]["title"], ch["id"])
@@ -154,12 +157,12 @@ def pflegen(trocken=False):
         STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf8")
 
 
-def in_playlist(video_id, art):
+def in_playlist(video_id, art, serie=None):
     """Nach dem Upload: neues Video gleich in die passende Playlist (still, wenn noch keine angelegt)."""
     try:
         st = json.loads(STATE.read_text(encoding="utf8"))
-        pid = st.get("playlists", {}).get("lang" if art == "lang" else "shorts_rewinside")
-        if pid:
+        pls = st.get("playlists", {})
+        for pid in filter(None, [pls.get("lang" if art == "lang" else "shorts_rewinside"), pls.get(serie)]):
             yt().playlistItems().insert(part="snippet", body={"snippet": {
                 "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
     except Exception as e:

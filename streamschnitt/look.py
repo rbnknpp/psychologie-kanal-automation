@@ -174,7 +174,7 @@ UMLAUT_FIX = [("GERAEUSCH", "GERÄUSCH"), ("SAEGE", "SÄGE"), ("FUER", "FÜR"), 
               ("FAELL", "FÄLL"), ("LAEUFT", "LÄUFT"), ("DRUECK", "DRÜCK"), ("ZURUECK", "ZURÜCK"), ("WUET", "WÜT"), ("RAEUM", "RÄUM")]
 
 
-def header_png(path, hook, streamer):
+def header_png(path, hook, streamer, serie=""):
     for a_, b_ in UMLAUT_FIX:
         hook = hook.upper().replace(a_, b_)            # Kopfzeile ist ohnehin in Grossbuchstaben
     im = Image.new("RGBA", (1080, HEAD_H), BG + (255,))
@@ -191,6 +191,11 @@ def header_png(path, hook, streamer):
     x1 = 1040
     d.rounded_rectangle([x1 - tw - 44, 36, x1, 82], radius=23, fill=ORANGE)
     d.text((x1 - tw / 2 - 22, 59), name, font=fp, fill=BG, anchor="mm")
+    if serie:                                          # Serien-Schild links daneben, z. B. "ARK VILLA #53"
+        fs, t, rechts = font(28, 800), serie.upper(), x1 - tw - 44 - 14
+        sw = d.textlength(t, font=fs)
+        d.rounded_rectangle([rechts - sw - 40, 36, rechts, 82], radius=23, outline=ORANGE, width=3)
+        d.text((rechts - sw / 2 - 20, 59), t, font=fs, fill=TEXT, anchor="mm")
     # Hook: Anton, max. 2 Zeilen, wichtigstes Wort orange
     words = split_hook(hook.upper())
     size = 84
@@ -415,7 +420,7 @@ def build_graph(p, spikes, foc, head, end, ass, dur, use_zoom=True, use_bar=True
     return fc, ["-i", head.name]
 
 
-def render(raw, out, work, hook, streamer, context="", names=()):
+def render(raw, out, work, hook, streamer, context="", names=(), serie=None):
     """raw (16:9 Ausschnitt vom VOD) -> out (1080x1920). Gibt (Untertiteltext, Layout) zurueck."""
     work = Path(work)
     # Vorstufe: Rohclip vereinheitlichen (1920x1080, 30 fps, yuv420p)
@@ -429,7 +434,7 @@ def render(raw, out, work, hook, streamer, context="", names=()):
     print("  Layout:", p, flush=True)
     stem = Path(out).stem
     head, end, ass = work / f"{stem}_head.png", work / f"{stem}_end.png", work / f"{stem}.ass"
-    header_png(head, hook, streamer)
+    header_png(head, hook, streamer, f"{serie[1].replace('Rewi ', '')} #{serie[2]}" if serie else "")
     spikes = [float(t) for t in loud_spikes(raw, dur)]
     print("  Zoom bei lauten Momenten:", spikes, flush=True)
     foc = p.get("focus", (0.5, 0.45))
@@ -443,7 +448,7 @@ def render(raw, out, work, hook, streamer, context="", names=()):
         # Untertitel unter dem Bild auf ruhigem Grund, wenn Platz ist; sonst im unteren Bilddrittel
         sub_y = top + vh + 100 if top + vh + 100 <= SAFE_BOTTOM - 40 else min(top + vh - 150, SAFE_BOTTOM - 60)
         below = sub_y > top + vh
-    endcard_png(end, streamer, 1250 if p["mode"] == "cam" else (min(top + vh + 40, 1250) if below else max(HEAD_H + 200, top + vh - 210)))
+    endcard_png(end, serie[1] if serie else streamer, 1250 if p["mode"] == "cam" else (min(top + vh + 40, 1250) if below else max(HEAD_H + 200, top + vh - 210)))
     text = subtitles(raw, ass, sub_y, context, [streamer, *names], size=104 if below else SUB_FS, spikes=spikes)
     fonts = work / "fonts"
     fonts.mkdir(exist_ok=True)
