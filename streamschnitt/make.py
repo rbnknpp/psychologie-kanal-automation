@@ -105,6 +105,9 @@ Muster (abwandeln, nicht kopieren):
 Verboten: ein reines Zitat als Hook (lief bei uns 5x schlechter), Quizfragen nacherzaehlen.
 Ist ein bekannter Mitspieler im Clip zu hoeren oder gemeint, nenne ihn beim Namen (nur wenn es im Transkript eindeutig ist).
 
+Niemals in Hook oder Titel: Sucht, Alkoholproblem, Krankheit, Straftat, Trennung oder andere private Behauptungen ueber echte
+Personen oder ihre Familie, auch nicht als Witz oder Frage.
+
 Markiere im Hook das eine wichtigste Wort (oder 2 zusammengehoerige) mit *Sternchen*, z. B. "Rewi gegen den *Salat* – wer gewinnt?".
 Es wird orange hervorgehoben. Genau eine Markierung.
 Schreib IMMER echte Umlaute und ß (ä, ö, ü, ß) - nie ae/oe/ue/ss als Ersatz, auch wenn dieser Text sie so schreibt.
@@ -480,6 +483,11 @@ SPERRWORTE = re.compile(r"wichs|porn|titte|brüste|nackt|ejakul|kuliert|onanier|
                         r"\bgeil auf|vergewalt|pädo|minderjähr|loli\b|nigg|n-wort|hitler|\bnazi|suizid|umgebracht", re.I)
 
 
+# Nur Hook, Titel und Beschreibung (27.12.2026: "Vaters geheimes Alkoholproblem" war online): keine privaten Behauptungen
+PRIVAT = re.compile(r"alkohol(problem|sucht|iker|krank)|säufer|drogen(sucht|süchtig|problem|abhängig)|spielsucht|spielsüchtig|depress|"
+                    r"\bkrebs(krank|diagnose)|vorbestraft|fremdgeh|fremdgegangen|schwanger", re.I)
+
+
 def sperre(video, c, cands):
     """Schutz vor JEDEM Upload (25.12.2026): 1. Wortsperre auf das Gesprochene, 2. Bildpruefung am fertigen Short.
     Gibt den Ablehnungsgrund zurueck, sonst None. Im Zweifel und bei Fehlern wird abgelehnt."""
@@ -487,7 +495,8 @@ def sperre(video, c, cands):
     import anthropic
     a, b = float(c["start"]), float(c["end"])
     text = " ".join(t for _, segs, _ in cands for x, y, t in segs if y >= a - 3 and x <= b + 3)
-    m = SPERRWORTE.search(f"{text} {c.get('hook', '')} {c.get('caption', '')} {c.get('quelle', '')}")
+    oben = f"{c.get('hook', '')} {c.get('titel', '')} {c.get('caption', '')}".replace("*", "")
+    m = SPERRWORTE.search(f"{text} {oben} {c.get('quelle', '')}") or PRIVAT.search(oben)
     if m:
         return f"Sperrwort {m.group(0)!r}"
     try:
@@ -502,11 +511,13 @@ def sperre(video, c, cands):
         inhalt.append({"type": "text", "text": f"""Jugendschutz-Pruefung eines Streamer-Shorts vor dem Hochladen. Bilder = 4 Momente daraus.
 Gesprochen: {text[:3000]!r}
 Hook: {c.get('hook', '')!r}
+YouTube-Titel: {c.get('titel', '')!r}
 Lehne ab (ok=false), wenn EINER der Punkte zutrifft oder du unsicher bist:
 - etwas Sexuelles im Bild oder Gesagten, erst recht, wenn eine Person jung wirkt oder unter 18 sein koennte (auch Anime/Spielfigur)
 - Kinder oder Jugendliche als echte Personen im Mittelpunkt
 - das Hauptbild ist ein fremdes Video, ein Film, eine Serie oder ein fremder Kanal, auf den der Streamer nur reagiert
 - Witze oder Aussagen über Krieg, Israel/Palästina, Parteien, Religion, Krankheiten oder Behinderungen
+- Hook oder Titel behauptet Privates ueber echte Personen oder ihre Familie (Sucht, Krankheit, Straftat, Beziehung)
 - Beleidigung von Gruppen, extremistische Zeichen, Selbstverletzung, lesbare private Daten (Adresse, Telefonnummer, Passwort)
 Normale Videospiel-Szenen, Fluchen und Quatsch unter Erwachsenen sind in Ordnung.
 Nur JSON: {{"ok": true, "grund": "kurz"}}"""})
