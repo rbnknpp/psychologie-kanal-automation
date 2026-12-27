@@ -1,62 +1,62 @@
 {
-  "generated_at": "2026-12-20T21:20:43.929523",
+  "generated_at": "2026-12-27T22:00:04.836191",
   "lookback_days": 14,
   "top": [
     {
-      "video_id": "dUZYvXB75kY",
-      "title": "Demenz: So kommunizierst du richtig (Azubi-Wissen) #Shorts",
-      "views": 112,
-      "retention": 57.6,
-      "engaged_pct": 45.5
+      "video_id": "L4nsAQ6zMuU",
+      "title": "Pflegedokumentation: Was muss rein? #Shorts",
+      "views": 214,
+      "retention": 33.9,
+      "engaged_pct": 24.3
     },
     {
-      "video_id": "g-W88UFBVKE",
-      "title": "Hygiene & Schutzkleidung: Handschuhe ersetzen keine Desinfektion #Shorts",
-      "views": 71,
-      "retention": 43.0,
-      "engaged_pct": 32.4
+      "video_id": "72NxlVHcOBA",
+      "title": "Kompressionsstrümpfe anziehen – so geht es leichter #Shorts",
+      "views": 124,
+      "retention": 51,
+      "engaged_pct": 24.2
+    },
+    {
+      "video_id": "uhtW68aL8Jc",
+      "title": "Blutdruck messen Schritt für Schritt – Azubi-Wissen #Shorts",
+      "views": 122,
+      "retention": 51.2,
+      "engaged_pct": 33.6
+    },
+    {
+      "video_id": "kmbENetkFYw",
+      "title": "Bewusstsein beobachten: Wach oder somnolent? #Shorts",
+      "views": 106,
+      "retention": 64.7,
+      "engaged_pct": 53.8
+    },
+    {
+      "video_id": "ejGyi4ZK6zA",
+      "title": "Soor- und Parotitisprophylaxe #Shorts",
+      "views": 86,
+      "retention": 23.5,
+      "engaged_pct": 31.4
+    },
+    {
+      "video_id": "pHbZdfJpIs4",
+      "title": "Frohe Weihnachten an alle, die heute pflegen 🎄",
+      "views": 74,
+      "retention": 80.5,
+      "engaged_pct": 13.5
     },
     {
       "video_id": "qMGfSK9sBj0",
       "title": "Entlastungsbetrag ab 2027: Quartal statt Monat #Shorts",
+      "views": 65,
+      "retention": 61.5,
+      "engaged_pct": 44.6
+    },
+    {
+      "video_id": "n54e4Bu9nOo",
+      "title": "An- und Auskleiden bei Halbseitenlähmung: Welche Seite zuerst? #Shorts",
       "views": 62,
-      "retention": 62.0,
+      "retention": 50.0,
       "engaged_pct": 43.5
-    },
-    {
-      "video_id": "2wh8A2zboSE",
-      "title": "Flüssigkeitsbilanz: Einfuhr, Ausfuhr und was du darfst #Shorts",
-      "views": 60,
-      "retention": 41.5,
-      "engaged_pct": 51.7
-    },
-    {
-      "video_id": "9r9eE5XRP-I",
-      "title": "Kinästhetik kurz erklärt: Anleiten statt Heben #Shorts",
-      "views": 53,
-      "retention": 253.3,
-      "engaged_pct": 26.4
-    },
-    {
-      "video_id": "U-VYHccPgTk",
-      "title": "Pflegegrad-Anträge steigen: Was steckt dahinter? #Shorts",
-      "views": 50,
-      "retention": 39.8,
-      "engaged_pct": 42.0
-    },
-    {
-      "video_id": "56RsXnTEs7E",
-      "title": "Zwischenprüfung Pflegeausbildung: So lernst du richtig #Shorts",
-      "views": 46,
-      "retention": 51.0,
-      "engaged_pct": 43.5
-    },
-    {
-      "video_id": "32PNFZ-kHDk",
-      "title": "Pneumonieprophylaxe: Das musst du für die Prüfung wissen #Shorts",
-      "views": 45,
-      "retention": 45.9,
-      "engaged_pct": 42.2
     }
   ],
   "flop": [
@@ -68,33 +68,33 @@
       "engaged_pct": 33.3
     },
     {
-      "video_id": "_KYdnSNi1aI",
-      "title": "Pflegepauschbetrag: Was Sie bei der Steuer wissen sollten #Shorts",
+      "video_id": "Uz0UOHFnrLQ",
+      "title": "Treppenlift: Zuschuss beantragen, bevor Sie bestellen #Shorts",
       "views": 15,
-      "retention": 64.0,
-      "engaged_pct": 53.3
-    },
-    {
-      "video_id": "DfYIVXwtmq0",
-      "title": "Pflegegrad beantragen in 4 Schritten #Shorts",
-      "views": 15,
-      "retention": 78.6,
+      "retention": 30.4,
       "engaged_pct": 40.0
     },
     {
-      "video_id": "xMUbygApUhM",
-      "title": "Digitaler Leistungsnachweis: Papier bald weg? #Shorts",
-      "views": 16,
-      "retention": 44.7,
-      "engaged_pct": 56.2
+      "video_id": "IukOTJoW8zQ",
+      "title": "Wunden beobachten und dokumentieren: Das fragen Prüfer gern #Shorts",
+      "views": 15,
+      "retention": 36.4,
+      "engaged_pct": 46.7
     },
     {
-      "video_id": "SPpwNGfzTd0",
-      "title": "Vorsorgevollmacht und Patientenverfügung: Wer darf entscheiden? #Shorts",
+      "video_id": "EJtS4-AvJlE",
+      "title": "Die 6 Module der Pflegegrad-Begutachtung einfach erklärt #Shorts",
       "views": 16,
-      "retention": 65.3,
-      "engaged_pct": 75.0
+      "retention": 324,
+      "engaged_pct": 31.2
+    },
+    {
+      "video_id": "qlO1CUhwsn8",
+      "title": "Tagespflege: Kein Heim, sondern Tagesprogramm #Shorts",
+      "views": 17,
+      "retention": 61.6,
+      "engaged_pct": 52.9
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 14 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Demenz: So kommunizierst du richtig (Azubi-Wissen) #Shorts\" (112 Views, 57.6% Bindung, 45.5% nicht weitergewischt)\n- \"Hygiene & Schutzkleidung: Handschuhe ersetzen keine Desinfektion #Shorts\" (71 Views, 43.0% Bindung, 32.4% nicht weitergewischt)\n- \"Entlastungsbetrag ab 2027: Quartal statt Monat #Shorts\" (62 Views, 62.0% Bindung, 43.5% nicht weitergewischt)\n- \"Flüssigkeitsbilanz: Einfuhr, Ausfuhr und was du darfst #Shorts\" (60 Views, 41.5% Bindung, 51.7% nicht weitergewischt)\n- \"Kinästhetik kurz erklärt: Anleiten statt Heben #Shorts\" (53 Views, 253.3% Bindung, 26.4% nicht weitergewischt)\n- \"Pflegegrad-Anträge steigen: Was steckt dahinter? #Shorts\" (50 Views, 39.8% Bindung, 42.0% nicht weitergewischt)\n- \"Zwischenprüfung Pflegeausbildung: So lernst du richtig #Shorts\" (46 Views, 51.0% Bindung, 43.5% nicht weitergewischt)\n- \"Pneumonieprophylaxe: Das musst du für die Prüfung wissen #Shorts\" (45 Views, 45.9% Bindung, 42.2% nicht weitergewischt)\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Delegation in der Pflege: Was darf ich als Azubi? #Shorts\" (15 Views, 74.4% Bindung, 33.3% nicht weitergewischt)\n- \"Pflegepauschbetrag: Was Sie bei der Steuer wissen sollten #Shorts\" (15 Views, 64.0% Bindung, 53.3% nicht weitergewischt)\n- \"Pflegegrad beantragen in 4 Schritten #Shorts\" (15 Views, 78.6% Bindung, 40.0% nicht weitergewischt)\n- \"Digitaler Leistungsnachweis: Papier bald weg? #Shorts\" (16 Views, 44.7% Bindung, 56.2% nicht weitergewischt)\n- \"Vorsorgevollmacht und Patientenverfügung: Wer darf entscheiden? #Shorts\" (16 Views, 65.3% Bindung, 75.0% nicht weitergewischt)"
+  "digest_text": "Diese Videos kamen in den letzten 14 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Pflegedokumentation: Was muss rein? #Shorts\" (214 Views, 33.9% Bindung, 24.3% nicht weitergewischt)\n- \"Kompressionsstrümpfe anziehen – so geht es leichter #Shorts\" (124 Views, 51% Bindung, 24.2% nicht weitergewischt)\n- \"Blutdruck messen Schritt für Schritt – Azubi-Wissen #Shorts\" (122 Views, 51.2% Bindung, 33.6% nicht weitergewischt)\n- \"Bewusstsein beobachten: Wach oder somnolent? #Shorts\" (106 Views, 64.7% Bindung, 53.8% nicht weitergewischt)\n- \"Soor- und Parotitisprophylaxe #Shorts\" (86 Views, 23.5% Bindung, 31.4% nicht weitergewischt)\n- \"Frohe Weihnachten an alle, die heute pflegen 🎄\" (74 Views, 80.5% Bindung, 13.5% nicht weitergewischt)\n- \"Entlastungsbetrag ab 2027: Quartal statt Monat #Shorts\" (65 Views, 61.5% Bindung, 44.6% nicht weitergewischt)\n- \"An- und Auskleiden bei Halbseitenlähmung: Welche Seite zuerst? #Shorts\" (62 Views, 50.0% Bindung, 43.5% nicht weitergewischt)\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Delegation in der Pflege: Was darf ich als Azubi? #Shorts\" (15 Views, 74.4% Bindung, 33.3% nicht weitergewischt)\n- \"Treppenlift: Zuschuss beantragen, bevor Sie bestellen #Shorts\" (15 Views, 30.4% Bindung, 40.0% nicht weitergewischt)\n- \"Wunden beobachten und dokumentieren: Das fragen Prüfer gern #Shorts\" (15 Views, 36.4% Bindung, 46.7% nicht weitergewischt)\n- \"Die 6 Module der Pflegegrad-Begutachtung einfach erklärt #Shorts\" (16 Views, 324% Bindung, 31.2% nicht weitergewischt)\n- \"Tagespflege: Kein Heim, sondern Tagesprogramm #Shorts\" (17 Views, 61.6% Bindung, 52.9% nicht weitergewischt)"
 }
