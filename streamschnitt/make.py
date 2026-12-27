@@ -685,6 +685,8 @@ def lang(test, tage=7, max_clips=12):
         if not s:
             continue
         for c in info["clips"]:
+            if PRIVAT.search(f"{c.get('hook', '')} {c.get('caption', '')}"):
+                continue
             if c.get("date", "") >= seit and (alle or not c.get("im_langvideo")):
                 pool.append((c.get("aufrufe") or 0, float(c.get("score") or 5), vid, s, c))
     pool.sort(key=lambda x: (-x[0], -x[1]))     # echte Aufrufe zaehlen, Claude-Bewertung nur bei Gleichstand
@@ -715,8 +717,7 @@ def lang(test, tage=7, max_clips=12):
         out = W / f"lang_{k}.mp4"
         name_line = f"{s['name'].upper()}  ·  {credit(s).replace('https://', '')}"
         try:
-            tb = W / f"thumb_{k}.jpg"
-            c["_thumb"] = (tb, *thumb.bestes_bild(raw, tb, fx.duration(raw)))
+            c["_thumb"] = thumb.bilder(raw, W / f"thumb_{k}", fx.duration(raw))
         except Exception as e:  # noqa: BLE001
             print(f"  Vorschaubild-Suche fehlgeschlagen: {e}", flush=True)
         try:
@@ -756,15 +757,17 @@ def lang(test, tage=7, max_clips=12):
     if chapters and not chapters[0].startswith("0:00"):
         chapters.insert(0, "0:00 Intro")
     namen = sorted({s["name"] for _, _, s, _, _ in good})
-    # Titel + Vorschaubild gehoeren zum selben Clip: der meistgesehene mit gut sichtbarem Gesicht
+    # Titel + Vorschaubild gehoeren zum selben Clip: Claude waehlt aus den besten Bildern der 6 meistgesehenen Clips
     bilder = {id(x[3]): x[3].pop("_thumb", None) for x in fertig}
-    mit = [x for x in reversed(good) if (bilder[id(x[3])] or (0, None, 0))[2] > 100]
-    held = (mit or [good[-1]])[0]
+    kand = [{"bild": b, "gesicht": g, "wert": w, "hook": x[3]["hook"], "aufrufe": x[3].get("aufrufe") or 0, "clip": x}
+            for x in list(reversed(good))[:6] for b, g, w in (bilder[id(x[3])] or [])[:2]]
+    held = good[-1]
     vorschau = None
-    if mit:
+    if kand:
         try:
-            tb, face, _ = bilder[id(held[3])]
-            vorschau = thumb.bauen(tb, face, held[3]["hook"], held[2]["name"], W / "langvideo_thumb.jpg")
+            k, text = thumb.waehlen(kand, held[2]["name"], lambda t: SPERRWORTE.search(t) or PRIVAT.search(t))
+            held = k["clip"]
+            vorschau = thumb.bauen(k["bild"], k["gesicht"], text, held[2]["name"], W / "langvideo_thumb.jpg")
         except Exception as e:  # noqa: BLE001
             print(f"  Vorschaubild fehlgeschlagen: {e}", flush=True)
     title = f"{held[3]['hook']} | {held[2]['name']} – Top {n} Stream-Momente"

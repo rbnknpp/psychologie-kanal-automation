@@ -157,6 +157,28 @@ def pflegen(trocken=False):
         STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf8")
 
 
+def vorschaubilder():
+    """streamschnitt/vorschau/<video-id>.jpg auf das jeweilige eigene Langvideo setzen."""
+    from googleapiclient.http import MediaFileUpload
+    lang = {u["id"] for u in json.loads(STATE.read_text(encoding="utf8"))["uploads"] if u.get("art") == "lang"}
+    y = yt()
+    if y.channels().list(part="snippet", mine=True).execute()["items"][0]["snippet"]["title"].lower().replace(" ", "") != "streamschnitt":
+        raise SystemExit("Falscher Kanal im Token – Abbruch")
+    fehler = 0
+    for f in sorted((HERE / "vorschau").glob("*.jpg")):
+        if f.stem not in lang:
+            print("uebersprungen (kein eigenes Langvideo):", f.stem)
+            continue
+        try:
+            y.thumbnails().set(videoId=f.stem, media_body=MediaFileUpload(str(f), mimetype="image/jpeg")).execute()
+            print("Vorschaubild gesetzt:", f.stem)
+        except Exception as e:  # noqa: BLE001
+            fehler += 1
+            print("FEHLER", f.stem, str(e)[:200])
+    if fehler:
+        raise SystemExit(f"{fehler} Vorschaubilder nicht gesetzt")
+
+
 def in_playlist(video_id, art, serie=None):
     """Nach dem Upload: neues Video gleich in die passende Playlist (still, wenn noch keine angelegt)."""
     try:
@@ -174,3 +196,5 @@ if __name__ == "__main__":
         print(banner(sys.argv[2]))
     elif sys.argv[1] == "pflegen":
         pflegen("--trocken" in sys.argv)
+    elif sys.argv[1] == "vorschau":
+        vorschaubilder()

@@ -9,7 +9,7 @@ on:
     inputs:
       art:
         type: choice
-        options: [auto, shorts, lang, beides, kanal, datei]
+        options: [auto, shorts, lang, beides, kanal, datei, vorschau]
         default: shorts
       count:
         description: "Anzahl Shorts (leer = SHORTS_PRO_TAG)"
@@ -92,7 +92,7 @@ jobs:
           printf '%s' "$YT_CLIENT_SECRET" > client_secret.json
           printf '%s' "$YT_TOKEN" > token.json
       - name: Shorts
-        if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || (inputs.art != 'lang' && inputs.art != 'kanal' && inputs.art != 'datei'))
+        if: steps.chk.outputs.n != '0' && (github.event_name == 'schedule' || (inputs.art != 'lang' && inputs.art != 'kanal' && inputs.art != 'datei' && inputs.art != 'vorschau'))
         run: python -m streamschnitt.make shorts ${{ inputs.count && format('--count {0}', inputs.count) || '' }} ${{ inputs.test && '--test' || '' }} ${{ inputs.sofort && '--sofort' || '' }}
       - name: Fertiges Video hochladen
         if: inputs.art == 'datei'
@@ -100,6 +100,9 @@ jobs:
       - name: Kanal pflegen (Banner, Beschreibung, Playlists)
         if: steps.chk.outputs.n != '0' && inputs.art == 'kanal'
         run: python -m streamschnitt.kanal pflegen --ohne-banner ${{ inputs.test && '--trocken' || '' }}
+      - name: Vorschaubilder nachtraeglich setzen
+        if: steps.chk.outputs.n != '0' && inputs.art == 'vorschau'
+        run: python -m streamschnitt.kanal vorschau
       - name: Langvideo
         if: steps.chk.outputs.n != '0' && (((github.event_name == 'schedule' || inputs.art == 'auto') && env.LANGVIDEO == 'true') || inputs.art == 'lang' || inputs.art == 'beides')
         env:
