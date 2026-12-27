@@ -12,7 +12,7 @@
   "pflege-und-beruf": 1,
   "pflegegrad-beantragen": 2,
   "grundpflege-bett": 1,
-  "hoeherstufung": 1,
+  "hoeherstufung": 2,
   "berichte-schreiben": 1,
   "md-begutachtung": 1,
   "entlastung": 1,
@@ -23,7 +23,7 @@
   "rente": 2,
   "fachbegriffe": 1,
   "pflegegeld-sachleistung": 2,
-  "aspiration": 1,
+  "aspiration": 2,
   "verhinderungspflege": 2,
   "haut": 1,
   "pflegebox": 1,
@@ -60,7 +60,7 @@
   "dekubitus": 1,
   "schweigepflicht": 1,
   "wunde-beobachten": 1,
-  "pflegeplanung": 1,
+  "pflegeplanung": 2,
   "uebergabe": 1,
   "biografiearbeit": 1,
   "mangelernaehrung": 1,
@@ -921,6 +921,30 @@
    "slug": "pneumonie",
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-26",
+   "folgen": false
+  },
+  {
+   "thema": "Aspirationsprophylaxe: Das fragen Prüfer gern",
+   "reihe": "azubi",
+   "slug": "aspiration",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-27",
+   "folgen": false
+  },
+  {
+   "thema": "Höherstufung oder Widerspruch? Wann sich der Antrag lohnt",
+   "reihe": "angehoerige",
+   "slug": "hoeherstufung",
+   "url": "https://pflege-mit-plan.com/ratgeber/pflegegrad-erhoehen",
+   "datum": "2026-12-27",
+   "folgen": false
+  },
+  {
+   "thema": "Pflegeplanung: Ziel oder Maßnahme?",
+   "reihe": "azubi",
+   "slug": "pflegeplanung",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-27",
    "folgen": false
   }
  ]
