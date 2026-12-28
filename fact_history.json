@@ -1,52 +1,4 @@
 {
- "Dein Gehirn hält ein zögerndes Nein für eine versteckte Zustimmung": {
-  "title": "Dein Gehirn hält ein zögerndes Nein für eine versteckte Zustimmung",
-  "hook": "Ein zögerndes Nein klingt für dein Gehirn fast wie ein Ja.",
-  "tags": [
-   "psychologie",
-   "kommunikation",
-   "entscheidungen",
-   "zögern",
-   "stimme",
-   "körpersprache",
-   "alltagspsychologie",
-   "soziales verhalten",
-   "gehirn",
-   "wahrnehmung"
-  ]
- },
- "Warum du bei einer Umarmung automatisch die Augen schließt": {
-  "title": "Warum du bei einer Umarmung automatisch die Augen schließt",
-  "hook": "Bei einer echten Umarmung schließt du oft automatisch die Augen.",
-  "tags": [
-   "psychologie",
-   "berührung",
-   "umarmung",
-   "körpersprache",
-   "nähe",
-   "sinne",
-   "beziehung",
-   "nonverbale kommunikation"
-  ]
- },
- "Warum du beim Lügen seltener blinzelst als sonst": {
-  "title": "Warum du beim Lügen seltener blinzelst als sonst",
-  "hook": "Beim Lügen blinzelst du seltener, nicht öfter.",
-  "tags": [
-   "körpersprache",
-   "lügen erkennen",
-   "psychologie",
-   "blinzeln",
-   "mimik",
-   "augen",
-   "nonverbale kommunikation",
-   "verhalten",
-   "täuschung",
-   "gesichtsausdruck"
-  ],
-  "abo_aufruf": false,
-  "optik": "papierwelt"
- },
  "Dein Gehirn braucht eine fremde Berührung an der Hand länger zum Einordnen": {
   "title": "Dein Gehirn braucht eine fremde Berührung an der Hand länger zum Einordnen",
   "hook": "Eine fremde Hand auf deiner braucht länger, um verarbeitet zu werden.",
@@ -6506,6 +6458,54 @@
    "Nonverbal"
   ],
   "abo_aufruf": true,
+  "optik": "stock"
+ },
+ "Warum du beim Fahrstuhlfahren auf die Anzeige starrst, statt Fremde anzusehen": {
+  "title": "Warum du beim Fahrstuhlfahren auf die Anzeige starrst, statt Fremde anzusehen",
+  "hook": "Im Fahrstuhl schaut jeder auf die Anzeige. Nie auf den Nachbarn.",
+  "tags": [
+   "Fahrstuhl",
+   "Blickkontakt",
+   "Körpersprache",
+   "Psychologie",
+   "Alltagspsychologie",
+   "Fakten",
+   "Nähe und Distanz",
+   "Öffentlichkeit"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Mythos vs. Fakt: Wer schnell zustimmt, meint es nicht automatisch ehrlich": {
+  "title": "Mythos vs. Fakt: Wer schnell zustimmt, meint es nicht automatisch ehrlich",
+  "hook": "Ein schnelles Ja klingt überzeugend. Es ist oft nur Höflichkeit.",
+  "tags": [
+   "Zustimmung",
+   "Kommunikation",
+   "Gespräch",
+   "Psychologie",
+   "soziale Harmonie",
+   "Mythos Fakt",
+   "Alltagspsychologie",
+   "Ehrlichkeit"
+  ],
+  "abo_aufruf": true,
+  "optik": "stock"
+ },
+ "Dein Fuß verrät, wenn dich ein Gespräch gerade nicht mehr interessiert": {
+  "title": "Dein Fuß verrät, wenn dich ein Gespräch gerade nicht mehr interessiert",
+  "hook": "Dein Fuß zeigt zur Tür, bevor du es selbst merkst.",
+  "tags": [
+   "Körpersprache",
+   "Füße",
+   "Gespräch",
+   "Psychologie",
+   "nonverbale Kommunikation",
+   "Aufmerksamkeit",
+   "Alltagspsychologie",
+   "Fakten"
+  ],
+  "abo_aufruf": false,
   "optik": "stock"
  }
 }
