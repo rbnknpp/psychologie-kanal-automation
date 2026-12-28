@@ -41,15 +41,15 @@
   "mundpflege": 1,
   "praxisanleitung": 1,
   "hausnotruf": 1,
-  "essen-anreichen": 1,
+  "essen-anreichen": 2,
   "widerspruch": 2,
   "intertrigo": 1,
-  "hygiene": 1,
+  "hygiene": 2,
   "vorsorge": 1,
   "ausbildung-ueberblick": 1,
   "treppenlift": 1,
   "pneumonie": 2,
-  "behandlungspflege": 1,
+  "behandlungspflege": 2,
   "sturz": 1,
   "puls-atmung": 1,
   "schmerz": 1,
@@ -946,6 +946,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-27",
    "folgen": false
+  },
+  {
+   "thema": "Essen anreichen: Was macht Assistenz, was Fachkraft?",
+   "reihe": "azubi",
+   "slug": "essen-anreichen",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-28",
+   "folgen": true
+  },
+  {
+   "thema": "Kompressionsstrümpfe: Grund- oder Behandlungspflege?",
+   "reihe": "azubi",
+   "slug": "behandlungspflege",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-28",
+   "folgen": true
+  },
+  {
+   "thema": "Schutzkleidung: Anziehen und Ausziehen in der richtigen Reihenfolge",
+   "reihe": "azubi",
+   "slug": "hygiene",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-28",
+   "folgen": true
   }
  ]
 }
