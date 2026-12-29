@@ -1,0 +1,503 @@
+{
+ "titel": "Was wäre, wenn die ganze Antarktis schmilzt?",
+ "thumb_text": "ANTARKTIS WEG?!",
+ "thumb_bild": "Leo, a 10 year old cartoon boy with messy brown hair, big curious eyes, orange hoodie and blue jeans, standing shocked on a tiny melting ice patch, giant wall of water rising behind him, dramatic lighting, Pixar style, 3D cartoon",
+ "beschreibung": "Die Antarktis speichert fast siebzig Prozent des Süßwassers der Erde – aber was passiert, wenn sie komplett schmilzt? Leo nimmt dich mit auf eine Reise durch Eis, Ozeane und überflutete Städte, mit echten Zahlen aus der Klimaforschung. Welches Szenario sollen wir als Nächstes durchspielen? Schreib es in die Kommentare! #waswärewenn #antarktis #klimawandel #meeresspiegel #wissenfürkinder",
+ "tags": [
+  "was wäre wenn",
+  "antarktis schmilzt",
+  "meeresspiegel steigt",
+  "klimawandel erklärt",
+  "eisschild",
+  "thwaites gletscher",
+  "kaiserpinguin",
+  "leo cartoon",
+  "wissen für kinder",
+  "klimafakten"
+ ],
+ "figur": "Leo, a 10 year old cartoon boy with messy brown hair, big curious eyes, orange hoodie and blue jeans",
+ "szenen": [
+  {
+   "say": "Leo steht am Strand und baut eine Sandburg, als eine Welle sie wegspült.",
+   "bild": "Leo, a 10 year old cartoon boy, building a sandcastle on a sunny beach, a small wave washing it away, Pixar style, 3D cartoon",
+   "titel": "Eine Welle zu viel"
+  },
+  {
+   "say": "Was wäre, wenn nicht nur seine Sandburg, sondern ganze Städte im Meer verschwinden würden?",
+   "bild": "Leo looking worried at the ocean horizon, waves getting bigger, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Schuld daran wäre ein Ort, den die meisten Menschen nie besuchen: die Antarktis.",
+   "bild": "A vast white icy continent seen from above, glowing under a pale sun, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "In diesem Video schauen wir uns an, was wirklich passieren würde, wenn ihr gesamtes Eis schmilzt.",
+   "bild": "Leo holding a small globe, pointing at the South Pole, Pixar style, 3D cartoon",
+   "titel": "Das Experiment"
+  },
+  {
+   "say": "Und keine Sorge, das ist kein Ereignis von morgen – aber die Zahlen dahinter sind trotzdem gewaltig.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Fangen wir ganz unten an, am Südpol der Erde.",
+   "bild": "A spinning globe zooming into Antarctica, Pixar style, 3D cartoon",
+   "titel": "Kapitel 1: Der Eis-Gigant"
+  },
+  {
+   "say": "Die Antarktis trägt neunzig Prozent des gesamten Eises unseres Planeten auf ihrem Rücken.",
+   "bild": "Massive icy landscape stretching to the horizon, glowing blue crevasses, Pixar style, 3D cartoon",
+   "titel": "90 % des Welteises"
+  },
+  {
+   "say": "Das bedeutet auch: Rund siebzig Prozent des gesamten Süßwassers der Erde liegt dort gefroren.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo versucht sich das vorzustellen und hält zwei Wasserflaschen hoch – eine riesige und eine winzige.",
+   "bild": "Leo holding a huge water bottle in one hand and a tiny one in the other, comparing sizes, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Im Schnitt ist die Eisdecke über zwei Kilometer dick, an manchen Stellen sogar fast fünf Kilometer.",
+   "bild": "Cross-section illustration of thick ice layers reaching deep underground, Pixar style, 3D cartoon",
+   "titel": "Bis zu 4,7 km dick"
+  },
+  {
+   "say": "Das ist dicker, als mancher Berg hoch ist.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Tief in diesem Eis steckt auch ein Geschichtsbuch der Erde.",
+   "bild": "A long cylindrical ice core being pulled from a drilling site, scientists in red jackets nearby, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Der sogenannte EPICA-Eiskern zeigt lückenlos, wie sich das Klima über achthunderttausend Jahre verändert hat.",
+   "bild": "gleich",
+   "titel": "800.000 Jahre Klimadaten"
+  },
+  {
+   "say": "Leo staunt: So ein Eisklumpen ist also eigentlich eine Zeitmaschine.",
+   "bild": "Leo staring amazed at a glowing ice core sample in a lab, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Kein Wunder, dass die Antarktis auch der kälteste Ort der Erde ist.",
+   "bild": "A frozen research station glowing under aurora lights at night, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "An der russischen Wostok-Station wurden minus neunundachtzig Komma zwei Grad gemessen.",
+   "bild": "gleich",
+   "titel": "-89,2 °C gemessen"
+  },
+  {
+   "say": "Satelliten fanden später sogar eine Stelle mit unglaublichen minus dreiundneunzig Grad.",
+   "bild": "Satellite view of Antarctica with a glowing cold spot highlighted, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "So kalt ist es sonst nirgendwo auf unserem Planeten, kälter als jeder Gefrierschrank zu Hause.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Jetzt stell dir vor, all dieses Eis würde komplett verschwinden.",
+   "bild": "Leo imagining a dramatic before-and-after split image of icy versus flooded Earth, Pixar style, 3D cartoon",
+   "titel": "Kapitel 2: Alles schmilzt"
+  },
+  {
+   "say": "Forscher haben berechnet, wie viel Wasser dann zusätzlich in die Ozeane fließen würde.",
+   "bild": "Animated diagram showing ice melting and flowing into the ocean, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Das Ergebnis: Der weltweite Meeresspiegel würde um etwa achtundfünfzig Meter steigen.",
+   "bild": "A giant measuring stick against a city skyline reaching extremely high, Pixar style, 3D cartoon",
+   "titel": "58 Meter höher"
+  },
+  {
+   "say": "Leo versucht sich vorzustellen, wie hoch das ist, und schaut an einem Wolkenkratzer hoch.",
+   "bild": "Leo looking up at a very tall skyscraper, craning his neck, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Das wäre ungefähr so hoch wie ein zwanzigstöckiges Gebäude.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Dieser Wert stammt aus genauen Berechnungen des gesamten Eisvolumens der Antarktis.",
+   "bild": "Leo looking at a chart with ice volume calculations, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Er gilt in der Wissenschaft als meistzitierte und am besten abgesicherte Zahl zu diesem Thema.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Der größte Teil dieses Wassers käme aus dem Ostantarktischen Eisschild.",
+   "bild": "Map illustration highlighting the East Antarctic ice sheet in blue, Pixar style, 3D cartoon",
+   "titel": "Kapitel 3: Der Riese im Osten"
+  },
+  {
+   "say": "Er allein könnte für über fünfzig Meter Anstieg sorgen.",
+   "bild": "gleich",
+   "titel": "52-53 Meter"
+  },
+  {
+   "say": "Das Gute: Dieser Teil gilt bisher als der stabilste und widerstandsfähigste.",
+   "bild": "Solid, calm icy landscape, peaceful atmosphere, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Er ruht größtenteils auf festem Land über dem Meeresspiegel, was ihn widerstandsfähiger macht.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Trotzdem ist er so riesig, dass selbst kleine Veränderungen an seinen Rändern spürbare Folgen hätten.",
+   "bild": "Leo looking at a map with small cracks appearing along the ice edge, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Der Westantarktische Teil ist kleiner, aber viel empfindlicher.",
+   "bild": "Map illustration highlighting the West Antarctic ice sheet in orange, Pixar style, 3D cartoon",
+   "titel": "Kapitel 4: Die Schwachstelle"
+  },
+  {
+   "say": "Er würde für sich allein etwa drei bis fünf Meter beitragen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Klingt wenig, ist aber trotzdem genug, um viele Küsten zu verändern.",
+   "bild": "A coastal town partially underwater, waves lapping at buildings, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Das Problem: Große Teile dieses Eises liegen auf Felsen unterhalb des Meeresspiegels.",
+   "bild": "Cross-section diagram showing ice resting on underwater rock bed, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Dringt warmes Wasser darunter, kann eine Kettenreaktion losgehen, die Forscher sehr ernst nehmen.",
+   "bild": "Leo watching a scientist point at a glowing red warning diagram of ice instability, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Diese Kettenreaktion nennt sich marine Eisschild-Instabilität und beunruhigt Forscher weltweit.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Besonders ein Gletscher sorgt für Kopfzerbrechen: Thwaites, auch Weltuntergangsgletscher genannt.",
+   "bild": "Massive glacier front cracking and calving into the ocean, dramatic lighting, Pixar style, 3D cartoon",
+   "titel": "Der Doomsday-Gletscher"
+  },
+  {
+   "say": "Würde er komplett wegbrechen, könnte das allein für fünfundsechzig Zentimeter Meeresspiegelanstieg sorgen.",
+   "bild": "gleich",
+   "titel": "65 cm durch 1 Gletscher"
+  },
+  {
+   "say": "Leo macht große Augen, als er das hört.",
+   "bild": "Leo with wide eyes looking shocked, standing in front of a screen showing glacier footage, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Noch beunruhigender: Sein Verschwinden könnte benachbartes Eis destabilisieren.",
+   "bild": "Domino-style animation of ice blocks collapsing one after another, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Das könnte zu einem Dominoeffekt mit mehreren weiteren Metern Anstieg führen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Deshalb beobachten Forscher diesen einen Gletscher besonders genau, mit Satelliten und U-Booten.",
+   "bild": "Leo watching footage of an underwater robot exploring beneath the glacier, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Der kleinste Teil der Antarktis ist die Antarktische Halbinsel.",
+   "bild": "Map illustration highlighting the small Antarctic Peninsula in green, Pixar style, 3D cartoon",
+   "titel": "Kapitel 5: Der kleine Rest"
+  },
+  {
+   "say": "Sie würde nur etwas unter einem halben Meter zum Anstieg beitragen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Klein im Vergleich – aber jeder Zentimeter zählt an überfluteten Küsten.",
+   "bild": "A small coastal path slowly disappearing under rising water, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Gerade diese Region hat sich in den letzten Jahrzehnten besonders schnell erwärmt.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Jetzt die wichtige Frage: Wie schnell könnte das alles passieren?",
+   "bild": "Leo looking at a large hourglass filled with melting ice instead of sand, Pixar style, 3D cartoon",
+   "titel": "Kapitel 6: Der Zeitfaktor"
+  },
+  {
+   "say": "Selbst in den extremsten Modellen würde ein komplettes Abschmelzen Jahrhunderte bis Jahrtausende dauern.",
+   "bild": "gleich",
+   "titel": "Jahrhunderte, nicht Jahre"
+  },
+  {
+   "say": "Das ist keine Entwarnung, aber auch kein Grund für Panik von heute auf morgen.",
+   "bild": "Leo breathing out in relief, sitting on a rock looking at the ice, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Trotzdem verliert die Antarktis schon jetzt Eis, und zwar ziemlich viel.",
+   "bild": "Satellite measuring ice loss over Antarctica with glowing data points, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Messungen zeigen im Schnitt einen Verlust von rund hundertfünfzig Milliarden Tonnen Eis pro Jahr.",
+   "bild": "gleich",
+   "titel": "150 Mrd. Tonnen/Jahr"
+  },
+  {
+   "say": "Besonders in der Region der Amundsen-See geht das Schmelzen deutlich schneller als anderswo.",
+   "bild": "Map zoom into the Amundsen Sea region showing cracking ice shelves, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Der weltweite Meeresspiegel steigt dadurch aktuell um etwa drei Komma drei Millimeter pro Jahr.",
+   "bild": "Small ruler measuring rising water level on a beach, Pixar style, 3D cartoon",
+   "titel": "+3,3 mm pro Jahr"
+  },
+  {
+   "say": "Klingt winzig, summiert sich aber über Jahrzehnte spürbar auf.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Der Anteil, den die Antarktis an diesem Anstieg hat, ist in den letzten Jahren deutlich gewachsen.",
+   "bild": "Leo looking at a rising graph line on a tablet screen, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Leo fragt sich: Was würde das für unsere Weltkarte bedeuten?",
+   "bild": "Leo looking at a world map with sticky notes marking coastal cities, Pixar style, 3D cartoon",
+   "titel": "Kapitel 7: Neue Weltkarte"
+  },
+  {
+   "say": "Ein Anstieg um achtundfünfzig Meter würde große Teile Floridas komplett unter Wasser setzen.",
+   "bild": "Animated map of Florida slowly disappearing under blue water, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Auch die Niederlande, Bangladesch und viele Küstenmetropolen wären betroffen.",
+   "bild": "Animated world map with multiple coastal regions turning blue, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Millionen Menschen müssten ihre Häuser verlassen und neue Orte zum Leben finden.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo blickt auf die Karte und seufzt: So viele Orte, die er mal besuchen wollte.",
+   "bild": "Leo looking sadly at a world map, pointing at a flooded coastal city, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Aber es geht nicht nur um Land, auch der Ozean selbst würde sich verändern.",
+   "bild": "Massive freshwater stream flowing from melting ice into the dark blue ocean, Pixar style, 3D cartoon",
+   "titel": "Kapitel 8: Der Ozean verändert sich"
+  },
+  {
+   "say": "So viel zusätzliches Süßwasser könnte den Salzgehalt der Meere spürbar verändern.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das wiederum könnte wichtige Strömungen wie die Atlantische Umwälzzirkulation ins Wanken bringen.",
+   "bild": "Animated diagram of ocean currents swirling around the Atlantic, Pixar style, 3D cartoon",
+   "titel": "Strömungen in Gefahr"
+  },
+  {
+   "say": "Diese Strömung verteilt normalerweise Wärme rund um den Globus – ein Ausfall hätte weltweite Folgen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Selbst Regionen, die weit vom Südpol entfernt liegen, würden spürbar kälter oder trockener werden.",
+   "bild": "Leo looking at a world map with changing weather symbols appearing across continents, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Es gibt noch einen Effekt, den viele unterschätzen: die Farbe des Eises selbst.",
+   "bild": "Close-up of sunlight reflecting off bright white ice, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Eis reflektiert bis zu neunzig Prozent des Sonnenlichts zurück ins All.",
+   "bild": "gleich",
+   "titel": "90 % Lichtreflexion"
+  },
+  {
+   "say": "Verschwindet es, legt sich dunkles Ozeanwasser frei, das Sonnenenergie aufnimmt statt sie abzuweisen.",
+   "bild": "Split image of white reflective ice versus dark absorbing ocean water, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Das würde die Erwärmung zusätzlich anheizen, ein sich selbst verstärkender Kreislauf.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo zeichnet das als einen Kreis aus Pfeilen auf ein Blatt Papier.",
+   "bild": "Leo drawing a feedback loop diagram with arrows on paper, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Je mehr Eis schmilzt, desto mehr dunkles Wasser entsteht, desto schneller schmilzt wieder neues Eis.",
+   "bild": "gleich"
+  },
+  {
+   "say": "War unsere Erde eigentlich schon mal so warm wie heute?",
+   "bild": "Leo looking curiously at an ancient fossil in a museum display, Pixar style, 3D cartoon",
+   "titel": "Ein Blick zurück"
+  },
+  {
+   "say": "Vor etwa drei Millionen Jahren, im sogenannten Pliozän, gab es ähnliche CO2-Werte wie heute.",
+   "bild": "Prehistoric landscape with warmer climate and different vegetation, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Damals lag der Meeresspiegel nach heutigen Schätzungen deutlich höher als jetzt.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das gilt als Hinweis darauf, wie viel Potenzial in den heutigen CO2-Werten eigentlich steckt.",
+   "bild": "Leo looking thoughtfully at a graph comparing past and present CO2 levels, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Die Erde hat also schon einmal gezeigt, wozu sie bei ähnlichen Bedingungen fähig war.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Doch es geht nicht nur um Wasser und Strömungen, sondern auch um Leben.",
+   "bild": "A colony of emperor penguins standing together on ice, Pixar style, 3D cartoon",
+   "titel": "Leben im Eis"
+  },
+  {
+   "say": "Kaiserpinguine und viele andere Arten sind komplett auf das Eis angewiesen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Würde es verschwinden, würden sie ihren gesamten Lebensraum verlieren.",
+   "bild": "Leo looking worried at penguins standing on a shrinking ice patch, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Ihre Brutplätze, ihre Jagdgründe, sogar der Untergrund unter ihren Füßen wären einfach weg.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo streichelt gedanklich einen kleinen Pinguin und hofft, dass es nie so weit kommt.",
+   "bild": "Leo imagining petting a small penguin, warm lighting, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Forscher wollen die Geheimnisse des Eises übrigens noch tiefer erforschen, bevor es zu spät ist.",
+   "bild": "Scientists drilling deep into Antarctic ice with large machinery, Pixar style, 3D cartoon",
+   "titel": "Wettlauf gegen die Zeit"
+  },
+  {
+   "say": "Im Projekt Beyond EPICA suchen sie nach Eis, das bis zu eineinhalb Millionen Jahre alt ist.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Das könnte zeigen, wie die Erde auf frühere Klimaveränderungen reagiert hat.",
+   "bild": "Leo looking at a glowing ancient ice sample under a microscope, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Jede neue Bohrung ist dabei ein Wettlauf gegen wärmer werdendes Klima, das diese Archive bedroht.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und jetzt kommt die Wendung, die viele überrascht.",
+   "bild": "Leo turning around dramatically with a surprised expression, Pixar style, 3D cartoon",
+   "titel": "Die Wendung"
+  },
+  {
+   "say": "All diese Zahlen klingen nach einer Katastrophe von morgen – sind sie aber nicht.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Ein komplettes Schmelzen der Antarktis ist eher ein Jahrtausende-Projekt als ein plötzliches Ereignis.",
+   "bild": "A calendar flipping through centuries in fast motion, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Das heißt aber nicht, dass wir entspannt zurücklehnen können.",
+   "bild": "Leo looking serious, arms crossed, standing on a melting ice chunk, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Denn schon kleine Anstiege von wenigen Zentimetern verändern Küsten und Leben schon heute.",
+   "bild": "A coastal city with sandbags stacked against rising water, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Manche Inseln im Pazifik kämpfen bereits jetzt jeden Tag gegen das steigende Wasser.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Jeder Zehntel Grad weniger Erwärmung verlangsamt diesen Prozess spürbar.",
+   "bild": "Leo holding a small thermometer, looking determined, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Das bedeutet: Wir haben tatsächlich Einfluss darauf, wie schnell und wie stark das Ganze passiert.",
+   "bild": "Leo looking determined, holding a small globe protectively, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Es ist also weniger die Frage ob, sondern wie schnell und wie weit wir es kommen lassen.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo schaut noch einmal zurück zu seiner weggespülten Sandburg am Strand.",
+   "bild": "Leo looking at the spot where his sandcastle used to be, small wave gently touching the sand, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Eine kleine Welle heute, aber ein mächtiges Mahnmal dafür, was im Großen passieren kann.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Die Antarktis ist riesig, kalt und uralt – aber sie ist nicht unberührbar.",
+   "bild": "Wide shot of the pristine Antarctic landscape glowing under sunlight, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Was wir heute tun, entscheidet mit, wie diese Geschichte in tausend Jahren weitergeht.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Leo lächelt und packt seinen Rucksack für den nächsten Tag Abenteuer.",
+   "bild": "Leo smiling, packing a backpack, sunset in the background, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Was denkst du: Können wir das Schmelzen noch wirklich aufhalten?",
+   "bild": "Leo looking directly at the camera with a curious smile, Pixar style, 3D cartoon"
+  },
+  {
+   "say": "Schreib deine Meinung gerne in die Kommentare, ich bin gespannt darauf.",
+   "bild": "gleich"
+  },
+  {
+   "say": "Und wenn du mehr verrückte Gedankenexperimente sehen willst, abonniere den Kanal.",
+   "bild": "Leo waving at the camera with a thumbs up, channel logo subtly glowing nearby, Pixar style, 3D cartoon",
+   "titel": "Abonnieren nicht vergessen!"
+  },
+  {
+   "say": "Dann sehen wir uns beim nächsten Mal wieder, wenn wir uns fragen: Was wäre, wenn...?",
+   "bild": "Leo walking away into a glowing sunset landscape, waving back at the camera, Pixar style, 3D cartoon"
+  }
+ ],
+ "shorts": [
+  {
+   "von": 5,
+   "bis": 9,
+   "titel": "Die Antarktis versteckt 90 % des Eises der ganzen Erde"
+  },
+  {
+   "von": 18,
+   "bis": 25,
+   "titel": "Komplett geschmolzen: 58 Meter höherer Meeresspiegel"
+  },
+  {
+   "von": 36,
+   "bis": 42,
+   "titel": "Der Doomsday-Gletscher könnte allein 65 cm bringen"
+  },
+  {
+   "von": 47,
+   "bis": 53,
+   "titel": "Die Antarktis verliert schon jetzt 150 Milliarden Tonnen Eis im Jahr"
+  },
+  {
+   "von": 56,
+   "bis": 60,
+   "titel": "Diese Länder würden bei vollem Schmelzen untergehen"
+  },
+  {
+   "von": 65,
+   "bis": 70,
+   "titel": "Warum schmelzendes Eis die Erwärmung noch verstärkt"
+  },
+  {
+   "von": 71,
+   "bis": 75,
+   "titel": "Vor 3 Millionen Jahren war die Erde schon mal so warm"
+  },
+  {
+   "von": 87,
+   "bis": 94,
+   "titel": "Warum das Schmelzen Jahrtausende dauern würde"
+  }
+ ]
+}
