@@ -11,10 +11,10 @@
   "aufgaben-assistenz": 1,
   "pflege-und-beruf": 1,
   "pflegegrad-beantragen": 2,
-  "grundpflege-bett": 1,
+  "grundpflege-bett": 2,
   "hoeherstufung": 2,
   "berichte-schreiben": 1,
-  "md-begutachtung": 1,
+  "md-begutachtung": 2,
   "entlastung": 1,
   "transfer": 1,
   "badumbau": 2,
@@ -62,7 +62,7 @@
   "wunde-beobachten": 1,
   "pflegeplanung": 2,
   "uebergabe": 1,
-  "biografiearbeit": 1,
+  "biografiearbeit": 2,
   "mangelernaehrung": 1,
   "expertenstandards": 1,
   "kontraktur": 1,
@@ -970,6 +970,30 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-28",
    "folgen": true
+  },
+  {
+   "thema": "Biografiearbeit in der Pflege: Mehr als Smalltalk",
+   "reihe": "azubi",
+   "slug": "biografiearbeit",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-29",
+   "folgen": false
+  },
+  {
+   "thema": "MD-Begutachtung vorbereiten: Alltag ehrlich zeigen",
+   "reihe": "angehoerige",
+   "slug": "md-begutachtung",
+   "url": "https://pflege-mit-plan.com/ratgeber/md-begutachtung-vorbereiten",
+   "datum": "2026-12-29",
+   "folgen": false
+  },
+  {
+   "thema": "Ganzkörperwaschung im Bett: Schritt für Schritt",
+   "reihe": "azubi",
+   "slug": "grundpflege-bett",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-29",
+   "folgen": false
   }
  ]
 }
