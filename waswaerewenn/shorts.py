@@ -15,7 +15,8 @@ from pflege.tiktok_news import chunks, font, wrap
 
 W, H, FPS = 1080, 1920, 30
 YELLOW, WHITE, BLACK = (255, 214, 70), (255, 255, 255), (0, 0, 0)
-TIMES = ["12:00", "19:00"]
+# Robin 29.12.2026: 19:00 lief schwächer als 12:00 (Ø 51 gegen 81 Aufrufe in 30 Tagen) – zweiter Slot auf den Nachmittag.
+TIMES = ["12:00", "15:30"]
 
 
 def auto_segments(tl, n=6):
