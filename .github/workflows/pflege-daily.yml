@@ -151,6 +151,11 @@ jobs:
         run: |
           if [ "${{ inputs.test }}" = "true" ]; then python -m pflege.tiktok_dialog --test --plan "$DIALOG_PLAN"
           else python -m pflege.tiktok_dialog --plan "$DIALOG_PLAN"; fi
+      # Robin 29.12.2026: tägliches Azubi-Karussell (17:00 Berlin, IG + FB). Ersetzt an dem Tag das 3. Reel auf IG/FB.
+      - name: Azubi-Karussell (Pflege mit Plan)
+        if: ${{ inputs.test != true && inputs.only == '' && inputs.tiktok_only == '' && inputs.news == '' && inputs.dialog == '' }}
+        continue-on-error: true
+        run: python -m pflege.karussell
       - name: Videos erzeugen und hochladen
         if: ${{ inputs.news == '' && inputs.dialog == '' }}
         run: |

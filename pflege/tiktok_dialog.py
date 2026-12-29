@@ -737,7 +737,8 @@ Regeln für "zeilen" (18-26 Zeilen, zusammen 120-160 Wörter – nicht mehr! –
   Insgesamt 5-10 Karten-Wechsel, mindestens 2 verschiedene Typen. Ein Bon nur bei echten Beispielrechnungen.
 - HOOK (Robin 17.12.2026, aus den Instagram-Zahlen): Was am besten läuft, ist eine Gegenüberstellung „X oder Y?“
   („Behandlungspflege oder Grundpflege?“, „Fachkraft oder Assistenz?“) bzw. „Das fragen Prüfer gern“. Bei Azubi-Videos
-  "titel" wenn möglich genau so als Entweder-oder-Frage formulieren. Bei Angehörigen-Videos zieht eine Frist oder Geld,
+  "titel" IMMER als Entweder-oder-Frage formulieren (Robin 29.12.2026: dieses Format bringt 3× so viele Speicherungen),
+  und die erste Zeile oder die Karte nennt „Das fragen Prüfer gern“. Bei Angehörigen-Videos zieht eine Frist oder Geld,
   das verfällt („Rechnung bis 31.12. einreichen“) – aber nur, wenn es im mitgegebenen Seitentext belegt ist.
   "caption" beginnt mit derselben Frage wie der Hook.
 - Die ersten 2 Zeilen: der Konflikt bzw. die Frage. Keine Begrüßung. Zeile 1 ist eine konkrete Praxisfrage oder ein typischer
@@ -812,6 +813,12 @@ def script(reihe, topic, avoid):
         if len(text) < 400:
             raise RuntimeError(f"Seite zu kurz: {url}")
         body = f"Thema: {topic[1]}\nSeite: {url}\nSeitentext (einzige Faktenquelle):\n{text}\n"
+    elif reihe == "azubi" and len(topic) > 3:
+        # Robin 29.12.2026: „Teil 2“ zu einem Instagram-Hit (über 3.000 Aufrufe) – gleicher Einstieg, neues Detail.
+        body = (f"Thema: {topic[1]}\nDas ist TEIL 2 zu unserem erfolgreichsten Reel. Dessen Text war:\n„{topic[3]}“\n"
+                "Nimm dieselbe Entweder-oder-Frage als Einstieg, aber zeige ein NEUES Detail, das in Teil 1 fehlte "
+                "(z. B. ein Praxisbeispiel, einen Grenzfall oder die typische Prüfungsfalle). "
+                "\"titel\" endet mit „Teil 2“, Zeile 1 sagt kurz, dass es eine Fortsetzung ist.\n")
     elif reihe == "azubi":
         body = f"Thema: {topic[1]}\n"
     else:
@@ -913,6 +920,32 @@ def web_publish(path, data, reihe, topic, wd, secs):
 PLAENE = (["azubi", "azubi", "azubi"], ["azubi", "angehoerige", "azubi"])
 
 
+HIT_API = "https://kfiiaqjzzwwacthzrcut.supabase.co/functions/v1/pflege-story-upload"
+
+
+def teil2_topic(st):
+    """Robin 29.12.2026: Zu jedem Instagram-Reel mit über 3.000 Aufrufen (7–45 Tage alt) kommt einmal ein „Teil 2“.
+    Höchstens einer pro Tag. Ohne Token oder bei Fehlern einfach nichts (normales Thema)."""
+    import requests
+    tok = os.environ.get("PFLEGE_UPLOAD_TOKEN", "").strip()
+    if not tok:
+        return None
+    try:
+        r = requests.post(HIT_API, json={"action": "hits"}, headers={"x-gaming-token": tok}, timeout=120).json()
+    except Exception as e:  # noqa: BLE001
+        print("  Hits nicht abrufbar:", str(e)[:200])
+        return None
+    done = set(st.setdefault("teil2", []))
+    for h in r.get("hits") or []:
+        cap = str(h.get("caption") or "").split("\n")[0].strip()
+        if str(h.get("id")) in done or not cap or "teil 2" in cap.lower():
+            continue
+        frage = cap.split("?")[0] + "?" if "?" in cap else cap[:70]
+        print(f"  Teil 2 zum Hit ({h.get('views')} Aufrufe): {frage}")
+        return ("teil2", f"Teil 2: {frage}", "/pflege-lernen", cap, str(h.get("id")))
+    return None
+
+
 def tagesplan(day):
     return list(PLAENE[day.toordinal() % 2])
 
@@ -943,13 +976,19 @@ def main():
     if a.script:
         plan = plan[:1] or ["angehoerige"]
     ok = 0
+    teil2_versucht = False
     for i, reihe in enumerate(plan):
         try:
             topic = None
             if a.script:
                 data = json.loads(Path(a.script).read_text(encoding="utf-8"))
             else:
-                if reihe != "news":
+                if reihe == "azubi" and not a.topic and not a.test and not teil2_versucht:
+                    teil2_versucht = True
+                    topic = teil2_topic(st)
+                if reihe != "news" and topic:
+                    avoid = None
+                elif reihe != "news":
                     pool = ANGEHOERIGE if reihe == "angehoerige" else AZUBI
                     topic = next((t for t in pool if t[0] == a.topic), None) or pick_topic(reihe, st)
                     avoid = [x["thema"] for x in st["themen"][-60:] if x.get("slug") == topic[0]]
@@ -981,7 +1020,9 @@ def main():
                         print("  YouTube-Short:", youtube_short(path, data, YT_SLOTS[reihe]))
                     except Exception as e:  # noqa: BLE001
                         print("  YouTube FEHLER:", str(e)[:300])
-                if topic:
+                if topic and len(topic) > 4:
+                    st.setdefault("teil2", []).append(topic[4])
+                elif topic:
                     st["used"][topic[0]] = st["used"].get(topic[0], 0) + 1
                 st["themen"].append({"thema": data["thema"], "reihe": reihe, "slug": topic[0] if topic else None,
                                      "url": data.get("quelle_url"), "datum": day, "folgen": bool(data.get("folgen"))})
