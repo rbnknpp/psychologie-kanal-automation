@@ -158,7 +158,9 @@ def saison_waehlen(st):
 
 def thema_waehlen(st):
     """Nächste Kombination Kategorie + Preisklasse, die am längsten nicht dran war (mind. 2 Produkte)."""
-    if saison() and (not st["videos"] or st["videos"][-1].get("kategorie") != SAISON_KAT):
+    # Robin 29.12.2026: Upgrade-Sammlungen liefen schwach („Gutschein übrig? 4 Setup-Upgrades“: 0 Aufrufe), direkte
+    # Vergleiche gut („Ultrawide vs. WQHD“: 148). Deshalb nur noch jedes 3. Video im Saison-Format.
+    if saison() and all(x.get("kategorie") != SAISON_KAT for x in st["videos"][-2:]):
         return saison_waehlen(st)
     kats = [k for k in load(PRODUKTE, []) if k["kategorie"] not in OHNE]
     kombis = []
@@ -192,7 +194,7 @@ Antworte am Ende ausschließlich mit einem JSON-Objekt (ohne Markdown)."""
 
 FORMAT = """JSON-Format:
 {
- "thema": "kurzer Videotitel, max. 60 Zeichen, konkret (z. B. „3 Gaming-Mäuse unter 60 € im Vergleich“)",
+ "thema": "kurzer Videotitel, max. 60 Zeichen, konkret. Bei 2 Produkten am liebsten als direktes Duell „A vs. B: …?“ mit beiden Namen (z. B. „Ultrawide vs. WQHD: Odyssey G5 oder Gigabyte M27Q?“), sonst z. B. „3 Gaming-Mäuse unter 60 € im Vergleich“",
  "kategorie": "%s",
  "produkte": ["genaue Produktnamen wie vorgegeben"],
  "fazit": "1 Satz: wer soll was kaufen",

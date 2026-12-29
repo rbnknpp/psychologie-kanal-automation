@@ -917,7 +917,9 @@ def tagesplan(day):
     return list(PLAENE[day.toordinal() % 2])
 
 
-YT_SLOTS = ["09:30", "12:30", "18:30"]
+# Robin 29.12.2026: auf YouTube nur noch 2 Shorts pro Tag (News 09:30, Azubis 18:30). 12:30 lief am schwächsten
+# (Median 18 Aufrufe gegen 36). Angehörige bleibt auf TikTok, Instagram und der Website.
+YT_SLOTS = {"news": "09:30", "azubi": "18:30"}
 WEB_ONLY = os.getenv("PFLEGE_DIALOG_WEB_ONLY", "0") == "1"   # nur für die Website (z. B. zum Befüllen), kein TikTok/YouTube
 
 
@@ -972,11 +974,11 @@ def main():
                         queue(path, data, secs)
                     except Exception as e:  # noqa: BLE001
                         print("  TikTok FEHLER:", str(e)[:300])
-                if yt_on and not WEB_ONLY:
+                if yt_on and not WEB_ONLY and reihe in YT_SLOTS:
                     seite = topic[2] if reihe == "angehoerige" and topic else "/pflege-lernen" if reihe == "azubi" else "/pflege-videos"
                     data["seite_url"] = SITE + seite
                     try:
-                        print("  YouTube-Short:", youtube_short(path, data, YT_SLOTS[ok % len(YT_SLOTS)]))
+                        print("  YouTube-Short:", youtube_short(path, data, YT_SLOTS[reihe]))
                     except Exception as e:  # noqa: BLE001
                         print("  YouTube FEHLER:", str(e)[:300])
                 if topic:

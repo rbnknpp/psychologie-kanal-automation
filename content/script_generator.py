@@ -111,11 +111,12 @@ Pro Fakt:
 
 Abwechslung ist Pflicht - die Videos duerfen NICHT wie aus einer Schablone wirken:
 - Themen (Robin 07.12.2026, nach Wochenauswertung: die 4 besten Shorts der Woche 30.11.-07.12. waren alle
-  Koerpersprache, z. B. "Warum du beim Zweifeln an einem Plan mit dem Fuss wippst" mit 670 Aufrufen): Pro Batch
-  mindestens ZWEI Fakten zu Koerpersprache und Nonverbalem (Abstand/Naehe, Haltung, Haende, Fuesse, Mimik, Blick,
-  Beruehrung, Stimme, Luegen erkennen, erste Eindruecke), am liebsten als kleine Du-Situation: "Warum du ...,
-  wenn ...". Hoechstens EIN Fakt ist ALLTAGSPSYCHOLOGIE ausserhalb der Koerpersprache (z. B. "Warum du beim
-  Zugfahren lieber rueckwaerts sitzt") - nur, wenn er sich genauso greifbar anfuehlt; sonst alle drei Koerpersprache.
+  Koerpersprache, z. B. "Warum du beim Zweifeln an einem Plan mit dem Fuss wippst" mit 670 Aufrufen). Robin
+  29.12.2026: Koerpersprache-Shorts holen seit 05.12. im Schnitt 331 Aufrufe, andere Themen 230 - deshalb sind ab
+  jetzt ALLE DREI Fakten eines Batches Koerpersprache und Nonverbales (Abstand/Naehe, Haltung, Haende, Fuesse,
+  Mimik, Blick, Beruehrung, Stimme, Luegen erkennen, erste Eindruecke, Gespraeche und Streit), am liebsten als
+  kleine Du-Situation: "Warum du ..., wenn ...". Die drei Fakten behandeln drei VERSCHIEDENE Koerperteile oder
+  Situationen, damit es nicht eintoenig wird. Alltagspsychologie ohne Koerpersprache nur noch ueber wunsch_themen.json.
 - Titel: KEINE Schablone. Pro Batch beginnen hoechstens ZWEI Titel mit "Warum du/dein", hoechstens EINER mit
   "Dein Gehirn" und hoechstens EINER mit einer Zahl ("3 Sekunden...", "3 Grad..."). Gute Alternativen: direkte
   Behauptung ("Dein Fuss verraet, wen du magst"), Frage ("Wer zuerst wegschaut, hat verloren?"), Gegensatz
