@@ -1,46 +1,4 @@
 {
- "Dein Gehirn braucht eine fremde Berührung an der Hand länger zum Einordnen": {
-  "title": "Dein Gehirn braucht eine fremde Berührung an der Hand länger zum Einordnen",
-  "hook": "Eine fremde Hand auf deiner braucht länger, um verarbeitet zu werden.",
-  "tags": [
-   "psychologie",
-   "berührung",
-   "vertrauen",
-   "gehirn",
-   "körpersprache",
-   "nähe",
-   "soziales verhalten",
-   "neuropsychologie"
-  ]
- },
- "Warum dir ein Gesicht ohne Augenbrauen fremd vorkommt, ohne dass du weißt warum": {
-  "title": "Warum dir ein Gesicht ohne Augenbrauen fremd vorkommt, ohne dass du weißt warum",
-  "hook": "Ein Gesicht ohne Augenbrauen wirkt sofort seltsam vertraut-fremd.",
-  "tags": [
-   "mimik",
-   "psychologie",
-   "gesichtserkennung",
-   "körpersprache",
-   "gehirn",
-   "wahrnehmung",
-   "emotionen",
-   "augenbrauen"
-  ]
- },
- "3 Sekunden Stille nach einer Frage verändern, wie ehrlich die Antwort wirkt": {
-  "title": "3 Sekunden Stille nach einer Frage verändern, wie ehrlich die Antwort wirkt",
-  "hook": "Drei Sekunden Stille nach einer Frage verändern alles.",
-  "tags": [
-   "kommunikation",
-   "psychologie",
-   "gespräch",
-   "vertrauen",
-   "körpersprache",
-   "lügen erkennen",
-   "stille",
-   "zwischenmenschlich"
-  ]
- },
  "Warum du in einer fremden Stadt automatisch schneller läufst als zu Hause": {
   "title": "Warum du in einer fremden Stadt automatisch schneller läufst als zu Hause",
   "hook": "In einer fremden Stadt läufst du unbewusst schneller als zu Hause.",
@@ -6506,6 +6464,57 @@
    "Fakten"
   ],
   "abo_aufruf": false,
+  "optik": "stock"
+ },
+ "Warum du beim Lügen die Hände unter den Tisch schiebst": {
+  "title": "Warum du beim Lügen die Hände unter den Tisch schiebst",
+  "hook": "Wer lügt, zieht seine Hände oft als Erstes weg.",
+  "tags": [
+   "Körpersprache",
+   "Lügen erkennen",
+   "Hände",
+   "Nonverbale Kommunikation",
+   "Psychologie",
+   "Gespräch",
+   "Körpersprache Lügen",
+   "Psychologie Fakten",
+   "Verhalten"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Mach den Test: Wie du sitzt, zeigt, ob du dich gerade wohlfühlst": {
+  "title": "Mach den Test: Wie du sitzt, zeigt, ob du dich gerade wohlfühlst",
+  "hook": "Setz dich kurz gerade hin, und achte auf deine Knie.",
+  "tags": [
+   "Körpersprache",
+   "Haltung",
+   "Gespräch",
+   "Psychologie",
+   "Knie",
+   "Nonverbale Kommunikation",
+   "Zuwendung",
+   "Psychologie Test",
+   "Verhalten"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Laut wirkt unsicher, leise wirkt stark": {
+  "title": "Laut wirkt unsicher, leise wirkt stark",
+  "hook": "Ein Mensch, der leise bleibt, hat oft mehr Kontrolle.",
+  "tags": [
+   "Streit",
+   "Kommunikation",
+   "Stimme",
+   "Konflikt",
+   "Psychologie",
+   "Lautstärke",
+   "Gespräch",
+   "Beziehung",
+   "Selbstkontrolle"
+  ],
+  "abo_aufruf": true,
   "optik": "stock"
  }
 }
