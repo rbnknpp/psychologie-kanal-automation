@@ -13,7 +13,7 @@
   "pflegegrad-beantragen": 2,
   "grundpflege-bett": 2,
   "hoeherstufung": 2,
-  "berichte-schreiben": 1,
+  "berichte-schreiben": 2,
   "md-begutachtung": 2,
   "entlastung": 1,
   "transfer": 1,
@@ -64,7 +64,7 @@
   "uebergabe": 1,
   "biografiearbeit": 2,
   "mangelernaehrung": 1,
-  "expertenstandards": 1,
+  "expertenstandards": 2,
   "kontraktur": 1,
   "lagerung": 1,
   "dokumentation": 1,
@@ -994,6 +994,36 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-29",
    "folgen": false
+  },
+  {
+   "thema": "Behandlungspflege oder Grundpflege? Die Prüfungsfalle",
+   "reihe": "azubi",
+   "slug": "teil2",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-30",
+   "folgen": false
+  },
+  {
+   "thema": "Expertenstandard oder Hausstandard? Prüfungswissen",
+   "reihe": "azubi",
+   "slug": "expertenstandards",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-30",
+   "folgen": false
+  },
+  {
+   "thema": "Pflegebericht: Fakt statt Deutung – Formulierungen",
+   "reihe": "azubi",
+   "slug": "berichte-schreiben",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-30",
+   "folgen": false
   }
- ]
+ ],
+ "teil2": [
+  "17876325429648179"
+ ],
+ "karussell_used": {
+  "schmerz": 1
+ }
 }
