@@ -4,7 +4,7 @@ Grund (Instagram-Analyse 29.12.2026, 94 Reels): Prüfungswissen wird am häufigs
 bei Angehörigen), der beste Beitrag war „Behandlungspflege oder Grundpflege? Das fragen Prüfer“ (14.785 Aufrufe, 423 Speicherungen).
 Karussells werden besonders oft gespeichert. Robin: „Karussells einbinden, aber so, dass nur 1 Reel am Tag durch ein Karussell
 ersetzt wird.“ Darum: 1 Karussell pro Tag um 17:00 Berlin; die Supabase-Funktion pflege-story-upload (action register_karussell)
-pausiert dafür auf Instagram/Facebook das 3. Reel des Tages. TikTok, YouTube und die Website bleiben unverändert.
+pausiert dafür auf Instagram/Facebook das 12-Uhr-Reel (Robin 30.12.2026, schwächster Slot; vorher das 3. Reel um 14:30). TikTok, YouTube und die Website bleiben unverändert.
 
 Aufruf:
   python -m pflege.karussell           # heutiges Karussell erstellen und einplanen
