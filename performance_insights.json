@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T05:18:26.816231",
+  "generated_at": "2026-12-30T05:18:08.175821",
   "lookback_days": 10,
   "top": [
     {
@@ -12,9 +12,9 @@
     {
       "video_id": "mxvNOExQVN8",
       "title": "Warum du beim Zuhören Blickkontakt eher abbrichst, als du denkst",
-      "views": 1028,
+      "views": 1029,
       "retention": 39.8,
-      "engaged_pct": 57.9
+      "engaged_pct": 57.8
     },
     {
       "video_id": "5GHtPwhv2qY",
@@ -26,9 +26,16 @@
     {
       "video_id": "4DBSQyAdsOY",
       "title": "Wer den Blick zuerst senkt, wirkt im Gespräch unsicherer?",
-      "views": 959,
-      "retention": 55.3,
-      "engaged_pct": 42.0
+      "views": 968,
+      "retention": 55.0,
+      "engaged_pct": 42.4
+    },
+    {
+      "video_id": "lem1CDbj3RM",
+      "title": "Mach den Test: Dein Daumen verrät, wie sicher du gerade bist",
+      "views": 613,
+      "retention": 35.5,
+      "engaged_pct": 36.2
     },
     {
       "video_id": "_6nI0b9iYSQ",
@@ -50,51 +57,44 @@
       "views": 606,
       "retention": 45.5,
       "engaged_pct": 41.3
-    },
-    {
-      "video_id": "fQig0oTPgDg",
-      "title": "Warum du beim Schlangestehen unbewusst auf andere Abstand hältst",
-      "views": 605,
-      "retention": 48.1,
-      "engaged_pct": 29.8
     }
   ],
   "flop": [
     {
-      "video_id": "QgutgbcnNFU",
-      "title": "Warum nach Weihnachten plötzlich die Stimmung kippt",
-      "views": 21,
-      "retention": 38.8,
-      "engaged_pct": 38.1
-    },
-    {
-      "video_id": "UoBKb8c0JOI",
-      "title": "Dein Gehirn braucht ein Ziel, um Zeit schneller vergehen zu lassen",
-      "views": 23,
-      "retention": 28.7,
-      "engaged_pct": 82.6
+      "video_id": "FJQ1bcnfqwU",
+      "title": "Warum du beim Verabschieden schon mit den Füßen zur Tür stehst",
+      "views": 16,
+      "retention": 110.1,
+      "engaged_pct": 37.5
     },
     {
       "video_id": "RY8QTEPw4bk",
       "title": "Warum die Dauer einer Umarmung mehr verrät als jedes Wort",
-      "views": 27,
-      "retention": 53.3,
-      "engaged_pct": 44.4
+      "views": 19,
+      "retention": 63.0,
+      "engaged_pct": 42.1
     },
     {
       "video_id": "3i0b0NtqR5k",
       "title": "Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst",
-      "views": 37,
-      "retention": 38.9,
-      "engaged_pct": 48.6
+      "views": 20,
+      "retention": 37.4,
+      "engaged_pct": 40.0
+    },
+    {
+      "video_id": "UoBKb8c0JOI",
+      "title": "Dein Gehirn braucht ein Ziel, um Zeit schneller vergehen zu lassen",
+      "views": 21,
+      "retention": 28.9,
+      "engaged_pct": 81.0
     },
     {
       "video_id": "86TqiNtB974",
       "title": "Warum du beim Zögern vor einer Entscheidung öfter die Schultern hebst",
-      "views": 54,
-      "retention": 83.0,
-      "engaged_pct": 48.1
+      "views": 33,
+      "retention": 106.7,
+      "engaged_pct": 48.5
     }
   ],
-  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Dein Fuß verrät, wen du wirklich sympathisch findest\" (1065 Views, 57.4% Bindung, 63.4% nicht weitergewischt) | Hook: \"Dein Fuß zeigt immer dorthin, wo dein Interesse wirklich ist.\" | Themen: körpersprache, nonverbale kommunikation, fußsignale, psychologie\n- \"Warum du beim Zuhören Blickkontakt eher abbrichst, als du denkst\" (1028 Views, 39.8% Bindung, 57.9% nicht weitergewischt) | Hook: \"Wer ständig Blickkontakt hält, wirkt oft nicht aufmerksamer.\" | Themen: Blickkontakt, Körpersprache, Psychologie, Gespräch\n- \"Leise Stimme wirkt stärker als laute im Streit\" (1000 Views, 57.6% Bindung, 55.1% nicht weitergewischt) | Hook: \"Wer im Streit lauter wird, verliert oft zuerst die Kontrolle.\" | Themen: streit psychologie, körpersprache, stimme, konfliktgespräch\n- \"Wer den Blick zuerst senkt, wirkt im Gespräch unsicherer?\" (959 Views, 55.3% Bindung, 42.0% nicht weitergewischt) | Hook: \"Einer von euch hält den Blick zuerst nicht mehr.\" | Themen: Blickkontakt, Körpersprache, Gespräch, Psychologie\n- \"Warum du beim Anstoßen mit Gläsern den Blick senkst\" (607 Views, 32.2% Bindung, 47.8% nicht weitergewischt) | Hook: \"Beim Anstoßen schaut fast jeder kurz auf sein Glas.\" | Themen: Psychologie, Körpersprache, Anstoßen, Blickkontakt\n- \"Mach den Test: Dein Fuß verrät, ob du beim Gespräch wirklich bleibst\" (606 Views, 30.0% Bindung, 40.3% nicht weitergewischt) | Hook: \"Schau kurz auf deine Füße, während jemand mit dir redet.\" | Themen: Körpersprache, Füße, Psychologie, Gespräch\n- \"Warum du beim Zuhören den Kopf schräg legst, wenn dich etwas berührt\" (606 Views, 45.5% Bindung, 41.3% nicht weitergewischt) | Hook: \"Dein Kopf neigt sich, bevor du es selbst merkst.\" | Themen: Körpersprache, Psychologie, Kopfneigung, Gespräch\n- \"Warum du beim Schlangestehen unbewusst auf andere Abstand hältst\" (605 Views, 48.1% Bindung, 29.8% nicht weitergewischt) | Hook: \"Dein Körper hat eine Komfortzone, die du nie bemerkst.\" | Themen: persönlicher Raum, Körpersprache, Psychologie, Abstand\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum nach Weihnachten plötzlich die Stimmung kippt\" (21 Views, 38.8% Bindung, 38.1% nicht weitergewischt) | Hook: \"Nach den Feiertagen fühlen sich viele plötzlich leer.\" | Themen: psychologie, feiertage, stimmungstief, post holiday blues\n- \"Dein Gehirn braucht ein Ziel, um Zeit schneller vergehen zu lassen\" (23 Views, 28.7% Bindung, 82.6% nicht weitergewischt)\n- \"Warum die Dauer einer Umarmung mehr verrät als jedes Wort\" (27 Views, 53.3% Bindung, 44.4% nicht weitergewischt)\n- \"Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst\" (37 Views, 38.9% Bindung, 48.6% nicht weitergewischt) | Hook: \"Bestimmte Wörter kündigen ein Gesprächsende an, bevor es da ist.\" | Themen: psychologie, sprache, kommunikation, floskeln\n- \"Warum du beim Zögern vor einer Entscheidung öfter die Schultern hebst\" (54 Views, 83.0% Bindung, 48.1% nicht weitergewischt) | Hook: \"Deine Schultern stellen manchmal die Frage, bevor du sie denkst.\" | Themen: körpersprache, psychologie, unsicherheit, entscheidungen"
+  "digest_text": "Diese Videos kamen in den letzten 10 Tagen gut an (hohe Aufrufe/Zuschauerbindung) - greife aehnliche Themen, Hook-Formulierungen oder Erzaehlaufbauten wieder auf, aber nicht wortgleich:\n- \"Dein Fuß verrät, wen du wirklich sympathisch findest\" (1065 Views, 57.4% Bindung, 63.4% nicht weitergewischt) | Hook: \"Dein Fuß zeigt immer dorthin, wo dein Interesse wirklich ist.\" | Themen: körpersprache, nonverbale kommunikation, fußsignale, psychologie\n- \"Warum du beim Zuhören Blickkontakt eher abbrichst, als du denkst\" (1029 Views, 39.8% Bindung, 57.8% nicht weitergewischt) | Hook: \"Wer ständig Blickkontakt hält, wirkt oft nicht aufmerksamer.\" | Themen: Blickkontakt, Körpersprache, Psychologie, Gespräch\n- \"Leise Stimme wirkt stärker als laute im Streit\" (1000 Views, 57.6% Bindung, 55.1% nicht weitergewischt) | Hook: \"Wer im Streit lauter wird, verliert oft zuerst die Kontrolle.\" | Themen: streit psychologie, körpersprache, stimme, konfliktgespräch\n- \"Wer den Blick zuerst senkt, wirkt im Gespräch unsicherer?\" (968 Views, 55.0% Bindung, 42.4% nicht weitergewischt) | Hook: \"Einer von euch hält den Blick zuerst nicht mehr.\" | Themen: Blickkontakt, Körpersprache, Gespräch, Psychologie\n- \"Mach den Test: Dein Daumen verrät, wie sicher du gerade bist\" (613 Views, 35.5% Bindung, 36.2% nicht weitergewischt) | Hook: \"Halte kurz eine Hand locker vor dich. Jetzt die Daumen.\" | Themen: Körpersprache, Mini-Test, Daumen, Anspannung\n- \"Warum du beim Anstoßen mit Gläsern den Blick senkst\" (607 Views, 32.2% Bindung, 47.8% nicht weitergewischt) | Hook: \"Beim Anstoßen schaut fast jeder kurz auf sein Glas.\" | Themen: Psychologie, Körpersprache, Anstoßen, Blickkontakt\n- \"Mach den Test: Dein Fuß verrät, ob du beim Gespräch wirklich bleibst\" (606 Views, 30.0% Bindung, 40.3% nicht weitergewischt) | Hook: \"Schau kurz auf deine Füße, während jemand mit dir redet.\" | Themen: Körpersprache, Füße, Psychologie, Gespräch\n- \"Warum du beim Zuhören den Kopf schräg legst, wenn dich etwas berührt\" (606 Views, 45.5% Bindung, 41.3% nicht weitergewischt) | Hook: \"Dein Kopf neigt sich, bevor du es selbst merkst.\" | Themen: Körpersprache, Psychologie, Kopfneigung, Gespräch\n\nDiese Videos kamen vergleichsweise schlecht an - vermeide aehnliche Themen/Formulierungen:\n- \"Warum du beim Verabschieden schon mit den Füßen zur Tür stehst\" (16 Views, 110.1% Bindung, 37.5% nicht weitergewischt) | Hook: \"Deine Füße verlassen das Gespräch oft vor dir selbst.\" | Themen: körpersprache, psychologie, nonverbale kommunikation, gespräch\n- \"Warum die Dauer einer Umarmung mehr verrät als jedes Wort\" (19 Views, 63.0% Bindung, 42.1% nicht weitergewischt)\n- \"Warum du beim Gespräch-Beenden öfter 'Na dann' sagst als sonst\" (20 Views, 37.4% Bindung, 40.0% nicht weitergewischt) | Hook: \"Bestimmte Wörter kündigen ein Gesprächsende an, bevor es da ist.\" | Themen: psychologie, sprache, kommunikation, floskeln\n- \"Dein Gehirn braucht ein Ziel, um Zeit schneller vergehen zu lassen\" (21 Views, 28.9% Bindung, 81.0% nicht weitergewischt)\n- \"Warum du beim Zögern vor einer Entscheidung öfter die Schultern hebst\" (33 Views, 106.7% Bindung, 48.5% nicht weitergewischt) | Hook: \"Deine Schultern stellen manchmal die Frage, bevor du sie denkst.\" | Themen: körpersprache, psychologie, unsicherheit, entscheidungen"
 }

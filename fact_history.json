@@ -1,48 +1,4 @@
 {
- "Warum du in einer fremden Stadt automatisch schneller läufst als zu Hause": {
-  "title": "Warum du in einer fremden Stadt automatisch schneller läufst als zu Hause",
-  "hook": "In einer fremden Stadt läufst du unbewusst schneller als zu Hause.",
-  "tags": [
-   "psychologie",
-   "alltag",
-   "stress",
-   "umweltpsychologie",
-   "verhalten",
-   "stadt",
-   "orientierung",
-   "gewohnheit"
-  ]
- },
- "Warum du beim Zuhören öfter die Augenbrauen kurz hochziehst": {
-  "title": "Warum du beim Zuhören öfter die Augenbrauen kurz hochziehst",
-  "hook": "Ein winziges Augenbrauen-Zucken verrät mehr als ein Wort.",
-  "tags": [
-   "körpersprache",
-   "mimik",
-   "psychologie",
-   "nonverbale kommunikation",
-   "eyebrow flash",
-   "gesichtsausdruck",
-   "soziale signale",
-   "alltagspsychologie"
-  ]
- },
- "Warum du beim Lügen öfter die Nase berührst": {
-  "title": "Warum du beim Lügen öfter die Nase berührst",
-  "hook": "Beim Lügen juckt deine Nase öfter als sonst.",
-  "tags": [
-   "lügen erkennen",
-   "körpersprache",
-   "psychologie",
-   "pinocchio effekt",
-   "stress",
-   "nonverbale kommunikation",
-   "mimik",
-   "gestik",
-   "nervosität",
-   "gehirn fakten"
-  ]
- },
  "Warum dir ein Lächeln ohne Blinzeln unheimlich vorkommt": {
   "title": "Warum dir ein Lächeln ohne Blinzeln unheimlich vorkommt",
   "hook": "Ein Lächeln ohne Blinzeln wirkt sofort unheimlich auf dich.",
@@ -6516,5 +6472,58 @@
   ],
   "abo_aufruf": true,
   "optik": "stock"
+ },
+ "Warum du beim Schlangestehen dein Handy zückst, sobald jemand dich mustert": {
+  "title": "Warum du beim Schlangestehen dein Handy zückst, sobald jemand dich mustert",
+  "hook": "Sobald dich jemand in der Schlange mustert, greifst du zum Handy.",
+  "tags": [
+   "Psychologie",
+   "Körpersprache",
+   "Handy",
+   "Schlange",
+   "Alltagspsychologie",
+   "soziale Situationen",
+   "Verhalten",
+   "Fakten",
+   "Gehirn",
+   "Nonverbal"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Warum du beim Reden über Geld die Stimme plötzlich hebst": {
+  "title": "Warum du beim Reden über Geld die Stimme plötzlich hebst",
+  "hook": "Sobald es ums Geld geht, verändert sich deine Stimme.",
+  "tags": [
+   "Körpersprache",
+   "Stimme",
+   "Psychologie",
+   "Geld Gespräch",
+   "Stress Signale",
+   "nonverbale Kommunikation",
+   "Alltagspsychologie",
+   "Stimmlage",
+   "Fakten"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Warum du beim Zuhören deine Schultern unbewusst hochziehst": {
+  "title": "Warum du beim Zuhören deine Schultern unbewusst hochziehst",
+  "hook": "Wenn dich ein Thema stresst, gehen deine Schultern schon vorher hoch.",
+  "tags": [
+   "Körpersprache",
+   "Psychologie",
+   "Schultern",
+   "Stress",
+   "Gespräch",
+   "Zuhören",
+   "Nonverbal",
+   "Anspannung",
+   "Verhalten",
+   "Alltag"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
  }
 }
