@@ -1,46 +1,4 @@
 {
- "Warum dir ein Lächeln ohne Blinzeln unheimlich vorkommt": {
-  "title": "Warum dir ein Lächeln ohne Blinzeln unheimlich vorkommt",
-  "hook": "Ein Lächeln ohne Blinzeln wirkt sofort unheimlich auf dich.",
-  "tags": [
-   "mimik",
-   "lächeln",
-   "körpersprache",
-   "psychologie",
-   "blinzeln",
-   "gesichtsausdruck",
-   "nonverbale kommunikation",
-   "vertrauen"
-  ]
- },
- "Dein Gehirn vertraut Fremden mehr, die deinen Namen richtig aussprechen": {
-  "title": "Dein Gehirn vertraut Fremden mehr, die deinen Namen richtig aussprechen",
-  "hook": "Spricht jemand deinen Namen richtig aus, vertraust du ihm schneller.",
-  "tags": [
-   "psychologie",
-   "vertrauen",
-   "erster eindruck",
-   "kommunikation",
-   "name effekt",
-   "sozialpsychologie",
-   "alltagspsychologie",
-   "beziehungen"
-  ]
- },
- "Warum du in einer Warteschlange automatisch den Abstand zum Vordermann regelst": {
-  "title": "Warum du in einer Warteschlange automatisch den Abstand zum Vordermann regelst",
-  "hook": "In jeder Schlange hältst du automatisch denselben Abstand ein.",
-  "tags": [
-   "proxemik",
-   "persönlicher raum",
-   "psychologie",
-   "körpersprache",
-   "warteschlange",
-   "soziales verhalten",
-   "alltagspsychologie",
-   "öffentlicher raum"
-  ]
- },
  "Warum du bei einem Kompliment zuerst wegschaust": {
   "title": "Warum du bei einem Kompliment zuerst wegschaust",
   "hook": "Bei einem echten Kompliment schaust du kurz weg, nicht hin.",
@@ -6525,5 +6483,53 @@
   ],
   "abo_aufruf": false,
   "optik": "grafik"
+ },
+ "Warum du beim Umarmen unbewusst die Hand auf den Rücken legst": {
+  "title": "Warum du beim Umarmen unbewusst die Hand auf den Rücken legst",
+  "hook": "Beim Umarmen entscheidet deine Hand in Sekunden, wie nah du wirklich bist.",
+  "tags": [
+   "Körpersprache",
+   "Umarmung",
+   "Nähe",
+   "Psychologie",
+   "nonverbale Kommunikation",
+   "Berührung",
+   "Alltagspsychologie",
+   "Beziehungen"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Wer beim Sprechen die Hände verschränkt, hält oft etwas zurück": {
+  "title": "Wer beim Sprechen die Hände verschränkt, hält oft etwas zurück",
+  "hook": "Diese Haltung sieht nach Abwehr aus, ist es aber oft nicht.",
+  "tags": [
+   "Körpersprache",
+   "Handhaltung",
+   "Gestik",
+   "Psychologie",
+   "nonverbale Kommunikation",
+   "Gespräch",
+   "Alltagspsychologie",
+   "Mimik"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Dein Fuß verrät, wenn dich eine Ausrede nicht überzeugt": {
+  "title": "Dein Fuß verrät, wenn dich eine Ausrede nicht überzeugt",
+  "hook": "Wer dir gerade etwas erzählt, das nicht stimmt, hat ein Problem mit dem Fuß.",
+  "tags": [
+   "Körpersprache",
+   "Füße",
+   "Lügen erkennen",
+   "Psychologie",
+   "nonverbale Kommunikation",
+   "Ausreden",
+   "Alltagspsychologie",
+   "Vertrauen"
+  ],
+  "abo_aufruf": true,
+  "optik": "stock"
  }
 }
