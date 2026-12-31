@@ -43,9 +43,9 @@
   "hausnotruf": 1,
   "essen-anreichen": 2,
   "widerspruch": 2,
-  "intertrigo": 1,
+  "intertrigo": 2,
   "hygiene": 2,
-  "vorsorge": 1,
+  "vorsorge": 2,
   "ausbildung-ueberblick": 1,
   "treppenlift": 1,
   "pneumonie": 2,
@@ -1018,12 +1018,29 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-30",
    "folgen": false
+  },
+  {
+   "thema": "Vorsorgevollmacht oder Patientenverfügung: Was ist der Unterschied?",
+   "reihe": "angehoerige",
+   "slug": "vorsorge",
+   "url": "https://pflege-mit-plan.com/ratgeber/vorsorgevollmacht-patientenverfuegung",
+   "datum": "2026-12-31",
+   "folgen": false
+  },
+  {
+   "thema": "Intertrigoprophylaxe: Puder oder Luft?",
+   "reihe": "azubi",
+   "slug": "intertrigo",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2026-12-31",
+   "folgen": false
   }
  ],
  "teil2": [
   "17876325429648179"
  ],
  "karussell_used": {
-  "schmerz": 1
+  "schmerz": 1,
+  "pflegeprozess": 1
  }
 }
