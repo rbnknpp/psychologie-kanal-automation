@@ -56,7 +56,7 @@
   "an-auskleiden": 1,
   "delegation": 1,
   "thrombose": 1,
-  "muster12": 1,
+  "muster12": 2,
   "dekubitus": 1,
   "schweigepflicht": 1,
   "wunde-beobachten": 1,
@@ -77,7 +77,7 @@
   "bewusstsein": 1,
   "notfall-sturz": 1,
   "kommunikation-angehoerige": 1,
-  "haendedesinfektion": 1
+  "haendedesinfektion": 2
  },
  "themen": [
   {
@@ -1034,6 +1034,22 @@
    "url": "https://pflege-mit-plan.com",
    "datum": "2026-12-31",
    "folgen": false
+  },
+  {
+   "thema": "Muster 12: Kranken- oder Pflegekasse? Wer zahlt was?",
+   "reihe": "azubi",
+   "slug": "muster12",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2027-01-01",
+   "folgen": false
+  },
+  {
+   "thema": "Handschuhe oder Desinfektion? Das fragen Prüfer",
+   "reihe": "azubi",
+   "slug": "haendedesinfektion",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2027-01-01",
+   "folgen": false
   }
  ],
  "teil2": [
@@ -1041,6 +1057,7 @@
  ],
  "karussell_used": {
   "schmerz": 1,
-  "pflegeprozess": 1
+  "pflegeprozess": 1,
+  "palliativ": 1
  }
 }
