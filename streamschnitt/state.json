@@ -26,7 +26,7 @@
      "youtube": "nLxbzEmhZzU",
      "publish_at": "2026-12-03T14:00:00Z",
      "im_langvideo": "ctSx_3v5pN4",
-     "aufrufe": 10
+     "aufrufe": 11
     },
     {
      "start": 19176.8,
@@ -205,7 +205,7 @@
      "youtube": "HHMTtVwl-b4",
      "publish_at": "2026-12-05T17:00:00Z",
      "im_langvideo": "72GXtXhROas",
-     "aufrufe": 3
+     "aufrufe": 4
     },
     {
      "start": 19372.2,
@@ -382,7 +382,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "6vD0qAeOBfs",
-     "aufrufe": 637
+     "aufrufe": 638
     },
     {
      "start": 14436.8,
@@ -399,7 +399,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "6vD0qAeOBfs",
-     "aufrufe": 515
+     "aufrufe": 519
     },
     {
      "start": 14965.8,
@@ -1206,7 +1206,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "qhcBwspPgtk",
-     "aufrufe": 227
+     "aufrufe": 228
     },
     {
      "start": 6439.1,
@@ -1399,7 +1399,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "qhcBwspPgtk",
-     "aufrufe": 863
+     "aufrufe": 864
     },
     {
      "start": 344.6,
@@ -1569,7 +1569,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "o4NidYdhUDI",
-     "aufrufe": 220
+     "aufrufe": 221
     },
     {
      "start": 10926.3,
@@ -1705,7 +1705,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "pXgAPDXyBWk",
-     "aufrufe": 87
+     "aufrufe": 88
     },
     {
      "start": 9143.0,
@@ -1744,7 +1744,24 @@
      "look": "v2",
      "youtube": "oHSoY_vSwm0",
      "publish_at": "2026-12-29T14:00:00Z",
-     "aufrufe": 132
+     "aufrufe": 137
+    },
+    {
+     "start": 3100.0,
+     "end": 3126.5,
+     "hook": "Rewi kann den Preis nicht fassen",
+     "caption": "Rewis Mod wünscht sich ein Haus für 13.000 Euro 😱",
+     "date": "2026-12-31",
+     "score": 8,
+     "views_twitch": 974,
+     "chat": 0,
+     "quelle": "Zuschauer-Clip (974 Aufrufe) von 3125 bis 3164: Rewis Mod wünscht sich ein 13.383-Euro-Haus, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "4WtFf7Ckok4",
+     "publish_at": "2026-12-31T11:00:00Z",
+     "aufrufe": 1079
     }
    ],
    "rejected": [
@@ -1981,6 +1998,10 @@
     [
      2393.0,
      2423.0
+    ],
+    [
+     3125.0,
+     3164.0
     ]
    ]
   },
@@ -2127,7 +2148,7 @@
      "look": "v2",
      "youtube": "uSwR-xhbE1g",
      "publish_at": "2026-12-25T19:00:00Z",
-     "aufrufe": 76
+     "aufrufe": 77
     },
     {
      "start": 7536.2,
@@ -2188,7 +2209,7 @@
      "look": "v2",
      "youtube": "CXrKRUAsG8k",
      "publish_at": "2026-12-26T19:00:00Z",
-     "aufrufe": 987,
+     "aufrufe": 989,
      "qualitaet": {
       "schaerfe_median": 1471.8,
       "unscharf_anteil": 0.0
@@ -2212,12 +2233,31 @@
      "folge": 55,
      "youtube": "NGD-0OdkMhk",
      "publish_at": "2026-12-29T11:00:00Z",
-     "aufrufe": 896,
+     "aufrufe": 1046,
      "qualitaet": {
       "schaerfe_median": 1765.7,
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "9TIZunpi5A4"
+    },
+    {
+     "start": 7516.0,
+     "end": 7542.4,
+     "hook": "Wie bekommt Trymacs eine Kamera?",
+     "caption": "Rewi entdeckt plötzlich eine heimliche Kamera-Aktion 📹",
+     "date": "2026-12-31",
+     "score": 5,
+     "views_twitch": 832,
+     "chat": 0,
+     "quelle": "Zuschauer-Clip (832 Aufrufe) von 7517 bis 7522: prn acting, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "serie": "ark_villa",
+     "folge": 62,
+     "youtube": "1NW1wcWPlI8",
+     "publish_at": "2026-12-31T14:00:00Z",
+     "aufrufe": 679
     }
    ],
    "rejected": [
@@ -2403,6 +2443,10 @@
     [
      7556.0,
      7616.0
+    ],
+    [
+     7517.0,
+     7522.0
     ]
    ]
   },
@@ -2425,7 +2469,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "uByUQjhcfA8",
-     "aufrufe": 54
+     "aufrufe": 56
     },
     {
      "start": 7264.0,
@@ -2549,7 +2593,7 @@
      "look": "v2",
      "youtube": "uH45v4jwC04",
      "publish_at": "2026-12-27T11:00:00Z",
-     "aufrufe": 2046,
+     "aufrufe": 2093,
      "qualitaet": {
       "schaerfe_median": 1737.1,
       "unscharf_anteil": 0.0
@@ -2573,7 +2617,7 @@
      "folge": 58,
      "youtube": "d-Xre8BQwVQ",
      "publish_at": "2026-12-30T11:00:00Z",
-     "aufrufe": 0
+     "aufrufe": 2439
     }
    ],
    "rejected": [
@@ -2773,7 +2817,7 @@
      "look": "v2",
      "youtube": "I-MtHwVTr-M",
      "publish_at": "2026-12-27T14:00:00Z",
-     "aufrufe": 1046,
+     "aufrufe": 1050,
      "qualitaet": {
       "schaerfe_median": 905.1,
       "unscharf_anteil": 0.0
@@ -2797,7 +2841,7 @@
      "folge": 56,
      "youtube": "jwEn7ve_iNQ",
      "publish_at": "2026-12-29T18:00:00Z",
-     "aufrufe": 1901,
+     "aufrufe": 9778,
      "qualitaet": {
       "schaerfe_median": 1196.9,
       "unscharf_anteil": 0.0
@@ -2821,7 +2865,7 @@
      "folge": 57,
      "youtube": "xpGGvnvWOCk",
      "publish_at": "2026-12-29T19:00:00Z",
-     "aufrufe": 254
+     "aufrufe": 1015
     },
     {
      "start": 13836.8,
@@ -2840,7 +2884,7 @@
      "folge": 59,
      "youtube": "wrzMqIMPggA",
      "publish_at": "2026-12-30T14:00:00Z",
-     "aufrufe": 0
+     "aufrufe": 1764
     },
     {
      "start": 37295.7,
@@ -2859,7 +2903,7 @@
      "folge": 60,
      "youtube": "9KidxlZ0Osw",
      "publish_at": "2026-12-30T18:00:00Z",
-     "aufrufe": 0
+     "aufrufe": 899
     },
     {
      "start": 37392.1,
@@ -2878,7 +2922,7 @@
      "folge": 61,
      "youtube": "Xz0QKWuStQA",
      "publish_at": "2026-12-30T19:00:00Z",
-     "aufrufe": 0
+     "aufrufe": 806
     }
    ],
    "rejected": [
@@ -3149,7 +3193,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "_Nyust51RsQ",
-     "aufrufe": 1002
+     "aufrufe": 1004
     },
     {
      "start": 12472.6,
@@ -3376,7 +3420,7 @@
      "folge": 53,
      "youtube": "r5lnoB-iW-k",
      "publish_at": "2026-12-28T11:00:00Z",
-     "aufrufe": 905,
+     "aufrufe": 1012,
      "qualitaet": {
       "schaerfe_median": 781.9,
       "unscharf_anteil": 0.0
@@ -3400,7 +3444,7 @@
      "folge": 54,
      "youtube": "Dlm19m1qaHE",
      "publish_at": "2026-12-28T14:00:00Z",
-     "aufrufe": 1127,
+     "aufrufe": 1210,
      "qualitaet": {
       "schaerfe_median": 1101.4,
       "unscharf_anteil": 0.0
@@ -3612,7 +3656,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "lqpUuXLmwD0",
-     "aufrufe": 5030
+     "aufrufe": 5033
     },
     {
      "start": 1606.1,
@@ -3729,7 +3773,7 @@
      "look": "v2",
      "youtube": "jKo9RaDXSYM",
      "publish_at": "2026-12-27T18:00:00Z",
-     "aufrufe": 2991,
+     "aufrufe": 3313,
      "qualitaet": {
       "schaerfe_median": 1096.7,
       "unscharf_anteil": 0.0
@@ -3751,7 +3795,7 @@
      "look": "v2",
      "youtube": "el8nDcmC8nI",
      "publish_at": "2026-12-27T19:00:00Z",
-     "aufrufe": 993,
+     "aufrufe": 1044,
      "qualitaet": {
       "schaerfe_median": 1224.1,
       "unscharf_anteil": 0.0
@@ -4000,7 +4044,7 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "7wQIA_7Nuyg",
-     "aufrufe": 1756
+     "aufrufe": 1750
     },
     {
      "start": 8898.9,
@@ -4116,6 +4160,22 @@
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "t8AjNdhqN3Q"
+    },
+    {
+     "start": 4945.0,
+     "end": 4969.9,
+     "hook": "Rewi heißt jetzt angeblich Stallone",
+     "caption": "Chat verwechselt Silvester mit Stallone 😂",
+     "date": "2027-01-01",
+     "score": 5,
+     "views_twitch": 680,
+     "chat": 0,
+     "quelle": "Zuschauer-Clip (680 Aufrufe) von 4970 bis 5000: silvester stallone, Bild: tafel",
+     "bild": "tafel",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "eJD2j2zhhQw",
+     "publish_at": "2027-01-01T11:00:00Z"
     }
    ],
    "rejected": [
@@ -4231,6 +4291,12 @@
      11536.0,
      11591.0
     ]
+   ],
+   "hits": [
+    [
+     4970.0,
+     5000.0
+    ]
    ]
   },
   "clip:RichBlueHedgehogPicoMause-xKmCXzqYXT8Yi7EL": {
@@ -4335,7 +4401,7 @@
      "look": "v2",
      "youtube": "kHTgEtxNkg8",
      "publish_at": "2026-12-26T17:00:00Z",
-     "aufrufe": 607
+     "aufrufe": 610
     }
    ],
    "rejected": []
@@ -4383,7 +4449,7 @@
      "look": "v2",
      "youtube": "7Ry6ZPaqi1s",
      "publish_at": "2026-12-27T17:00:00Z",
-     "aufrufe": 127
+     "aufrufe": 125
     }
    ],
    "rejected": []
@@ -4409,7 +4475,7 @@
      "folge": 7,
      "youtube": "ZAdzlyp_n2g",
      "publish_at": "2026-12-28T16:00:00Z",
-     "aufrufe": 2259
+     "aufrufe": 3620
     }
    ],
    "rejected": []
@@ -4435,7 +4501,7 @@
      "folge": 8,
      "youtube": "53r6K7oSSIk",
      "publish_at": "2026-12-28T17:00:00Z",
-     "aufrufe": 471
+     "aufrufe": 584
     }
    ],
    "rejected": []
@@ -4459,12 +4525,28 @@
      "look": "v2",
      "youtube": "j7O9jxPJS54",
      "publish_at": "2026-12-28T18:00:00Z",
-     "aufrufe": 985,
+     "aufrufe": 1022,
      "qualitaet": {
       "schaerfe_median": 774.5,
       "unscharf_anteil": 0.0
      },
      "im_langvideo": "9TIZunpi5A4"
+    },
+    {
+     "start": 1481.0,
+     "end": 1504.1,
+     "hook": "Rewi nennt sich kleine Kleckermaus",
+     "caption": "Rewi spielt volle Windel und flippt komplett aus 😂",
+     "date": "2027-01-01",
+     "score": 7,
+     "views_twitch": 654,
+     "chat": 0,
+     "quelle": "Zuschauer-Clip (654 Aufrufe) von 1506 bis 1530: Kleckermaus, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "MAzEOBBGmqk",
+     "publish_at": "2027-01-01T14:00:00Z"
     }
    ],
    "rejected": [
@@ -4536,6 +4618,12 @@
      11136.0,
      11191.0
     ]
+   ],
+   "hits": [
+    [
+     1506.0,
+     1530.0
+    ]
    ]
   },
   "2957723968": {
@@ -4557,7 +4645,7 @@
      "look": "v2",
      "youtube": "X7FfzWQiphM",
      "publish_at": "2026-12-28T19:00:00Z",
-     "aufrufe": 565,
+     "aufrufe": 762,
      "qualitaet": {
       "schaerfe_median": 1117.9,
       "unscharf_anteil": 0.0
@@ -4645,7 +4733,7 @@
      "folge": 9,
      "youtube": "C8Hv_pOLc70",
      "publish_at": "2026-12-29T16:00:00Z",
-     "aufrufe": 688
+     "aufrufe": 1033
     }
    ],
    "rejected": []
@@ -4671,7 +4759,7 @@
      "folge": 10,
      "youtube": "fOhRntHdBP0",
      "publish_at": "2026-12-29T17:00:00Z",
-     "aufrufe": 951
+     "aufrufe": 1378
     }
    ],
    "rejected": []
@@ -4719,7 +4807,7 @@
      "folge": 11,
      "youtube": "UfTayadORZI",
      "publish_at": "2026-12-30T16:00:00Z",
-     "aufrufe": 0
+     "aufrufe": 8
     }
    ],
    "rejected": []
@@ -4745,7 +4833,300 @@
      "folge": 12,
      "youtube": "0YouShwrg9Y",
      "publish_at": "2026-12-30T17:00:00Z",
-     "aufrufe": 0
+     "aufrufe": 8344
+    }
+   ],
+   "rejected": []
+  },
+  "clip:SmilingLightPidgeonRickroll-ERtCt-iM-oPADm9U": {
+   "streamer": "rewinside",
+   "title": "Grand Theft Auto VI (Stream von 2026)",
+   "clips": [
+    {
+     "start": 25.4,
+     "end": 43.0,
+     "hook": "Warte, bis du Rewis Autovergleich hörst",
+     "caption": "Picker-Fail und dann dieser Autovergleich 😂 (aus dem Archiv, Stream vom 23.11.2026)",
+     "date": "2026-12-31",
+     "score": 8,
+     "views_twitch": 3898,
+     "chat": 0,
+     "quelle": "Archiv: Zuschauer-Clip (3898 Aufrufe) von 0 bis 43: Rewis Auto sieht aus wie Trymacs Willy, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "serie": "throwback",
+     "folge": 13,
+     "youtube": "LPmGiNPk0SA",
+     "publish_at": "2026-12-31T16:00:00Z",
+     "aufrufe": 53
+    }
+   ],
+   "rejected": []
+  },
+  "clip:BovineInterestingFennelSquadGoals-nDRiDfNNRuYNBjdS": {
+   "streamer": "rewinside",
+   "title": "Minecraft (Stream von 2026)",
+   "clips": [
+    {
+     "start": 0.0,
+     "end": 20.0,
+     "hook": "Rewi feuert die Bombe – hat sie getroffen?",
+     "caption": "Rewi feuert die Bombe ab und wartet auf den Treffer 💥 (aus dem Archiv, Stream vom 15.10.2026)",
+     "date": "2026-12-31",
+     "score": 6,
+     "views_twitch": 6621,
+     "chat": 0,
+     "quelle": "Archiv: Zuschauer-Clip (6621 Aufrufe) von 0 bis 20: Marine Fort wird bebombt, Bild: spiel",
+     "bild": "spiel",
+     "layout": "cam",
+     "look": "v2",
+     "serie": "throwback",
+     "folge": 14,
+     "youtube": "91TMw3TLzc8",
+     "publish_at": "2026-12-31T17:00:00Z",
+     "aufrufe": 437
+    }
+   ],
+   "rejected": []
+  },
+  "2939353352": {
+   "streamer": "rewinside",
+   "title": "GTA VI spielen bis ich wahnsinnig werde (Nicht mehr lange)",
+   "clips": [
+    {
+     "start": 11278.0,
+     "end": 11308.0,
+     "hook": "Rewi gegen den unsterblichen NPC – wer gewinnt?",
+     "caption": "Rewi hat Schiss vor dem unsterblichen NPC 😱",
+     "date": "2026-12-31",
+     "score": 6,
+     "views_twitch": 0,
+     "chat": 1.2,
+     "quelle": "Lautstaerke-Spitze bei 11284s, Chat x1.2, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "5a3yFihIS24",
+     "publish_at": "2026-12-31T18:00:00Z",
+     "aufrufe": 119
+    },
+    {
+     "start": 10011.0,
+     "end": 10041.0,
+     "hook": "Was hat Rewi bei Mandy angestellt?",
+     "caption": "Rewi entschuldigt sich sofort für peinlichen Moment 😳",
+     "date": "2026-12-31",
+     "score": 7,
+     "views_twitch": 0,
+     "chat": 1.6,
+     "quelle": "Lautstaerke-Spitze bei 10038s, Chat x1.6, Bild: spiel",
+     "bild": "spiel",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "YMnTLC1CtQA",
+     "publish_at": "2026-12-31T19:00:00Z",
+     "aufrufe": 217
+    },
+    {
+     "start": 18249.3,
+     "end": 18276.5,
+     "hook": "Warte, bis du Rewis Reaktion siehst",
+     "caption": "Rewi findet krassen Random-Wagen - totaler Hype 🔥",
+     "date": "2027-01-01",
+     "score": 8,
+     "views_twitch": 0,
+     "chat": 0.7,
+     "quelle": "Lautstaerke-Spitze bei 18270s, Chat x0.7, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "susCXJOpWoE",
+     "publish_at": "2027-01-01T18:00:00Z"
+    },
+    {
+     "start": 17822.0,
+     "end": 17851.9,
+     "hook": "Rewi läuft im Kreis – dann der Stich",
+     "caption": "Rewi sieht live einen Drive-by - krasser Moment 😱",
+     "date": "2027-01-01",
+     "score": 8,
+     "views_twitch": 0,
+     "chat": 1.3,
+     "quelle": "Lautstaerke-Spitze bei 17852s, Chat x1.3, Bild: tafel",
+     "bild": "tafel",
+     "layout": "irl",
+     "look": "v2",
+     "youtube": "GQj4M2vvZwM",
+     "publish_at": "2027-01-01T19:00:00Z"
+    }
+   ],
+   "rejected": [
+    [
+     8966.0,
+     9021.0
+    ],
+    [
+     9132.0,
+     9187.0
+    ],
+    [
+     10008.0,
+     10063.0
+    ],
+    [
+     10138.0,
+     10193.0
+    ],
+    [
+     10308.0,
+     10363.0
+    ],
+    [
+     10446.0,
+     10501.0
+    ],
+    [
+     10548.0,
+     10603.0
+    ],
+    [
+     10648.0,
+     10703.0
+    ],
+    [
+     10806.0,
+     10861.0
+    ],
+    [
+     10968.0,
+     11023.0
+    ],
+    [
+     11154.0,
+     11209.0
+    ],
+    [
+     11254.0,
+     11309.0
+    ],
+    [
+     11440.0,
+     11495.0
+    ],
+    [
+     14052.0,
+     14107.0
+    ],
+    [
+     19388.0,
+     19417.0
+    ],
+    [
+     15270.0,
+     15325.0
+    ],
+    [
+     16642.0,
+     16697.0
+    ],
+    [
+     17822.0,
+     17877.0
+    ],
+    [
+     17988.0,
+     18043.0
+    ],
+    [
+     18240.0,
+     18295.0
+    ],
+    [
+     18684.0,
+     18739.0
+    ],
+    [
+     19386.0,
+     19441.0
+    ],
+    [
+     19620.0,
+     19675.0
+    ],
+    [
+     19850.0,
+     19905.0
+    ],
+    [
+     19992.0,
+     20047.0
+    ],
+    [
+     20382.0,
+     20437.0
+    ],
+    [
+     20548.0,
+     20603.0
+    ],
+    [
+     21388.0,
+     21443.0
+    ],
+    [
+     21680.0,
+     21735.0
+    ]
+   ],
+   "scan_pos": 22701.0
+  },
+  "clip:MushyRespectfulCookieDeIlluminati-DYMDZVA2H4QeEbLF": {
+   "streamer": "rewinside",
+   "title": "F1 25 (Stream von 2026)",
+   "clips": [
+    {
+     "start": 0.0,
+     "end": 16.0,
+     "hook": "Schalten klappt nicht - dann fliegt er ab",
+     "caption": "Rewi verliert die Kontrolle und crasht 💥 (aus dem Archiv, Stream vom 15.11.2026)",
+     "date": "2027-01-01",
+     "score": 7,
+     "views_twitch": 3840,
+     "chat": 0,
+     "quelle": "Archiv: Zuschauer-Clip (3840 Aufrufe) von 0 bis 16: REWI hat UNFALL (er fliegt auf die fresse), Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "serie": "throwback",
+     "folge": 15,
+     "youtube": "5P7WDH-Pvrc",
+     "publish_at": "2027-01-01T16:00:00Z"
+    }
+   ],
+   "rejected": []
+  },
+  "clip:TrustworthyHeadstrongArtichokePupper-HGHPNS-9p6BlJzNo": {
+   "streamer": "rewinside",
+   "title": "Minecraft (Stream von 2022)",
+   "clips": [
+    {
+     "start": 0.0,
+     "end": 14.0,
+     "hook": "Er jubelt zu früh - dann der Sturz",
+     "caption": "Chat dreht durch bei diesem Fail 😂 (aus dem Archiv, Stream vom 03.11.2022)",
+     "date": "2027-01-01",
+     "score": 8,
+     "views_twitch": 5981,
+     "chat": 0,
+     "quelle": "Archiv: Zuschauer-Clip (5981 Aufrufe) von 0 bis 14: fallschaden.exe, Bild: kamera",
+     "bild": "kamera",
+     "layout": "irl",
+     "look": "v2",
+     "serie": "throwback",
+     "folge": 16,
+     "youtube": "IM9Pn-yxy08",
+     "publish_at": "2027-01-01T17:00:00Z"
     }
    ],
    "rejected": []
@@ -5815,6 +6196,78 @@
    "id": "9TIZunpi5A4",
    "art": "lang",
    "at": "2026-12-30T09:28:37.183650"
+  },
+  {
+   "id": "4WtFf7Ckok4",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-31T11:00:00Z"
+  },
+  {
+   "id": "1NW1wcWPlI8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-31T14:00:00Z"
+  },
+  {
+   "id": "LPmGiNPk0SA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-31T16:00:00Z"
+  },
+  {
+   "id": "91TMw3TLzc8",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-31T17:00:00Z"
+  },
+  {
+   "id": "5a3yFihIS24",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-31T18:00:00Z"
+  },
+  {
+   "id": "YMnTLC1CtQA",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2026-12-31T19:00:00Z"
+  },
+  {
+   "id": "eJD2j2zhhQw",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2027-01-01T11:00:00Z"
+  },
+  {
+   "id": "MAzEOBBGmqk",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2027-01-01T14:00:00Z"
+  },
+  {
+   "id": "5P7WDH-Pvrc",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2027-01-01T16:00:00Z"
+  },
+  {
+   "id": "IM9Pn-yxy08",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2027-01-01T17:00:00Z"
+  },
+  {
+   "id": "susCXJOpWoE",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2027-01-01T18:00:00Z"
+  },
+  {
+   "id": "GQj4M2vvZwM",
+   "art": "short",
+   "streamer": "rewinside",
+   "at": "2027-01-01T19:00:00Z"
   }
  ],
  "playlists": {
@@ -5840,7 +6293,11 @@
   "AbstemiousRichAntArsonNoSexy-VMeVkbX40H-55XIb",
   "TacitSarcasticVanillaBCouch-CsqLngojJTTSmQSP",
   "LitigiousTsunderePoultryRedCoat-_adDO0SNZRTekd_h",
-  "SpicyLuckyCodDeIlluminati-YapuNSUEQJCM8URt"
+  "SpicyLuckyCodDeIlluminati-YapuNSUEQJCM8URt",
+  "SmilingLightPidgeonRickroll-ERtCt-iM-oPADm9U",
+  "BovineInterestingFennelSquadGoals-nDRiDfNNRuYNBjdS",
+  "MushyRespectfulCookieDeIlluminati-DYMDZVA2H4QeEbLF",
+  "TrustworthyHeadstrongArtichokePupper-HGHPNS-9p6BlJzNo"
  ],
  "archiv_spiel": "Minecraft"
 }

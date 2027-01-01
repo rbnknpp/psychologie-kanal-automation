@@ -1,90 +1,4 @@
 {
- "Warum dir ein Lächeln ohne Blinzeln unheimlich vorkommt": {
-  "title": "Warum dir ein Lächeln ohne Blinzeln unheimlich vorkommt",
-  "hook": "Ein Lächeln ohne Blinzeln wirkt sofort unheimlich auf dich.",
-  "tags": [
-   "mimik",
-   "lächeln",
-   "körpersprache",
-   "psychologie",
-   "blinzeln",
-   "gesichtsausdruck",
-   "nonverbale kommunikation",
-   "vertrauen"
-  ]
- },
- "Dein Gehirn vertraut Fremden mehr, die deinen Namen richtig aussprechen": {
-  "title": "Dein Gehirn vertraut Fremden mehr, die deinen Namen richtig aussprechen",
-  "hook": "Spricht jemand deinen Namen richtig aus, vertraust du ihm schneller.",
-  "tags": [
-   "psychologie",
-   "vertrauen",
-   "erster eindruck",
-   "kommunikation",
-   "name effekt",
-   "sozialpsychologie",
-   "alltagspsychologie",
-   "beziehungen"
-  ]
- },
- "Warum du in einer Warteschlange automatisch den Abstand zum Vordermann regelst": {
-  "title": "Warum du in einer Warteschlange automatisch den Abstand zum Vordermann regelst",
-  "hook": "In jeder Schlange hältst du automatisch denselben Abstand ein.",
-  "tags": [
-   "proxemik",
-   "persönlicher raum",
-   "psychologie",
-   "körpersprache",
-   "warteschlange",
-   "soziales verhalten",
-   "alltagspsychologie",
-   "öffentlicher raum"
-  ]
- },
- "Warum du bei einem Kompliment zuerst wegschaust": {
-  "title": "Warum du bei einem Kompliment zuerst wegschaust",
-  "hook": "Bei einem echten Kompliment schaust du kurz weg, nicht hin.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "komplimente",
-   "blickkontakt",
-   "mimik",
-   "nonverbale kommunikation",
-   "soziales verhalten",
-   "alltagspsychologie"
-  ]
- },
- "Warum du beim Zuhören öfter auf den Mund statt die Augen schaust": {
-  "title": "Warum du beim Zuhören öfter auf den Mund statt die Augen schaust",
-  "hook": "Bei lauten Geräuschen wandert dein Blick zum Mund.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "lippenlesen",
-   "kommunikation",
-   "gehirn",
-   "wahrnehmung",
-   "nonverbale kommunikation",
-   "alltagspsychologie",
-   "sprache verstehen",
-   "soziale situationen"
-  ]
- },
- "3 Sekunden entscheiden, ob ein Nicken als Zustimmung gilt": {
-  "title": "3 Sekunden entscheiden, ob ein Nicken als Zustimmung gilt",
-  "hook": "Ein Nicken wirkt nur echt, wenn es länger als eine Sekunde dauert.",
-  "tags": [
-   "psychologie",
-   "körpersprache",
-   "zuhören",
-   "nonverbale kommunikation",
-   "gespräch",
-   "nicken",
-   "kommunikation",
-   "soziales verhalten"
-  ]
- },
  "Warum du bei einer Entschuldigung auf die Stimme hörst, nicht auf die Worte": {
   "title": "Warum du bei einer Entschuldigung auf die Stimme hörst, nicht auf die Worte",
   "hook": "Eine Entschuldigung überzeugt dich durch den Tonfall, nicht die Worte.",
@@ -6522,6 +6436,104 @@
    "Anspannung",
    "Verhalten",
    "Alltag"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Warum du beim Umarmen unbewusst die Hand auf den Rücken legst": {
+  "title": "Warum du beim Umarmen unbewusst die Hand auf den Rücken legst",
+  "hook": "Beim Umarmen entscheidet deine Hand in Sekunden, wie nah du wirklich bist.",
+  "tags": [
+   "Körpersprache",
+   "Umarmung",
+   "Nähe",
+   "Psychologie",
+   "nonverbale Kommunikation",
+   "Berührung",
+   "Alltagspsychologie",
+   "Beziehungen"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Wer beim Sprechen die Hände verschränkt, hält oft etwas zurück": {
+  "title": "Wer beim Sprechen die Hände verschränkt, hält oft etwas zurück",
+  "hook": "Diese Haltung sieht nach Abwehr aus, ist es aber oft nicht.",
+  "tags": [
+   "Körpersprache",
+   "Handhaltung",
+   "Gestik",
+   "Psychologie",
+   "nonverbale Kommunikation",
+   "Gespräch",
+   "Alltagspsychologie",
+   "Mimik"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Dein Fuß verrät, wenn dich eine Ausrede nicht überzeugt": {
+  "title": "Dein Fuß verrät, wenn dich eine Ausrede nicht überzeugt",
+  "hook": "Wer dir gerade etwas erzählt, das nicht stimmt, hat ein Problem mit dem Fuß.",
+  "tags": [
+   "Körpersprache",
+   "Füße",
+   "Lügen erkennen",
+   "Psychologie",
+   "nonverbale Kommunikation",
+   "Ausreden",
+   "Alltagspsychologie",
+   "Vertrauen"
+  ],
+  "abo_aufruf": true,
+  "optik": "stock"
+ },
+ "Warum du beim Zuhören am Kugelschreiber klickst, wenn es langweilig wird": {
+  "title": "Warum du beim Zuhören am Kugelschreiber klickst, wenn es langweilig wird",
+  "hook": "Dein Kuli klickt, bevor du merkst, dass du abschaltest.",
+  "tags": [
+   "Körpersprache",
+   "Psychologie",
+   "Zuhören",
+   "Besprechung",
+   "Langeweile",
+   "Kugelschreiber",
+   "nonverbale Kommunikation",
+   "Alltagspsychologie",
+   "Gespräch"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Wenn dein Gegenüber beim Nicken nur den Mund bewegt, ist es Höflichkeit": {
+  "title": "Wenn dein Gegenüber beim Nicken nur den Mund bewegt, ist es Höflichkeit",
+  "hook": "Alle glauben, ein Nicken heißt immer: Ich stimme zu.",
+  "tags": [
+   "Nicken",
+   "Körpersprache",
+   "Gespräch",
+   "Zustimmung",
+   "Mythos",
+   "Psychologie",
+   "nonverbale Kommunikation",
+   "Zuhören"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Warum du beim Bestellen im Restaurant den Kellner kurz nicht ansiehst": {
+  "title": "Warum du beim Bestellen im Restaurant den Kellner kurz nicht ansiehst",
+  "hook": "Wer etwas Peinliches bestellt, schaut oft zuerst auf die Karte.",
+  "tags": [
+   "Blickkontakt",
+   "Körpersprache",
+   "Restaurant",
+   "Bestellen",
+   "Psychologie",
+   "Peinlichkeit",
+   "Bewertung",
+   "Alltagspsychologie",
+   "nonverbale Kommunikation"
   ],
   "abo_aufruf": false,
   "optik": "grafik"
