@@ -8,7 +8,9 @@ Untertitel kamen vom kleinen Whisper-Modell mit vielen Hoerfehlern. Neu:
       plain = keine Gesichter -> 16:9 vergroessert, Seiten leicht beschnitten
   * Markenkopf: Logo + STREAMSCHNITT + Streamer-Schild, Hook gross (wichtigstes Wort orange), oranger Fortschrittsbalken
   * Untertitel: grosses Whisper-Modell, Namen als Vorgabe, Rechtschreibung per Claude, 1-3 Woerter, aktives Wort orange
-  * Abspann (letzte 1,5 s): "Mehr <Streamer>? Folgen"
+  * Abspann (letzte 2,5 s): grosse Karte "Mehr <Streamer>? ABONNIEREN" (Robin 01.01.2027: viele Aufrufe, kaum Abos)
+  * Abo-Erinnerung mitten im Clip: Pille "STREAMSCHNITT ABONNIEREN" gleitet ca. bei 40 % fuer 3 s herein,
+    weil die meisten vor dem Abspann weiterwischen
 Keine Unschaerfe-Hintergruende (Robin 07.12.2026).
 """
 import json
@@ -227,14 +229,41 @@ def header_png(path, hook, streamer, serie=""):
 
 
 def endcard_png(path, streamer, y):
+    """Abspann: grosse Karte mit Logo, Frage und Abo-Knopf (auf YouTube heisst der Knopf "Abonnieren")."""
+    y = min(y, SAFE_BOTTOM - 330)
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([120, y, 960, y + 150], radius=36, fill=BG + (240,), outline=ORANGE, width=5)
-    logo = Image.open(ASSETS / "logo.png").convert("RGBA").resize((96, 96), Image.LANCZOS)
-    im.alpha_composite(logo, (150, y + 27))
-    d.text((270, y + 50), f"Mehr {streamer}?", font=font(40, 700), fill=TEXT, anchor="lm")
-    d.text((270, y + 100), "FOLGEN FÜR TÄGLICHE CLIPS", font=font(34, 900), fill=ORANGE, anchor="lm")
+    d.rounded_rectangle([90, y, 990, y + 310], radius=44, fill=BG + (245,), outline=ORANGE, width=6)
+    logo = Image.open(ASSETS / "logo.png").convert("RGBA").resize((120, 120), Image.LANCZOS)
+    im.alpha_composite(logo, (130, y + 35))
+    fq = font(50, 800)
+    frage = f"Mehr {streamer}?"
+    while d.textlength(frage, font=fq) > 680 and fq.size > 34:
+        fq = font(fq.size - 2, 800)
+    d.text((280, y + 70), frage, font=fq, fill=TEXT, anchor="lm")
+    d.text((280, y + 125), "Jeden Tag neue Clips", font=font(34, 600), fill=(170, 170, 170), anchor="lm")
+    d.rounded_rectangle([130, y + 185, 950, y + 275], radius=45, fill=ORANGE)
+    d.text((540, y + 230), "STREAMSCHNITT ABONNIEREN", font=font(44, 900), fill=BG, anchor="mm")
     im.save(path)
+
+
+def abo_png(path):
+    """Kleine Abo-Erinnerung mitten im Clip (gleitet von rechts herein)."""
+    fw = font(36, 900)
+    t1, t2 = "STREAM", "SCHNITT"
+    d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    tw = d0.textlength(t1 + t2, font=fw)
+    w = int(40 + 64 + 20 + max(tw, d0.textlength("ABONNIEREN", font=font(30, 900))) + 50)
+    im = Image.new("RGBA", (w, 120), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, 119], radius=60, fill=BG + (235,), outline=ORANGE, width=4)
+    logo = Image.open(ASSETS / "logo.png").convert("RGBA").resize((72, 72), Image.LANCZOS)
+    im.alpha_composite(logo, (28, 24))
+    d.text((116, 42), t1, font=fw, fill=TEXT, anchor="lm")
+    d.text((116 + d.textlength(t1, font=fw), 42), t2, font=fw, fill=ORANGE, anchor="lm")
+    d.text((116, 84), "ABONNIEREN", font=font(30, 900), fill=ORANGE, anchor="lm")
+    im.save(path)
+    return w
 
 
 # ---------------------------------------------------------------- Untertitel
@@ -384,7 +413,7 @@ EXPORT = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "h
           "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart"]
 
 
-def build_graph(p, spikes, foc, head, end, ass, dur, use_zoom=True, use_bar=True, use_movie=True):
+def build_graph(p, spikes, foc, head, end, ass, dur, use_zoom=True, use_bar=True, use_movie=True, abo=None):
     """Filtergraph fuer das fertige Hochformat. Schalter fuer die Rueckfall-Varianten (siehe render)."""
     sp = spikes if use_zoom else []
     if p["mode"] == "cam":
@@ -402,7 +431,7 @@ def build_graph(p, spikes, foc, head, end, ass, dur, use_zoom=True, use_bar=True
         fc = (f"[0:v]fps=30,scale=1920:1080,setsar=1,crop={w}:{h}:{x}:{y},scale=1080:{vh}:flags=lanczos{zf}[v0];"
               f"color=c=0x111214:s=1080x1920:r=30[bg];[bg][v0]overlay=0:{HEAD_H + 8}:shortest=1[t2]")
         bars = [HEAD_H + 8 + vh]
-    t0 = max(0.0, dur - 1.5)
+    t0 = max(0.0, dur - 2.5)
     lines = "".join(f",drawbox=x=0:y={b}:w=1080:h=8:color=0xFF6A2B:t=fill" for b in bars)
     # Fortschrittsbalken: orange Leiste gleitet von links herein. (drawbox mit w=f(t) brach im Cloud-ffmpeg ab,
     # weil t beim Einrichten unbekannt ist.)
@@ -412,7 +441,17 @@ def build_graph(p, spikes, foc, head, end, ass, dur, use_zoom=True, use_bar=True
         pb = (f";color=c=0xFF6A2B:s=1080x10:r=30[pb];[t3][pb]overlay=x='if(isnan(t)\\,-1080\\,-1080+1080*min(1\\,t/{dur:.2f}))':y=0:"
               f"shortest=1[t3b]") if use_bar else ";[t3]null[t3b]"
         fc += (f";movie={head.name},format=rgba[hd];[t2][hd]overlay=0:0[t3]{pb};[t3b]{bar}{lines},ass={ass.name}:fontsdir=fonts[t4];"
-               f"movie={end.name},format=rgba[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})',format=yuv420p[v]")
+               f"movie={end.name},format=rgba[ec];[t4][ec]overlay=0:0:enable='gte(t,{t0:.2f})'[t5]")
+        if abo and dur >= 9:
+            name, aw, ay = abo
+            ta = min(max(4.0, dur * 0.4), dur - 5.5)
+            xe = 1080 - aw - 30
+            # gleitet in 0,3 s herein, bleibt 2,4 s, gleitet in 0,3 s wieder hinaus
+            fc += (f";movie={name},format=rgba[ab];[t5][ab]overlay=y={ay}:x='if(lt(t\\,{ta + 0.3:.2f})\\,1080-(1080-{xe})*(t-{ta:.2f})/0.3\\,"
+                   f"if(lt(t\\,{ta + 2.7:.2f})\\,{xe}\\,{xe}+(1080-{xe})*(t-{ta + 2.7:.2f})/0.3))':enable='between(t,{ta:.2f},{ta + 3:.2f})'[t6];"
+                   f"[t6]format=yuv420p[v]")
+        else:
+            fc += ";[t5]format=yuv420p[v]"
         return fc, []
     # einfachste Variante: Grafiken als normale Eingaben
     fc += (f";[1:v]format=rgba[hd];[t2][hd]overlay=0:0:eof_action=repeat[t3];[t3]{bar}{lines},ass={ass.name}:fontsdir=fonts,"
@@ -434,6 +473,8 @@ def render(raw, out, work, hook, streamer, context="", names=(), serie=None):
     print("  Layout:", p, flush=True)
     stem = Path(out).stem
     head, end, ass = work / f"{stem}_head.png", work / f"{stem}_end.png", work / f"{stem}.ass"
+    abo_p = work / f"{stem}_abo.png"
+    abo = (abo_p.name, abo_png(abo_p), HEAD_H + 40)
     header_png(head, hook, streamer, f"{serie[1].replace('Rewi ', '')} #{serie[2]}" if serie else "")
     spikes = [float(t) for t in loud_spikes(raw, dur)]
     print("  Zoom bei lauten Momenten:", spikes, flush=True)
@@ -459,7 +500,7 @@ def render(raw, out, work, hook, streamer, context="", names=(), serie=None):
                 dict(use_zoom=False, use_bar=False, use_movie=False)]
     last = None
     for i, v in enumerate(variants):
-        fc, extra = build_graph(p, spikes, foc, head, end, ass, dur, **v)
+        fc, extra = build_graph(p, spikes, foc, head, end, ass, dur, abo=abo, **v)
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "warning", "-i", str(Path(raw).resolve()), *extra,
                             "-filter_complex", fc, "-map", "[v]", "-map", "0:a", "-t", f"{dur:.2f}", *EXPORT,
                             str(Path(out).resolve())], cwd=work, capture_output=True, text=True)
