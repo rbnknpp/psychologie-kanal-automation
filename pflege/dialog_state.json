@@ -26,7 +26,7 @@
   "aspiration": 2,
   "verhinderungspflege": 2,
   "haut": 1,
-  "pflegebox": 1,
+  "pflegebox": 2,
   "pflegeprozess": 1,
   "steuern": 1,
   "bilanz": 1,
@@ -57,9 +57,9 @@
   "delegation": 1,
   "thrombose": 1,
   "muster12": 2,
-  "dekubitus": 1,
+  "dekubitus": 2,
   "schweigepflicht": 1,
-  "wunde-beobachten": 1,
+  "wunde-beobachten": 2,
   "pflegeplanung": 2,
   "uebergabe": 1,
   "biografiearbeit": 2,
@@ -1049,6 +1049,30 @@
    "slug": "haendedesinfektion",
    "url": "https://pflege-mit-plan.com",
    "datum": "2027-01-01",
+   "folgen": false
+  },
+  {
+   "thema": "Wunden dokumentieren: beschreiben statt bewerten",
+   "reihe": "azubi",
+   "slug": "wunde-beobachten",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2027-01-02",
+   "folgen": false
+  },
+  {
+   "thema": "Pflegebox: Was die Kasse bis Ende 2026 noch zahlt",
+   "reihe": "angehoerige",
+   "slug": "pflegebox",
+   "url": "https://pflege-mit-plan.com/pflegebox-beantragen",
+   "datum": "2027-01-02",
+   "folgen": false
+  },
+  {
+   "thema": "Rötung oder Dekubitus? Fingertest und Melden",
+   "reihe": "azubi",
+   "slug": "dekubitus",
+   "url": "https://pflege-mit-plan.com",
+   "datum": "2027-01-02",
    "folgen": false
   }
  ],

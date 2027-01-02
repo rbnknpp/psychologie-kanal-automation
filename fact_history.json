@@ -1,49 +1,4 @@
 {
- "Warum du bei einer Entschuldigung auf die Stimme hörst, nicht auf die Worte": {
-  "title": "Warum du bei einer Entschuldigung auf die Stimme hörst, nicht auf die Worte",
-  "hook": "Eine Entschuldigung überzeugt dich durch den Tonfall, nicht die Worte.",
-  "tags": [
-   "psychologie",
-   "stimme",
-   "entschuldigung",
-   "kommunikation",
-   "prosodie",
-   "emotionen",
-   "ehrlichkeit",
-   "nonverbale kommunikation"
-  ]
- },
- "Dein Gehirn behandelt eine Videotelefon-Pause anders als eine echte": {
-  "title": "Dein Gehirn behandelt eine Videotelefon-Pause anders als eine echte",
-  "hook": "Eine Gesprächspause im Videoanruf fühlt sich länger an als sie ist.",
-  "tags": [
-   "psychologie",
-   "videocall",
-   "kommunikation",
-   "alltagspsychologie",
-   "gehirn",
-   "technik",
-   "gespräch",
-   "soziales verhalten"
-  ]
- },
- "Warum du beim Zuhören öfter die Handgelenke zeigst, wenn du jemanden magst": {
-  "title": "Warum du beim Zuhören öfter die Handgelenke zeigst, wenn du jemanden magst",
-  "hook": "Zeigst du jemandem dein Handgelenk, mag dein Gehirn ihn.",
-  "tags": [
-   "körpersprache",
-   "psychologie",
-   "gestik",
-   "sympathie",
-   "nonverbale kommunikation",
-   "mikroausdrücke",
-   "handgelenk",
-   "vertrauen",
-   "alltagspsychologie",
-   "soziales verhalten"
-  ],
-  "abo_aufruf": false
- },
  "In 0,4 Sekunden erkennt dein Gehirn, ob ein Blick freundlich gemeint ist": {
   "title": "In 0,4 Sekunden erkennt dein Gehirn, ob ein Blick freundlich gemeint ist",
   "hook": "0,4 Sekunden reichen, um einen Blick zu deuten.",
@@ -6537,5 +6492,56 @@
   ],
   "abo_aufruf": false,
   "optik": "grafik"
+ },
+ "Warum du beim Parkplatzsuchen den Blick auf die Uhr richtest": {
+  "title": "Warum du beim Parkplatzsuchen den Blick auf die Uhr richtest",
+  "hook": "Kreisen, suchen, warten: Dein Puls zieht beim Parken an.",
+  "tags": [
+   "Psychologie",
+   "Alltagspsychologie",
+   "Zeitdruck",
+   "Aufmerksamkeit",
+   "Parken",
+   "Stress",
+   "Verhalten",
+   "Fakten",
+   "Gehirn"
+  ],
+  "abo_aufruf": true,
+  "optik": "grafik"
+ },
+ "Mythos vs. Fakt: Wer im Meeting am meisten nickt, ist nicht der Überzeugteste": {
+  "title": "Mythos vs. Fakt: Wer im Meeting am meisten nickt, ist nicht der Überzeugteste",
+  "hook": "Alle glauben, wer nickt, stimmt zu. Stimmt nicht.",
+  "tags": [
+   "Körpersprache",
+   "Nicken",
+   "Meeting",
+   "Kommunikation",
+   "Zustimmung",
+   "Nonverbal",
+   "Psychologie",
+   "Mythos",
+   "Fakten"
+  ],
+  "abo_aufruf": false,
+  "optik": "grafik"
+ },
+ "Dein Fuß verrät, wann du gleich aufstehen willst": {
+  "title": "Dein Fuß verrät, wann du gleich aufstehen willst",
+  "hook": "Wenn dein Fuß zu wippen beginnt, bist du fast weg.",
+  "tags": [
+   "Körpersprache",
+   "Füße",
+   "Psychologie",
+   "Gespräch",
+   "Nonverbal",
+   "Fortgehen",
+   "Verhalten",
+   "Fakten",
+   "Bewegung"
+  ],
+  "abo_aufruf": true,
+  "optik": "stock"
  }
 }
