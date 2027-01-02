@@ -1,0 +1,195 @@
+{
+ "thema": "Pflegebox 2027: Wer die 42 € noch bekommt",
+ "titel": "Pflegebox gestrichen?",
+ "unter": "Das gilt seit Januar 2027.",
+ "caption": "Pflegebox gestrichen? Seit dem 1. Januar 2027 zahlt die Pflegekasse die bis zu 42 € im Monat nur noch bis zum 25. Geburtstag. 📦 Hat sich Ihr Anbieter schon gemeldet?",
+ "hashtags": [
+  "#pflege",
+  "#pflegebox",
+  "#pflegekasse",
+  "#pflegendeangehörige",
+  "#pflegereform2027"
+ ],
+ "quelle": "pflege-mit-plan.com",
+ "quelle_url": "https://pflege-mit-plan.com/ratgeber/pflegebox-2027",
+ "zeilen": [
+  {
+   "wer": "anja",
+   "say": "Mamas Pflegebox kommt nicht mehr. Ist das ein Fehler?",
+   "text": "Mamas Pflegebox kommt nicht mehr. Ist das ein Fehler?",
+   "shot": "anja_telefon",
+   "karte": null
+  },
+  {
+   "wer": "becker",
+   "say": "Nein. Seit dem ersten Januar gilt eine neue Regel.",
+   "text": "Nein. Seit dem 1. Januar gilt eine neue Regel.",
+   "shot": "becker_nah",
+   "karte": null
+  },
+  {
+   "wer": "hilde",
+   "say": "Habe ich etwa zu viele Handschuhe verbraucht?",
+   "text": "Habe ich etwa zu viele Handschuhe verbraucht?",
+   "shot": "hilde_skeptisch",
+   "karte": null
+  },
+  {
+   "wer": "becker",
+   "say": "Nein, es geht nur um das Alter.",
+   "text": "Nein, es geht nur um das Alter.",
+   "shot": "becker_nah",
+   "karte": null
+  },
+  {
+   "wer": "becker",
+   "say": "Die Pflegekasse zahlt die Box nur noch bis zum fünfundzwanzigsten Geburtstag.",
+   "text": "Die Pflegekasse zahlt die Box nur noch bis zum 25. Geburtstag.",
+   "shot": "becker_nah",
+   "karte": {
+    "typ": "zahlen",
+    "tag": "PFLEGEBOX SEIT 1.1.2027",
+    "a": {
+     "wert": "bis 42 €",
+     "text": "im Monat, unter 25"
+    },
+    "b": {
+     "wert": "0 €",
+     "text": "ab 25 Jahren"
+    }
+   }
+  },
+  {
+   "wer": "hilde",
+   "say": "Fünfundzwanzig? Da bin ich knapp drüber.",
+   "text": "25? Da bin ich knapp drüber.",
+   "shot": "hilde_nah",
+   "karte": null
+  },
+  {
+   "wer": "anja",
+   "say": "Gilt das auch bei einem hohen Pflegegrad?",
+   "text": "Gilt das auch bei einem hohen Pflegegrad?",
+   "shot": "anja_nah",
+   "karte": null
+  },
+  {
+   "wer": "becker",
+   "say": "Ja. Der Pflegegrad ändert daran nichts.",
+   "text": "Ja. Der Pflegegrad ändert daran nichts.",
+   "shot": "becker_nah",
+   "karte": {
+    "typ": "hinweis",
+    "text": "Es zählt das Alter, nicht der Pflegegrad."
+   }
+  },
+  {
+   "wer": "anja",
+   "say": "Und unser laufendes Abo?",
+   "text": "Und unser laufendes Abo?",
+   "shot": "anja_halb",
+   "karte": null
+  },
+  {
+   "wer": "becker",
+   "say": "Eine Übergangsfrist dafür steht nicht im Gesetz.",
+   "text": "Eine Übergangsfrist dafür steht nicht im Gesetz.",
+   "shot": "becker_nah",
+   "karte": null
+  },
+  {
+   "wer": "becker",
+   "say": "Fragen Sie den Anbieter, ob die nächste Lieferung etwas kostet.",
+   "text": "Fragen Sie den Anbieter, ob die nächste Lieferung etwas kostet.",
+   "shot": "becker_nah",
+   "karte": {
+    "typ": "liste",
+    "titel": "Jetzt prüfen:",
+    "punkte": [
+     "Was kostet das Abo?"
+    ]
+   }
+  },
+  {
+   "wer": "jana",
+   "say": "Und schauen Sie zuerst in den Schrank.",
+   "text": "Und schauen Sie zuerst in den Schrank.",
+   "shot": "jana_nah",
+   "karte": {
+    "typ": "liste",
+    "titel": "Jetzt prüfen:",
+    "punkte": [
+     "Was kostet das Abo?",
+     "Was ist noch da?"
+    ]
+   }
+  },
+  {
+   "wer": "hilde",
+   "say": "Da stehen sechs Flaschen Desinfektionsmittel.",
+   "text": "Da stehen 6 Flaschen Desinfektionsmittel.",
+   "shot": "hilde_sessel",
+   "karte": null
+  },
+  {
+   "wer": "anja",
+   "say": "Fällt jetzt auch der Hausnotruf weg?",
+   "text": "Fällt jetzt auch der Hausnotruf weg?",
+   "shot": "anja_nah",
+   "karte": null
+  },
+  {
+   "wer": "jana",
+   "say": "Nein. Hausnotruf und Pflegebett sind davon nicht betroffen.",
+   "text": "Nein. Hausnotruf und Pflegebett sind davon nicht betroffen.",
+   "shot": "jana_nah",
+   "karte": {
+    "typ": "liste",
+    "titel": "Nicht betroffen:",
+    "punkte": [
+     "Hausnotruf",
+     "Pflegebett"
+    ]
+   }
+  },
+  {
+   "wer": "jana",
+   "say": "Inkontinenzmaterial gibt es weiter auf Rezept über die Krankenkasse.",
+   "text": "Inkontinenzmaterial gibt es weiter auf Rezept über die Krankenkasse.",
+   "shot": "jana_sofa",
+   "karte": {
+    "typ": "liste",
+    "titel": "Nicht betroffen:",
+    "punkte": [
+     "Hausnotruf",
+     "Pflegebett",
+     "Inkontinenzmaterial auf Rezept"
+    ]
+   }
+  },
+  {
+   "wer": "anja",
+   "say": "Dann bestelle ich nichts nach, ohne den Preis zu kennen.",
+   "text": "Dann bestelle ich nichts nach, ohne den Preis zu kennen.",
+   "shot": "kueche_alle",
+   "karte": {
+    "typ": "hinweis",
+    "text": "Quelle: § 40 SGB XI, BGBl. 2026 I Nr. 438"
+   }
+  },
+  {
+   "wer": "becker",
+   "say": "Genau. Erst nach dem Preis fragen, dann zustimmen.",
+   "text": "Genau. Erst nach dem Preis fragen, dann zustimmen.",
+   "shot": "becker_nah",
+   "karte": null
+  },
+  {
+   "wer": "becker",
+   "say": "Hat sich Ihr Anbieter schon gemeldet?",
+   "text": "Hat sich Ihr Anbieter schon gemeldet?",
+   "shot": "becker_nah",
+   "karte": null
+  }
+ ]
+}

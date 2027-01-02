@@ -29,6 +29,10 @@ on:
         description: "Dialog-Videos nur auf pflege-mit-plan.com (kein TikTok/YouTube)"
         type: boolean
         default: false
+      skript:
+        description: "Ein Video aus pflege/skripte/<name>.json bauen und nur ablegen (nichts einplanen)"
+        type: string
+        default: ""
 
 concurrency:
   group: pflege-daily
@@ -138,12 +142,17 @@ jobs:
       # Robin 13.12.2026: tägliche Instagram-Story 19:00 (Di + Sa Azubi-Quiz: Frage 19:00, Antwort 19:15).
       # Geht nur raus, wenn hq_settings.pflege_story_auto = 'an' – sonst landet sie als 'pausiert' im HQ.
       - name: Instagram-Story (Pflege mit Plan)
-        if: ${{ inputs.test != true && inputs.only == '' && inputs.tiktok_only == '' && inputs.news == '' && inputs.dialog == '' }}
+        if: ${{ inputs.test != true && inputs.only == '' && inputs.tiktok_only == '' && inputs.news == '' && inputs.dialog == '' && inputs.skript == '' }}
         continue-on-error: true
         run: python -m pflege.story_daily
       # Robin 25.11.2026: ersetzt die News-TikToks. Täglich 1 News + 1 Info (Angehörige) + 1 Lernvideo (Azubis), TikTok + YouTube-Shorts
+      - name: Einzelvideo aus festem Skript (nur ablegen)
+        if: ${{ inputs.skript != '' }}
+        env:
+          SKRIPT: ${{ inputs.skript }}
+        run: python -m pflege.einzeln "$SKRIPT"
       - name: Pflege-Dialog (Hilde, Anja, Jana, Leon, Herr Becker)
-        if: ${{ inputs.dialog != '' || (inputs.test != true && inputs.only == '' && inputs.tiktok_only == '' && inputs.news == '') }}
+        if: ${{ inputs.dialog != '' || (inputs.skript == '' && inputs.test != true && inputs.only == '' && inputs.tiktok_only == '' && inputs.news == '') }}
         continue-on-error: true
         env:
           DIALOG_PLAN: ${{ inputs.dialog }}  # leer = tagesplan() in tiktok_dialog.py
@@ -152,7 +161,7 @@ jobs:
           if [ "${{ inputs.test }}" = "true" ]; then python -m pflege.tiktok_dialog --test --plan "$DIALOG_PLAN"
           else python -m pflege.tiktok_dialog --plan "$DIALOG_PLAN"; fi
       - name: Videos erzeugen und hochladen
-        if: ${{ inputs.news == '' && inputs.dialog == '' }}
+        if: ${{ inputs.news == '' && inputs.dialog == '' && inputs.skript == '' }}
         run: |
           if [ "${{ inputs.test }}" = "true" ]; then python -m pflege.make --test
           elif [ -n "${{ inputs.tiktok_only }}" ]; then python -m pflege.make --tiktok-only "${{ inputs.tiktok_only }}"
